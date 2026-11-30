@@ -7,6 +7,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // 数据层：每笔交易一个文件 src/lib/deals/d{id}.json + meta.json（asOf）
 const DATA_DIR = 'src/lib/deals';
@@ -21,9 +22,67 @@ const API_URL = `${BASE_URL}/chat/completions`;
 const MODEL = BASE_URL.includes('coding')
   ? 'kimi-for-coding'
   : (process.env.MOONSHOT_MODEL || 'kimi-k2-0905-preview');
+// 联网检索：开放平台走内置 $web_search；coding 端点已停用该 builtin（2026-11-30 实测 400
+// "builtin_function $web_search is no longer supported"），改由本脚本调外部检索（Tavily）
+// 以 function calling 形式回灌，模型侧行为不变（仍然是「先检索、再产 JSON」）。
+const USE_BUILTIN_SEARCH =
+  !BASE_URL.includes('coding') && process.env.SEARCH_MODE !== 'external';
+const TOOLS = USE_BUILTIN_SEARCH
+  ? [{ type: 'builtin_function', function: { name: '$web_search' } }]
+  : [
+      {
+        type: 'function',
+        function: {
+          name: 'web_search',
+          description: '全网检索新闻与公告，返回若干网页的标题、URL 和正文摘要。',
+          parameters: {
+            type: 'object',
+            properties: {
+              query: { type: 'string', description: '检索查询串，中英文均可' },
+              max_results: { type: 'integer', description: '返回条数 1-8，默认 6' },
+            },
+            required: ['query'],
+          },
+        },
+      },
+    ];
 const ALLOWED_THEMES = ['AI4S', 'AI4AI', '生物科技', '大健康', '脑机接口'];
 const ALLOWED_DIRS = ['AI制药', '虚拟细胞', '生命健康·医疗本体', '泛科学智能'];
 const ALLOWED_MKT = ['CN', 'US', 'CN/US'];
+
+// 外部检索凭据：与 moonshot-key.txt 同放仓库 .secrets/（不入仓）
+const SECRETS_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '.secrets');
+function readSecret(name) {
+  try {
+    return readFileSync(path.join(SECRETS_DIR, name), 'utf8').trim();
+  } catch {
+    return '';
+  }
+}
+const TAVILY_KEY = process.env.TAVILY_API_KEY || readSecret('tavily-key.txt');
+
+async function externalSearch(query, maxResults) {
+  if (!TAVILY_KEY) throw new Error('未配置检索凭据：.secrets/tavily-key.txt 或 TAVILY_API_KEY');
+  const n = Math.min(Math.max(Number(maxResults) || 6, 1), 8);
+  const resp = await fetch('https://api.tavily.com/search', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${TAVILY_KEY}` },
+    body: JSON.stringify({
+      api_key: TAVILY_KEY,
+      query,
+      max_results: n,
+      search_depth: 'advanced',
+      topic: 'news',
+      days: 30,
+    }),
+  });
+  if (!resp.ok) throw new Error(`Tavily ${resp.status}: ${await resp.text()}`);
+  const data = await resp.json();
+  const rows = (data.results ?? []).map(
+    (r) => `- ${r.title ?? ''}\n  ${r.url ?? ''}\n  ${String(r.content ?? '').slice(0, 700)}`
+  );
+  return rows.length ? rows.join('\n') : '(无结果)';
+}
 
 const todayCN = () =>
   new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
@@ -46,6 +105,8 @@ function writeMeta(asOf) {
 const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天是 ${todayCN()}。
 
 任务：全网检索过去 7 天美国、中国新披露的融资交易，并复核既有样本的重大进展（新轮次、IPO、并购、临床里程碑）。
+
+检索方式（硬性要求）：必须调用 web_search 工具发起检索，按细分主题分多次检索（如「AI4S 融资 2026年11月」「AI制药 融资 本周」「脑机接口 融资 2026」「生物科技 融资 公告」等），不得凭记忆或训练数据编造交易。每条交易必须来自检索结果里的真实链接。
 
 收录范围（全部条件必须满足）：
 - 题材仅限：AI4S（AI for Science，含细分方向 dir：AI制药 / 虚拟细胞 / 生命健康·医疗本体 / 泛科学智能）、AI4AI（Agent 为主的 AI 应用，非基础设施）、生物科技、大健康、脑机接口。不收 AI+/具身智能/AI基础设施，不收港股（HK）市场，不收 2025 年之前的交易
@@ -84,7 +145,7 @@ async function callKimi(apiKey) {
       body: JSON.stringify({
         model: MODEL,
         messages,
-        tools: [{ type: 'builtin_function', function: { name: '$web_search' } }],
+        tools: TOOLS,
       }),
     });
     if (!resp.ok) throw new Error(`Kimi API ${resp.status}: ${await resp.text()}`);
@@ -96,16 +157,34 @@ async function callKimi(apiKey) {
     if (!calls.length) {
       const content = msg.content ?? '';
       // 第一轮就无工具调用 = 端点未提供联网检索，拒绝继续（宁可断更，不产出无源数据）
-      if (i === 0) throw new Error('端点未触发 $web_search 联网检索，中止本次更新');
+      if (i === 0) {
+        const toolName = USE_BUILTIN_SEARCH ? '$web_search' : 'web_search';
+        throw new Error(`模型未发起联网检索（${toolName}），中止本次更新`);
+      }
       return content;
     }
-    // builtin $web_search 由平台执行，回显 arguments 作为 tool 结果即可
+    // builtin $web_search 由平台执行，回显 arguments 即可；
+    // function 形式的 web_search 由本脚本调外部检索，把结果作为 tool 消息回灌。
     for (const c of calls) {
+      const name = c.function?.name ?? '';
+      let content;
+      if (name === 'web_search') {
+        let args = {};
+        try {
+          args = JSON.parse(c.function.arguments || '{}');
+        } catch {
+          args = {};
+        }
+        console.log(`  ↳ web_search: ${args.query ?? '(空查询)'}`);
+        content = await externalSearch(args.query, args.max_results);
+      } else {
+        content = c.function?.arguments || '{}';
+      }
       messages.push({
         role: 'tool',
         tool_call_id: c.id,
-        name: c.function.name,
-        content: c.function.arguments || '{}',
+        name,
+        content,
       });
     }
   }
