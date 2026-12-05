@@ -1,12 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { DealsPanel, StatsPanel, DetailPanel, DataSourcePanel } from './components/panels';
-import { DATA_ASOF, type Deal } from './lib/universe';
+import { DATA_ASOF, DEALS, type Deal } from './lib/universe';
+import { getTheme, setTheme, type Theme } from './lib/theme';
 
 export default function App() {
   const [selDeal, setSelDeal] = useState<Deal | null>(null);
   const [dealFilter, setDealFilter] = useState('全部');
   const [dealList, setDealList] = useState<Deal[]>([]);
   const [clock, setClock] = useState(new Date());
+  // 星昼/星夜：初值取 boot 脚本写到 <html data-theme> 上的结果
+  const [theme, setThemeState] = useState<Theme>(() => getTheme());
+  const toggleTheme = () => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    setThemeState(next);
+  };
   // 移动端手势返回：弹窗入栈历史，滑动返回/系统返回键只关弹窗不退出站点
   const pushedRef = useRef(false);
   const touchX = useRef<number | null>(null);
@@ -14,6 +22,15 @@ export default function App() {
   useEffect(() => {
     const t = setInterval(() => setClock(new Date()), 1000);
     return () => clearInterval(t);
+  }, []);
+
+  // 支持 ?deal=<id> 直达某笔交易详情（可分享链接）
+  useEffect(() => {
+    const id = Number(new URLSearchParams(window.location.search).get('deal'));
+    if (!id) return;
+    const d = DEALS.find((x) => x.id === id);
+    if (d) openDeal(d);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const openDeal = (d: Deal) => {
@@ -83,6 +100,9 @@ export default function App() {
     <div className="term">
       {/* ── 品牌栏 ── */}
       <header className="brandbar">
+        <svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 12l5.7 14.3L52 32l-14.3 5.7L32 52l-5.7-14.3L12 32l14.3-5.7z" />
+        </svg>
         <div className="brand-text">
           <div className="brand-title">Primary Market Billboard</div>
           <div className="brand-sub">
@@ -93,6 +113,9 @@ export default function App() {
           <a href="#stats" className="fnkey">01 统计</a>
           <a href="#deals" className="fnkey">02 交易</a>
           <a href="#source" className="fnkey">03 数据源</a>
+          <button className="fnkey theme-btn" onClick={toggleTheme} title="切换 星昼 / 星夜">
+            {theme === 'dark' ? '星昼' : '星夜'}
+          </button>
         </nav>
       </header>
 

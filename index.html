@@ -1,13 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN" data-theme="light" style="background-color:#faf8f4;color-scheme:light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Primary Market Billboard</title>
+    <!-- 首帧前钉主题（星昼/星夜），防白闪/防跳变；?theme=light|dark 可临时预览不持久化。
+         色值与 src/lib/theme.ts 的 THEME_PINS 单源同值，不得漂移。 -->
+    <script>(function(){try{var q=new URLSearchParams(location.search).get('theme');var s=localStorage.getItem('astralseek.theme');var t=(q==='dark'||q==='light')?q:(s==='dark'?'dark':'light');var de=document.documentElement;de.setAttribute('data-theme',t);var bg=t==='dark'?'#0a0908':'#faf8f4';de.style.setProperty('background-color',bg);de.style.setProperty('color-scheme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0A0908':'#FAF8F4');}catch(e){}})();</script>
+    <meta name="theme-color" content="#FAF8F4" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@200;300;400;500&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

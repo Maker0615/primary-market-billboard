@@ -1,15 +1,23 @@
 // ── 黑白金 SVG 图表库：季度双轴图 / 横向条形 / 环形图 ───────────────────────
+// 颜色全部走 CSS 变量（style 属性下发，SVG 表现属性不支持 var()），
+// 星昼/星夜切换零 JS 重渲染。
 import { useMemo, useState } from 'react';
 import type { Bucket, QuarterPoint } from '../lib/stats';
 
-export const GOLD = '#C9A86A';
-export const GOLD_DIM = 'rgba(201,168,106,0.45)';
-export const IVORY = '#EFEBE0';
-export const GRAY = '#7A7568';
-export const HAIRLINE = 'rgba(201,168,106,0.22)';
+export const GOLD = 'var(--gold)';
+export const GOLD_DIM = 'var(--gold-dim)';
+export const IVORY = 'var(--ink)';
+export const GRAY = 'var(--ink-50)';
+export const HAIRLINE = 'var(--hairline)';
+const GOLD_TEXT = 'var(--gold-text)';
+const ON_GOLD = 'var(--on-gold)';
+const BG = 'var(--bg)';
 
-// 题材配色：同一题材在环形图与轮次堆叠条中同色
-export const DONUT_COLORS = ['#C9A86A', '#F4F0E6', '#8A8272', '#E4D5B7', '#6B6353', '#A68B5B', '#3E392F'];
+// 题材配色：同一题材在环形图与轮次堆叠条中同色（双主题各一套，见 index.css）
+export const DONUT_COLORS = [
+  'var(--donut-1)', 'var(--donut-2)', 'var(--donut-3)', 'var(--donut-4)',
+  'var(--donut-5)', 'var(--donut-6)', 'var(--donut-7)',
+];
 
 function fmtUSDm(usdM: number): string {
   return usdM >= 1000 ? `$${(usdM / 1000).toFixed(1)}B` : `$${Math.round(usdM)}M`;
@@ -30,34 +38,34 @@ export function QuarterlyChart({ data }: { data: QuarterPoint[] }) {
     <svg viewBox={`0 0 ${W} ${H}`} className="chart">
       {/* 网格 */}
       {[0.25, 0.5, 0.75, 1].map((f) => (
-        <line key={f} x1={PL} x2={W - PR} y1={PT + ih * (1 - f)} y2={PT + ih * (1 - f)} stroke={HAIRLINE} strokeWidth="0.6" />
+        <line key={f} x1={PL} x2={W - PR} y1={PT + ih * (1 - f)} y2={PT + ih * (1 - f)} style={{ stroke: HAIRLINE }} strokeWidth="0.6" />
       ))}
       {data.map((d, i) => {
         const bh = PT + ih - yC(d.count);
         return (
           <g key={d.q}>
             <rect x={x(i) - bw / 2} y={yC(d.count)} width={bw} height={bh}
-              fill={d.count ? GOLD : 'transparent'} opacity={0.9} />
+              style={{ fill: d.count ? GOLD : 'transparent' }} opacity={0.9} />
             {d.count > 0 && bh > 20 && (
-              <text x={x(i)} y={yC(d.count) + bh / 2 + 4} textAnchor="middle" fontSize="12" fontWeight="300" fill="#FFFFFF">{d.count}</text>
+              <text x={x(i)} y={yC(d.count) + bh / 2 + 4} textAnchor="middle" fontSize="12" fontWeight="300" style={{ fill: ON_GOLD }}>{d.count}</text>
             )}
             {d.count > 0 && bh <= 20 && (
-              <text x={x(i)} y={yC(d.count) - 5} textAnchor="middle" fontSize="10" fill={IVORY}>{d.count}</text>
+              <text x={x(i)} y={yC(d.count) - 5} textAnchor="middle" fontSize="10" style={{ fill: IVORY }}>{d.count}</text>
             )}
-            <text x={x(i)} y={H - 10} textAnchor="middle" fontSize="9.5" fill={GRAY}>{d.q}</text>
+            <text x={x(i)} y={H - 10} textAnchor="middle" fontSize="9.5" style={{ fill: GRAY }}>{d.q}</text>
           </g>
         );
       })}
-      <path d={line} fill="none" stroke={IVORY} strokeWidth="1.4" />
+      <path d={line} fill="none" style={{ stroke: IVORY }} strokeWidth="1.4" />
       {data.map((d, i) => (
         <g key={i}>
-          <circle cx={x(i)} cy={yA(d.usdM)} r={2.6} fill="#0B0B09" stroke={IVORY} strokeWidth="1.2" />
-          {d.usdM > 0 && <text x={x(i)} y={yA(d.usdM) - 7} textAnchor="middle" fontSize="9.5" fill={GOLD}>{fmtUSDm(d.usdM)}</text>}
+          <circle cx={x(i)} cy={yA(d.usdM)} r={2.6} style={{ fill: BG, stroke: IVORY }} strokeWidth="1.2" />
+          {d.usdM > 0 && <text x={x(i)} y={yA(d.usdM) - 7} textAnchor="middle" fontSize="9.5" style={{ fill: GOLD_TEXT }}>{fmtUSDm(d.usdM)}</text>}
         </g>
       ))}
       {/* 轴注 */}
-      <text x={PL} y={12} fontSize="9" fill={GRAY}>笔</text>
-      <text x={W - PR + 6} y={12} fontSize="9" fill={GRAY}>金额</text>
+      <text x={PL} y={12} fontSize="9" style={{ fill: GRAY }}>笔</text>
+      <text x={W - PR + 6} y={12} fontSize="9" style={{ fill: GRAY }}>金额</text>
     </svg>
   );
 }
@@ -168,20 +176,22 @@ export function ThemeDonut({ data, colorOf, active, onActive }: {
             <path
               key={i}
               d={s.path}
-              fill={colorOf(s.d.key)}
               opacity={activeIdx === null || activeIdx < 0 || on ? 0.95 : 0.3}
               transform={`translate(${dx},${dy})${on ? ` scale(1.04)` : ''}`}
-              style={{ transformOrigin: '86px 86px', transition: 'transform 0.18s, opacity 0.18s', cursor: 'pointer' }}
+              style={{
+                fill: colorOf(s.d.key),
+                transformOrigin: '86px 86px', transition: 'transform 0.18s, opacity 0.18s', cursor: 'pointer',
+              }}
               onMouseEnter={() => setKey(s.d.key)}
               onMouseLeave={() => setKey(null)}
               onClick={() => setKey(on ? null : s.d.key)}
             />
           );
         })}
-        <text x={CX} y={CY - 6} textAnchor="middle" fontSize="24" fill={IVORY} className="donut-num">
+        <text x={CX} y={CY - 6} textAnchor="middle" fontSize="24" style={{ fill: IVORY }} className="donut-num">
           {activeIdx === null || activeIdx < 0 ? total : segs[activeIdx].d.count}
         </text>
-        <text x={CX} y={CY + 14} textAnchor="middle" fontSize="9" fill={GRAY} letterSpacing="2">
+        <text x={CX} y={CY + 14} textAnchor="middle" fontSize="9" style={{ fill: GRAY }} letterSpacing="2">
           {activeIdx === null || activeIdx < 0 ? '笔交易' : segs[activeIdx].d.key}
         </text>
       </svg>
