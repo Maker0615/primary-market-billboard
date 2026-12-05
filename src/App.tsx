@@ -110,8 +110,8 @@ export default function App() {
           </div>
         </div>
         <nav className="fnkeys">
-          <a href="#stats" className="fnkey">01 统计</a>
-          <a href="#deals" className="fnkey">02 交易</a>
+          <a href="#deals" className="fnkey">01 交易</a>
+          <a href="#stats" className="fnkey">02 统计</a>
           <a href="#source" className="fnkey">03 数据源</a>
           <button className="fnkey theme-btn" onClick={toggleTheme} title="切换 星昼 / 星夜">
             {theme === 'dark' ? '星昼' : '星夜'}

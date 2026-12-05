@@ -414,15 +414,16 @@ body {
   .chart-sub { display: none; }
   .donut-wrap { flex-direction: column; align-items: flex-start; gap: 14px; }
 
-  /* 交易表：隐藏次级列，日期改年月，轮次/金额自适应 */
+  /* 交易表：隐藏次级列，日期改年月（2026-12-05 老板裁定：移动端不显示轮次列，公司名吃满剩余宽度） */
   .hide-sm { display: none; }
   .d-full { display: none; }
   .d-ym { display: inline; }
-  .c-date { width: 60px; }
+  .c-round { display: none; }
+  .c-date { width: 56px; flex-shrink: 0; padding-right: 6px; font-size: 13px; }
   .c-co { flex: 1; width: auto; min-width: 0; }
-  .c-round { width: auto; flex-shrink: 0; padding-right: 10px; max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .c-amt { width: auto; flex-shrink: 0; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .tabs { gap: 14px; }
+  .tbl-head, .tbl-row { padding: 9px 8px 9px 0; }
+  .c-amt { width: auto; flex-shrink: 0; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 0; }
+  .tabs { gap: 14px; flex-wrap: wrap; row-gap: 10px; }
   .tabs-note { width: 100%; margin-left: 0; }
 
   /* 条形图：给轨道留足宽度 */
