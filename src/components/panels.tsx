@@ -119,7 +119,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
       <div className="thead">
         <span className="c-date">日期</span><span className="c-co">公司</span>
         <span className="c-mkt hide-sm">市场</span><span className="c-round">轮次</span>
-        <span className="c-theme hide-sm">方向</span><span className="c-amt">金额</span>
+        <span className="c-theme hide-sm">方向</span><span className="c-amt">融资金额</span>
         <span className="c-val hide-sm">本轮估值</span>
       </div>
       <div className="tbody">

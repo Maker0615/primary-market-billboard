@@ -35,6 +35,7 @@
   --glow: rgba(201, 180, 144, 0.07);
   --modal-border: rgba(216, 198, 150, 0.48);
   --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --card-shadow: rgba(0, 0, 0, 0.35);
   /* 题材环图七色（与轮次堆叠条共用） */
   --donut-1: #c9b490;
   --donut-2: #f4f0e6;
@@ -73,6 +74,7 @@
   --glow: rgba(179, 148, 104, 0.12);
   --modal-border: rgba(125, 97, 50, 0.62);
   --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.18);
+  --card-shadow: rgba(60, 50, 30, 0.07);
   /* 浅底环图：近白两色换成深墨与灰橄榄，保持相邻可辨 */
   --donut-1: #b39468;
   --donut-2: #2e2a22;
@@ -125,8 +127,7 @@ body {
   padding: 18px 26px 14px;
   border-bottom: 1px solid var(--hairline);
   position: sticky; top: 0; z-index: 100;
-  background: var(--bar-bg);
-  backdrop-filter: blur(10px);
+  /* 全透明：噪声场在顶部同样露出——画布只被卡片遮挡（2026-12-05 老板口径） */
 }
 .brand-mark { width: 22px; height: 22px; flex-shrink: 0; }
 .brand-mark path { fill: var(--gold); }
@@ -174,8 +175,16 @@ body {
 .fnkey:hover { border-color: var(--gold); background: var(--gold-tint); }
 .theme-btn { white-space: nowrap; }
 
-/* ── 章节 ── */
-.section { border-bottom: 1px solid var(--hairline); padding: 26px 26px 22px; }
+/* ── 章节（三大板块 = 悬浮卡片：实底遮挡噪声场；卡片边界外与卡片之间露出噪声） ── */
+.section {
+  background: var(--bg-raise);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px var(--card-shadow), 0 12px 32px var(--card-shadow);
+  padding: 26px 26px 22px;
+  margin: 22px 26px 0;
+  transition: background-color 0.25s, border-color 0.25s;
+}
 .section-head {
   display: flex; align-items: baseline; gap: 14px;
   border-bottom: 1px solid var(--hairline);
@@ -272,7 +281,7 @@ body {
 .tab-on { color: var(--gold-text); border-bottom-color: var(--gold); }
 .tabs-note { margin-left: auto; color: var(--ink-50); font-size: 10px; letter-spacing: 0.08em; font-family: var(--mono); }
 
-/* 交易表列（2026-12-05 随 14px 字阶加宽） */
+/* 交易表列（2026-12-05 随 14px 字阶加宽；公司定宽收窄与市场列的空隙，金额与估值相邻成组，余量留白在估值右侧） */
 .thead, .trow { display: flex; align-items: center; gap: 6px; }
 .c-date { width: 106px; flex-shrink: 0; white-space: nowrap; }
 .c-co { width: 200px; flex-shrink: 0; }
@@ -280,7 +289,7 @@ body {
 .c-round { width: 110px; flex-shrink: 0; }
 .c-theme { width: 128px; flex-shrink: 0; }
 .c-amt { width: 110px; flex-shrink: 0; text-align: right; }
-.c-val { flex: 1; text-align: right; }
+.c-val { width: 122px; flex-shrink: 0; text-align: right; }
 
 .thead {
   color: var(--ink-50); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
@@ -366,9 +375,9 @@ body {
 /* ── 状态栏 ── */
 .statusbar {
   display: flex; gap: 22px; align-items: center;
-  padding: 10px 26px;
+  padding: 12px 28px 14px;
   color: var(--ink-50); font-size: 10px; letter-spacing: 0.1em; font-family: var(--mono);
-  margin-top: auto;
+  margin-top: 10px;
 }
 .status-dot { color: var(--gold); font-size: 8px; }
 .status-right { margin-left: auto; }
@@ -388,7 +397,7 @@ body {
   .fnkeys { gap: 6px; width: 100%; }
   .fnkey { font-size: 9px; padding: 4px 7px; letter-spacing: 0.06em; white-space: nowrap; }
 
-  .section { padding: 18px 16px 16px; }
+  .section { padding: 18px 16px 16px; margin: 12px 12px 0; border-radius: 12px; }
   .section-title { font-size: 13px; letter-spacing: 0.16em; }
 
   /* 统计：单列 */
