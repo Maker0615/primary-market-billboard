@@ -18,7 +18,7 @@ export function getTheme(): Theme {
   return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
 
-/** 应用主题：属性 + 首帧钉色 + meta 三件套同进退（不写 localStorage） */
+/** 应用主题：属性 + 首帧钉色 + meta 三件套 + 图标（星昼白底/星夜黑底）同进退（不写 localStorage） */
 export function applyTheme(t: Theme): void {
   const pin = THEME_PINS[t];
   const de = document.documentElement;
@@ -27,6 +27,8 @@ export function applyTheme(t: Theme): void {
   de.style.setProperty('color-scheme', pin.colorScheme);
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', pin.themeColor);
+  const fav = document.getElementById('favicon');
+  if (fav) fav.setAttribute('href', t === 'dark' ? './favicon.svg' : './favicon-light.svg');
 }
 
 /** 持久化 + 应用（切换按钮入口） */

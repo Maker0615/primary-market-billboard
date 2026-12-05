@@ -50,9 +50,9 @@ export function StatsPanel() {
 }
 
 // ═══ 一级市场交易 ════════════════════════════════════════════════════════════
-// 一级分类页签 + AI4S 细分方向页签（AI制药并入 AI4S，不再单独成类）
-const THEME_TABS = ['全部', 'AI4S', '虚拟细胞', 'AI4AI', 'Physical AI', '生物科技', '大健康', '脑机接口'] as const;
-const SUB_DIR_TABS: readonly string[] = ['虚拟细胞'];
+// 一级分类页签（虚拟细胞并入 AI4S，不再单独成页签；顺序：AI4S/Physical AI/大健康/生物科技/脑机接口/AI4AI）
+const THEME_TABS = ['全部', 'AI4S', 'Physical AI', '大健康', '生物科技', '脑机接口', 'AI4AI'] as const;
+const SUB_DIR_TABS: readonly string[] = [];
 // deal flow 默认显示条数，其余经「更多」展开
 const DEFAULT_COUNT = 20;
 

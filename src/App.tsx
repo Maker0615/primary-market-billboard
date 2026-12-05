@@ -119,20 +119,20 @@ export default function App() {
         </nav>
       </header>
 
-      {/* ── 01 交易统计 ── */}
-      <section className="section" id="stats">
-        <header className="section-head">
-          <span className="section-title">ANALYTICS</span>
-        </header>
-        <StatsPanel />
-      </section>
-
-      {/* ── 02 一级市场交易 ── */}
+      {/* ── 01 一级市场交易 ── */}
       <section className="section" id="deals">
         <header className="section-head">
           <span className="section-title">DEAL FLOW</span>
         </header>
         <DealsPanel selected={selDeal?.id ?? null} filter={dealFilter} setFilter={setDealFilter} onSelect={openDeal} onList={setDealList} />
+      </section>
+
+      {/* ── 02 交易统计 ── */}
+      <section className="section" id="stats">
+        <header className="section-head">
+          <span className="section-title">ANALYTICS</span>
+        </header>
+        <StatsPanel />
       </section>
 
       {/* ── 03 数据源 ── */}
