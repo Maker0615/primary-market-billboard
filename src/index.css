@@ -96,9 +96,14 @@
 html { scroll-behavior: smooth; }
 html, body, #root { min-height: 100%; }
 
+/* 底色必须放 html（根背景画进画布、位于一切内容之下）：
+   2026-12-05 全量排查确认——body 的不透明背景在本页未传播到画布，而是作为块级背景
+   绘制在第 3 层，正好压死 z-index:-1（第 2 层）的 .grain 噪声层，这是「噪声看不到」的总根因 */
+html { background: var(--bg); transition: background-color 0.25s; }
+
 body {
   margin: 0;
-  background: var(--bg);
+  background: transparent;
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--t-m);
@@ -113,21 +118,21 @@ body {
 .term {
   min-height: 100vh;
   display: flex; flex-direction: column;
-  /* 底色+顶部渐晕；噪声场移到 .grain 独立层（见下）——
-     background-attachment:fixed 的平铺层位移在 Edge 不重绘（2026-12-05 实测两帧零差异），
-     故噪声改用 transform 位移的独立固定层，走合成器、真动态 */
+  /* 只留顶部渐晕，绝不能叠不透明底色：.term 是文档流块，其背景绘制在 z-index:-1 的
+     .grain 噪声层之上——2026-12-05 全量排查确认「看不到噪声」根因就是这里的 var(--bg)
+     把噪声层整层盖死（底色由 body 提供，会传播到画布、位于噪声层之下，正确） */
   background:
-    radial-gradient(1100px 420px at 50% -8%, var(--glow), transparent 62%),
-    var(--bg);
+    radial-gradient(1100px 420px at 50% -8%, var(--glow), transparent 62%);
 }
 
 /* 噪声场（2026-12-05 老板令「扩大噪声场、卡片没遮挡处要看到动态」）：
-   灰度颗粒（saturate 0 去彩噪）烘焙 8% 透明度——亮底显暗斑、暗底显亮斑，双主题同一张；
-   瓦片 300px、baseFrequency 0.5 粗颗粒；z-index:-1 垫在所有内容之下、卡片实底将其遮挡；
+   灰度颗粒（saturate 0 去彩噪）；瓦片 300px、baseFrequency 0.5 粗颗粒；
+   烘焙 22% 透明度——画布定量：8% 时平均深浅差仅 2.8/255（低于可辨阈，老板两次报看不到），
+   22% ≈ 7.6/255 清晰可辨且不俗艳；z-index:-1 垫在所有内容之下、卡片实底将其遮挡；
    steps(1) 离散跳帧平移=胶片颗粒闪烁，transform 走合成器不重绘 */
 .grain {
   position: fixed; inset: -300px; z-index: -1; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
   animation: grain 1.1s steps(1) infinite;
 }
 @keyframes grain {
