@@ -202,7 +202,10 @@ body {
 
 /* ── 章节（三大板块 = 悬浮卡片：实底遮挡噪声场；卡片边界外与卡片之间露出噪声） ── */
 .section {
-  background: var(--bg-raise);
+  /* 2026-12-05 老板令：三大卡片与品牌栏质感统一——同款半透明底+磨砂模糊，
+     背景噪声场隐约透过卡片（原 --bg-raise 实底作废） */
+  background: var(--bar-bg);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--hairline);
   border-radius: 16px;
   box-shadow: 0 1px 2px var(--card-shadow), 0 12px 32px var(--card-shadow);
