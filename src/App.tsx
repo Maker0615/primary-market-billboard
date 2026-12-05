@@ -98,6 +98,7 @@ export default function App() {
 
   return (
     <div className="term">
+      <div className="grain" aria-hidden="true" />
       {/* ── 品牌栏 ── */}
       <header className="brandbar">
         <svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
