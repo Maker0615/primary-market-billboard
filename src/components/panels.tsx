@@ -114,7 +114,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
         {(['全部', 'CN', 'US'] as const).map((t) => (
           <button key={t} className={`tab ${mkt === t ? 'tab-on' : ''}`} onClick={() => setMkt(t)}>{t}</button>
         ))}
-        <span className="tabs-note">{query.trim() ? '全库搜索 · ' : ''}{all.length} 笔 · 合计 ≈ ${(totalUSDmRows / 1000).toFixed(1)}B{hiddenCount > 0 ? ` · 显示最新 ${rows.length}` : ''}</span>
+        <span className="tabs-note">{query.trim() ? '全库搜索 · ' : ''}{all.length} 笔 · 合计 ≈ ${(totalUSDmRows / 1000).toFixed(1)}B</span>
       </div>
       <div className="thead">
         <span className="c-date">日期</span><span className="c-co">公司</span>
