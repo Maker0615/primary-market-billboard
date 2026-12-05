@@ -113,10 +113,11 @@ body {
 .term {
   min-height: 100vh;
   display: flex; flex-direction: column;
-  /* 噪声场在背景层（门户同款 feTurbulence 颗粒，烘焙 4% 透明度）：作为 .term 背景绘制，
-     所有内容自然浮于其上——文字不压颗粒；有底色的板块（品牌栏/弹窗/hover 态）真正遮挡噪声 */
+  /* 噪声场在背景层（.term 背景绘制，内容浮于其上、卡片实底遮挡）：
+     灰度颗粒（saturate 0 去彩噪）烘焙 8% 透明度——亮底显暗斑、暗底显亮斑，双主题同一张；
+     首版 4% 彩噪太淡（亮底近乎不可见、暗底全隐形），2026-12-05 修正 */
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E") fixed,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E") fixed,
     radial-gradient(1100px 420px at 50% -8%, var(--glow), transparent 62%),
     var(--bg);
 }
@@ -127,7 +128,8 @@ body {
   padding: 18px 26px 14px;
   border-bottom: 1px solid var(--hairline);
   position: sticky; top: 0; z-index: 100;
-  /* 全透明：噪声场在顶部同样露出——画布只被卡片遮挡（2026-12-05 老板口径） */
+  background: var(--bar-bg);
+  backdrop-filter: blur(10px);
 }
 .brand-mark { width: 22px; height: 22px; flex-shrink: 0; }
 .brand-mark path { fill: var(--gold); }
