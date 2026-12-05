@@ -125,14 +125,14 @@ body {
     radial-gradient(1100px 420px at 50% -8%, var(--glow), transparent 62%);
 }
 
-/* 噪声场（2026-12-05 老板令「扩大噪声场、卡片没遮挡处要看到动态」）：
-   灰度颗粒（saturate 0 去彩噪）；瓦片 300px、baseFrequency 0.5 粗颗粒；
-   烘焙 22% 透明度——画布定量：8% 时平均深浅差仅 2.8/255（低于可辨阈，老板两次报看不到），
-   22% ≈ 7.6/255 清晰可辨且不俗艳；z-index:-1 垫在所有内容之下、卡片实底将其遮挡；
-   steps(1) 离散跳帧平移=胶片颗粒闪烁，transform 走合成器不重绘 */
+/* 噪声场（2026-12-05 老板令：盖子去掉后恢复之前版本、与 astralseek.bio 统一）：
+   配方逐字对齐门户 portal/app/globals.css L78-83——160px 瓦片、baseFrequency 0.9、
+   原始彩噪（不加灰度矩阵）、层透明度 0.032；层次保持本站裁定（z-index:-1 垫内容下、
+   卡片实底遮挡，门户是 z90 全页覆盖，层次不搬）；steps(1) 跳帧动态保留（老板令「看到动态」） */
 .grain {
   position: fixed; inset: -300px; z-index: -1; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 1.1s steps(1) infinite;
 }
 @keyframes grain {
