@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { DealsPanel, StatsPanel, DetailPanel, DataSourcePanel } from './components/panels';
+import BgField from './components/BgField';
 import { DATA_ASOF, DEALS, type Deal } from './lib/universe';
 import { getTheme, setTheme, type Theme } from './lib/theme';
 
@@ -98,7 +99,7 @@ export default function App() {
 
   return (
     <div className="term">
-      <div className="grain" aria-hidden="true" />
+      <BgField />
       {/* ── 品牌栏 ── */}
       <header className="brandbar">
         <svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
