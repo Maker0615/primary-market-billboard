@@ -419,8 +419,9 @@ body {
   .d-full { display: none; }
   .d-ym { display: inline; }
   .c-round { display: none; }
-  .c-date { width: 56px; flex-shrink: 0; padding-right: 6px; font-size: 13px; }
-  .c-co { flex: 1; width: auto; min-width: 0; }
+  /* 日期列：border-box 下宽度须含 padding，"2026-12" 13px 实测约 55px，给 70px 保险并裁溢出（2026-12-05 修重叠） */
+  .c-date { width: 70px; flex-shrink: 0; padding-right: 8px; font-size: 13px; overflow: hidden; }
+  .c-co { flex: 1; width: auto; min-width: 0; } /* 名字过长由 .ellipsis 截断为 … */
   .tbl-head, .tbl-row { padding: 9px 8px 9px 0; }
   .c-amt { width: auto; flex-shrink: 0; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 0; }
   .tabs { gap: 14px; flex-wrap: wrap; row-gap: 10px; }
