@@ -4,11 +4,16 @@ import BgField from './components/BgField';
 import { DATA_ASOF, DEALS, type Deal } from './lib/universe';
 import { getTheme, setTheme, type Theme } from './lib/theme';
 
+type VisitStats = { today: number; week: number; days: { day: string; visitors: number }[] };
+
 export default function App() {
   const [selDeal, setSelDeal] = useState<Deal | null>(null);
   const [dealFilter, setDealFilter] = useState('全部');
   const [dealList, setDealList] = useState<Deal[]>([]);
   const [clock, setClock] = useState(new Date());
+  const [visitors, setVisitors] = useState<VisitStats | null>(null);
+  // 数据源卡片默认折叠，点击标题行展开（2026-12-12 老板令）
+  const [sourceOpen, setSourceOpen] = useState(false);
   // 星昼/星夜：初值取 boot 脚本写到 <html data-theme> 上的结果
   const [theme, setThemeState] = useState<Theme>(() => getTheme());
   const toggleTheme = () => {
@@ -23,6 +28,14 @@ export default function App() {
   useEffect(() => {
     const t = setInterval(() => setClock(new Date()), 1000);
     return () => clearInterval(t);
+  }, []);
+
+  // 近 7 天访客数（同一 IP 同一天仅计 1 次）：上报一次并取回统计，接口不可用时静默隐藏
+  useEffect(() => {
+    fetch('/api/visitors', { method: 'POST', headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: VisitStats | null) => { if (d && typeof d.week === 'number') setVisitors(d); })
+      .catch(() => {});
   }, []);
 
   // 支持 ?deal=<id> 直达某笔交易详情（可分享链接）
@@ -109,6 +122,14 @@ export default function App() {
           <div className="brand-title">Primary Market Billboard</div>
           <div className="brand-sub">
             <span className="brand-date">更新于 {DATA_ASOF}</span>
+            {visitors && (
+              <span
+                className="brand-visitors"
+                title={`近 7 天独立访客（按自然日统计，同一 IP 同一天仅计 1 次）\n${visitors.days.map((d) => `${d.day.slice(5)}  ${d.visitors} 人`).join('\n')}`}
+              >
+                <i>·</i>今日 <b>{visitors.today}</b> · 近7天 <b>{visitors.week}</b>
+              </span>
+            )}
           </div>
         </div>
         <nav className="fnkeys">
@@ -137,12 +158,27 @@ export default function App() {
         <StatsPanel />
       </section>
 
-      {/* ── 03 数据源 ── */}
-      <section className="section" id="source">
-        <header className="section-head">
+      {/* ── 03 数据源（默认折叠） ── */}
+      <section className={`section section-collapsible ${sourceOpen ? 'source-open' : 'source-closed'}`} id="source">
+        <button
+          type="button"
+          className="section-head section-toggle"
+          onClick={() => setSourceOpen(!sourceOpen)}
+          aria-expanded={sourceOpen}
+          aria-controls="source-body"
+        >
           <span className="section-title">DATA SOURCE</span>
-        </header>
-        <DataSourcePanel />
+          <span className="collapse-btn" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="13" height="13">
+              <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+        </button>
+        <div id="source-body" className="collapse-wrap" inert={!sourceOpen}>
+          <div className="collapse-inner">
+            <DataSourcePanel />
+          </div>
+        </div>
       </section>
 
       {/* ── 状态栏 ── */}

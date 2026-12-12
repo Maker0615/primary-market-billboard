@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -189,6 +189,9 @@ body::after {
 .hist-dot { width: 5px; height: 5px; background: var(--gold); flex-shrink: 0; transform: translateY(-1px); }
 .brand-sub { color: var(--ink-50); font-size: 10px; letter-spacing: 0.18em; margin-top: 4px; font-family: var(--mono); }
 .brand-date { color: var(--gold-text); }
+.brand-visitors { cursor: help; }
+.brand-visitors i { font-style: normal; margin: 0 6px; color: var(--ink-35); }
+.brand-visitors b { color: var(--ink); font-weight: 500; }
 .fnkeys { margin-left: auto; display: flex; gap: 8px; align-items: center; }
 .fnkey {
   border: 1px solid var(--hairline); color: var(--gold-text);
@@ -223,6 +226,30 @@ body::after {
   letter-spacing: 0.22em; color: var(--gold);
 }
 .section-sub { color: var(--ink-50); font-size: 11px; letter-spacing: 0.1em; }
+
+/* ── 数据源折叠卡片（2026-12-12 老板令：默认折叠只显示标题行+向下箭头） ── */
+.section-collapsible.source-closed { padding-bottom: 20px; }
+.section-toggle {
+  width: 100%; background: none; border-top: none; border-left: none; border-right: none;
+  justify-content: space-between; cursor: pointer; font: inherit; text-align: left;
+}
+.source-closed .section-toggle { border-bottom-color: transparent; padding-bottom: 0; margin-bottom: 0; }
+.source-closed .section-toggle:hover .section-title { color: var(--gold-text); }
+.collapse-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 999px; flex-shrink: 0;
+  border: 1px solid var(--hairline); color: var(--gold-text);
+  transition: transform 0.28s ease, border-color 0.2s, background-color 0.2s;
+}
+.section-toggle:hover .collapse-btn { border-color: var(--gold); background: var(--gold-tint); }
+.source-open .collapse-btn { transform: rotate(180deg); }
+.collapse-wrap {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+.source-open .collapse-wrap { grid-template-rows: 1fr; }
+.collapse-inner { overflow: hidden; min-height: 0; }
+.collapse-inner > .panel { padding-bottom: 0; }
 
 /* ── 统计图表区 ── */
 .stats-grid {
