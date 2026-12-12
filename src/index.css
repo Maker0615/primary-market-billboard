@@ -416,6 +416,44 @@ body::after {
 }
 .modal-close:hover { color: var(--gold-text); }
 .modal-idx { margin-left: auto; color: var(--ink-50); font-size: 10px; letter-spacing: 0.1em; font-family: var(--mono); }
+.modal-share {
+  margin-left: 10px; display: inline-flex; align-items: center; gap: 4px;
+  background: none; border: 1px solid var(--hairline); color: var(--gold-text);
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+  padding: 3px 10px; border-radius: 999px; cursor: pointer; transition: all 0.2s;
+}
+.modal-title + .modal-share { margin-left: auto; }
+.modal-share:hover { border-color: var(--gold); background: var(--gold-tint); }
+
+/* ── 交易卡片分享弹窗 ── */
+.share-mask {
+  position: fixed; inset: 0; z-index: 300;
+  background: var(--mask); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.share-dialog {
+  width: 660px; max-width: 100%; max-height: 92vh;
+  background: var(--bg-raise); border: 1px solid var(--modal-border);
+  box-shadow: var(--shadow-modal); border-radius: 16px; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.share-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px 10px; border-bottom: 1px solid var(--hairline);
+  color: var(--gold); font-family: var(--serif); font-size: 14px; letter-spacing: 0.18em;
+}
+.share-head .modal-close { margin-left: 0; display: inline-flex; padding: 4px; }
+.share-preview { padding: 18px; overflow: auto; display: flex; justify-content: center; }
+.share-preview > div { width: 600px; max-width: 100%; overflow-x: auto; }
+.share-preview .share-poster { margin: 0 auto; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08); }
+.share-foot {
+  display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;
+  padding: 12px 18px; border-top: 1px solid var(--hairline);
+}
+.share-foot .fnkey { display: inline-flex; align-items: center; gap: 5px; background: none; }
+.share-foot .fnkey:disabled { opacity: 0.5; cursor: wait; }
+.fnkey-primary { border-color: var(--gold) !important; background: var(--gold-tint) !important; }
+.share-tip { padding: 0 18px 10px; color: var(--ink-50); font-size: 11px; text-align: right; }
 .modal-nav {
   position: fixed; top: 50%; transform: translateY(-50%); z-index: 210;
   width: 42px; height: 42px;

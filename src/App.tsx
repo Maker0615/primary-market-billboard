@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { Share2 } from 'lucide-react';
 import { DealsPanel, StatsPanel, DetailPanel, DataSourcePanel } from './components/panels';
 import BgField from './components/BgField';
+import ShareDialog from './components/ShareDialog';
 import { DATA_ASOF, DEALS, type Deal } from './lib/universe';
 import { getTheme, setTheme, type Theme } from './lib/theme';
 
@@ -8,6 +10,7 @@ type VisitStats = { today: number; week: number; days: { day: string; visitors: 
 
 export default function App() {
   const [selDeal, setSelDeal] = useState<Deal | null>(null);
+  const [shareOpen, setShareOpen] = useState(false);
   const [dealFilter, setDealFilter] = useState('全部');
   const [dealList, setDealList] = useState<Deal[]>([]);
   const [clock, setClock] = useState(new Date());
@@ -48,6 +51,7 @@ export default function App() {
   }, []);
 
   const openDeal = (d: Deal) => {
+    setShareOpen(false);
     setSelDeal(d);
     if (!pushedRef.current) {
       window.history.pushState({ pmb: 'deal' }, '');
@@ -55,6 +59,7 @@ export default function App() {
     }
   };
   const closeDeal = (viaPop = false) => {
+    setShareOpen(false);
     setSelDeal(null);
     if (pushedRef.current) {
       pushedRef.current = false;
@@ -63,6 +68,7 @@ export default function App() {
   };
   // 详情弹窗内左右切换（按当前列表顺序循环）
   const navDeal = (dir: 1 | -1) => {
+    setShareOpen(false);
     setSelDeal((cur) => {
       if (!cur || dealList.length < 2) return cur;
       const i = dealList.findIndex((d) => d.id === cur.id);
@@ -77,6 +83,7 @@ export default function App() {
     const onPop = () => {
       if (pushedRef.current) {
         pushedRef.current = false;
+        setShareOpen(false);
         setSelDeal(null);
       }
     };
@@ -125,9 +132,9 @@ export default function App() {
             {visitors && (
               <span
                 className="brand-visitors"
-                title={`近 7 天独立访客（按自然日统计，同一 IP 同一天仅计 1 次）\n${visitors.days.map((d) => `${d.day.slice(5)}  ${d.visitors} 人`).join('\n')}`}
+                title={`近 7 天访问人数：${visitors.week} 人（按自然日统计，同一 IP 同一天仅计 1 次）\n${visitors.days.map((d) => `${d.day.slice(5)}  ${d.visitors} 人`).join('\n')}`}
               >
-                <i>·</i>今日 <b>{visitors.today}</b> · 近7天 <b>{visitors.week}</b>
+                <i>·</i>今日访问人数：<b>{visitors.today}</b>
               </span>
             )}
           </div>
@@ -213,7 +220,10 @@ export default function App() {
               {selIdx >= 0 && dealList.length > 1 && (
                 <span className="modal-idx">{selIdx + 1} / {dealList.length}</span>
               )}
-              <button className="modal-close" onClick={() => closeDeal()}>✕</button>
+              <button className="modal-share" onClick={() => setShareOpen(true)} title="分享这张交易卡片">
+                <Share2 size={12} strokeWidth={1.6} /> 分享
+              </button>
+              <button className="modal-close" onClick={() => closeDeal()} aria-label="关闭">✕</button>
             </div>
             <div className="modal-body">
               <DetailPanel deal={selDeal} />
@@ -225,6 +235,9 @@ export default function App() {
           )}
         </div>
       )}
+
+      {/* ── 交易卡片分享弹窗 ── */}
+      {selDeal && shareOpen && <ShareDialog deal={selDeal} onClose={() => setShareOpen(false)} />}
     </div>
   );
 }
