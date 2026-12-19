@@ -20,7 +20,24 @@
     }
   ],
   "hist": [
-    "2026 路 A轮 路 $10亿"
+    {
+      "date": "2026-06",
+      "round": "种子轮",
+      "amt": "$2亿",
+      "investors": "Andreessen Horowitz（a16z）与Kleiner Perkins领投",
+      "amtUSDm": 200,
+      "val": "$10亿",
+      "url": "https://parsers.vc/startup/mirendil.com/"
+    },
+    {
+      "date": "2026-11",
+      "round": "A轮",
+      "amt": "$10亿",
+      "investors": "Kleiner Perkins与Clearlake Capital领投，Battery Ventures、Doerr Capital、Gil & Co、Google、M13、Pear VC、S32等跟投",
+      "amtUSDm": 1000,
+      "val": "$50亿",
+      "url": "https://mirendil.com/news/series-a/"
+    }
   ],
   "dir": "泛科学智能"
 }

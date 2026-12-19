@@ -17,7 +17,21 @@
     }
   ],
   "hist": [
-    "2026 路 A轮 路 $3,100万"
+    {
+      "date": "2023-04",
+      "round": "种子轮",
+      "amt": "$700万",
+      "investors": "Y Combinator（W23）、Anorak Ventures、What If Ventures及医疗系统客户、医院高管等",
+      "amtUSDm": 7
+    },
+    {
+      "date": "2026-10",
+      "round": "A轮",
+      "amt": "$3,100万",
+      "investors": "Oak HC/FT领投，Norwest、.406 Ventures、Constellation Ventures、Y Combinator、Rock Health Capital、MemorialCare Innovation Fund跟投",
+      "amtUSDm": 31,
+      "url": "https://vitalize.care/blog/vitalize-series-a"
+    }
   ],
   "site": "https://vitalize.care"
 }

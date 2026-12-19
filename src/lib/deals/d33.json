@@ -21,6 +21,13 @@
     }
   ],
   "hist": [
-    "2026-08 · Pre-A轮 · ¥数千万"
+    {
+      "date": "2026-08",
+      "round": "Pre-A轮",
+      "amt": "数千万元",
+      "investors": "太朴生命科学投资领投，万原点资本跟投",
+      "amtUSDm": 5,
+      "url": "https://www.chinastarmarket.cn/detail/2445550"
+    }
   ]
 }

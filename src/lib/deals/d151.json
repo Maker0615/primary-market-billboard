@@ -19,6 +19,29 @@
     }
   ],
   "hist": [
-    "2026 路 C轮 路 $8,700万"
+    {
+      "date": "2021-07",
+      "round": "A轮",
+      "amt": "未披露",
+      "investors": "Adjuvant Capital独家投资",
+      "url": "https://vitrivaxbio.com/vitrivax-announces-series-a-financing/"
+    },
+    {
+      "date": "2025-10",
+      "round": "B轮",
+      "amt": "$1,725万",
+      "investors": "Adjuvant Capital、RA Capital Management联合领投",
+      "amtUSDm": 17.25,
+      "val": "$6,900万",
+      "url": "https://vitrivaxbio.com/vitrivax-raises-17-25-million-series-b-financing-to-advance-vaccine-formulation-platform/"
+    },
+    {
+      "date": "2026-11",
+      "round": "C轮",
+      "amt": "$8,700万",
+      "investors": "F-Prime、NEA、RA Capital Management、Sanofi Ventures联合领投，Eli Lilly等参投",
+      "amtUSDm": 87,
+      "url": "https://vitrivaxbio.com/vitrivax-announces-87-million-series-c-financing-to-advance-lyme-disease-vaccine-candidate/"
+    }
   ]
 }

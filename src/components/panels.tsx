@@ -1,6 +1,6 @@
 // ── 面板组件：四维统计 / 一级市场交易 / 详情 / 数据源 ───────────────────────
 import { useEffect, useMemo, useState } from 'react';
-import { DEALS, DATA_ASOF, dealValuation, dealTheme, dealDir, themeLabel, type Deal } from '../lib/universe';
+import { DEALS, DATA_ASOF, dealValuation, histValuation, dealTheme, dealDir, themeLabel, type Deal, type HistRound } from '../lib/universe';
 import { quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix } from '../lib/stats';
 import { QuarterlyChart, HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, IVORY, GRAY, DONUT_COLORS } from './charts';
 
@@ -183,15 +183,7 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
           <div className="dfig-sub">{v.estimated ? '推算 · 融资额÷10%股比' : '公开披露口径'}</div>
         </div>
       </div>
-      <div className="dsec">
-        <div className="dsec-label">历史融资</div>
-        {(deal.hist ?? []).map((h, i) => (
-          <div key={i} className="hist-item">
-            <span className="hist-dot" />
-            <span>{h}</span>
-          </div>
-        ))}
-      </div>
+      <HistorySection deal={deal} />
       <div className="dsec">
         <div className="dsec-label">本轮参与机构</div>
         <div className="dsec-body">{deal.investors}</div>
@@ -217,6 +209,50 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
         ))}
       </div>
       <div className="panel-foot">公开披露整理 · 数据截止 {DATA_ASOF} · 非投资建议</div>
+    </div>
+  );
+}
+
+// 历史融资：按时间从早到晚排列，轮次文字可点击跳转对应来源
+function HistorySection({ deal }: { deal: Deal }) {
+  const items = useMemo(() => {
+    const key = (h: HistRound) => (h.date.length === 4 ? `${h.date}-06` : h.date);
+    return [...(deal.hist ?? [])].sort((a, b) => key(a).localeCompare(key(b)));
+  }, [deal.hist]);
+
+  return (
+    <div className="dsec">
+      <div className="dsec-label">历史融资</div>
+      {items.length === 0 && (
+        <div className="dsec-body" style={{ color: GRAY }}>暂无公开历史融资记录</div>
+      )}
+      {items.map((h, i) => {
+        const isCurrent = i === items.length - 1 && (h.date.slice(0, 7) === deal.date.slice(0, 7) || h.round === deal.round);
+        const hv = histValuation(h);
+        return (
+          <div key={`${h.date}-${h.round}-${i}`} className="hist-item">
+            <span className="hist-dot" />
+            <span className="hist-date">{h.date}</span>
+            {h.url ? (
+              <a href={h.url} target="_blank" rel="noreferrer" className="hist-round newslink">{h.round}</a>
+            ) : (
+              <span className="hist-round">{h.round}</span>
+            )}
+            {isCurrent && <span className="hist-current">本轮</span>}
+            <span
+              className={hv.estimated ? 'hist-val est' : 'hist-val'}
+              title={hv.estimated ? '未披露估值时，按该轮融资额 ÷ 10% 股比稀释推算投后' : '公开披露估值'}
+            >
+              {hv.text}
+            </span>
+            <span className="hist-sep">·</span>
+            <span className="hist-inv">{h.investors}</span>
+          </div>
+        );
+      })}
+      {items.some((h) => histValuation(h).estimated && histValuation(h).text !== '估值未披露') && (
+        <div className="hist-note">* 估值优先取公开披露口径；标注 ≈ 者按该轮融资额 ÷ 10% 股比稀释推算投后</div>
+      )}
     </div>
   );
 }

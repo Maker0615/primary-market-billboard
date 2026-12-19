@@ -30,6 +30,16 @@ export function themeLabel(d: Pick<Deal, 'theme' | 'dir'>): string {
 
 export interface NewsLink { label: string; url: string }
 
+export interface HistRound {
+  date: string;      // 融资时间：YYYY-MM（或仅年份 YYYY）
+  round: string;     // 轮次，如 "种子轮" / "A轮" / "B+轮"
+  amt: string;       // 原始披露币种金额（数据底稿保留，弹窗不展示）
+  amtUSDm?: number;  // 折算美元（百万），用于未披露估值时按 10% 股比稀释推算
+  val?: string;      // 该轮公开披露估值，如 "$35亿" / "投前约$90亿"
+  investors: string; // 领投与主要跟投机构，如 "GV、Kleiner Perkins领投"
+  url?: string;      // 该轮次信息来源链接（点击轮次跳转）
+}
+
 export interface Deal {
   id: number;
   co: string;
@@ -46,7 +56,7 @@ export interface Deal {
   progress: string;
   links: NewsLink[];  // 数据来源的具体报道链接
   site?: string;      // 公司官网（如有，经核实）
-  hist?: string[];    // 历史融资（简明条目，如 "2026-05 · B轮 · $21亿 · Thrive领投"）
+  hist?: HistRound[]; // 历史融资（按时间从早到晚排列，轮次附来源链接）
 }
 
 export const CNY_PER_USD = 7.2;
@@ -65,4 +75,15 @@ export function dealValuation(d: Deal): { text: string; short: string; estimated
   const usd = postUSDm >= 1000 ? `$${(postUSDm / 1000).toFixed(1)}B` : `$${postUSDm.toFixed(0)}M`;
   const cny = `¥${(postUSDm * CNY_PER_USD * 0.01).toFixed(0)}亿`;
   return { text: `≈ ${cny} / ${usd} 投后（按股比稀释10%推算）`, short: `≈${usd}`, estimated: true };
+}
+
+// 历史轮次估值：公开披露优先，否则按该轮融资额 ÷ 10% 股比稀释推算投后
+export function histValuation(h: HistRound): { text: string; estimated: boolean } {
+  if (h.val) return { text: `估值 ${h.val}`, estimated: false };
+  if (h.amtUSDm && h.amtUSDm > 0) {
+    const postUSDm = h.amtUSDm * 10;
+    const usd = postUSDm >= 1000 ? `≈$${(postUSDm / 1000).toFixed(1)}B` : `≈$${Math.round(postUSDm)}M`;
+    return { text: usd, estimated: true };
+  }
+  return { text: '估值未披露', estimated: true };
 }

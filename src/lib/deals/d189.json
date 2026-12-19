@@ -22,7 +22,48 @@
     }
   ],
   "hist": [
-    "2026 路 C轮 路 $7,500万"
+    {
+      "date": "2019",
+      "round": "种子轮",
+      "amt": "$530万",
+      "investors": "8VC领投，Innovation Endeavors、AME Cloud Ventures跟投",
+      "amtUSDm": 5.3,
+      "url": "https://www.caplight.com/company/bighat-biosciences"
+    },
+    {
+      "date": "2021-02",
+      "round": "A轮",
+      "amt": "$1,900万",
+      "investors": "Andreessen Horowitz（a16z）、8VC、AME Cloud Ventures等",
+      "amtUSDm": 19,
+      "url": "https://parsers.vc/startup/bighatbio.com/info@bighatbio.com/"
+    },
+    {
+      "date": "2022-07",
+      "round": "B轮",
+      "amt": "$7,500万",
+      "investors": "Section 32领投，Amgen Ventures、Bristol Myers Squibb、Quadrille Capital、Gaingels、GRIDS Capital、a16z、8VC、AME Cloud Ventures等跟投",
+      "amtUSDm": 75,
+      "url": "https://www.bighatbio.com/news/bighat-biosciences-raises-75-million-in-series-b-funding-to-design-safer-more-effective-antibodies"
+    },
+    {
+      "date": "2025-04",
+      "round": "B+轮",
+      "amt": "$4,400万",
+      "investors": "由制药及战略投资者领投（Series B扩展轮，B轮系列累计约1.24亿美元）",
+      "amtUSDm": 44,
+      "val": "$3.04亿",
+      "url": "https://www.bighatbio.com/news/bighat-biosciences-announces-75-million-series-c-financing"
+    },
+    {
+      "date": "2026-09",
+      "round": "C轮",
+      "amt": "$7,500万",
+      "investors": "DFJ Growth、Premji Invest共同领投，Catalio Capital Management、LG Technology Ventures、Sigmas Group、a16z、Section 32、Eli Lilly、Merck Global Health Innovation Fund等跟投",
+      "amtUSDm": 75,
+      "val": "$4.52亿",
+      "url": "https://www.bighatbio.com/news/bighat-biosciences-announces-75-million-series-c-financing"
+    }
   ],
   "site": "https://bighatbio.com"
 }

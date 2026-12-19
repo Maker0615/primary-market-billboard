@@ -38,6 +38,30 @@
   ],
   "site": "https://www.superluminalrx.com",
   "hist": [
-    "本轮后 · 累计融资 · $2.13亿"
+    {
+      "date": "2023-08",
+      "round": "种子轮",
+      "amt": "$3,300万",
+      "investors": "RA Capital Management领投，Insight Partners、NVIDIA、Gaingels参投",
+      "amtUSDm": 33,
+      "url": "https://www.biopharmadive.com/news/superluminal-nvidia-gpcr-biotech-seed-funding/692028/"
+    },
+    {
+      "date": "2024-09",
+      "round": "A轮",
+      "amt": "$1.2亿",
+      "investors": "RA Capital Management领投，NVentures（NVIDIA）、Cooley、Catalio Capital Management、Eli Lilly、Gaingels、Insight Partners等参投",
+      "amtUSDm": 120,
+      "url": "https://multiples.vc/private-comps/superluminal-medicines"
+    },
+    {
+      "date": "2026-09",
+      "round": "B轮",
+      "amt": "$6,000万",
+      "investors": "BVF Partners领投，Deep Track Capital、Perceptive Advisors、RA Capital Management、Insight Partners、NVentures、Catalio Capital Management、Eli Lilly、Cooley、Gaingels等参投",
+      "amtUSDm": 60,
+      "val": "$6亿",
+      "url": "https://wewillcure.com/insights/news/ai-and-machine-learning/ai-drug-discovery-venture-funding-tracker-2026"
+    }
   ]
 }

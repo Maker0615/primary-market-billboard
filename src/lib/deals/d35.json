@@ -18,6 +18,43 @@
     }
   ],
   "hist": [
-    "2026-07 · B轮 · $5,200万"
+    {
+      "date": "2021-05",
+      "round": "天使轮",
+      "amt": "$700万",
+      "investors": "夏尔巴医疗基金领投",
+      "amtUSDm": 7,
+      "url": "https://www.mindrank.ai/zh-CN/about"
+    },
+    {
+      "date": "2021-12",
+      "round": "A轮",
+      "amt": "数千万美元",
+      "investors": "华盖资本、松禾资本联合领投，夏尔巴医疗基金跟投",
+      "url": "https://www.mindrank.ai/zh-CN/about"
+    },
+    {
+      "date": "2023-07",
+      "round": "A+轮",
+      "amt": "$2,300万",
+      "investors": "谢诺投资领投",
+      "amtUSDm": 23,
+      "url": "https://www.mindrank.ai/zh-CN/about"
+    },
+    {
+      "date": "2025-08",
+      "round": "B轮（首期）",
+      "amt": "未披露",
+      "investors": "谢诺投资、星河湾创投、申银万国投资等",
+      "url": "https://m.pedaily.cn/vc/company/657059.html"
+    },
+    {
+      "date": "2026-07",
+      "round": "B轮",
+      "amt": "$5,200万",
+      "investors": "泰珑投资、申银万国投资、谢诺投资、星河湾集团联合领投，凯乘资本跟投",
+      "amtUSDm": 52,
+      "url": "https://stcn.com/article/detail/4005711.html"
+    }
   ]
 }

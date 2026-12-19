@@ -18,7 +18,55 @@
     }
   ],
   "hist": [
-    "2026 路 未披露 路 $3.5亿@投后$35亿"
+    {
+      "date": "2019-03",
+      "round": "种子轮",
+      "amt": "$325万",
+      "investors": "Greylock、GV联合领投",
+      "amtUSDm": 3.3,
+      "url": "https://greylock.com/blog/snorkel-making-ai-practical-investment/"
+    },
+    {
+      "date": "2020-07",
+      "round": "A轮",
+      "amt": "$1,200万",
+      "investors": "Greylock领投，GV、In-Q-Tel跟投（与种子轮合计对外宣布累计$1,500万）",
+      "amtUSDm": 12,
+      "val": ".35亿",
+      "url": "https://www.forbes.com/sites/igorbosilkovski/2020/07/14/meet-the-stanford-ai-lab-alums-that-raised-15-million-to-optimize-machine-learning/"
+    },
+    {
+      "date": "2021-04",
+      "round": "B轮",
+      "amt": "$3,500万",
+      "investors": "Lightspeed Venture Partners领投，Greylock、GV、In-Q-Tel、Nepenthe Capital、Walden、BlackRock跟投",
+      "amtUSDm": 35,
+      "url": "https://snorkel.ai/blog/introducing-application-studio/"
+    },
+    {
+      "date": "2021-08",
+      "round": "C轮",
+      "amt": "$8,500万",
+      "investors": "Addition、BlackRock联合领投，Greylock、GV、Lightspeed Venture Partners、Nepenthe Capital、Walden International等跟投",
+      "amtUSDm": 85,
+      "url": "https://snorkel.ai/blog/85-million-series-c-accelerating-data-centric-ai-enterprise/"
+    },
+    {
+      "date": "2025-05",
+      "round": "D轮",
+      "amt": "$1亿",
+      "investors": "Addition领投，Prosperity7 Ventures、Greylock、Lightspeed Venture Partners、BNY Mellon、QBE Ventures跟投",
+      "amtUSDm": 100,
+      "url": "https://snorkel.ai/blog/building-the-ai-data-development-platform-for-specialized-ai/"
+    },
+    {
+      "date": "2026-09",
+      "round": "E轮",
+      "amt": "$3.5亿",
+      "investors": "Insight Partners、S32联合领投，Addition、Greylock、Lightspeed、GV、Factory、Prosperity7、Wells Fargo、March Capital、Blumberg Capital、Allegis Capital、Frontline、Standard、Third Point Ventures等跟投",
+      "amtUSDm": 350,
+      "url": "https://snorkel.ai/press/snorkel-ai-raises-350m-to-scale-the-data-factory-for-frontier-ai/"
+    }
   ],
   "site": "https://snorkel.ai"
 }

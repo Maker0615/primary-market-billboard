@@ -18,5 +18,29 @@
       "label": "投资界 2026-10-29",
       "url": "https://m.pedaily.cn/first/188732.shtml"
     }
+  ],
+  "hist": [
+    {
+      "date": "2021-06",
+      "round": "Pre-A轮",
+      "amt": "未披露",
+      "investors": "摩天石投资领投，切尔投资、钰岫投资等跟投",
+      "url": "https://www.pharnexcloud.com/trz/trz_1d8497743bf1bdfa6b55eb62f414af89"
+    },
+    {
+      "date": "2024-02",
+      "round": "A轮",
+      "amt": "未披露",
+      "investors": "宁波富藏创业投资基金、部分自然人",
+      "url": "https://www.donews.com/news/detail/8/4017370.html"
+    },
+    {
+      "date": "2026-10",
+      "round": "A+轮",
+      "amt": "¥数千万",
+      "investors": "勤智资本、富汇创投、个人投资人，老股东持续加码",
+      "amtUSDm": 5,
+      "url": "https://www.chinastarmarket.cn/detail/2519599"
+    }
   ]
 }

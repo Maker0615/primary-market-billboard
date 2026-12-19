@@ -26,7 +26,97 @@
   ],
   "site": "https://insilicomedicine.com",
   "hist": [
-    "2025-03 · E轮 · $1.1亿 · 惠理旗下基金领投",
-    "2026 · 港交所上市 · 03696.HK"
+    {
+      "date": "2015-11",
+      "round": "种子轮",
+      "amt": "未披露",
+      "investors": "Deep Knowledge Ventures",
+      "url": "https://m.pedaily.cn/vc/company/195467.html"
+    },
+    {
+      "date": "2016-04",
+      "round": "天使轮",
+      "amt": "未披露",
+      "investors": "Deep Knowledge Ventures",
+      "url": "https://vc.pedaily.cn/invest/210346.html"
+    },
+    {
+      "date": "2017-02",
+      "round": "A轮",
+      "amt": "$1,000万",
+      "investors": "未披露（招股书口径早期投资方含启明创投等）",
+      "amtUSDm": 10,
+      "url": "https://vc.pedaily.cn/invest/106772.html"
+    },
+    {
+      "date": "2017-07",
+      "round": "A+轮",
+      "amt": "$400万",
+      "investors": "未披露",
+      "amtUSDm": 4,
+      "url": "https://vc.pedaily.cn/invest/106772.html"
+    },
+    {
+      "date": "2018-06",
+      "round": "A++轮",
+      "amt": "未披露",
+      "investors": "Bold Capital Partners、药明康德、Pavilion Capital、Juvenescence等",
+      "val": "$5,440万",
+      "url": "https://finance.sina.cn/2025-09-02/detail-infpaafp7119457.d.html"
+    },
+    {
+      "date": "2019-09",
+      "round": "B轮",
+      "amt": "$3,680万",
+      "investors": "启明创投、斯道资本、F-Prime Capital、礼来亚洲基金、创新工场、BV百度风投、Temasek淡马锡、Bold Capital Partners等",
+      "amtUSDm": 36.8,
+      "val": "$1.068亿",
+      "url": "https://finance.sina.cn/2025-09-02/detail-infpaafp7119457.d.html"
+    },
+    {
+      "date": "2021-06",
+      "round": "C轮",
+      "amt": "$2.55亿",
+      "investors": "Sage Partners锐智资本、启明创投、HongShan红杉中国、华平投资、礼来亚洲基金、创新工场、BV百度风投、CPE源峰、奥博资本、Pavilion Capital等",
+      "amtUSDm": 255,
+      "val": "$5.703亿",
+      "url": "https://vc.pedaily.cn/invest/104095.html"
+    },
+    {
+      "date": "2022-01",
+      "round": "战略融资轮",
+      "amt": "$1,300万",
+      "investors": "复星医药",
+      "amtUSDm": 13,
+      "val": "$5.853亿",
+      "url": "https://finance.sina.cn/2025-09-02/detail-infpaafp7119457.d.html"
+    },
+    {
+      "date": "2022-06",
+      "round": "D轮",
+      "amt": "$6,000万",
+      "investors": "兰亭资本（晟荣资本）、华平投资、波士顿投资、启明创投、Bold Capital Partners、Deerfield Management、Pavilion Capital、Alex Zhavoronkov等",
+      "amtUSDm": 60,
+      "val": "$8.602亿",
+      "url": "https://vc.pedaily.cn/invest/409993.html"
+    },
+    {
+      "date": "2022-08",
+      "round": "D+轮",
+      "amt": "$3,500万",
+      "investors": "Prosperity7 Ventures领投，华平投资、波士顿投资、启明创投、Bold Capital Partners、Deerfield Management、Pavilion Capital、WS Investment、Alex Zhavoronkov等跟投（D轮累计$9,500万）",
+      "amtUSDm": 35,
+      "val": "$8.947亿",
+      "url": "http://media.qimingpian.cn/2022/08/11/529d1fc75130caf323eba2cafa0a3d15.html"
+    },
+    {
+      "date": "2025-03",
+      "round": "E轮",
+      "amt": "$1.1亿（2025-06全部交割合计约$1.23亿）",
+      "investors": "惠理集团旗下私募股权基金、浦东创投和浦发集团、锡创投和宜兴国控联合领投，Prosperity7 Ventures、逹宏投资等跟投",
+      "amtUSDm": 123,
+      "val": "$13.305亿",
+      "url": "https://m.cnfin.com/wx/share?url=//m.cnfin.com/qy-lb//zixun/20250313/4199652_1.html"
+    }
   ]
 }

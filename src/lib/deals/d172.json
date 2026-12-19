@@ -19,7 +19,22 @@
     }
   ],
   "hist": [
-    "2026 路 A轮 路 $1,600万"
+    {
+      "date": "2025",
+      "round": "种子轮",
+      "amt": "约$300万（未单独披露）",
+      "investors": "Gradient Ventures领投",
+      "amtUSDm": 3,
+      "url": "https://finance.yahoo.com/technology/ai/articles/plato-raises-16-million-build-131700376.html"
+    },
+    {
+      "date": "2026-10",
+      "round": "A轮",
+      "amt": "$1,600万",
+      "investors": "Nava Ventures领投，Gradient Ventures、Transpose Platform及微软AI CEO Mustafa Suleyman跟投",
+      "amtUSDm": 16,
+      "url": "https://finance.yahoo.com/technology/ai/articles/plato-raises-16-million-build-131700376.html"
+    }
   ],
   "site": "https://plato.so"
 }

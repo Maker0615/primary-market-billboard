@@ -20,7 +20,38 @@
     }
   ],
   "hist": [
-    "2026 路 未披露(累计$75M) 路 $3,000万"
+    {
+      "date": "2021-06",
+      "round": "种子轮",
+      "amt": "$250万",
+      "investors": "Global Founders Capital领投，Great Oaks Venture Capital、Humbition、Virtue等跟投",
+      "amtUSDm": 2.5,
+      "url": "https://www.caplight.com/company/allarahealth"
+    },
+    {
+      "date": "2023-10",
+      "round": "A轮",
+      "amt": "$1,000万",
+      "investors": "GV（Google Ventures）领投，Great Oaks Venture Capital、Humbition、Vanterra Capital、Gaingels、Tom Lee等跟投",
+      "amtUSDm": 10,
+      "url": "https://www.vanterraventures.com/post/allara-a-telehealth-platform-for-women-with-chronic-hormonal-conditions-raises-10m-series-a"
+    },
+    {
+      "date": "2025-01",
+      "round": "B轮",
+      "amt": "$2,600万",
+      "investors": "Index Ventures领投，GV、Thomas Lee、HOF Capital等跟投",
+      "amtUSDm": 26,
+      "url": "https://www.mobihealthnews.com/news/allara-health-garners-26m-womens-health-platform"
+    },
+    {
+      "date": "2026-10",
+      "round": "未披露轮次（B轮后追加）",
+      "amt": "$3,000万",
+      "investors": "Index Ventures、GV领投，Camino Partners、Foreground Capital、Family Fund等新进跟投",
+      "amtUSDm": 30,
+      "url": "https://www.allarahealth.com/blog/allara-raises-30m-to-transform-the-womens-healthcare-experience-with-ai"
+    }
   ],
   "site": "https://allarahealth.com"
 }

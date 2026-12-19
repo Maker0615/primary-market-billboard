@@ -24,7 +24,21 @@
   ],
   "site": "https://www.converge.bio",
   "hist": [
-    "种子轮 $500万（本轮后累计$3,000万）",
-    "2026-01 · A轮 · $2,500万 · Bessemer领投"
+    {
+      "date": "2024-11",
+      "round": "种子轮",
+      "amt": "$550万",
+      "investors": "TLV Partners领投",
+      "amtUSDm": 5.5,
+      "url": "https://parsers.vc/startup/converge-bio.com/"
+    },
+    {
+      "date": "2026-01",
+      "round": "A轮",
+      "amt": "$2,500万",
+      "investors": "Bessemer Venture Partners领投，TLV Partners、Saras Capital、Vintage Investment Partners及Meta、OpenAI、Wiz高管等跟投",
+      "amtUSDm": 25,
+      "url": "https://techcrunch.com/2026/01/13/ai-drug-discovery-startup-converge-bio-pulls-in-25m-from-bessemer-and-execs-from-meta-openai-and-wiz/"
+    }
   ]
 }

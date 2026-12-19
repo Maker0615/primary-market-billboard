@@ -21,7 +21,22 @@
     }
   ],
   "hist": [
-    "2026 路 A轮 路 $2,000万"
+    {
+      "date": "2023-12",
+      "round": "种子轮",
+      "amt": "$668万",
+      "investors": "未披露（PitchBook记录）",
+      "amtUSDm": 6.68,
+      "url": "https://pitchbook.com/profiles/company/589430-71"
+    },
+    {
+      "date": "2026-10",
+      "round": "A轮",
+      "amt": "$2,000万",
+      "investors": "Valtruis领投，Andreessen Horowitz（a16z）、Foundry、CommonSpirit Ventures参投",
+      "amtUSDm": 20,
+      "url": "https://medcitynews.com/2026/11/midstream-health-snags-20m-to-provide-health-systems-more-financial-stability/"
+    }
   ],
   "site": "https://midstream.health"
 }

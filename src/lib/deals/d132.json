@@ -29,5 +29,23 @@
       "label": "中国经济网 2026-11-18",
       "url": "https://www.cei.cn//defaultsite/s/article/2026/11/18/4b4ff607-9d914745-01a1-ec692c35-2053_2026.html"
     }
+  ],
+  "hist": [
+    {
+      "date": "2026-06",
+      "round": "天使轮",
+      "amt": "数千万元",
+      "investors": "顺为资本、红杉中国、松禾资本",
+      "amtUSDm": 5,
+      "url": "https://www.pharnexcloud.com/trz/trz_36fa95cde7afa40670a9df267a0771fa"
+    },
+    {
+      "date": "2026-11",
+      "round": "Pre-A轮",
+      "amt": "超亿元",
+      "investors": "星连资本、Prosperity7 Ventures、华盖资本、华控基金、德同资本等联合投资，老股东顺为资本、红杉中国、松禾资本追加",
+      "amtUSDm": 13.9,
+      "url": "https://www.bjnews.com.cn/detail/1794797501129607.html"
+    }
   ]
 }

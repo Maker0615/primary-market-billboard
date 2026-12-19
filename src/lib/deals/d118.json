@@ -25,6 +25,27 @@
     }
   ],
   "hist": [
-    "此前 · 天使轮 · 金额未披露"
+    {
+      "date": "2025-10",
+      "round": "天使轮",
+      "amt": "未披露",
+      "investors": "分享投资、青鸟消防（青鸟智控）",
+      "url": "https://static.nfnews.com/content/202609/11/c12808840.html"
+    },
+    {
+      "date": "2025-12",
+      "round": "Pre-A轮",
+      "amt": "未披露",
+      "investors": "松禾资本领投",
+      "url": "https://static.nfnews.com/content/202609/11/c12808840.html"
+    },
+    {
+      "date": "2026-09",
+      "round": "天使+轮",
+      "amt": "超¥5亿",
+      "investors": "祥峰投资（Vertex Ventures，新加坡淡马锡旗下VC机构）、方广资本、万石资本等加注",
+      "amtUSDm": 69.4,
+      "url": "https://news.pedaily.cn/202609/568865.shtml"
+    }
   ]
 }

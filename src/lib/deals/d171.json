@@ -18,7 +18,32 @@
     }
   ],
   "hist": [
-    "2026 路 未披露 路 $6,000万@投后$10亿"
+    {
+      "date": "2024",
+      "round": "Pre-Seed轮/种子轮",
+      "amt": "合计$700万",
+      "investors": "Upfront Ventures、E2VC等",
+      "amtUSDm": 7,
+      "url": "https://en.lider.media/2026/02/06/ivan-burazin-we-plan-to-become-a-unicorn-in-the-next-two-years"
+    },
+    {
+      "date": "2026-02",
+      "round": "A轮",
+      "amt": "$2,400万",
+      "investors": "FirstMark Capital领投，Pace Capital、Upfront Ventures、Darkmode、E2VC及Datadog、Figma Ventures参投",
+      "amtUSDm": 24,
+      "val": "$1.25亿",
+      "url": "https://en.lider.media/2026/02/06/ivan-burazin-we-plan-to-become-a-unicorn-in-the-next-two-years"
+    },
+    {
+      "date": "2026-10",
+      "round": "B轮",
+      "amt": "$6,000万",
+      "investors": "FirstMark Growth领投，Qualcomm Ventures、Samsung Next、Okta Ventures、Evergreen Fund、Alumni Ventures、Torch Capital及Patrick Collison、Tobi Lütke、Aravind Srinivas、Eric Yuan等天使参投",
+      "amtUSDm": 60,
+      "val": "$10亿",
+      "url": "https://www.daytona.io/dotfiles/daytona-raises-60m-series-b-to-build-the-agent-cloud"
+    }
   ],
   "site": "https://www.daytona.io"
 }

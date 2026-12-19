@@ -19,6 +19,55 @@
   ],
   "site": "https://www.iambic.ai",
   "hist": [
-    "2025-11 · 新一轮 · $1亿"
+    {
+      "date": "2020-04",
+      "round": "种子轮",
+      "amt": "$300万",
+      "investors": "未披露",
+      "amtUSDm": 3,
+      "url": "https://pitchbook.com/profiles/company/435942-28#overview"
+    },
+    {
+      "date": "2021-07",
+      "round": "A轮",
+      "amt": "$5,300万",
+      "investors": "Nexus Venture Partners领投，红杉资本、Coatue、OrbiMed、Catalio Capital Management等跟投",
+      "amtUSDm": 53,
+      "val": "$1.74亿",
+      "url": "https://www.vcbeathealth.com/article/63332"
+    },
+    {
+      "date": "2023-10",
+      "round": "B轮",
+      "amt": "$1亿",
+      "investors": "Ascenta Capital与Abingworth共同领投，英伟达、Illumina Ventures、Gradiant、Shanda及原股东Nexus Venture Partners、红杉资本、Coatue、OrbiMed等跟投",
+      "amtUSDm": 100,
+      "val": "$2.76亿",
+      "url": "https://www.iambic.ai/post/series-b"
+    },
+    {
+      "date": "2024-06",
+      "round": "B轮追加",
+      "amt": "$5,000万",
+      "investors": "未披露",
+      "amtUSDm": 50,
+      "url": "https://www.iambic.ai/news"
+    },
+    {
+      "date": "2025-11",
+      "round": "新一轮",
+      "amt": "超$1亿",
+      "investors": "Abingworth、光大控股全球医疗健康产业基金、Illumina Ventures、Pegasus Tech Ventures、卡塔尔投资局（QIA）、Regeneron Ventures、红杉资本等新老股东",
+      "amtUSDm": 100,
+      "url": "https://www.wsgr.com/print/v2/content/49062974/AI-in-Healthcare.pdf"
+    },
+    {
+      "date": "2026-01",
+      "round": "新一轮追加",
+      "amt": "$2,000万",
+      "investors": "爱尔兰战略投资基金（ISIF）",
+      "amtUSDm": 20,
+      "url": "https://isif.ie/search/portfolio#1"
+    }
   ]
 }

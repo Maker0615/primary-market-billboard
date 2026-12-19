@@ -20,7 +20,30 @@
     }
   ],
   "hist": [
-    "2026 路 A轮 路 $2,000万"
+    {
+      "date": "2018",
+      "round": "种子轮",
+      "amt": "$100万",
+      "investors": "未披露",
+      "amtUSDm": 1,
+      "url": "https://www.caplight.com/company/xpertdox"
+    },
+    {
+      "date": "2022",
+      "round": "种子轮（追加）",
+      "amt": "$150万",
+      "investors": "未披露",
+      "amtUSDm": 1.5,
+      "url": "https://www.caplight.com/company/xpertdox"
+    },
+    {
+      "date": "2026-11",
+      "round": "A轮",
+      "amt": "$2,000万",
+      "investors": "Savant Growth领投，Kennet Partners跟投",
+      "amtUSDm": 20,
+      "url": "https://www.businesswirenews.com/news/home/20261111788550/en/XpertDox-Raises-%2420M-Series-A-led-by-Savant-Growth-to-Scale-AI-Medical-Coding-for-Healthcare-Providers"
+    }
   ],
   "site": "https://xpertdox.com"
 }

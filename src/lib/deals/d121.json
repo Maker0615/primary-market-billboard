@@ -26,5 +26,15 @@
       "url": "https://www.kaironhealth.com/news"
     }
   ],
-  "site": "https://kaironhealth.com"
+  "site": "https://kaironhealth.com",
+  "hist": [
+    {
+      "date": "2026-09",
+      "round": "种子轮",
+      "amt": "$500万",
+      "investors": "Flare Capital Partners领投，Tau Ventures、Lightbank、General Advance、Pave Health Ventures参投",
+      "amtUSDm": 5,
+      "url": "https://www.prnewswire.com/news-releases/kairon-health-raises-5-million-to-power-ai-driven-execution-in-value-based-care-302879484.html"
+    }
+  ]
 }

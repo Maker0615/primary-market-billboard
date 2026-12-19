@@ -19,7 +19,30 @@
     }
   ],
   "hist": [
-    "2026 路 未披露 路 $3,000万"
+    {
+      "date": "2024-07",
+      "round": "种子轮",
+      "amt": "$700万",
+      "investors": "Polychain Capital、Lightspeed Faction联合领投，Chapter One、LongHash、Bankless Ventures、Republic Digital、Nomad Capital等及Balaji Srinivasan、Illia Polosukhin等天使投资人跟投",
+      "amtUSDm": 7,
+      "url": "https://www.hyperbolic.ai/blog/hyperbolic-secures-7-million-seed-funding-round"
+    },
+    {
+      "date": "2024-12",
+      "round": "A轮",
+      "amt": "$1,200万",
+      "investors": "Variant、Polychain Capital联合领投，Chapter One、Lightspeed Faction、Bankless Ventures、IOSG等跟投",
+      "amtUSDm": 12,
+      "url": "https://www.bitget.com/news/detail/12560604415113"
+    },
+    {
+      "date": "2026-10",
+      "round": "A1轮",
+      "amt": "$3,000万",
+      "investors": "Walden Catalyst领投，Dell Technologies Capital、General Catalyst、Vista Equity Partners、Cambium Capital、Salience Capital等跟投",
+      "amtUSDm": 30,
+      "url": "https://www.hyperbolic.ai/blog/a1-funding"
+    }
   ],
   "site": "https://hyperbolic.ai"
 }

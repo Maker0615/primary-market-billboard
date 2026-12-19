@@ -21,7 +21,51 @@
     }
   ],
   "hist": [
-    "2026 路 B轮 路 ¥10亿"
+    {
+      "date": "2024-06",
+      "round": "天使轮",
+      "amt": "未披露",
+      "investors": "北京市人工智能产业投资基金、顺禧基金等",
+      "url": "https://vc.pedaily.cn/company/712549.html"
+    },
+    {
+      "date": "2025-01",
+      "round": "Pre-A轮",
+      "amt": "未披露",
+      "investors": "亦庄国投、九智资本、顺禧基金等",
+      "url": "https://vc.pedaily.cn/company/712549.html"
+    },
+    {
+      "date": "2025-07",
+      "round": "A轮",
+      "amt": "数亿元人民币",
+      "investors": "北京市人工智能产业投资基金、快手集团联合领投，亦庄产投、顺禧基金、九智资本等跟投",
+      "amtUSDm": 41.7,
+      "url": "https://www.chinastarmarket.cn/detail/2072305"
+    },
+    {
+      "date": "2025-10",
+      "round": "A+轮",
+      "amt": "未披露",
+      "investors": "万银资产、武汉首义科创母基金等",
+      "url": "https://mnews.tianyancha.com/ll_lnrsyp94nv.html"
+    },
+    {
+      "date": "2026-06",
+      "round": "A+轮",
+      "amt": "数亿元人民币",
+      "investors": "启赋资本领投，新国都、金浦投资、朝晖资本、百度风投、水木基金、北京科创基金、顺禧基金、九智资本等跟投",
+      "amtUSDm": 41.7,
+      "url": "https://wap.stockstar.com/detail/RB2026062400038858"
+    },
+    {
+      "date": "2026-11",
+      "round": "B轮",
+      "amt": "¥10亿",
+      "investors": "亦庄国投屹唐盛和基金、启明创投、朝晖资本联合领投，国泰海通开元、华控投资、国寿长三角科创基金、北工投资、建信投资、沛坤资本、香港科技园创投基金、鼎晖百孚、金舵投资等参与，老股东顺禧基金、水木投资集团、九智资本追加",
+      "amtUSDm": 138.9,
+      "url": "https://www.transtreams.com/newsinfo/11389820.html"
+    }
   ],
   "site": "https://www.transtreams.com"
 }

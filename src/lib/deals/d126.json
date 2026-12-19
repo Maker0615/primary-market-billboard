@@ -24,6 +24,20 @@
     }
   ],
   "hist": [
-    "此前 · 种子轮 · 数百万元 · 创始团队自有资金"
+    {
+      "date": "2026-02",
+      "round": "种子轮",
+      "amt": "数百万元",
+      "investors": "创始团队自有资金",
+      "url": "https://m.ofweek.com/medical/2026-09/ART-103122-8460-30702135.html"
+    },
+    {
+      "date": "2026-09",
+      "round": "天使轮",
+      "amt": "¥2,000万",
+      "investors": "中关村资本领投，上海长耀盛博跟投",
+      "amtUSDm": 2.78,
+      "url": "https://news.pedaily.cn/202609/568445.shtml"
+    }
   ]
 }

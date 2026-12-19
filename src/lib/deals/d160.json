@@ -19,6 +19,29 @@
     }
   ],
   "hist": [
-    "2026 路 A轮 路 $2,500万"
+    {
+      "date": "2025-09",
+      "round": "Pre-Seed轮",
+      "amt": "$50万",
+      "investors": "Y Combinator（Summer 2025批次）",
+      "amtUSDm": 0.5,
+      "url": "https://profiles.crustdata.com/company/luminal-6642904"
+    },
+    {
+      "date": "2025-11",
+      "round": "种子轮",
+      "amt": "$530万",
+      "investors": "Felicis领投，Y Combinator、SagaVC、Liquid 2 Ventures、Palm Drive Capital及Paul Graham、Guillermo Rauch等天使跟投",
+      "amtUSDm": 5.3,
+      "url": "https://techfundingnews.com/luminal-25m-series-a-ai-inference-compiler-cloud/"
+    },
+    {
+      "date": "2026-11",
+      "round": "A轮",
+      "amt": "$2,500万",
+      "investors": "Standard Capital领投，Y Combinator、Felicis、SagaVC、Liquid 2 Ventures等全部种子轮股东跟投",
+      "amtUSDm": 25,
+      "url": "https://technode.global/2026/11/12/luminal-raises-25m-series-a-to-cut-ai-inference-costs-beyond-nvidia-gpus/"
+    }
   ]
 }

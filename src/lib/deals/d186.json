@@ -20,7 +20,22 @@
     }
   ],
   "hist": [
-    "2026 路 A+轮 路 $1,250万"
+    {
+      "date": "2025-09",
+      "round": "A轮",
+      "amt": "$1,000万",
+      "investors": "Together Fund、Blume Ventures等",
+      "amtUSDm": 10,
+      "url": "https://www.fiercehealthcare.com/ai-and-machine-learning/confido-health-expands-beyond-voice-ai-agentic-platform-medical-practices"
+    },
+    {
+      "date": "2026-10",
+      "round": "A+轮",
+      "amt": "$1,250万",
+      "investors": "Z47领投，Together Fund、Blume Ventures、Justin Saks跟投（A轮累计$2,250万）",
+      "amtUSDm": 12.5,
+      "url": "https://www.z47.com/news/confido-health-raises-12-5m-agentic-healthcare"
+    }
   ],
   "site": "https://confido.health"
 }

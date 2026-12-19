@@ -19,7 +19,45 @@
     }
   ],
   "hist": [
-    "2026 路 B+轮 路 近亿元 路 约印医疗基金领投"
+    {
+      "date": "2021-08",
+      "round": "天使轮",
+      "amt": "数千万人民币",
+      "investors": "泰煜投资",
+      "amtUSDm": 5,
+      "url": "https://vc.pedaily.cn/company/201539.html"
+    },
+    {
+      "date": "2023-10",
+      "round": "A+轮",
+      "amt": "未披露",
+      "investors": "君联资本",
+      "url": "https://vc.pedaily.cn/company/201539.html"
+    },
+    {
+      "date": "2023-12",
+      "round": "A轮",
+      "amt": "近亿人民币",
+      "investors": "君联资本领投，泰煜投资、比邻星创投、道彤投资、道远资本跟投",
+      "amtUSDm": 14,
+      "url": "https://vc.pedaily.cn/company/201539.html"
+    },
+    {
+      "date": "2026-03",
+      "round": "B轮",
+      "amt": "近亿人民币",
+      "investors": "越秀产业基金领投，泰煜投资跟投",
+      "amtUSDm": 14,
+      "url": "https://vc.pedaily.cn/company/201539.html"
+    },
+    {
+      "date": "2026-11",
+      "round": "B+轮",
+      "amt": "近亿人民币",
+      "investors": "约印医疗基金领投，珠海科技产业集团跟投",
+      "amtUSDm": 14,
+      "url": "https://vc.pedaily.cn/company/201539.html"
+    }
   ],
   "site": "https://xiranmed.com"
 }

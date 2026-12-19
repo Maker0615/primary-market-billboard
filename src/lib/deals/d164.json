@@ -19,6 +19,66 @@
     }
   ],
   "hist": [
-    "2026 路 C+轮 路 ~¥10亿"
+    {
+      "date": "2020-03",
+      "round": "天使轮",
+      "amt": "近千万美元",
+      "investors": "凯旋创投领投，创享基金、云天使基金跟投",
+      "amtUSDm": 9,
+      "url": "https://www.moffettai.com/xin-wen-zhong-xin/mo-xin-ying-lai-zui-xin-zhan-lue-tou-zi-zhe-l.html"
+    },
+    {
+      "date": "2021-01",
+      "round": "战略",
+      "amt": "未披露",
+      "investors": "浪潮（浪潮云海基金），老股东凯旋创投跟投",
+      "url": "https://www.moffettai.com/xin-wen-zhong-xin/mo-xin-ying-lai-zui-xin-zhan-lue-tou-zi-zhe-l.html"
+    },
+    {
+      "date": "2021-03",
+      "round": "Pre-A轮",
+      "amt": "¥1亿",
+      "investors": "将门创投领投，真格基金、深圳前海母基金共同投资，凯旋创投、创享投资跟投",
+      "amtUSDm": 13.9,
+      "url": "https://pe.pedaily.cn/202103/468705.shtml"
+    },
+    {
+      "date": "2022-01",
+      "round": "A轮",
+      "amt": "数亿元",
+      "investors": "基石资本、大湾区共同家园发展基金领投，同威资本、华盛资本、深圳天使母基金跟投",
+      "url": "https://big5.cri.cn/gate/big5/gr.cri.cn/2022-01-13/f63cd41e-6e3e-7353-6180-d27c9af7449a.html"
+    },
+    {
+      "date": "2024-04",
+      "round": "A+轮",
+      "amt": "数亿元",
+      "investors": "金浦投资上海金融科技基金领投，华大松禾天使基金、岩山科技战略跟投，将门创投等老股东跟投",
+      "url": "http://moffettai.com/mobile/news/544.shtml"
+    },
+    {
+      "date": "2024-04",
+      "round": "B轮",
+      "amt": "数亿元",
+      "investors": "蚂蚁集团领投，盛景嘉成跟投",
+      "url": "http://moffettai.com/mobile/news/544.shtml"
+    },
+    {
+      "date": "2026-05",
+      "round": "C轮",
+      "amt": "近¥10亿",
+      "investors": "深创投、岩山科技、大湾区共同家园、力鼎资本、蕴盛资本等，老股东凯旋创投、创享投资、盛景嘉成追加",
+      "amtUSDm": 138.9,
+      "val": "约$5.5亿",
+      "url": "https://news.sohu.com/a/1028956025_120988533"
+    },
+    {
+      "date": "2026-11",
+      "round": "C+轮",
+      "amt": "近¥10亿",
+      "investors": "仁爱资本、海棠基金、东恒石油、比丘资本、派拉资本、中财资本等",
+      "amtUSDm": 138.9,
+      "url": "https://news.qq.com/rain/a/20261103A06KC700"
+    }
   ]
 }

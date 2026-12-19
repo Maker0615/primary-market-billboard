@@ -25,6 +25,21 @@
   ],
   "site": "https://www.accipiterbio.com",
   "hist": [
-    "2026-07 · 种子轮（追加） · $1,050万"
+    {
+      "date": "2025-11",
+      "round": "种子轮",
+      "amt": "$1,270万",
+      "investors": "Takeda、Flying Fish Partners联合领投，Columbus Venture Partners、Cercano Capital、Washington Research Foundation、Alexandria Investments、Pack Ventures、Argonautic Ventures跟投",
+      "amtUSDm": 12.7,
+      "url": "https://columbusvp.com/en/accipiter-biosciences-announces-a-12-7m-seed-round-to-design-protein-therapies-for-complex-diseases/"
+    },
+    {
+      "date": "2026-07",
+      "round": "种子轮追加",
+      "amt": "$1,050万",
+      "investors": "Flying Fish Partners、Takeda等现有股东追加",
+      "amtUSDm": 10.5,
+      "url": "https://dealroom.co/news/142484-accipiter-bio-adds-10-5m-seed-extension-to-fast-track-ai-designed-drugs/"
+    }
   ]
 }

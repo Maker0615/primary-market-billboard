@@ -19,6 +19,37 @@
     }
   ],
   "hist": [
-    "2026 路 A2轮 路 $1,500万"
+    {
+      "date": "2022-12",
+      "round": "种子轮",
+      "amt": "$1,200万",
+      "investors": "Breakthrough Energy Ventures领投",
+      "amtUSDm": 12,
+      "url": "https://www.axios.com/2024/05/10/arkeabio-cow-emissions-bill-gates"
+    },
+    {
+      "date": "2024-05",
+      "round": "A轮",
+      "amt": "$2,650万",
+      "investors": "Breakthrough Energy Ventures领投，Grantham Foundation、AgriZeroNZ、Rabo Ventures、Overview Capital、The51 Food & AgTech Fund参投",
+      "amtUSDm": 26.5,
+      "url": "https://www.axios.com/2024/05/10/arkeabio-cow-emissions-bill-gates"
+    },
+    {
+      "date": "2025-09",
+      "round": "A+轮",
+      "amt": "$700万",
+      "investors": "Breakthrough Energy Ventures、AgriZeroNZ联合领投，其他现有投资方支持",
+      "amtUSDm": 7,
+      "url": "https://agfundernews.com/arkeabio-raises-7m-hires-vence-cofounder-to-accelerate-vaccine-for-livestock-methane-reduction"
+    },
+    {
+      "date": "2026-09",
+      "round": "A2轮",
+      "amt": "$1,500万",
+      "investors": "AgriZeroNZ领投，Breakthrough Energy支持",
+      "amtUSDm": 15,
+      "url": "https://agfundernews.com/exclusive-arkeabio-raises-15m-for-livestock-methane-tech-cuts-headcount"
+    }
   ]
 }

@@ -20,7 +20,22 @@
     }
   ],
   "hist": [
-    "2026 路 A轮 路 $1,000万"
+    {
+      "date": "2024-10",
+      "round": "种子轮",
+      "amt": "$300万",
+      "investors": "Canvas Ventures领投，CoFound Partners等参投",
+      "amtUSDm": 3,
+      "url": "https://www.mobihealthnews.com/news/parakeet-health-raises-10m-expand-ai-patient-engagement"
+    },
+    {
+      "date": "2026-10",
+      "round": "A轮",
+      "amt": "$1,000万",
+      "investors": "Canvas Ventures领投，Blank Space Ventures、StoryHouse Ventures、HMC INQ参投",
+      "amtUSDm": 10,
+      "url": "https://parakeethealth.com/blog/parakeet-health-raises-10-million-series-a-following-10x-growth-and-rapid-enterprise-adoption"
+    }
   ],
   "site": "https://parakeethealth.com"
 }

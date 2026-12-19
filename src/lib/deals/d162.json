@@ -22,6 +22,30 @@
     }
   ],
   "hist": [
-    "2026 路 B轮 路 $1.2亿@投后$10亿"
+    {
+      "date": "2025-06",
+      "round": "种子轮及A轮（合并披露）",
+      "amt": "$4,800万",
+      "investors": "红杉资本与Kleiner Perkins领投，NFDG、Hanabi Capital跟投",
+      "amtUSDm": 48,
+      "url": "https://www.traversal.com/blog/launch-announcement"
+    },
+    {
+      "date": "2026-11",
+      "round": "战略投资",
+      "amt": "$500万",
+      "investors": "Amex Ventures（美国运通风投）",
+      "amtUSDm": 5,
+      "url": "https://multiples.vc/private-comps/traversal#questions#1"
+    },
+    {
+      "date": "2026-11",
+      "round": "B轮",
+      "amt": "$1.2亿@投后$10亿",
+      "investors": "Khosla Ventures、Kleiner Perkins、Redpoint Ventures共同领投，Sequoia Capital、Battery Ventures、Amex Ventures等跟投",
+      "amtUSDm": 120,
+      "val": "$10亿",
+      "url": "https://www.traversal.com/blog/traversal-series-b-120-million-ai-sre"
+    }
   ]
 }

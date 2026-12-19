@@ -20,6 +20,29 @@
     }
   ],
   "hist": [
-    "2026 路 未标轮次 路 $3,000万"
+    {
+      "date": "2023-09",
+      "round": "种子轮",
+      "amt": "$700万",
+      "investors": "Riot Ventures领投，Sunset Ventures、RRE Ventures、New Era Ventures、Marlinspike Partners、Eniac Ventures等跟投",
+      "amtUSDm": 7,
+      "url": "https://profiles.crustdata.com/company/kindo-1015816"
+    },
+    {
+      "date": "2024-07",
+      "round": "A轮",
+      "amt": "$2,060万",
+      "investors": "Drive Capital领投，Sunset Ventures、RRE Ventures、Riot Ventures、New Era Ventures、Marlinspike Partners、Eniac Ventures等跟投",
+      "amtUSDm": 20.6,
+      "url": "https://profiles.crustdata.com/company/kindo-1015816"
+    },
+    {
+      "date": "2026-11",
+      "round": "未标轮次",
+      "amt": "$3,000万",
+      "investors": "Crosspoint Capital Partners、Forgepoint Capital联合领投，TFX Capital、CircleRock Capital等跟投",
+      "amtUSDm": 30,
+      "url": "https://www.kindo.ai/resources/kindo-raises-57m-ai-agent-management"
+    }
   ]
 }

@@ -20,7 +20,22 @@
     }
   ],
   "hist": [
-    "2026 路 A轮 路 $1,630万"
+    {
+      "date": "2025-10",
+      "round": "种子轮",
+      "amt": "$350万",
+      "investors": "Maverick Capital、firstminute capital、Top Harvest Capital、Entrepreneurs First、Transpose Platform及Owkin、Datadog、Front创始人等",
+      "amtUSDm": 3.5,
+      "url": "https://roundos.ai/funding/deals/claritycare-early-funding-2025-10-14"
+    },
+    {
+      "date": "2026-10",
+      "round": "A轮",
+      "amt": "$1,630万",
+      "investors": "Headline领投，Maverick Ventures、Transpose Platform、Firstminute Capital、Top Harvest Capital、Arthur Ventures、FJ Labs跟投",
+      "amtUSDm": 16.3,
+      "url": "https://www.thesaasnews.com/news/claritycare-raises-16-3m-series-a/"
+    }
   ],
   "site": "https://claritycare.ai"
 }

@@ -21,6 +21,28 @@
     }
   ],
   "hist": [
-    "2026 路 B轮 路 $1.2亿"
+    {
+      "date": "2023-08",
+      "round": "种子轮",
+      "amt": "$1,040万",
+      "investors": "Matrix Partners等（PitchBook数据）",
+      "amtUSDm": 10.4,
+      "url": "https://pitchbook.com/profiles/company/773942-86"
+    },
+    {
+      "date": "2024-09",
+      "round": "A轮",
+      "amt": "未披露（种子轮至A轮累计$3,200万）",
+      "investors": "Matrix Partners领投，BoxGroup、Founder Collective、VXI Capital、JSL Ventures等",
+      "url": "https://generalmedicine.co/resources/former-amazon-leaders-launch-general-medicine-a-healthcare-store-that-gives-everyone-access-to-the-best-care-in-the-world"
+    },
+    {
+      "date": "2026-10",
+      "round": "B轮",
+      "amt": "$1.2亿",
+      "investors": "Andreessen Horowitz（a16z）领投，Matrix、VXI Capital、礼来（Eli Lilly）、Mercy Health（通过Granger Management）、BoxGroup跟投",
+      "amtUSDm": 120,
+      "url": "https://generalmedicine.co/resources/general-medicine-raises-120-million-to-build-the-healthcare-store"
+    }
   ]
 }

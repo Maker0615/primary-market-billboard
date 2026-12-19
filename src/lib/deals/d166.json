@@ -19,6 +19,29 @@
     }
   ],
   "hist": [
-    "2026 路 B轮 路 $1.25亿"
+    {
+      "date": "2022-05",
+      "round": "种子轮",
+      "amt": "$1,150万",
+      "investors": "Oxford Science Enterprises领投，Cambridge Innovation Capital、Sunway iLabs、Silicon Catalyst、Oxford Investment Consultants、Jalal Bagherli等参投",
+      "amtUSDm": 11.5,
+      "url": "https://parsers.vc/startup/saliencelabs.ai/"
+    },
+    {
+      "date": "2025-02",
+      "round": "A轮",
+      "amt": "$3,000万",
+      "investors": "ICM HPQC Fund、Applied Ventures联合领投，Strategic Investment Fund、Braavos、Oxford Science Enterprises、Cambridge Innovation Capital、Silicon Catalyst等参投",
+      "amtUSDm": 30,
+      "url": "https://www.afp.com/de/node/3769316"
+    },
+    {
+      "date": "2026-10",
+      "round": "B轮",
+      "amt": "$1.25亿",
+      "investors": "Bullhound Capital领投，AMD Ventures、Intel Capital、SBI Group、Hudson River Trading、British Business Bank及Applied Ventures、Oxford Science Enterprises、Cambridge Innovation Capital、Silicon Catalyst Ventures等参投",
+      "amtUSDm": 125,
+      "url": "https://www.saliencelabs.ai/salience-labs-125-million-series-b-funding/"
+    }
   ]
 }

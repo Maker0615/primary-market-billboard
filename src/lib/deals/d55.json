@@ -22,6 +22,13 @@
     }
   ],
   "hist": [
-    "2026-05 · 种子轮 · $1,200万"
+    {
+      "date": "2026-05",
+      "round": "种子轮",
+      "amt": "$1,200万",
+      "investors": "Accel领投，Air Street Capital、Elder Gull及天使投资人跟投",
+      "amtUSDm": 12,
+      "url": "https://fortune.com/2026/05/26/exclusive-perceptic-a-startup-automating-drug-discovery-end-to-end-for-big-pharma-emerges-from-stealth-with-12-million-in-seed-funding/"
+    }
   ]
 }

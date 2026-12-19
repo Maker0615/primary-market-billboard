@@ -22,7 +22,30 @@
     }
   ],
   "hist": [
-    "2026 路 A轮 路 $3,500万"
+    {
+      "date": "2026-05",
+      "round": "种子轮",
+      "amt": "$1,160万",
+      "investors": "Uncork Capital与Frist Cressey Ventures联合领投",
+      "amtUSDm": 11.6,
+      "val": "$4,600万",
+      "url": "https://www.knit.health/newsroom/knit-health-raises-11-6m-for-fundamentally-different-approach-to-healthcare-ai"
+    },
+    {
+      "date": "2026",
+      "round": "Pre-Seed轮",
+      "amt": "未披露",
+      "investors": "Moxxie Ventures领投，Coalition Operators跟投",
+      "url": "https://www.knit.health/newsroom/knit-health-raises-11-6m-for-fundamentally-different-approach-to-healthcare-ai"
+    },
+    {
+      "date": "2026-11",
+      "round": "A轮",
+      "amt": "$3,500万",
+      "investors": "NEA领投，Frist Cressey Ventures、Town Hall Ventures、SignalFire新进，Uncork、Moxxie、Aligned Fund、Coalition Operators跟投",
+      "amtUSDm": 35,
+      "url": "https://www.knit.health/newsroom/building-a-world-model-for-healthcare"
+    }
   ],
   "site": "https://knit.health"
 }

@@ -21,5 +21,29 @@
       "label": "经济观察网 2026-11-23",
       "url": "http://www.eeo.com.cn/2026/1123/1100392.shtml"
     }
+  ],
+  "hist": [
+    {
+      "date": "2020-08",
+      "round": "天使轮",
+      "amt": "未披露",
+      "investors": "Evolution Media Capital、毅达资本、创新工场、远望资本、真格基金、利欧股份",
+      "url": "https://m.pedaily.cn/vc/company/33654.html"
+    },
+    {
+      "date": "2021-12",
+      "round": "A轮",
+      "amt": "未披露",
+      "investors": "挑战者创投",
+      "url": "https://m.pedaily.cn/vc/company/33654.html"
+    },
+    {
+      "date": "2026-11",
+      "round": "B轮",
+      "amt": "数亿元",
+      "investors": "赛泽资本领投，美元及人民币股东跟投",
+      "amtUSDm": 42,
+      "url": "https://www.chinaventure.com.cn/news/80-20261117-394085.html"
+    }
   ]
 }

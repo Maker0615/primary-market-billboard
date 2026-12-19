@@ -33,6 +33,41 @@
   ],
   "site": "https://www.chaidiscovery.com",
   "hist": [
-    "2026-07 · C轮 · $4亿 · Index领投"
+    {
+      "date": "2024-09",
+      "round": "种子轮",
+      "amt": "约$3,000万",
+      "investors": "Thrive Capital、OpenAI、Dimension Capital领投，Conviction、Neo、Lachy Groom、Amplify及Greg Brockman等天使参投",
+      "amtUSDm": 30,
+      "val": "$1.5亿",
+      "url": "https://www.chaidiscovery.com/news/seed-announcement"
+    },
+    {
+      "date": "2025-08",
+      "round": "A轮",
+      "amt": "$7,000万",
+      "investors": "Menlo Ventures领投，Anthology Fund、OpenAI、Thrive Capital、DST Global、SV Angel、Dimension Capital等参投",
+      "amtUSDm": 70,
+      "val": "$5.5亿",
+      "url": "https://www.pharmexec.com/view/menlo-ventures-led-70-million-series-a-fundraiser-chai-discovery-transform-molecular-design"
+    },
+    {
+      "date": "2025-12",
+      "round": "B轮",
+      "amt": "$1.3亿",
+      "investors": "General Catalyst、Oak HC/FT领投，Thrive Capital、OpenAI、Dimension、Yosemite、Emerson Collective、Menlo Ventures等参投",
+      "amtUSDm": 130,
+      "val": "$13亿",
+      "url": "https://www.chaidiscovery.com/news/series-b"
+    },
+    {
+      "date": "2026-07",
+      "round": "C轮",
+      "amt": "$4亿",
+      "investors": "Index Ventures领投，Kleiner Perkins、Sequoia Capital、Dimension、Bain Capital Ventures、Battery Ventures、Baillie Gifford、BDT & MSD、Sapphire Ventures、Avra Capital等参投，Thrive Capital、OpenAI、Oak HC/FT、Menlo Ventures、General Catalyst等老股东加注",
+      "amtUSDm": 400,
+      "val": "$38亿",
+      "url": "https://www.businesswire.com/news/home/20260713849009/en/Chai-Discovery-Announces-%24400M-Series-C-to-Advance-AI-Driven-Molecular-Design"
+    }
   ]
 }

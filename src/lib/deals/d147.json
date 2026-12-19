@@ -18,6 +18,21 @@
     }
   ],
   "hist": [
-    "2026 路 种子轮 路 $1,000万"
+    {
+      "date": "2026",
+      "round": "Pre-Seed轮",
+      "amt": "$250万",
+      "investors": "First Momentum Ventures与LEA Partners领投",
+      "amtUSDm": 2.5,
+      "url": "https://tech.eu/2026/10/27/swiss-startup-atlas-bio-secures-125m-to-tackle-drug-developments-70-failure-rate-and-move-beyond-animal-testing"
+    },
+    {
+      "date": "2026-10",
+      "round": "种子轮",
+      "amt": "$1,000万",
+      "investors": "Creandum领投",
+      "amtUSDm": 10,
+      "url": "https://tech.eu/2026/10/27/swiss-startup-atlas-bio-secures-125m-to-tackle-drug-developments-70-failure-rate-and-move-beyond-animal-testing"
+    }
   ]
 }

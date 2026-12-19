@@ -19,6 +19,21 @@
     }
   ],
   "hist": [
-    "2026 路 种子轮 路 €40M(~$4,500万)"
+    {
+      "date": "2024",
+      "round": "Pre-Seed轮",
+      "amt": "$160万",
+      "investors": "EXTEND（CDP Venture Capital、Angelini Ventures、Evotec SE）",
+      "amtUSDm": 1.6,
+      "url": "https://www.economyup.it/startup/da-16-a-40-milioni-il-caso-aptadir-therapeutics-e-la-sfida-del-deep-tech-italiano/"
+    },
+    {
+      "date": "2026-09",
+      "round": "种子轮",
+      "amt": "€40M(~$4,500万)",
+      "investors": "4BIO Capital领投，原Pre-Seed投资方EXTEND（CDP Venture Capital、Angelini Ventures、Evotec SE）跟投",
+      "amtUSDm": 45,
+      "url": "https://www.4biocapital.com/single-post/aptadir-series-seed"
+    }
   ]
 }

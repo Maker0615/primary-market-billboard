@@ -19,5 +19,45 @@
       "label": "证券时报 2026-10-28",
       "url": "https://stcn.com/article/detail/4270678.html"
     }
+  ],
+  "hist": [
+    {
+      "date": "2021-12",
+      "round": "天使轮",
+      "amt": "未披露",
+      "investors": "红杉中国种子基金领投，涌铧投资、盛大集团、三叶虫创投等跟投",
+      "url": "https://m.pedaily.cn/vc/company/614387.html"
+    },
+    {
+      "date": "2022-01",
+      "round": "Pre-A轮",
+      "amt": "¥9,700万",
+      "investors": "盛大集团、红杉中国种子基金、涌铧投资、联新资本、脑智创联投资等",
+      "amtUSDm": 13.5,
+      "url": "https://www.cnfin.com/cmjj-lb/detail/20220111/3510599_1.html"
+    },
+    {
+      "date": "2022-12",
+      "round": "A轮",
+      "amt": "数亿元人民币",
+      "investors": "中平资本、轻舟资本、国生资本、盛大集团、联新资本、红杉中国、赛领资本、演化博弈等",
+      "amtUSDm": 41.7,
+      "url": "https://m.pedaily.cn/vc/company/614387.html"
+    },
+    {
+      "date": "2023-10",
+      "round": "A+轮",
+      "amt": "未披露",
+      "investors": "顾屿高歌（投资界写作“顾屿南歌”，天眼查/工商变更披露）",
+      "url": "https://stock.stockstar.com/RB2026102800043227.shtml"
+    },
+    {
+      "date": "2026-10",
+      "round": "B轮",
+      "amt": "¥7亿",
+      "investors": "国投聚力、深创投、勤智资本联合领投，中芯聚源、黄浦投资、基石资本、IDG资本、曦晨资本、钧犀资本、华福证券、华赛智汇、众为资本、江西金控等跟投，盛大、中平资本等持续支持",
+      "amtUSDm": 97.2,
+      "url": "https://www.neuroxess.com/news/naohukejiwancheng7yiyuanblunrongziguotoujulishenchuangtouyuqinzhizibenlingtou/"
+    }
   ]
 }

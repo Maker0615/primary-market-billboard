@@ -192,9 +192,20 @@ body::after {
 .deal-search::placeholder { color: var(--ink-35); }
 .deal-search:focus { border-bottom-color: var(--gold); }
 
-/* 历史融资垂直条目 */
-.hist-item { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; color: var(--ink-70); font-size: var(--t-m); }
-.hist-dot { width: 5px; height: 5px; background: var(--gold); flex-shrink: 0; transform: translateY(-1px); }
+/* 历史融资垂直条目（按时间从早到晚，轮次可点击跳转来源，悬挂缩进自然换行） */
+.hist-item { display: block; padding: 3px 0 3px 13px; text-indent: -13px; font-size: 13px; line-height: 1.8; }
+.hist-dot { display: inline-block; width: 5px; height: 5px; background: var(--gold); transform: translateY(-2px); margin-right: 8px; }
+.hist-date { font-family: var(--mono); font-size: 12px; color: var(--ink-50); margin-right: 10px; }
+.hist-round { color: var(--gold-text); font-weight: 400; margin-right: 8px; }
+.hist-current {
+  font-family: var(--mono); font-size: 10px; line-height: 1.4; color: var(--gold-text);
+  border: 1px solid var(--gold-dim); border-radius: 999px; padding: 0 6px; background: var(--gold-tint); margin-right: 8px;
+}
+.hist-val { color: var(--ink); }
+.hist-val.est { color: var(--ink-50); cursor: help; }
+.hist-sep { margin-right: 6px; color: var(--ink-35); }
+.hist-inv { color: var(--ink-70); }
+.hist-note { margin-top: 6px; color: var(--ink-50); font-size: 11px; line-height: 1.6; }
 .brand-sub { color: var(--ink-50); font-size: 10px; letter-spacing: 0.18em; margin-top: 4px; font-family: var(--mono); }
 .brand-date { color: var(--gold-text); }
 .brand-visitors { cursor: help; }

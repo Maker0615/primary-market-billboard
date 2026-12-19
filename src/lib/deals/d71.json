@@ -18,6 +18,28 @@
     }
   ],
   "hist": [
-    "2026-08 · A轮 · ~$3,000万"
+    {
+      "date": "2023-07",
+      "round": "Pre-A轮",
+      "amt": "数千万元人民币",
+      "investors": "明生创投（Ming Bioventures）领投，天向工业（Tianxiang Industrial）、3D BioOptima等参投",
+      "amtUSDm": 5,
+      "url": "https://www.beyangtx.com/index.php?c=content&a=show&id=131"
+    },
+    {
+      "date": "2024-02",
+      "round": "Pre-A+轮",
+      "amt": "未披露",
+      "investors": "Root Venture Partners独家投资",
+      "url": "https://www.beyangtx.com/index.php?c=content&a=show&id=141"
+    },
+    {
+      "date": "2026-08",
+      "round": "A轮",
+      "amt": "近$3,000万",
+      "investors": "联想创投（Legend Capital）、上海医疗资本（Shanghai Healthcare Capital）联合领投，中国医疗系统（CMS）、风雷资本、上海科创中心资本、Harbor & Canton Capital及老股东Root Venture Partners、元生创投（YuanBio Venture Capital）参投",
+      "amtUSDm": 30,
+      "url": "https://www.prnewswire.com/news-releases/beyang-closes-oversubscribed-30-million-series-a-financing-302849562.html"
+    }
   ]
 }

@@ -22,6 +22,54 @@
   ],
   "site": "https://www.metispharma.com",
   "hist": [
-    "2025-08 · C轮 · $1亿"
+    {
+      "date": "2020-03",
+      "round": "天使轮",
+      "amt": "数百万美元",
+      "investors": "晶泰科技、峰瑞资本、Forcefield Venture、源码资本",
+      "amtUSDm": 3,
+      "url": "https://pitchhub.36kr.com/project/1713112764688904"
+    },
+    {
+      "date": "2020-12",
+      "round": "Pre-A轮",
+      "amt": "过亿人民币",
+      "investors": "晶泰科技、峰瑞资本、Forcefield Venture、光合创投、五源资本等",
+      "amtUSDm": 14,
+      "url": "https://36kr.com/p/991408219513479"
+    },
+    {
+      "date": "2021-12",
+      "round": "A轮",
+      "amt": "$8,600万",
+      "investors": "人保资产、峰瑞资本、招银国际资本、红杉中国、光速创投、中国人寿、五源资本等",
+      "amtUSDm": 86,
+      "url": "https://pitchhub.36kr.com/project/1713112764688904"
+    },
+    {
+      "date": "2022-04",
+      "round": "A+轮",
+      "amt": "$6,400万",
+      "investors": "Monolith砺思资本领投，峰瑞资本、招银国际资本、红杉中国、五源资本、光速光合、人保资本、国寿股权投资等跟投",
+      "amtUSDm": 64,
+      "url": "https://pitchhub.36kr.com/project/1713112764688904"
+    },
+    {
+      "date": "2024-06",
+      "round": "C轮",
+      "amt": "$1亿",
+      "investors": "中金资本旗下基金领投，中国太平旗下太平香港保险科创基金跟投",
+      "amtUSDm": 100,
+      "url": "https://36kr.com/newsflashes/2833393052404233"
+    },
+    {
+      "date": "2025-08",
+      "round": "D轮",
+      "amt": "¥4亿",
+      "investors": "北京市医药健康产业投资基金、大兴区产业投资基金联合领投",
+      "amtUSDm": 55.6,
+      "val": "$10.49亿",
+      "url": "https://www.zhihuiya.com/news/info_10315.html"
+    }
   ]
 }

@@ -20,6 +20,41 @@
     }
   ],
   "hist": [
-    "2026 路 C轮 路 $3亿@投后$30亿"
+    {
+      "date": "2023-04",
+      "round": "种子轮",
+      "amt": "$1,000万",
+      "investors": "Benchmark领投",
+      "amtUSDm": 10,
+      "val": "$4,500万",
+      "url": "https://www.langchain.com/blog/announcing-our-10m-seed-round-led-by-benchmark"
+    },
+    {
+      "date": "2024-02",
+      "round": "A轮",
+      "amt": "$2,500万",
+      "investors": "Sequoia Capital（红杉资本）领投，Benchmark、Amplify、Lux Capital、Conviction Partners等跟投",
+      "amtUSDm": 25,
+      "val": "$2亿",
+      "url": "https://venturebeat.com/business/langchain-lands-25m-round-launches-platform-to-support-entire-llm-application-lifecycle"
+    },
+    {
+      "date": "2025-10",
+      "round": "B轮",
+      "amt": "$1.25亿",
+      "investors": "IVP领投，Sequoia、Benchmark、Amplify、CapitalG、Sapphire Ventures跟投",
+      "amtUSDm": 125,
+      "val": "$12.5亿",
+      "url": "https://www.langchain.com/blog/series-b?reference=twitter"
+    },
+    {
+      "date": "2026-11",
+      "round": "C轮",
+      "amt": "$3亿",
+      "investors": "CapitalG领投，GIC、DFJ Growth、IVP、Sapphire Ventures、Salesforce Ventures、Insight Partners、QuantumLight、MongoDB Ventures、Sequoia、Amplify、Benchmark等跟投",
+      "amtUSDm": 300,
+      "val": "$30亿",
+      "url": "https://www.langchain.com/blog/series-c"
+    }
   ]
 }

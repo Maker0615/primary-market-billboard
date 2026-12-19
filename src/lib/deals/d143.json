@@ -20,6 +20,21 @@
     }
   ],
   "hist": [
-    "2026 路 B轮 路 $2,600万"
+    {
+      "date": "2022-09",
+      "round": "A轮",
+      "amt": "$1,000万",
+      "investors": "Omnes Capital、Debiopharm Innovation Fund联合领投",
+      "amtUSDm": 10,
+      "url": "https://www.debiopharm.com/wp-content/uploads/2022/09/PRESS-RELEASE-WhiteLab-Genomics.pdf"
+    },
+    {
+      "date": "2026-10",
+      "round": "B轮",
+      "amt": "$2,600万",
+      "investors": "AVP领投，Yaday Health、Blast Club及现有股东Omnes Capital、Debiopharm Innovation Fund跟投",
+      "amtUSDm": 26,
+      "url": "https://www.mobihealthnews.com/news/whitelab-genomics-raises-26m-ai-designed-medicines"
+    }
   ]
 }

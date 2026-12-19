@@ -21,7 +21,22 @@
     }
   ],
   "hist": [
-    "2026 路 A轮 路 $3,000万"
+    {
+      "date": "2024",
+      "round": "种子轮",
+      "amt": "$1,000万",
+      "investors": "Fuse领投，Ascend、HighSage Ventures及天使投资人跟投",
+      "amtUSDm": 10,
+      "url": "https://www.geekwire.com/2025/seattle-startup-avante-aims-to-disrupt-employee-benefits-industry/"
+    },
+    {
+      "date": "2026-10",
+      "round": "A轮",
+      "amt": "$3,000万",
+      "investors": "Frist Cressey Ventures领投，Sorenson Capital、Hearst Ventures、Morgan Stanley Next Level Fund及老股东Fuse跟投",
+      "amtUSDm": 30,
+      "url": "https://www.avante.ai/articles/avante-raises-a-30m-series-a-led-by-frist-cressey-ventures"
+    }
   ],
   "site": "https://avante.ai"
 }

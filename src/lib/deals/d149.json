@@ -19,6 +19,29 @@
     }
   ],
   "hist": [
-    "2026 路 B轮 路 $1.33亿"
+    {
+      "date": "2023-11",
+      "round": "A轮",
+      "amt": "$5,900万（£4,800万）",
+      "investors": "Sofinnova Partners、F-Prime Capital、Digitalis Ventures、Cambridge Innovation Capital领投，Sanofi Ventures、剑桥大学风险基金跟投",
+      "amtUSDm": 59,
+      "url": "https://t-therapeutics.com/t-therapeutics-raises-48-million-series-a-for-development-of-next-generation-tcr-therapeutics-to-transform-cancer-treatment/"
+    },
+    {
+      "date": "2025-11",
+      "round": "A+轮",
+      "amt": "$3,200万",
+      "investors": "腾讯（Tencent）、BGF等新投资方及Sofinnova Partners、F-Prime Capital等现有主要股东（A轮累计扩至$9,100万）",
+      "amtUSDm": 32,
+      "url": "https://t-therapeutics.com/t-therapeutics-announces-series-a-extension-to-91-million-to-advance-first-in-class-bispecifics-towards-the-clinic/"
+    },
+    {
+      "date": "2026-11",
+      "round": "B轮",
+      "amt": "$1.33亿",
+      "investors": "Advent Life Sciences、British Business Bank联合领投，Johnson & Johnson Innovation（JJDC）、Samsara BioCapital、M-Ventures、礼来及现有主要股东跟投",
+      "amtUSDm": 133,
+      "url": "https://t-therapeutics.com/t-therapeutics-announces-oversubscribed-133-million-series-b-financing-to-achieve-clinical-proof-of-concept-for-first-in-class-tcr-bispecific-therapies-in-cancer-and-autoimmune-disease/"
+    }
   ]
 }

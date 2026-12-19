@@ -21,6 +21,28 @@
     }
   ],
   "hist": [
-    "2026 路 未披露(部分库记A轮) 路 $1,200万"
+    {
+      "date": "2025-10",
+      "round": "种子轮",
+      "amt": "$300万",
+      "investors": "Accel领投，Claypond Capital跟投",
+      "amtUSDm": 3,
+      "url": "https://www.meetaugust.ai/en/articles/august-ai-funding-12-million-accel-peak-xv"
+    },
+    {
+      "date": "2026-09",
+      "round": "早期融资（Peak XV Surge）",
+      "amt": "未披露",
+      "investors": "Peak XV Partners（通过Surge早期计划，2026-09公布批次）",
+      "url": "https://www.meetaugust.ai/en/articles/august-ai-funding-12-million-accel-peak-xv"
+    },
+    {
+      "date": "2026-11",
+      "round": "未披露（部分库记A轮）",
+      "amt": "$1,200万（累计融资额，含2025-10种子轮$300万）",
+      "investors": "Accel、Peak XV Partners等",
+      "amtUSDm": 12,
+      "url": "https://dealroom.co/news/173408-august-ai-raises-12m-to-let-an-ai-agent-fight-healthcare-bureaucracy/"
+    }
   ]
 }

@@ -20,6 +20,13 @@
     }
   ],
   "hist": [
-    "2026 路 种子+A轮 路 合计$4,500万"
+    {
+      "date": "2026-11",
+      "round": "种子轮+A轮（合并披露）",
+      "amt": "合计$4,500万",
+      "investors": "种子轮由Chad Byers、Offline Ventures联合领投；A轮由CRV、Conviction联合领投；CSC Leasing、Enea Capital、Long Journey Ventures、Upper90及Cognition、Core Automation、Daytona、Meta、OpenAI、Together AI、Vercel等战略天使参投",
+      "amtUSDm": 45,
+      "url": "https://vmblog.com/news/mount-thor-raises-45-million-to-build-cloud-infrastructure-for-agentic-ai-on-apple-hardware/"
+    }
   ]
 }

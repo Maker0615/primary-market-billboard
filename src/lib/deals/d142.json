@@ -19,6 +19,13 @@
     }
   ],
   "hist": [
-    "2026 路 A轮 路 $5,800万"
+    {
+      "date": "2026-10",
+      "round": "A轮",
+      "amt": "$5,800万",
+      "investors": "Angelini Ventures、BioGeneration Ventures、Kurma Partners共同领投，欧洲投资银行（EIB）通过Aurea共同投资工具支持",
+      "amtUSDm": 58,
+      "url": "https://www.angeliniventures.com/insights-and-news/rougetx-investment/"
+    }
   ]
 }

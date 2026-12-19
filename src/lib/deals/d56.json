@@ -24,6 +24,13 @@
   ],
   "site": "https://www.helical.bio",
   "hist": [
-    "2026-04 · 种子轮 · $1,000万"
+    {
+      "date": "2026-04",
+      "round": "种子轮",
+      "amt": "$1,000万",
+      "investors": "redalpine领投，Gradient、BoxGroup、Frst及Aidan Gomez（Cohere）、Clement Delangue（Hugging Face）、Mario Götze等天使投资人参投",
+      "amtUSDm": 10,
+      "url": "https://www.finsmes.com/2026/04/helical-raises-10m-in-seed-funding.html"
+    }
   ]
 }

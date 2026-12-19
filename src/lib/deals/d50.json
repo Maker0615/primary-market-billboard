@@ -22,6 +22,21 @@
     }
   ],
   "hist": [
-    "2026-01 · 种子轮 · $2,800万"
+    {
+      "date": "2026-01",
+      "round": "种子轮",
+      "amt": "$2,800万",
+      "investors": "Andreessen Horowitz（a16z）、Amplify Partners、Zetta Venture Partners联合领投，Obvious Ventures、Factorial Capital及Clément Delangue等跟投",
+      "amtUSDm": 28,
+      "url": "https://boltz.bio/launch"
+    },
+    {
+      "date": "2026-11",
+      "round": "A轮",
+      "amt": "$1.1亿",
+      "investors": "Bessemer Venture Partners领投，a16z、Amplify Partners、Zetta Venture Partners、Obvious Ventures、Greycroft、F-Prime Capital、Hummingbird Ventures、Benchling跟投",
+      "amtUSDm": 110,
+      "url": "https://www.bvp.com/news/boltz-building-towards-programmable-molecular-design"
+    }
   ]
 }

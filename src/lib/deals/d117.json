@@ -33,6 +33,55 @@
   ],
   "site": "https://www.inspiren.com",
   "hist": [
-    "2025-09 · B轮 · $1亿 · Insight Partners领投"
+    {
+      "date": "2019-01",
+      "round": "种子轮",
+      "amt": "$400万",
+      "investors": "Third Prime领投，Story Ventures跟投",
+      "amtUSDm": 4,
+      "url": "https://multiples.vc/private-comps/inspiren"
+    },
+    {
+      "date": "2021-05",
+      "round": "种子轮（早期追加）",
+      "amt": "$200万",
+      "investors": "未披露",
+      "amtUSDm": 2,
+      "url": "https://multiples.vc/private-comps/inspiren"
+    },
+    {
+      "date": "2022-10",
+      "round": "种子轮（早期追加）",
+      "amt": "$300万",
+      "investors": "未披露",
+      "amtUSDm": 3,
+      "url": "https://multiples.vc/private-comps/inspiren"
+    },
+    {
+      "date": "2025-03",
+      "round": "A轮",
+      "amt": "$3,500万",
+      "investors": "Avenir Growth Capital领投，Primary Venture Partners、Story Ventures、Third Prime、Studio VC跟投",
+      "amtUSDm": 35,
+      "url": "https://multiples.vc/private-comps/inspiren"
+    },
+    {
+      "date": "2025-09",
+      "round": "B轮",
+      "amt": "$1亿",
+      "investors": "Insight Partners领投，Scale Venture Partners、Story Ventures、Avenir、Primary Venture Partners、Studio VC、Third Prime跟投",
+      "amtUSDm": 100,
+      "val": "$6亿",
+      "url": "https://multiples.vc/private-comps/inspiren"
+    },
+    {
+      "date": "2026-09",
+      "round": "C轮",
+      "amt": "$7,000万",
+      "investors": "NewView Capital领投，Insight Partners、Primary Venture Partners、Scale Venture Partners、Vintage Investment Partners、Lightbank、Avenir Growth Capital、Story Ventures、Camber Creek等跟投",
+      "amtUSDm": 70,
+      "val": "超$5亿",
+      "url": "https://pulse2.com/inspiren-raises-70-million-series-c-at-over-500-million-valuation-to-scale-physical-ai-for-senior-living/"
+    }
   ]
 }

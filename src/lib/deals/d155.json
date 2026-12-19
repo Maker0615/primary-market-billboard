@@ -20,6 +20,29 @@
     }
   ],
   "hist": [
-    "2026 路 B轮 路 $5,500万"
+    {
+      "date": "2022-09",
+      "round": "种子轮",
+      "amt": "近¥1亿",
+      "investors": "杏泽资本领投",
+      "amtUSDm": 13.9,
+      "url": "https://api3.cls.cn/share/article/1639807?app=stib&sv=230"
+    },
+    {
+      "date": "2024-04",
+      "round": "A轮",
+      "amt": "超$5,000万",
+      "investors": "斯道资本、本草资本、华金资本、高榕资本、济峰资本、联新资本、沂景资本、联想之星、弘盛资本、传化资本共同投资",
+      "amtUSDm": 50,
+      "url": "https://api3.cls.cn/share/article/1639807?app=stib&sv=230"
+    },
+    {
+      "date": "2026-11",
+      "round": "B轮",
+      "amt": "$5,500万",
+      "investors": "弘晖基金、龙磐投资联合领投，杏泽资本等老股东跟投",
+      "amtUSDm": 55,
+      "url": "https://www.163.com/dy/article/LCGQGHJU05118K7K.html"
+    }
   ]
 }

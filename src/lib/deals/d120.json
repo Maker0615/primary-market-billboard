@@ -21,5 +21,15 @@
       "label": "财联社·科创板日报 2026-09-17",
       "url": "https://api3.cls.cn/share/article/2486254?os=ios&sv=218&app=stib"
     }
+  ],
+  "hist": [
+    {
+      "date": "2026-09",
+      "round": "天使轮",
+      "amt": "近¥5,000万",
+      "investors": "英诺科创基金领投，沂景资本、小苗朗程、麟阁创投跟投",
+      "amtUSDm": 6.9,
+      "url": "https://www.chinastarmarket.cn/detail/2486360"
+    }
   ]
 }

@@ -17,6 +17,45 @@
     }
   ],
   "hist": [
-    "2026 路 扩展轮 路 $2,500万"
+    {
+      "date": "2020-06",
+      "round": "A轮",
+      "amt": "$4,150万",
+      "investors": "Rick Klausner、Bob Nelsen（ARCH Venture Partners）、Jim Tananbaum（Foresite Capital）领投，BlueYard Capital、Milky Way等跟投",
+      "amtUSDm": 41.5,
+      "url": "https://www.bit.bio/news/bit-bio-secures-41-5-million-of-funding-from-top-life-sciences-investors"
+    },
+    {
+      "date": "2021-11",
+      "round": "B轮",
+      "amt": "$1.03亿（首期交割）",
+      "investors": "ARCH Venture Partners、Charles River Laboratories、Foresite Capital、National Resilience、Metaplanet、Puhua Capital（普华资本）、Tencent（腾讯）等",
+      "amtUSDm": 103,
+      "url": "https://www.bit.bio/news/first-close-of-series-b-financing?hs_amp=true"
+    },
+    {
+      "date": "2024-12",
+      "round": "战略融资（未披露轮次）",
+      "amt": "$3,000万",
+      "investors": "M&G Investments领投，ARCH Venture Partners、BlueYard Capital、Milky Way、Puhua Capital、Tencent跟投",
+      "amtUSDm": 30,
+      "url": "https://parsers.vc/startup/bit.bio/"
+    },
+    {
+      "date": "2026-01",
+      "round": "C轮",
+      "amt": "$5,000万",
+      "investors": "M&G Investments领投",
+      "amtUSDm": 50,
+      "url": "https://www.bit.bio/news/bit.bio-secures-50-million-series-c-to-scale-human-cell-programming-technology?hss_channel=lcp-33202930"
+    },
+    {
+      "date": "2026-11",
+      "round": "D轮",
+      "amt": "$2,500万",
+      "investors": "M&G Investments、Jonathan Milner（Abcam创始人）等",
+      "amtUSDm": 25,
+      "url": "https://www.bit.bio/news/bit.bio-secures-25-million-as-demand-for-its-human-cell-models-reaches-record-levels"
+    }
   ]
 }

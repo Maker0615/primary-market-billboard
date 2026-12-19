@@ -20,6 +20,21 @@
     }
   ],
   "hist": [
-    "2026 路 Pre-A轮 路 ¥2亿(~$3,000万)"
+    {
+      "date": "2026-06",
+      "round": "天使轮+天使+轮",
+      "amt": "亿元级人民币",
+      "investors": "天使轮由经纬创投领投，天使+轮由德联资本、道远资本联合领投",
+      "amtUSDm": 13.9,
+      "url": "https://guba.eastmoney.com/news,cjpl,1775980019.html"
+    },
+    {
+      "date": "2026-09",
+      "round": "Pre-A轮",
+      "amt": "¥2亿",
+      "investors": "红杉中国、云启资本联合领投，比邻星投资、元禾控股、徐汇科创投、德石投资跟投，经纬创投、德联资本持续加注（累计融资近3亿元）",
+      "amtUSDm": 27.8,
+      "url": "https://www.bcisonics.com/articles/bcisonics-pre-a-funding"
+    }
   ]
 }

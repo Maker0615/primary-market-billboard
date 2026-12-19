@@ -26,7 +26,14 @@
   ],
   "site": "https://phylo.bio",
   "hist": [
-    "2026-02 · 种子轮 · $1,350万 · a16z/Menlo Anthology联合领投，Anthropic参投"
+    {
+      "date": "2026-02",
+      "round": "种子轮",
+      "amt": "$1,350万",
+      "investors": "Andreessen Horowitz（a16z）与Menlo Ventures旗下Anthology Fund（联合Anthropic）共同领投，Zetta、Conviction、SV Angel、Valkyrie及多位天使投资人跟投",
+      "amtUSDm": 13.5,
+      "url": "https://phylo.bio/blog/company-fundraising-announcement"
+    }
   ],
   "dir": "泛科学智能"
 }

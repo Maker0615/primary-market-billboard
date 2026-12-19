@@ -17,7 +17,31 @@
     }
   ],
   "hist": [
-    "2026 路 B轮 路 $5,500万"
+    {
+      "date": "2025-02",
+      "round": "种子轮",
+      "amt": "$810万",
+      "investors": "Madrona、Bain Capital Ventures、SV Angel、Refract Ventures、SpringRock Ventures、South Park Commons等参投",
+      "amtUSDm": 8.1,
+      "url": "https://dealroom.co/companies/charta-health/"
+    },
+    {
+      "date": "2025-07",
+      "round": "A轮",
+      "amt": "$2,200万",
+      "investors": "Bain Capital Ventures领投，Madrona、SV Angel、Refract Ventures、South Park Commons参投",
+      "amtUSDm": 22,
+      "url": "https://www.chartahealth.com/resources/series-a"
+    },
+    {
+      "date": "2026-11",
+      "round": "B轮",
+      "amt": "$5,500万",
+      "investors": "Insight Partners领投，Madrona、Bain Capital Ventures、South Park Commons、QuantumLight参投",
+      "amtUSDm": 55,
+      "val": "约$3.8亿",
+      "url": "https://www.chartahealth.com/resources/charta-series-b"
+    }
   ],
   "site": "https://chartahealth.com"
 }

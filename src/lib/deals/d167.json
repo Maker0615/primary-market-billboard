@@ -22,6 +22,45 @@
     }
   ],
   "hist": [
-    "2026 路 C轮 路 ¥23亿"
+    {
+      "date": "2023-09",
+      "round": "天使轮",
+      "amt": "未披露（成立16个月累计融资近¥10亿）",
+      "investors": "百度、智谱、经纬创投、真格基金、红杉中国等",
+      "url": "https://www.stcn.com/article/detail/4212949.html"
+    },
+    {
+      "date": "2024-09",
+      "round": "A轮",
+      "amt": "近¥5亿",
+      "investors": "社保基金中关村自主创新专项基金（君联资本担任管理人）、启明创投、洪泰基金联合领投，联想创投、小米、软通高科、国开科创、上海人工智能产业投资基金、徐汇科创投、顺为资本、达晨财智、德同资本等跟投",
+      "amtUSDm": 69.4,
+      "url": "https://finance.sina.cn/2024-09-02/detail-incmtwen0816494.d.html"
+    },
+    {
+      "date": "2025-11",
+      "round": "A+轮",
+      "amt": "近¥5亿",
+      "investors": "珠海科技集团、孚腾资本（元创未来基金）领投，惠远资本、尚颀资本、弘晖基金跟投，洪泰基金、达晨财智、尚势资本、海棠基金、联想创投、君联资本、申万宏源、徐汇科创投、元智未来等追投",
+      "amtUSDm": 69.4,
+      "url": "https://m.cnstock.com/commonDetail/594813"
+    },
+    {
+      "date": "2026-05",
+      "round": "B轮",
+      "amt": "超¥7亿",
+      "investors": "杭州高新金投集团、惠远资本联合领投，国兴资本、秦淮数据、广发乾和、力合清瞳、中保投资、AEF NextGen、腾瑞资本、卡莱特、中信建投资本、宽德智能学习实验室等跟投，君联资本、上海国投孚腾、元智未来追加投资",
+      "amtUSDm": 97.2,
+      "url": "https://www.shobserver.com/staticsg/res/html/web/newsDetail.html?id=1108641&sid=300"
+    },
+    {
+      "date": "2026-10",
+      "round": "C轮",
+      "amt": "¥23亿",
+      "investors": "杭州高新金投、社保中关村基金、珠海科技产业集团、徐汇资本等国资机构，腾讯、百度、联想等产业资本，红杉中国、启明创投、顺为资本等财务投资机构",
+      "amtUSDm": 319.4,
+      "val": "投前约¥143亿",
+      "url": "https://www.stcn.com/article/detail/4212949.html"
+    }
   ]
 }

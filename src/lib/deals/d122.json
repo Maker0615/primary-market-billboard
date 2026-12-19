@@ -28,5 +28,15 @@
       "url": "https://www.fiercehealthcare.com/health-tech/ferry-health-agentic-ai-scheduling-platform-backed-a16z-launches-stealth"
     }
   ],
-  "site": "https://ferry.health"
+  "site": "https://ferry.health",
+  "hist": [
+    {
+      "date": "2026-09",
+      "round": "种子轮",
+      "amt": "$900万",
+      "investors": "a16z、Index Ventures、Avid Ventures、Layout Ventures、SV Angel、Box Group等",
+      "amtUSDm": 9,
+      "url": "https://www.prnewswire.com/news-releases/ferry-health-launches-out-of-stealth-with-9m-in-funding-for-its-ai-powered-healthcare-personal-assistant-302880048.html"
+    }
+  ]
 }

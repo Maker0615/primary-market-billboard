@@ -19,6 +19,29 @@
     }
   ],
   "hist": [
-    "2026 路 B轮 路 $1.35亿"
+    {
+      "date": "2023-12",
+      "round": "种子轮",
+      "amt": "$8,250万",
+      "investors": "Leaps by Bayer、Polaris Partners",
+      "amtUSDm": 82.5,
+      "url": "https://forgeglobal.com/souffle-therapeutics_ipo/"
+    },
+    {
+      "date": "2025-10",
+      "round": "A轮",
+      "amt": "$1.25亿",
+      "investors": "Bessemer Venture Partners领投，AbbVie Ventures、Leaps by Bayer、Vida Ventures、Janus Henderson、Invus、Temasek等跟投",
+      "amtUSDm": 125,
+      "url": "https://webreprints.djreprints.com/2624814.html"
+    },
+    {
+      "date": "2026-10",
+      "round": "B轮",
+      "amt": "$1.35亿",
+      "investors": "Juvia Group领投，Amgen Ventures、BB Biotech、Bessemer、Fidelity、TCG Crossover、Vida Ventures等跟投",
+      "amtUSDm": 135,
+      "url": "https://www.souffletx.com/news/press-releases/101326/"
+    }
   ]
 }
