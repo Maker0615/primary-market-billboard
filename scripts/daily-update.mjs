@@ -46,8 +46,8 @@ const TOOLS = USE_BUILTIN_SEARCH
         },
       },
     ];
-const ALLOWED_THEMES = ['AI4S', 'AI4AI', '生物科技', '大健康', '脑机接口'];
-const ALLOWED_DIRS = ['AI制药', '虚拟细胞', '生命健康·医疗本体', '泛科学智能'];
+const ALLOWED_THEMES = ['AI4S', 'AI4AI', 'Physical AI', '生物科技', '大健康', '脑机接口'];
+const ALLOWED_DIRS = ['AI制药', '虚拟细胞', '泛科学智能'];
 const ALLOWED_MKT = ['CN', 'US', 'CN/US'];
 
 // 外部检索凭据：与 moonshot-key.txt 同放仓库 .secrets/（不入仓）
@@ -109,9 +109,10 @@ const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天
 检索方式（硬性要求）：必须调用 web_search 工具发起检索，按细分主题分多次检索（如「AI4S 融资 2026年11月」「AI制药 融资 本周」「脑机接口 融资 2026」「生物科技 融资 公告」等），不得凭记忆或训练数据编造交易。每条交易必须来自检索结果里的真实链接。
 
 收录范围（全部条件必须满足）：
-- 题材仅限：AI4S（AI for Science，含细分方向 dir：AI制药 / 虚拟细胞 / 生命健康·医疗本体 / 泛科学智能）、AI4AI（Agent 为主的 AI 应用，非基础设施）、生物科技、大健康、脑机接口。不收 AI+/具身智能/AI基础设施，不收港股（HK）市场，不收 2025 年之前的交易
+- 题材仅限：AI4S（AI for Science，含细分方向 dir：AI制药 / 虚拟细胞 / 泛科学智能）、AI4AI（服务 AI 产业的 Agent 平台/基础设施/算力芯片，及非健康场景的具身智能/机器人/AI 硬件）、Physical AI（健康/医疗场景的 AI 应用，如临床文书/影像 AI/患者助理/健管护理 AI/AI 原生健康险企）、生物科技、大健康（非 AI 核心的医疗服务与器械）、脑机接口。不收通用 C 端应用，不收港股（HK）市场，不收 2025 年之前的交易
 - AI4S 交易必须给出 dir 字段标明细分方向；AI制药已并入 AI4S，不再作为独立题材
-- 轮次不限，但重点关注种子轮/天使轮/A轮早期交易
+- 轮次仅限：种子轮、天使轮、Pre-A、A 轮（含 A+/extension）、B 轮、C 轮、创立融资；**不收录** D 轮及以后、上市 IPO/定增、纯债权融资
+- 金额门槛：单笔 ≥ $1,000 万美元（≈ ¥7,000 万）
 - 每笔必须有可验证的公开报道/公告链接（中文交易优先 36氪/腾讯/新浪/网易/亿欧/微信公众号原文 mp.weixin.qq.com；海外交易用英文原始源；财新标注付费墙）
 - 信源渠道：网页公开报道、微信公众号（elsewhere别处发生、DeepTech深科技、BioTender 观测日志、36氪/投中/动脉网/医药魔方等，经搜狗微信检索）、Y Combinator 各批次名录、YZi Labs、Fierce Biotech 融资追踪、BioBucks、PR Newswire、Business Wire、公司官方博客、SEC Form D、FinSMEs、PitchBook 档案、WSGR AI医疗交易周报
 - 宁缺毋滥：找不到可靠链接的交易一律不收
@@ -121,7 +122,7 @@ const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天
   "newDeals": [
     {
       "co": "公司名", "mkt": "CN|US|CN/US", "date": "YYYY-MM-DD", "round": "轮次",
-      "theme": "五类题材之一", "dir": "仅 AI4S 需要：AI制药|虚拟细胞|生命健康·医疗本体|泛科学智能",
+      "theme": "六大题材之一", "dir": "仅 AI4S 需要：AI制药|虚拟细胞|泛科学智能",
       "amt": "披露口径金额（如 ¥3.3亿 / $4,000万）",
       "amtUSDm": 折算美元百万数字, "val": "本轮估值（公开口径，无则省略此字段）",
       "inv": ["机构名"], "investors": "机构描述", "progress": "项目方发展情况一句话",
@@ -138,14 +139,23 @@ async function callKimi(apiKey) {
     { role: 'system', content: SYSTEM_PROMPT },
     { role: 'user', content: '开始检索并输出 JSON。' },
   ];
-  for (let i = 0; i < 14; i++) {
+  const MAX_TURNS = 24;
+  const FORCE_FINAL_TURN = MAX_TURNS - 2; // 倒数第 2 轮起关闭工具，强制基于已有检索结果输出 JSON
+  for (let i = 0; i < MAX_TURNS; i++) {
+    const forceFinal = i >= FORCE_FINAL_TURN;
+    if (i === FORCE_FINAL_TURN) {
+      messages.push({
+        role: 'user',
+        content: '检索收尾：请立即基于已收集到的公开链接整理并输出最终 JSON，不要继续检索；没有可靠来源的宁可不收，无新增则返回空数组。',
+      });
+    }
     const resp = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
         model: MODEL,
         messages,
-        tools: TOOLS,
+        ...(forceFinal ? {} : { tools: TOOLS }),
       }),
     });
     if (!resp.ok) throw new Error(`Kimi API ${resp.status}: ${await resp.text()}`);
@@ -162,6 +172,9 @@ async function callKimi(apiKey) {
         throw new Error(`模型未发起联网检索（${toolName}），中止本次更新`);
       }
       return content;
+    }
+    if (forceFinal) {
+      throw new Error('模型在强制收尾阶段仍请求工具调用，中止本次更新');
     }
     // builtin $web_search 由平台执行，回显 arguments 即可；
     // function 形式的 web_search 由本脚本调外部检索，把结果作为 tool 消息回灌。
