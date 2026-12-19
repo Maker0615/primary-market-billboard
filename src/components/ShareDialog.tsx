@@ -7,8 +7,8 @@ const POSTER_CSS = `
 .share-poster {
   width: 600px; box-sizing: border-box; background: #faf8f4; color: #1c1a17;
   border: 1px solid rgba(179, 148, 104, 0.35); border-radius: 16px; overflow: hidden;
-  /* 导出 PNG 时 foreignObject 若引用页面加载的 Google Web Font 会污染 canvas，这里统一用本地字体栈 */
-  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  /* 导出 PNG 时 foreignObject 若引用页面加载的 Google Web Font 会污染 canvas，这里统一用本地无衬线字体栈 */
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   text-align: left;
 }
 .share-poster * { box-sizing: border-box; }
@@ -17,22 +17,22 @@ const POSTER_CSS = `
   border-bottom: 1px solid rgba(28, 26, 23, 0.08);
 }
 .sp-star { width: 15px; height: 15px; flex-shrink: 0; }
-.sp-brand-name { font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif; font-size: 14px; letter-spacing: 0.22em; color: #8a6b35; font-weight: 500; }
-.sp-brand-url { margin-left: auto; font-family: Menlo, Consolas, "Courier New", monospace; font-size: 11px; color: #7d6132; letter-spacing: 0.04em; }
+.sp-brand-name { font-family: inherit; font-size: 13px; letter-spacing: 0.06em; color: #8a6b35; font-weight: 700; }
+.sp-brand-url { margin-left: auto; font-family: inherit; font-size: 11px; color: #7d6132; font-weight: 500; letter-spacing: 0.02em; }
 .sp-body { padding: 18px 24px 16px; }
-.sp-co { font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif; font-size: 28px; font-weight: 500; line-height: 1.25; color: #1c1a17; letter-spacing: 0.02em; }
-.sp-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; font-family: Menlo, Consolas, "Courier New", monospace; font-size: 11px; color: #7a756e; letter-spacing: 0.06em; }
+.sp-co { font-family: inherit; font-size: 28px; font-weight: 800; line-height: 1.25; color: #1c1a17; letter-spacing: -0.01em; }
+.sp-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; font-family: inherit; font-size: 12px; color: #7a756e; letter-spacing: 0.02em; }
 .sp-meta i { color: rgba(179, 148, 104, 0.6); font-style: normal; }
 .sp-figs { display: flex; gap: 36px; margin: 16px 0 4px; }
-.sp-fig-label { font-size: 10px; letter-spacing: 0.22em; color: #8a857e; }
-.sp-fig-val { font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif; font-size: 23px; color: #1c1a17; margin-top: 3px; line-height: 1.2; }
+.sp-fig-label { font-size: 12px; letter-spacing: 0.02em; color: #8a857e; }
+.sp-fig-val { font-family: inherit; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; color: #1c1a17; margin-top: 3px; line-height: 1.2; }
 .sp-fig-val.gold { color: #8a6b35; }
 .sp-fig-val-bold { font-weight: 700; }
-.sp-fig-sub { font-family: Menlo, Consolas, "Courier New", monospace; font-size: 10px; color: #8a857e; margin-top: 3px; }
+.sp-fig-sub { font-family: inherit; font-size: 11px; color: #8a857e; margin-top: 3px; }
 .sp-sec { border-top: 1px solid rgba(28, 26, 23, 0.09); padding: 10px 0 2px; margin-top: 10px; }
-.sp-sec-label { font-size: 10px; letter-spacing: 0.22em; color: #7d6132; margin-bottom: 5px; }
-.sp-sec-body { font-size: 13px; line-height: 1.7; color: #403c36; }
-.sp-links { margin-top: 8px; font-size: 12px; line-height: 1.8; color: #7d6132; }
+.sp-sec-label { font-size: 12px; letter-spacing: 0.02em; color: #7d6132; margin-bottom: 5px; }
+.sp-sec-body { font-size: 13.5px; line-height: 1.7; color: #403c36; }
+.sp-links { margin-top: 8px; font-size: 12.5px; line-height: 1.8; color: #7d6132; }
 .sp-links div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sp-links a { color: #7d6132; text-decoration: none; border-bottom: 1px dotted rgba(125, 97, 50, 0.45); }
 .sp-cta {
@@ -40,7 +40,7 @@ const POSTER_CSS = `
   background: rgba(179, 148, 104, 0.12); border-top: 1px solid rgba(179, 148, 104, 0.22);
   font-size: 12px; color: #6d5226; letter-spacing: 0.03em;
 }
-.sp-cta-url { margin-left: auto; font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.5px; opacity: 0.85; }
+.sp-cta-url { margin-left: auto; font-family: inherit; font-size: 11px; font-weight: 500; opacity: 0.85; }
 `;
 
 function Star() {

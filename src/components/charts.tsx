@@ -99,15 +99,15 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
                     <title>{`${d.fullLabel} ${label}：${m.count} 笔 · ${fmtUSDm(m.usdM)}`}</title>
                   </rect>
                   {m.count > 0 && bh >= 18 && (
-                    <text x={cx} y={yC(m.count) + 12} textAnchor="middle" fontSize="9.5" style={{ fill: ON_BAR }}>{m.count}</text>
+                    <text x={cx} y={yC(m.count) + 13} textAnchor="middle" fontSize="11" fontWeight="600" style={{ fill: ON_BAR }}>{m.count}</text>
                   )}
                   {m.count > 0 && bh < 18 && (
-                    <text x={cx} y={yC(m.count) - 4} textAnchor="middle" fontSize="9" style={{ fill: color, ...halo }}>{m.count}</text>
+                    <text x={cx} y={yC(m.count) - 4} textAnchor="middle" fontSize="10.5" fontWeight="600" style={{ fill: color, ...halo }}>{m.count}</text>
                   )}
                 </g>
               );
             })}
-            <text x={x(i)} y={H - 10} textAnchor="middle" fontSize="9.5" style={{ fill: GRAY }}>{d.label}</text>
+            <text x={x(i)} y={H - 10} textAnchor="middle" fontSize="11.5" style={{ fill: GRAY }}>{d.label}</text>
           </g>
         ))}
         {series.map(({ m: mk, color }) => (
@@ -132,10 +132,10 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
                     {m.usdM > 0 && (
                       <g>
                         <rect
-                          x={x(i) - 20} y={yA(m.usdM) + dyFinal - 10} width={40} height={13} rx={3}
+                          x={x(i) - 23} y={yA(m.usdM) + dyFinal - 11} width={46} height={15} rx={3}
                           style={{ fill: 'var(--bg-raise)', stroke: HAIRLINE }} strokeWidth="0.5" opacity={0.9}
                         />
-                        <text x={x(i)} y={yA(m.usdM) + dyFinal} textAnchor="middle" fontSize="9" style={{ fill: color }}>{fmtUSDm(m.usdM)}</text>
+                        <text x={x(i)} y={yA(m.usdM) + dyFinal} textAnchor="middle" fontSize="10.5" fontWeight="600" style={{ fill: color }}>{fmtUSDm(m.usdM)}</text>
                       </g>
                     )}
                   </g>
@@ -283,10 +283,10 @@ export function ThemeDonut({ data, colorOf, active, onActive }: {
             />
           );
         })}
-        <text x={CX} y={CY - 6} textAnchor="middle" fontSize="24" style={{ fill: IVORY }} className="donut-num">
+        <text x={CX} y={CY - 6} textAnchor="middle" fontSize="30" style={{ fill: IVORY }} className="donut-num">
           {activeIdx === null || activeIdx < 0 ? total : segs[activeIdx].d.count}
         </text>
-        <text x={CX} y={CY + 14} textAnchor="middle" fontSize="9" style={{ fill: GRAY }} letterSpacing="2">
+        <text x={CX} y={CY + 15} textAnchor="middle" fontSize="11" style={{ fill: GRAY }} letterSpacing="1">
           {activeIdx === null || activeIdx < 0 ? '笔交易' : segs[activeIdx].d.key}
         </text>
       </svg>
