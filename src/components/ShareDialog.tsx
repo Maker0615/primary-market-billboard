@@ -211,7 +211,6 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                   <div>
                     <div className="sp-fig-label">本轮估值</div>
                     <div className={`sp-fig-val ${v.estimated ? '' : 'gold'} sp-fig-val-bold`}>{v.short}</div>
-                    <div className="sp-fig-sub">{v.estimated ? '推算 · 融资额÷10%股比' : '公开披露口径'}</div>
                   </div>
                 </div>
                 {deal.investors && (

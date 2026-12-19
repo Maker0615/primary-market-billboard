@@ -214,7 +214,6 @@ body::after {
 .hist-val.est { color: var(--ink-70); cursor: help; }
 .hist-sep { margin: 0 6px 0 4px; color: var(--ink-35); }
 .hist-inv { color: var(--ink-70); }
-.hist-note { margin-top: 6px; margin-left: 20px; color: var(--ink-50); font-size: 11px; line-height: 1.6; }
 .brand-sub { color: var(--ink-50); font-size: 10px; letter-spacing: 0.18em; margin-top: 4px; font-family: var(--mono); }
 .brand-date { color: var(--gold-text); }
 .brand-visitors { cursor: help; }

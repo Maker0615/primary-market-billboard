@@ -142,8 +142,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
           );
         })}
       </div>
-      <div className="panel-foot" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span>* 估值为推算值（融资额÷10%股比稀释）· 点击查看机构 / 进展 / 来源链接</span>
+      <div className="panel-foot" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
         {(hiddenCount > 0 || showAll) && (
           <button className="more-btn" onClick={() => setShowAll(!showAll)}>
             {showAll ? '缩小 −' : '更多 +'}
@@ -183,7 +182,6 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
         <div className="dfig">
           <div className="dfig-label">本轮估值</div>
           <div className="dfig-val dfig-val-bold" style={{ color: v.estimated ? GRAY : GOLD }}>{v.short}</div>
-          <div className="dfig-sub">{v.estimated ? '推算 · 融资额÷10%股比' : '公开披露口径'}</div>
         </div>
       </div>
       <div className="dsec">
@@ -258,9 +256,6 @@ function HistorySection({ deal }: { deal: Deal }) {
           );
         })}
       </div>
-      {items.some((h) => histValuation(h).estimated && histValuation(h).text !== '估值未披露') && (
-        <div className="hist-note">* 估值优先取公开披露口径；标注 ≈ 者按该轮融资额 ÷ 10% 股比稀释推算投后</div>
-      )}
     </div>
   );
 }
