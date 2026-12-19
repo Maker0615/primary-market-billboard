@@ -135,7 +135,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
               <span className="c-round ellipsis" style={{ color: GOLD }}>{d.round}</span>
               <span className="c-theme hide-sm ellipsis">{themeLabel(d)}</span>
               <span className="c-amt num" style={{ color: IVORY }}>{formatMoney(d.amt)}</span>
-              <span className="c-val hide-sm num ellipsis" style={{ color: v.estimated ? GRAY : GOLD }}>
+              <span className="c-val hide-sm num ellipsis" style={{ color: v.estimated ? IVORY : GOLD }}>
                 {v.short}{v.estimated ? '*' : ''}
               </span>
             </div>
@@ -181,7 +181,7 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
         </div>
         <div className="dfig">
           <div className="dfig-label">本轮估值</div>
-          <div className="dfig-val dfig-val-bold" style={{ color: v.estimated ? GRAY : GOLD }}>{v.short}</div>
+          <div className="dfig-val dfig-val-bold" style={{ color: v.estimated ? IVORY : GOLD }}>{v.short}</div>
         </div>
       </div>
       <div className="dsec">

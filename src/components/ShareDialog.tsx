@@ -27,7 +27,7 @@ const POSTER_CSS = `
 .sp-fig-label { font-size: 10px; letter-spacing: 0.22em; color: #8a857e; }
 .sp-fig-val { font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif; font-size: 23px; color: #1c1a17; margin-top: 3px; line-height: 1.2; }
 .sp-fig-val.gold { color: #8a6b35; }
-.sp-fig-val-bold { font-weight: 600; }
+.sp-fig-val-bold { font-weight: 700; }
 .sp-fig-sub { font-family: Menlo, Consolas, "Courier New", monospace; font-size: 10px; color: #8a857e; margin-top: 3px; }
 .sp-sec { border-top: 1px solid rgba(28, 26, 23, 0.09); padding: 10px 0 2px; margin-top: 10px; }
 .sp-sec-label { font-size: 10px; letter-spacing: 0.22em; color: #7d6132; margin-bottom: 5px; }
