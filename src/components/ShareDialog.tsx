@@ -1,7 +1,7 @@
 // ── 交易卡片分享：预览 + 导出同款卡片图（PNG）+ 可点击来源的深链 ─────────────
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Check, Download, Image as ImageIcon, Link2, Share2, X } from 'lucide-react';
-import { dealValuation, formatMoney, themeLabel, type Deal } from '../lib/universe';
+import { dealValuation, formatMoney, histValuation, priorHistory, themeLabel, type Deal } from '../lib/universe';
 
 const POSTER_CSS = `
 .share-poster {
@@ -32,6 +32,22 @@ const POSTER_CSS = `
 .sp-sec { border-top: 1px solid rgba(28, 26, 23, 0.09); padding: 10px 0 2px; margin-top: 10px; }
 .sp-sec-label { font-size: 12px; letter-spacing: 0.02em; color: #7d6132; margin-bottom: 5px; }
 .sp-sec-body { font-size: 13.5px; line-height: 1.7; color: #403c36; }
+.sp-hist-list { margin-top: 1px; }
+.sp-hist-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 12.5px; line-height: 1.75; color: #403c36; padding: 2px 0;
+}
+.sp-hist-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #b39468;
+  flex-shrink: 0; margin-top: 0.64em;
+}
+.sp-hist-body { min-width: 0; }
+.sp-hist-date { font-size: 12px; color: #8a857e; margin-right: 8px; white-space: nowrap; }
+.sp-hist-round { color: #7d6132; font-weight: 600; margin-right: 6px; text-decoration: none; border-bottom: 1px dotted rgba(125, 97, 50, 0.45); }
+.sp-hist-val { color: #1c1a17; font-weight: 600; white-space: nowrap; }
+.sp-hist-sep { margin: 0 4px; color: rgba(28, 26, 23, 0.35); }
+.sp-hist-inv { color: #565049; }
+.sp-hist-empty { font-size: 12.5px; line-height: 1.7; color: #8a857e; }
 .sp-links { margin-top: 8px; font-size: 12.5px; line-height: 1.8; color: #7d6132; }
 .sp-links div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sp-links a { color: #7d6132; text-decoration: none; border-bottom: 1px dotted rgba(125, 97, 50, 0.45); }
@@ -45,7 +61,7 @@ const POSTER_CSS = `
 /* 手机端专用版式：360px 原稿（不再把 600px 桌面稿缩到 56%）。
    字号/内边距按手机阅读距离重排，导出时再高倍率栅格化。 */
 .share-poster.sp-mobile { width: 360px; border: 0; border-radius: 0; }
-.sp-mobile .sp-brand { padding: 8px 132px 8px 18px; gap: 6px; min-height: 44px; }
+.sp-mobile .sp-brand { padding: 8px 18px; gap: 6px; min-height: 44px; }
 .sp-mobile .sp-star { width: 12px; height: 12px; }
 .sp-mobile .sp-brand-name { font-size: 10.5px; letter-spacing: 0.04em; }
 .sp-mobile .sp-brand-url { display: none; }
@@ -59,6 +75,11 @@ const POSTER_CSS = `
 .sp-mobile .sp-sec { padding: 9px 0 2px; margin-top: 8px; }
 .sp-mobile .sp-sec-label { font-size: 11.5px; margin-bottom: 4px; }
 .sp-mobile .sp-sec-body { font-size: 14px; line-height: 1.68; }
+.sp-mobile .sp-hist-item { gap: 6px; font-size: 11.5px; line-height: 1.68; padding: 1px 0; }
+.sp-mobile .sp-hist-dot { width: 5px; height: 5px; margin-top: 0.66em; }
+.sp-mobile .sp-hist-date { font-size: 10.5px; margin-right: 6px; }
+.sp-mobile .sp-hist-round { margin-right: 5px; }
+.sp-mobile .sp-hist-empty { font-size: 12px; }
 .sp-mobile .sp-links { font-size: 12.5px; line-height: 1.8; }
 .sp-mobile .sp-cta { display: block; padding: 10px 18px 12px; font-size: 11px; line-height: 1.5; }
 .sp-mobile .sp-cta > .sp-star { display: inline-block; vertical-align: -1px; margin-right: 6px; }
@@ -101,6 +122,8 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
   const v = dealValuation(deal);
   const shareUrl = `${window.location.origin}/?deal=${deal.id}`;
   const links = deal.links.slice(0, 3);
+  // 与详情页同一份历史融资口径，桌面和手机卡片都完整展示（无记录也保留空状态）。
+  const history = priorHistory(deal);
   // 手机端卡片以 360px 为设计宽，显示宽随手机屏幕（最高 480px）等比放大。
   // 高度完全由内容决定：卡片在最后一行分享链接（CTA）处收尾，绝不为凑屏幕高度加空白。
   const mobileDisplayW = Math.min(shareVp.w, 480);
@@ -332,30 +355,33 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
       >
         {isMobile ? (
           <div className="share-mobile-top">
-            {canNativeShare && (
+            <span className="share-mobile-title modal-title">分享卡片</span>
+            <div className="share-mobile-actions">
+              {canNativeShare && (
+                <button
+                  type="button"
+                  className="share-mobile-pill"
+                  onClick={nativeShare}
+                  disabled={busy || mobileBusy || !mobileShot}
+                  aria-label="分享卡片与链接"
+                  title="分享卡片与链接"
+                >
+                  <Share2 size={12} strokeWidth={1.6} /> 分享
+                </button>
+              )}
               <button
                 type="button"
-                className="share-mobile-btn"
-                onClick={nativeShare}
-                disabled={busy || mobileBusy || !mobileShot}
-                aria-label="分享卡片与链接"
-                title="分享卡片与链接"
+                className="share-mobile-copybtn"
+                onClick={copyLink}
+                aria-label={copied === 'link' ? '已复制链接' : '复制卡片链接'}
+                title="复制卡片链接"
               >
-                <Share2 />
+                {copied === 'link' ? <Check /> : <Link2 />}
               </button>
-            )}
-            <button
-              type="button"
-              className="share-mobile-btn"
-              onClick={copyLink}
-              aria-label={copied === 'link' ? '已复制链接' : '复制卡片链接'}
-              title="复制卡片链接"
-            >
-              {copied === 'link' ? <Check /> : <Link2 />}
-            </button>
-            <button type="button" className="share-mobile-btn" onClick={onClose} aria-label="关闭" title="关闭">
-              <X />
-            </button>
+              <button type="button" className="share-mobile-close" onClick={onClose} aria-label="关闭" title="关闭">
+                <X />
+              </button>
+            </div>
           </div>
         ) : (
           <div className="share-head">
@@ -421,6 +447,34 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                     <div className="sp-sec-body">{deal.progress}</div>
                   </div>
                 )}
+                <div className="sp-sec sp-hist">
+                  <div className="sp-sec-label">历史融资</div>
+                  {history.length === 0 ? (
+                    <div className="sp-hist-empty">暂无更早公开融资记录</div>
+                  ) : (
+                    <div className="sp-hist-list">
+                      {history.map((h, i) => {
+                        const hv = histValuation(h);
+                        return (
+                          <div key={`${h.date}-${h.round}-${i}`} className="sp-hist-item">
+                            <span className="sp-hist-dot" />
+                            <div className="sp-hist-body">
+                              <span className="sp-hist-date">{h.date}</span>
+                              {h.url ? (
+                                <a className="sp-hist-round" href={h.url} target="_blank" rel="noreferrer">{h.round}</a>
+                              ) : (
+                                <span className="sp-hist-round">{h.round}</span>
+                              )}
+                              <span className="sp-hist-val">{hv.text}</span>
+                              <span className="sp-hist-sep">·</span>
+                              <span className="sp-hist-inv">{h.investors}</span>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
                 {links.length > 0 && (
                   <div className="sp-sec sp-links">
                     <div className="sp-sec-label">数据来源（打开链接可点击）</div>

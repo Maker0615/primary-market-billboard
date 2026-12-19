@@ -534,27 +534,46 @@ body::after {
   padding: 64px 12px; color: var(--ink-50); font-size: var(--t-xs); text-align: center;
 }
 .share-mobile-top {
-  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-  width: 100%; max-width: 480px; height: calc(44px * var(--share-k, 1));
-  display: flex; align-items: center; justify-content: flex-end;
-  gap: calc(4px * var(--share-k, 1)); padding-right: calc(8px * var(--share-k, 1));
-  box-sizing: border-box; z-index: 6; pointer-events: none;
+  position: relative; flex-shrink: 0;
+  width: 100%; max-width: 480px;
+  margin: 0 auto;
+  display: flex; align-items: center;
+  gap: calc(8px * var(--share-k, 1));
+  padding: calc(10px * var(--share-k, 1)) calc(10px * var(--share-k, 1)) calc(8px * var(--share-k, 1)) calc(20px * var(--share-k, 1));
+  box-sizing: border-box; z-index: 6;
+  background: #faf8f4; border-bottom: 1px solid rgba(28, 26, 23, 0.08);
 }
-.share-mobile-btn {
-  pointer-events: auto; display: inline-flex; align-items: center; justify-content: center;
-  width: calc(38px * var(--share-k, 1)); height: calc(38px * var(--share-k, 1)); padding: 0;
-  border: 1px solid rgba(179, 148, 104, 0.42); border-radius: 50%;
-  background: rgba(250, 248, 244, 0.82); color: #6d5226;
-  box-shadow: 0 1px 5px rgba(28, 26, 23, 0.08);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+.share-mobile-title {
+  margin-right: auto;
+  font-size: calc(14px * var(--share-k, 1));
+}
+.share-mobile-actions { display: flex; align-items: center; gap: calc(5px * var(--share-k, 1)); }
+.share-mobile-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: calc(5px * var(--share-k, 1)) calc(10px * var(--share-k, 1));
+  border: 1px solid rgba(179, 148, 104, 0.42); border-radius: 999px;
+  background: rgba(250, 248, 244, 0.7); color: #8a6b35;
+  font-family: var(--sans); font-size: calc(12px * var(--share-k, 1)); font-weight: 500;
+  line-height: 1.15; letter-spacing: 0.02em; white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.share-mobile-pill:hover { border-color: #b39468; }
+.share-mobile-pill:disabled { opacity: 0.45; cursor: wait; }
+.share-mobile-pill svg { width: calc(12px * var(--share-k, 1)); height: calc(12px * var(--share-k, 1)); }
+.share-mobile-copybtn, .share-mobile-close {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: calc(30px * var(--share-k, 1)); height: calc(30px * var(--share-k, 1));
+  padding: 0; border: none; border-radius: 50%; background: none; color: #7a756e;
   cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.share-mobile-btn:hover { border-color: #b39468; }
-.share-mobile-btn:disabled { opacity: 0.45; cursor: wait; }
-.share-mobile-btn svg { width: calc(16px * var(--share-k, 1)); height: calc(16px * var(--share-k, 1)); }
+.share-mobile-copybtn:hover, .share-mobile-close:hover { color: #8a6b35; background: rgba(179, 148, 104, 0.1); }
+.share-mobile-copybtn svg { width: calc(15px * var(--share-k, 1)); height: calc(15px * var(--share-k, 1)); }
+.share-mobile-close svg { width: calc(16px * var(--share-k, 1)); height: calc(16px * var(--share-k, 1)); }
 .share-mobile-hint {
-  position: absolute; left: 50%; bottom: calc(12px * var(--share-k, 1)); transform: translateX(-50%);
-  width: max-content; max-width: calc(100vw - 24px); margin: 0; padding: 5px 12px; box-sizing: border-box;
+  position: relative; flex-shrink: 0; align-self: center;
+  width: max-content; max-width: calc(100vw - 24px);
+  margin: calc(8px * var(--share-k, 1)) 12px calc(10px * var(--share-k, 1));
+  padding: 5px 12px; box-sizing: border-box;
   border: 1px solid rgba(179, 148, 104, 0.28); border-radius: 999px;
   background: rgba(250, 248, 244, 0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 2px 8px rgba(28, 26, 23, 0.08);
@@ -648,7 +667,8 @@ body::after {
   .statusbar { padding: 8px 16px; gap: 12px; font-size: var(--t-xs); letter-spacing: 0.01em; flex-wrap: wrap; }
   .status-right { margin-left: 0; width: 100%; }
 
-  /* 分享卡片弹窗：手机端整屏即卡片（顶到屏幕上沿、底到屏幕下沿），无留白、无标题栏/底栏占位 */
+  /* 分享卡片弹窗：手机端采用与交易详情同构的整页布局——顶栏 + 可滚动正文 + 行内提示栏。
+     海报保持自然高度，不为屏幕补白；页面内容多于视口时在本区内滚动，末尾正好落在 CTA。 */
   .share-mask { padding: 0; align-items: stretch; }
   .share-dialog {
     width: 100%; height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh;

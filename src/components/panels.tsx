@@ -1,6 +1,6 @@
 // ── 面板组件：四维统计 / 一级市场交易 / 详情 / 数据源 ───────────────────────
 import { useEffect, useMemo, useState } from 'react';
-import { DEALS, DATA_ASOF, dealValuation, histValuation, formatMoney, dealTheme, dealDir, themeLabel, type Deal, type HistRound } from '../lib/universe';
+import { DEALS, DATA_ASOF, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, dealDir, themeLabel, type Deal } from '../lib/universe';
 import { quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix } from '../lib/stats';
 import { QuarterlyChart, HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, IVORY, GRAY, DONUT_COLORS } from './charts';
 
@@ -216,13 +216,7 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
 
 // 历史融资：仅展示本轮之前的早期融资，按时间从早到晚排列，轮次文字可点击跳转对应来源
 function HistorySection({ deal }: { deal: Deal }) {
-  const currentMonth = deal.date.slice(0, 7);
-  const items = useMemo(() => {
-    const key = (h: HistRound) => (h.date.length === 4 ? `${h.date}-06` : h.date);
-    return [...(deal.hist ?? [])]
-      .filter((h) => key(h) < currentMonth)
-      .sort((a, b) => key(a).localeCompare(key(b)));
-  }, [deal.hist, currentMonth]);
+  const items = useMemo(() => priorHistory(deal), [deal]);
 
   return (
     <div className="dsec">

@@ -136,3 +136,13 @@ export function histValuation(h: HistRound): { text: string; estimated: boolean 
   }
   return { text: '估值未披露', estimated: true };
 }
+
+// 历史融资（详情页与各端分享卡片共用同一口径）：只取早于本轮月份的公开轮次，按时间从早到晚。
+// 仅给出年份的记录按当年 6 月参与比较，避免把“早于本轮”的旧记录误排除。
+export function priorHistory(deal: Pick<Deal, 'date' | 'hist'>): HistRound[] {
+  const currentMonth = deal.date.slice(0, 7);
+  const monthKey = (h: HistRound) => (h.date.length === 4 ? `${h.date}-06` : h.date);
+  return [...(deal.hist ?? [])]
+    .filter((h) => monthKey(h) < currentMonth)
+    .sort((a, b) => monthKey(a).localeCompare(monthKey(b)));
+}
