@@ -9,8 +9,6 @@ export const GOLD_DIM = 'var(--gold-dim)';
 export const IVORY = 'var(--ink)';
 export const GRAY = 'var(--ink-50)';
 export const HAIRLINE = 'var(--hairline)';
-const GOLD_TEXT = 'var(--gold-text)';
-const ON_GOLD = 'var(--on-gold)';
 const BG = 'var(--bg)';
 
 // 题材配色：同一题材在环形图与轮次堆叠条中同色（双主题各一套，见 index.css）
@@ -23,50 +21,88 @@ function fmtUSDm(usdM: number): string {
   return usdM >= 1000 ? `$${(usdM / 1000).toFixed(1)}B` : `$${Math.round(usdM)}M`;
 }
 
-// ═══ ① 季度：柱（笔数）× 线（金额）双轴 ═══════════════════════════════════
+// ═══ ① 季度：中美双柱（笔数）× 中美双线（金额）双轴 ════════════════════════
 export function QuarterlyChart({ data }: { data: QuarterPoint[] }) {
-  const W = 560, H = 240, PL = 34, PR = 46, PT = 18, PB = 30;
+  const W = 560, H = 246, PL = 34, PR = 46, PT = 26, PB = 30;
   const iw = W - PL - PR, ih = H - PT - PB;
-  const maxC = Math.max(1, ...data.map((d) => d.count));
-  const maxA = Math.max(1, ...data.map((d) => d.usdM));
-  const bw = Math.min(34, (iw / data.length) * 0.55);
+  const maxC = Math.max(1, ...data.flatMap((d) => [d.cn.count, d.us.count]));
+  const maxA = Math.max(1, ...data.flatMap((d) => [d.cn.usdM, d.us.usdM]));
+  const bw = Math.min(20, (iw / data.length) * 0.32);
+  const gap = 3;
   const x = (i: number) => PL + (iw / data.length) * (i + 0.5);
   const yC = (c: number) => PT + ih - (c / maxC) * ih;
   const yA = (a: number) => PT + ih - (a / maxA) * ih;
-  const line = data.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${yA(d.usdM)}`).join(' ');
+  const cnLine = data.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${yA(d.cn.usdM)}`).join(' ');
+  const usLine = data.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${yA(d.us.usdM)}`).join(' ');
+  const CN_RED = 'var(--cn-red)', US_BLUE = 'var(--us-blue)';
+  const ON_BAR = 'var(--on-mkt-bar)';
+  // 文字底色光晕：压在线条/柱体上仍清晰可读
+  const halo = { paintOrder: 'stroke', stroke: 'var(--bg-raise)', strokeWidth: 3, strokeLinejoin: 'round' } as const;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="chart">
-      {/* 网格 */}
-      {[0.25, 0.5, 0.75, 1].map((f) => (
-        <line key={f} x1={PL} x2={W - PR} y1={PT + ih * (1 - f)} y2={PT + ih * (1 - f)} style={{ stroke: HAIRLINE }} strokeWidth="0.6" />
-      ))}
-      {data.map((d, i) => {
-        const bh = PT + ih - yC(d.count);
-        return (
+    <>
+      <div className="q-legend">
+        <span className="q-legend-item"><i style={{ background: CN_RED }} />中国</span>
+        <span className="q-legend-item"><i style={{ background: US_BLUE }} />美国</span>
+        <span className="q-legend-note">柱＝笔数（左） · 线＝金额（右）</span>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} className="chart">
+        {/* 网格 */}
+        {[0.25, 0.5, 0.75, 1].map((f) => (
+          <line key={f} x1={PL} x2={W - PR} y1={PT + ih * (1 - f)} y2={PT + ih * (1 - f)} style={{ stroke: HAIRLINE }} strokeWidth="0.6" />
+        ))}
+        {data.map((d, i) => (
           <g key={d.q}>
-            <rect x={x(i) - bw / 2} y={yC(d.count)} width={bw} height={bh}
-              style={{ fill: d.count ? GOLD : 'transparent' }} opacity={0.9} />
-            {d.count > 0 && bh > 20 && (
-              <text x={x(i)} y={yC(d.count) + bh / 2 + 4} textAnchor="middle" fontSize="12" fontWeight="300" style={{ fill: ON_GOLD }}>{d.count}</text>
-            )}
-            {d.count > 0 && bh <= 20 && (
-              <text x={x(i)} y={yC(d.count) - 5} textAnchor="middle" fontSize="10" style={{ fill: IVORY }}>{d.count}</text>
-            )}
+            {([
+              { m: d.cn, color: CN_RED, cx: x(i) - (bw + gap) / 2, label: '中国' },
+              { m: d.us, color: US_BLUE, cx: x(i) + (bw + gap) / 2, label: '美国' },
+            ]).map(({ m, color, cx, label }) => {
+              const bh = PT + ih - yC(m.count);
+              return (
+                <g key={label}>
+                  <rect x={cx - bw / 2} y={yC(m.count)} width={bw} height={Math.max(bh, m.count > 0 ? 2 : 0)}
+                    style={{ fill: m.count ? color : 'transparent' }} opacity={0.88}>
+                    <title>{`${d.q} ${label}：${m.count} 笔 · ${fmtUSDm(m.usdM)}`}</title>
+                  </rect>
+                  {m.count > 0 && bh >= 18 && (
+                    <text x={cx} y={yC(m.count) + 12} textAnchor="middle" fontSize="9.5" style={{ fill: ON_BAR }}>{m.count}</text>
+                  )}
+                  {m.count > 0 && bh < 18 && (
+                    <text x={cx} y={yC(m.count) - 4} textAnchor="middle" fontSize="9" style={{ fill: color, ...halo }}>{m.count}</text>
+                  )}
+                </g>
+              );
+            })}
             <text x={x(i)} y={H - 10} textAnchor="middle" fontSize="9.5" style={{ fill: GRAY }}>{d.q}</text>
           </g>
-        );
-      })}
-      <path d={line} fill="none" style={{ stroke: IVORY }} strokeWidth="1.4" />
-      {data.map((d, i) => (
-        <g key={i}>
-          <circle cx={x(i)} cy={yA(d.usdM)} r={2.6} style={{ fill: BG, stroke: IVORY }} strokeWidth="1.2" />
-          {d.usdM > 0 && <text x={x(i)} y={yA(d.usdM) - 7} textAnchor="middle" fontSize="9.5" style={{ fill: GOLD_TEXT }}>{fmtUSDm(d.usdM)}</text>}
-        </g>
-      ))}
-      {/* 轴注 */}
-      <text x={PL} y={12} fontSize="9" style={{ fill: GRAY }}>笔</text>
-      <text x={W - PR + 6} y={12} fontSize="9" style={{ fill: GRAY }}>金额</text>
-    </svg>
+        ))}
+        <path d={usLine} fill="none" style={{ stroke: US_BLUE }} strokeWidth="1.4" />
+        <path d={cnLine} fill="none" style={{ stroke: CN_RED }} strokeWidth="1.4" />
+        {data.map((d, i) => {
+          const usHigher = d.us.usdM >= d.cn.usdM;
+          return (
+            <g key={i}>
+              {([
+                { m: d.us, color: US_BLUE, dy: usHigher ? -8 : 14, label: '美国' },
+                { m: d.cn, color: CN_RED, dy: usHigher ? 14 : -8, label: '中国' },
+              ]).map(({ m, color, dy: rawDy, label }) => {
+                // 贴底点下方标签会压横轴季度文字，改放上方
+                const dy = rawDy > 0 && yA(m.usdM) + rawDy > H - 26 ? -8 : rawDy;
+                return (
+                  <g key={label}>
+                    <circle cx={x(i)} cy={yA(m.usdM)} r={2.5} style={{ fill: BG, stroke: color }} strokeWidth="1.3">
+                      <title>{`${d.q} ${label}金额：${fmtUSDm(m.usdM)}`}</title>
+                    </circle>
+                    {m.usdM > 0 && (
+                      <text x={x(i)} y={yA(m.usdM) + dy} textAnchor="middle" fontSize="9" style={{ fill: color, ...halo }}>{fmtUSDm(m.usdM)}</text>
+                    )}
+                  </g>
+                );
+              })}
+            </g>
+          );
+        })}
+      </svg>
+    </>
   );
 }
 

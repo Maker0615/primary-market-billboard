@@ -44,6 +44,10 @@
   --donut-5: #6b6353;
   --donut-6: #a68b5b;
   --donut-7: #3e392f;
+  /* 季度交易节奏：中美市场红/蓝 */
+  --cn-red: #d95d52;
+  --us-blue: #5b9bd5;
+  --on-mkt-bar: #0a0908;
   /* 字体 */
   --serif: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', serif;
   --sans: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
@@ -83,6 +87,10 @@
   --donut-5: #6b6353;
   --donut-6: #a68b5b;
   --donut-7: #d8cbae;
+  /* 季度交易节奏：浅底加深保证对比度 */
+  --cn-red: #c23b32;
+  --us-blue: #2f6fae;
+  --on-mkt-bar: #ffffff;
 }
 
 /* ── 字阶（2026-12-05 与 astralseek.bio 门户 tokens 统一：标注 10 / 正文·UI 14 / 节标题 21 / 品牌 32） ── */
@@ -273,6 +281,10 @@ body::after {
 }
 .chart-sub { margin-left: auto; color: var(--ink-50); font-size: 10px; letter-spacing: 0.08em; font-family: var(--mono); }
 .chart { width: 100%; height: auto; display: block; }
+.q-legend { display: flex; align-items: center; gap: 14px; font-size: var(--t-xs); color: var(--ink-70); margin: -4px 0 2px; font-family: var(--mono); }
+.q-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.q-legend-item i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.q-legend-note { margin-left: auto; color: var(--ink-50); }
 .chart-foot { margin-top: auto; padding-top: 10px; color: var(--ink-50); font-size: 10px; letter-spacing: 0.04em; font-family: var(--mono); }
 
 /* 横向条形 */

@@ -2,7 +2,10 @@
 import { DEALS, type Deal, dealTheme, dealDir, SCIENCE_DIRS } from './universe';
 
 export interface Bucket { key: string; count: number; usdM: number }
-export interface QuarterPoint { q: string; count: number; usdM: number }
+export interface MarketStat { count: number; usdM: number }
+export interface QuarterPoint { q: string; count: number; usdM: number; cn: MarketStat; us: MarketStat }
+
+const emptyMarket = (): MarketStat => ({ count: 0, usdM: 0 });
 
 function quarterOf(date: string): string {
   const [y, m] = date.split('-').map(Number);
@@ -14,8 +17,12 @@ export function quarterly(): QuarterPoint[] {
   const map = new Map<string, QuarterPoint>();
   for (const d of DEALS) {
     const q = quarterOf(d.date);
-    const p = map.get(q) ?? { q, count: 0, usdM: 0 };
-    p.count++; p.usdM += d.amtUSDm; map.set(q, p);
+    const p = map.get(q) ?? { q, count: 0, usdM: 0, cn: emptyMarket(), us: emptyMarket() };
+    p.count++; p.usdM += d.amtUSDm;
+    // CN/US 跨境项目沿用列表筛选口径，中美两侧同时计入；欧洲等其他市场不计入中美曲线
+    if (d.mkt === 'CN' || d.mkt === 'CN/US') { p.cn.count++; p.cn.usdM += d.amtUSDm; }
+    if (d.mkt === 'US' || d.mkt === 'CN/US') { p.us.count++; p.us.usdM += d.amtUSDm; }
+    map.set(q, p);
   }
   const keys = [...map.keys()].sort();
   if (!keys.length) return [];
@@ -25,7 +32,7 @@ export function quarterly(): QuarterPoint[] {
   const [ey, eq] = [Number(keys[keys.length - 1].slice(0, 4)), Number(keys[keys.length - 1].slice(-1))];
   while (y < ey || (y === ey && q <= eq)) {
     const k = `${y}Q${q}`;
-    out.push(map.get(k) ?? { q: k, count: 0, usdM: 0 });
+    out.push(map.get(k) ?? { q: k, count: 0, usdM: 0, cn: emptyMarket(), us: emptyMarket() });
     q++; if (q > 4) { q = 1; y++; }
   }
   return out;
