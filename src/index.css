@@ -489,24 +489,50 @@ body::after {
   background: var(--bg-raise); border: 1px solid var(--modal-border);
   box-shadow: var(--shadow-modal); border-radius: 16px; overflow: hidden;
   display: flex; flex-direction: column;
+  position: relative;
 }
 .share-head {
   display: flex; align-items: center; justify-content: space-between;
   padding: 12px 18px 10px; border-bottom: 1px solid var(--hairline);
   color: var(--gold); font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: 0.04em;
+  flex-shrink: 0;
 }
 .share-head .modal-close { margin-left: 0; display: inline-flex; padding: 4px; }
-.share-preview { padding: 18px; overflow: auto; display: flex; justify-content: center; }
-.share-preview > div { width: 600px; max-width: 100%; overflow-x: auto; }
+.share-preview { padding: 18px; overflow-y: auto; overflow-x: hidden; display: flex; justify-content: center; align-items: flex-start; }
+.share-stage { position: relative; flex-shrink: 0; margin: 0 auto; }
+.share-scaler { width: 600px; transform-origin: top left; }
 .share-preview .share-poster { margin: 0 auto; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08); }
 .share-foot {
   display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;
   padding: 12px 18px; border-top: 1px solid var(--hairline);
+  flex-shrink: 0;
 }
 .share-foot .fnkey { display: inline-flex; align-items: center; gap: 5px; background: none; }
 .share-foot .fnkey:disabled { opacity: 0.5; cursor: wait; }
 .fnkey-primary { border-color: var(--gold) !important; background: var(--gold-tint) !important; }
 .share-tip { padding: 0 18px 10px; color: var(--ink-50); font-size: var(--t-xs); text-align: right; }
+
+/* 手机端保存图片兜底层：PNG 以可长按的 <img> 展示（微信内置浏览器不认 download） */
+.share-result {
+  position: absolute; inset: 0; z-index: 5;
+  background: var(--bg-raise);
+  display: flex; flex-direction: column;
+}
+.share-result-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px 10px; border-bottom: 1px solid var(--hairline);
+  color: var(--gold); font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+.share-result-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  padding: 16px 18px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.share-result-img { display: block; width: auto; max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08); -webkit-touch-callout: default; }
+.share-result-hint { margin: 0; color: var(--ink-50); font-size: var(--t-xs); line-height: 1.6; text-align: center; }
+.share-result-foot { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 12px 18px; border-top: 1px solid var(--hairline); flex-shrink: 0; }
+.share-result-foot .fnkey { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
 .modal-nav {
   position: fixed; top: 50%; transform: translateY(-50%); z-index: 210;
   width: 42px; height: 42px;
@@ -593,4 +619,17 @@ body::after {
 
   .statusbar { padding: 8px 16px; gap: 12px; font-size: var(--t-xs); letter-spacing: 0.01em; flex-wrap: wrap; }
   .status-right { margin-left: 0; width: 100%; }
+
+  /* 分享卡片弹窗：移动端全屏 + 预览等比缩放占满宽（JS 算 scale），按钮双列大触控区 */
+  .share-mask { padding: 0; align-items: stretch; }
+  .share-dialog { width: 100%; height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; border: none; border-radius: 0; }
+  .share-head { padding: calc(10px + env(safe-area-inset-top)) 14px 10px; }
+  .share-preview { padding: 12px; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  .share-foot { padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); gap: 8px; }
+  .share-foot .fnkey { flex: 1 1 42%; justify-content: center; min-height: 42px; padding: 8px 6px; font-size: 13px; }
+  .share-tip { padding: 0 12px 10px; text-align: center; }
+  .share-result-head { padding: calc(10px + env(safe-area-inset-top)) 14px 10px; }
+  .share-result-body { padding: 12px 12px 10px; }
+  .share-result-foot { padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .share-result-foot .fnkey { flex: 1 1 42%; justify-content: center; min-height: 42px; padding: 8px 6px; font-size: 13px; }
 }

@@ -118,7 +118,7 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
           const usHigher = d.us.usdM >= d.cn.usdM;
           return (
             <g key={i}>
-              {series.map(({ m: mk, color, ink, label }) => {
+              {series.map(({ m: mk, color, label }) => {
                 const m = d[mk];
                 const rawDy = series.length === 1 ? -8 : (mk === 'us' ? (usHigher ? -8 : 14) : (usHigher ? 14 : -8));
                 // 贴底点下方标签会压横轴季度文字，改放上方
@@ -134,9 +134,9 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
                       <g>
                         <rect
                           x={x(i) - 23} y={yA(m.usdM) + dyFinal - 11} width={46} height={15} rx={3}
-                          style={{ fill: 'var(--bg-raise)', stroke: HAIRLINE }} strokeWidth="0.5" opacity={0.9}
+                          style={{ fill: 'var(--ink)', stroke: 'var(--gold-dim)' }} strokeWidth="0.5"
                         />
-                        <text x={x(i)} y={yA(m.usdM) + dyFinal} textAnchor="middle" fontSize="10.5" fontWeight="600" style={{ fill: ink }}>{fmtUSDm(m.usdM)}</text>
+                        <text x={x(i)} y={yA(m.usdM) + dyFinal} textAnchor="middle" fontSize="10.5" fontWeight="600" style={{ fill: color }}>{fmtUSDm(m.usdM)}</text>
                       </g>
                     )}
                   </g>

@@ -53,6 +53,9 @@ function Star() {
 
 export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: () => void }) {
   const posterRef = useRef<HTMLDivElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState({ scale: 1, height: 0 });
+  const [result, setResult] = useState<{ url: string; hint: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState<'image' | 'link' | null>(null);
   const [error, setError] = useState('');
@@ -70,6 +73,41 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
   }, [onClose]);
+
+  // 移动端窗口窄：600px 卡片原稿按可用宽度等比缩放显示（导出仍用 600px 原稿）
+  useEffect(() => {
+    const pv = previewRef.current;
+    const po = posterRef.current;
+    if (!pv || !po) return;
+    const update = () => {
+      const cs = getComputedStyle(pv);
+      const avail = pv.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const scale = Math.min(1, Math.max(0.2, avail / 600));
+      const height = po.offsetHeight;
+      setFit((f) => (Math.abs(f.scale - scale) < 0.001 && f.height === height ? f : { scale, height }));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(pv);
+    ro.observe(po);
+    return () => ro.disconnect();
+  }, [deal.id]);
+
+  function isMobileView() {
+    return window.matchMedia('(max-width: 900px)').matches;
+  }
+
+  // 手机上 copy / download 都可能被内置浏览器拦住：把 PNG 变成可直接长按的 <img>，
+  // 走「长按保存图片 / 发送给朋友」这条真·可用的路。
+  async function showResult(blob: Blob, hint: string) {
+    const url = await new Promise<string>((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(String(fr.result));
+      fr.onerror = () => reject(new Error('图片读取失败'));
+      fr.readAsDataURL(blob);
+    });
+    setResult({ url, hint });
+  }
 
   async function renderPngBlob(): Promise<Blob> {
     const src = posterRef.current;
@@ -124,22 +162,24 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
     setBusy(true); setError('');
     try {
       const blob = await renderPngBlob();
+      let ok = false;
       if (navigator.clipboard && 'ClipboardItem' in window) {
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          ok = true;
+        } catch { /* 无权限 / 不支持图片剪贴板：走降级 */ }
+      }
+      if (ok) {
         setCopied('image');
         setTimeout(() => setCopied(null), 2000);
+      } else if (isMobileView()) {
+        await showResult(blob, '当前浏览器不支持直接复制图片，请长按图片保存或发送给朋友');
       } else {
         downloadBlob(blob);
         setError('当前浏览器不支持直接复制图片，已为你下载 PNG 卡片');
       }
     } catch (e) {
-      try {
-        const blob = await renderPngBlob();
-        downloadBlob(blob);
-        setError('已改为下载 PNG 卡片，可直接发送');
-      } catch {
-        setError(e instanceof Error ? e.message : '生成卡片失败');
-      }
+      setError(e instanceof Error ? e.message : '生成卡片失败');
     } finally {
       setBusy(false);
     }
@@ -157,7 +197,12 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
   async function saveImage() {
     setBusy(true); setError('');
     try {
-      downloadBlob(await renderPngBlob());
+      const blob = await renderPngBlob();
+      if (isMobileView()) {
+        await showResult(blob, '长按图片可保存到相册或发送给朋友');
+      } else {
+        downloadBlob(blob);
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : '生成卡片失败');
     } finally {
@@ -187,10 +232,12 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
           <span>分享交易卡片</span>
           <button className="modal-close" onClick={onClose} aria-label="关闭"><X size={14} /></button>
         </div>
-        <div className="share-preview">
-          <div ref={posterRef}>
-            <style>{POSTER_CSS}</style>
-            <div className="share-poster">
+        <div className="share-preview" ref={previewRef}>
+          <div className="share-stage" style={{ width: 600 * fit.scale, height: fit.height * fit.scale }}>
+            <div className="share-scaler" style={{ transform: `scale(${fit.scale})` }}>
+              <div ref={posterRef}>
+                <style>{POSTER_CSS}</style>
+                <div className="share-poster">
               <div className="sp-brand">
                 <Star />
                 <span className="sp-brand-name">PRIMARY MARKET BILLBOARD</span>
@@ -234,10 +281,12 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                   </div>
                 )}
               </div>
-              <div className="sp-cta">
-                <Star />
-                <span>打开卡片链接，查看可点击来源与完整详情 ↗</span>
-                <span className="sp-cta-url">astralseek.ai/?deal={deal.id}</span>
+                  <div className="sp-cta">
+                    <Star />
+                    <span>打开卡片链接，查看可点击来源与完整详情 ↗</span>
+                    <span className="sp-cta-url">astralseek.ai/?deal={deal.id}</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -259,6 +308,24 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
           </button>
         </div>
         {error && <div className="share-tip">{error}</div>}
+        {result && (
+          <div className="share-result" role="dialog" aria-label="图片已生成">
+            <div className="share-result-head">
+              <span>图片已生成</span>
+              <button className="modal-close" onClick={() => setResult(null)} aria-label="返回"><X size={14} /></button>
+            </div>
+            <div className="share-result-body">
+              <img className="share-result-img" src={result.url} alt={`${deal.co} 分享卡片`} />
+              <p className="share-result-hint">{result.hint}</p>
+            </div>
+            <div className="share-result-foot">
+              <a className="fnkey fnkey-primary" href={result.url} download={`astralseek-${deal.co}-${deal.id}.png`}>
+                <Download size={12} /> 下载图片
+              </a>
+              <button className="fnkey" onClick={() => setResult(null)}><X size={12} /> 返回</button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
