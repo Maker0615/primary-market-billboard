@@ -213,21 +213,23 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
   );
 }
 
-// 历史融资：按时间从早到晚排列，轮次文字可点击跳转对应来源
+// 历史融资：仅展示本轮之前的早期融资，按时间从早到晚排列，轮次文字可点击跳转对应来源
 function HistorySection({ deal }: { deal: Deal }) {
+  const currentMonth = deal.date.slice(0, 7);
   const items = useMemo(() => {
     const key = (h: HistRound) => (h.date.length === 4 ? `${h.date}-06` : h.date);
-    return [...(deal.hist ?? [])].sort((a, b) => key(a).localeCompare(key(b)));
-  }, [deal.hist]);
+    return [...(deal.hist ?? [])]
+      .filter((h) => key(h) < currentMonth)
+      .sort((a, b) => key(a).localeCompare(key(b)));
+  }, [deal.hist, currentMonth]);
 
   return (
     <div className="dsec">
       <div className="dsec-label">历史融资</div>
       {items.length === 0 && (
-        <div className="dsec-body" style={{ color: GRAY }}>暂无公开历史融资记录</div>
+        <div className="dsec-body" style={{ color: GRAY }}>暂无更早公开融资记录</div>
       )}
       {items.map((h, i) => {
-        const isCurrent = i === items.length - 1 && (h.date.slice(0, 7) === deal.date.slice(0, 7) || h.round === deal.round);
         const hv = histValuation(h);
         return (
           <div key={`${h.date}-${h.round}-${i}`} className="hist-item">
@@ -238,7 +240,6 @@ function HistorySection({ deal }: { deal: Deal }) {
             ) : (
               <span className="hist-round">{h.round}</span>
             )}
-            {isCurrent && <span className="hist-current">本轮</span>}
             <span
               className={hv.estimated ? 'hist-val est' : 'hist-val'}
               title={hv.estimated ? '未披露估值时，按该轮融资额 ÷ 10% 股比稀释推算投后' : '公开披露估值'}

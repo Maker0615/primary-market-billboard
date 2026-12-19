@@ -197,10 +197,6 @@ body::after {
 .hist-dot { display: inline-block; width: 5px; height: 5px; background: var(--gold); transform: translateY(-2px); margin-right: 8px; }
 .hist-date { font-family: var(--mono); font-size: 12px; color: var(--ink-50); margin-right: 10px; }
 .hist-round { color: var(--gold-text); font-weight: 400; margin-right: 8px; }
-.hist-current {
-  font-family: var(--mono); font-size: 10px; line-height: 1.4; color: var(--gold-text);
-  border: 1px solid var(--gold-dim); border-radius: 999px; padding: 0 6px; background: var(--gold-tint); margin-right: 8px;
-}
 .hist-val { color: var(--ink); }
 .hist-val.est { color: var(--ink-50); cursor: help; }
 .hist-sep { margin-right: 6px; color: var(--ink-35); }
