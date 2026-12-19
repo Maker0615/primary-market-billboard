@@ -41,6 +41,27 @@ const POSTER_CSS = `
   font-size: 12px; color: #6d5226; letter-spacing: 0.03em;
 }
 .sp-cta-url { margin-left: auto; font-family: inherit; font-size: 11px; font-weight: 500; opacity: 0.85; }
+
+/* 手机端专用版式：360px 原稿（不再把 600px 桌面稿缩到 56%）。
+   字号/内边距按手机阅读距离重排，导出时再高倍率栅格化。 */
+.share-poster.sp-mobile { width: 360px; border-radius: 14px; }
+.sp-mobile .sp-brand { padding: 11px 18px 9px; gap: 6px; }
+.sp-mobile .sp-star { width: 12px; height: 12px; }
+.sp-mobile .sp-brand-name { font-size: 10.5px; letter-spacing: 0.04em; }
+.sp-mobile .sp-brand-url { font-size: 10px; }
+.sp-mobile .sp-body { padding: 14px 18px 12px; }
+.sp-mobile .sp-co { font-size: 22px; line-height: 1.3; }
+.sp-mobile .sp-meta { font-size: 11.5px; gap: 5px; margin-top: 5px; }
+.sp-mobile .sp-figs { gap: 20px; margin: 12px 0 2px; flex-wrap: wrap; row-gap: 6px; }
+.sp-mobile .sp-fig-label { font-size: 11.5px; }
+.sp-mobile .sp-fig-val { font-size: 24px; }
+.sp-mobile .sp-fig-sub { font-size: 10.5px; }
+.sp-mobile .sp-sec { padding: 9px 0 2px; margin-top: 8px; }
+.sp-mobile .sp-sec-label { font-size: 11.5px; margin-bottom: 4px; }
+.sp-mobile .sp-sec-body { font-size: 14px; line-height: 1.68; }
+.sp-mobile .sp-links { font-size: 12.5px; line-height: 1.8; }
+.sp-mobile .sp-cta { padding: 10px 18px; gap: 3px 6px; font-size: 11px; flex-wrap: wrap; }
+.sp-mobile .sp-cta-url { flex-basis: 100%; margin-left: 18px; font-size: 10.5px; }
 `;
 
 function Star() {
@@ -55,10 +76,13 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
   const posterRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState({ scale: 1, height: 0 });
-  const [result, setResult] = useState<{ url: string; hint: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState<'image' | 'link' | null>(null);
   const [error, setError] = useState('');
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches);
+  const [mobileShot, setMobileShot] = useState<{ url: string; blob: Blob } | null>(null);
+  const [mobileBusy, setMobileBusy] = useState(false);
+  const [genNonce, setGenNonce] = useState(0);
   const [canNativeShare] = useState(() => {
     if (typeof navigator === 'undefined' || !navigator.canShare) return false;
     const probe = new File([new Blob([''], { type: 'image/png' })], 'probe.png', { type: 'image/png' });
@@ -74,8 +98,9 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
     return () => window.removeEventListener('keydown', onKey, true);
   }, [onClose]);
 
-  // 移动端窗口窄：600px 卡片原稿按可用宽度等比缩放显示（导出仍用 600px 原稿）
+  // 桌面端：600px 卡片原稿按可用宽度等比缩放显示（手机端走下面的 360px 专用版式）
   useEffect(() => {
+    if (isMobile) return;
     const pv = previewRef.current;
     const po = posterRef.current;
     if (!pv || !po) return;
@@ -91,39 +116,72 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
     ro.observe(pv);
     ro.observe(po);
     return () => ro.disconnect();
-  }, [deal.id]);
+  }, [deal.id, isMobile]);
 
-  function isMobileView() {
-    return window.matchMedia('(max-width: 900px)').matches;
-  }
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 900px)');
+    const onChange = () => setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
-  // 手机上 copy / download 都可能被内置浏览器拦住：把 PNG 变成可直接长按的 <img>，
-  // 走「长按保存图片 / 发送给朋友」这条真·可用的路。
-  async function showResult(blob: Blob, hint: string) {
-    const url = await new Promise<string>((resolve, reject) => {
-      const fr = new FileReader();
-      fr.onload = () => resolve(String(fr.result));
-      fr.onerror = () => reject(new Error('图片读取失败'));
-      fr.readAsDataURL(blob);
-    });
-    setResult({ url, hint });
-  }
+  // 手机端：打开弹窗即离屏生成高清 PNG，主预览直接是可长按保存/转发的 <img>。
+  useEffect(() => {
+    if (!isMobile) { setMobileShot(null); setMobileBusy(false); return; }
+    let cancelled = false;
+    let objectUrl: string | null = null;
+    setMobileShot(null);
+    setMobileBusy(true);
+    setError('');
+    (async () => {
+      try {
+        if (document.fonts?.ready) await document.fonts.ready;
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const blob = await renderPngBlob();
+        if (cancelled) return;
+        objectUrl = URL.createObjectURL(blob);
+        await new Promise<void>((resolve, reject) => {
+          const probe = new Image();
+          probe.onload = () => resolve();
+          probe.onerror = () => reject(new Error('卡片图加载失败'));
+          probe.src = objectUrl!;
+        });
+        if (cancelled) return;
+        setMobileShot({ url: objectUrl, blob });
+      } catch (e) {
+        if (!cancelled) setError(e instanceof Error ? e.message : '生成卡片失败');
+      } finally {
+        if (!cancelled) setMobileBusy(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [isMobile, deal.id, genNonce]);
 
   async function renderPngBlob(): Promise<Blob> {
     const src = posterRef.current;
     if (!src) throw new Error('卡片尚未就绪');
-    // 离屏按 600px 原尺寸渲染并序列化（内联样式，无外部图片/字体，canvas 不会被污染）
+    // 离屏按当前版式原稿渲染并序列化（桌面 600px / 手机 360px；内联样式，无外部图片/字体，canvas 不会被污染）
     const host = document.createElement('div');
-    host.style.cssText = 'position:fixed;left:-9999px;top:0;width:600px;pointer-events:none;';
+    host.style.cssText = 'position:fixed;left:-9999px;top:0;pointer-events:none;';
     const clone = src.cloneNode(true) as HTMLDivElement;
     host.appendChild(clone);
     document.body.appendChild(host);
     try {
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      const w = 600;
-      const h = Math.ceil(clone.getBoundingClientRect().height);
+      const poster = clone.querySelector('.share-poster') as HTMLElement;
+      const rect = poster.getBoundingClientRect();
+      const w = Math.round(rect.width);
+      const h = Math.ceil(rect.height);
+      // 清晰度拉满：手机按设备 DPR 做 4–6× 超采样（约 1200 万像素以内），桌面 2×；PNG 无损。
+      const dpr = window.devicePixelRatio || 1;
+      const want = isMobile ? Math.max(4, Math.min(6, Math.ceil(dpr * 2))) : 2;
+      const scale = Math.max(1, Math.min(want, Math.sqrt(12_000_000 / (w * h))));
+      const pw = Math.round(w * scale), ph = Math.round(h * scale);
       const xhtml = new XMLSerializer().serializeToString(clone);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><foreignObject width="100%" height="100%">${xhtml}</foreignObject></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${pw}" height="${ph}" viewBox="0 0 ${w} ${h}"><foreignObject width="100%" height="100%">${xhtml}</foreignObject></svg>`;
       const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       const img = new Image();
       await new Promise<void>((resolve, reject) => {
@@ -131,15 +189,15 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
         img.onerror = () => reject(new Error('卡片图渲染失败'));
         img.src = url;
       });
-      const scale = 2;
       const canvas = document.createElement('canvas');
-      canvas.width = w * scale;
-      canvas.height = h * scale;
+      canvas.width = pw;
+      canvas.height = ph;
       const ctx = canvas.getContext('2d')!;
-      ctx.scale(scale, scale);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       ctx.fillStyle = '#faf8f4';
-      ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(img, 0, 0, w, h);
+      ctx.fillRect(0, 0, pw, ph);
+      ctx.drawImage(img, 0, 0, pw, ph);
       return await new Promise<Blob>((resolve, reject) => {
         canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('导出 PNG 失败'))), 'image/png');
       });
@@ -172,8 +230,6 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
       if (ok) {
         setCopied('image');
         setTimeout(() => setCopied(null), 2000);
-      } else if (isMobileView()) {
-        await showResult(blob, '当前浏览器不支持直接复制图片，请长按图片保存或发送给朋友');
       } else {
         downloadBlob(blob);
         setError('当前浏览器不支持直接复制图片，已为你下载 PNG 卡片');
@@ -198,11 +254,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
     setBusy(true); setError('');
     try {
       const blob = await renderPngBlob();
-      if (isMobileView()) {
-        await showResult(blob, '长按图片可保存到相册或发送给朋友');
-      } else {
-        downloadBlob(blob);
-      }
+      downloadBlob(blob);
     } catch (e) {
       setError(e instanceof Error ? e.message : '生成卡片失败');
     } finally {
@@ -213,7 +265,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
   async function nativeShare() {
     setBusy(true); setError('');
     try {
-      const blob = await renderPngBlob();
+      const blob = isMobile && mobileShot ? mobileShot.blob : await renderPngBlob();
       const file = new File([blob], `astralseek-${deal.id}.png`, { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], title: `${deal.co} · ${deal.round}`, text: `${deal.co} ${deal.round} 融资 ${formatMoney(deal.amt)}`, url: shareUrl });
@@ -233,11 +285,29 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
           <button className="modal-close" onClick={onClose} aria-label="关闭"><X size={14} /></button>
         </div>
         <div className="share-preview" ref={previewRef}>
-          <div className="share-stage" style={{ width: 600 * fit.scale, height: fit.height * fit.scale }}>
+          {isMobile && (
+            <div className="share-mobile">
+              {mobileShot ? (
+                <img className="share-mobile-img" src={mobileShot.url} alt={`${deal.co} 分享卡片`} draggable={false} />
+              ) : (
+                <div className="share-mobile-loading" role="status">
+                  {error ? '卡片生成失败' : '正在生成高清卡片…'}
+                  {error && (
+                    <button type="button" className="fnkey" onClick={() => setGenNonce((n) => n + 1)}>重新生成</button>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+          <div
+            className="share-stage"
+            aria-hidden={isMobile || undefined}
+            style={isMobile ? { display: 'none' } : { width: 600 * fit.scale, height: fit.height * fit.scale }}
+          >
             <div className="share-scaler" style={{ transform: `scale(${fit.scale})` }}>
               <div ref={posterRef}>
                 <style>{POSTER_CSS}</style>
-                <div className="share-poster">
+                <div className={`share-poster${isMobile ? ' sp-mobile' : ''}`}>
               <div className="sp-brand">
                 <Star />
                 <span className="sp-brand-name">PRIMARY MARKET BILLBOARD</span>
@@ -292,40 +362,27 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
           </div>
         </div>
         <div className="share-foot">
+          {isMobile && <p className="share-foot-hint">长按图片可保存到相册或发送给朋友</p>}
           {canNativeShare && (
-            <button className="fnkey fnkey-primary" onClick={nativeShare} disabled={busy}>
+            <button className="fnkey fnkey-primary" onClick={nativeShare} disabled={busy || (isMobile && (mobileBusy || !mobileShot))}>
               <Share2 size={12} /> 分享卡片与链接
             </button>
           )}
-          <button className="fnkey" onClick={copyImage} disabled={busy} title="复制卡片图片到剪贴板（不支持时自动下载）">
-            {copied === 'image' ? <Check size={12} /> : <ImageIcon size={12} />} {copied === 'image' ? '已复制图' : '复制卡片图'}
-          </button>
-          <button className="fnkey" onClick={saveImage} disabled={busy} title="保存 PNG 卡片到本地">
-            <Download size={12} /> 保存图片
-          </button>
+          {!isMobile && (
+            <>
+              <button className="fnkey" onClick={copyImage} disabled={busy} title="复制卡片图片到剪贴板（不支持时自动下载）">
+                {copied === 'image' ? <Check size={12} /> : <ImageIcon size={12} />} {copied === 'image' ? '已复制图' : '复制卡片图'}
+              </button>
+              <button className="fnkey" onClick={saveImage} disabled={busy} title="保存 PNG 卡片到本地">
+                <Download size={12} /> 保存图片
+              </button>
+            </>
+          )}
           <button className="fnkey fnkey-primary" onClick={copyLink} title="复制后对方打开即为 astralseek.ai 上的这张卡片，来源链接可点击">
             {copied === 'link' ? <Check size={12} /> : <Link2 size={12} />} {copied === 'link' ? '已复制链接' : '复制卡片链接'}
           </button>
         </div>
         {error && <div className="share-tip">{error}</div>}
-        {result && (
-          <div className="share-result" role="dialog" aria-label="图片已生成">
-            <div className="share-result-head">
-              <span>图片已生成</span>
-              <button className="modal-close" onClick={() => setResult(null)} aria-label="返回"><X size={14} /></button>
-            </div>
-            <div className="share-result-body">
-              <img className="share-result-img" src={result.url} alt={`${deal.co} 分享卡片`} />
-              <p className="share-result-hint">{result.hint}</p>
-            </div>
-            <div className="share-result-foot">
-              <a className="fnkey fnkey-primary" href={result.url} download={`astralseek-${deal.co}-${deal.id}.png`}>
-                <Download size={12} /> 下载图片
-              </a>
-              <button className="fnkey" onClick={() => setResult(null)}><X size={12} /> 返回</button>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );
