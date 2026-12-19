@@ -60,7 +60,7 @@ const POSTER_CSS = `
 .sp-mobile .sp-sec-label { font-size: 11.5px; margin-bottom: 4px; }
 .sp-mobile .sp-sec-body { font-size: 14px; line-height: 1.68; }
 .sp-mobile .sp-links { font-size: 12.5px; line-height: 1.8; }
-.sp-mobile .sp-cta { display: block; padding: 10px 18px 50px; font-size: 11px; line-height: 1.5; }
+.sp-mobile .sp-cta { display: block; padding: 10px 18px 12px; font-size: 11px; line-height: 1.5; }
 .sp-mobile .sp-cta > .sp-star { display: inline-block; vertical-align: -1px; margin-right: 6px; }
 .sp-mobile .sp-cta-url { margin-left: 18px; font-size: 10.5px; white-space: nowrap; opacity: 1; }
 `;
@@ -101,11 +101,10 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
   const v = dealValuation(deal);
   const shareUrl = `${window.location.origin}/?deal=${deal.id}`;
   const links = deal.links.slice(0, 3);
-  // 手机端卡片以 360px 为设计宽，显示宽随手机屏幕（最高 480px）等比放大；
-  // 高度按当前屏幕宽高比补足，使短卡片也能从屏幕顶铺到屏幕底（长内容则自然向下滚动）。
+  // 手机端卡片以 360px 为设计宽，显示宽随手机屏幕（最高 480px）等比放大。
+  // 高度完全由内容决定：卡片在最后一行分享链接（CTA）处收尾，绝不为凑屏幕高度加空白。
   const mobileDisplayW = Math.min(shareVp.w, 480);
   const mobileScale = Math.max(1, mobileDisplayW / 360);
-  const mobilePosterMinH = Math.floor(360 * shareVp.h / mobileDisplayW);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
@@ -140,7 +139,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // 地址栏收起/展开、旋屏等会改变可视高度：跟随屏幕，让卡片始终贴住屏幕上下沿。
+  // 屏幕宽度变化（旋屏等）时更新悬浮按钮的等比尺寸。
   useEffect(() => {
     const onChange = () => {
       const next = readShareViewport();
@@ -195,7 +194,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [isMobile, deal.id, genNonce, shareVp.w, shareVp.h]);
+  }, [isMobile, deal.id, genNonce, shareVp.w]);
 
   async function renderPngBlob(): Promise<Blob> {
     const src = posterRef.current;
@@ -212,42 +211,13 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const poster = clone.querySelector('.share-poster') as HTMLElement;
       const w = Math.round(poster.getBoundingClientRect().width);
-      let h = Math.ceil(poster.getBoundingClientRect().height);
+      const h = Math.ceil(poster.getBoundingClientRect().height);
       if (isMobile) {
-        const targetH = h;
-        // WebKit 的 SVG foreignObject 对 flex 增高/换行的处理与页面 DOM 不一致：
-        // 这里改用普通块级流 + 实测高度的等距占位块，确保各端导出的 PNG 都是
-        // “最后一行卡片 CTA 贴住卡片下沿”，而不是底部多出一大块空白。
-        poster.style.minHeight = '0px';
-        poster.style.height = 'auto';
-        const naturalH = Math.ceil(poster.getBoundingClientRect().height);
-        const body = poster.querySelector('.sp-body') as HTMLElement | null;
-        if (targetH > naturalH + 1 && body) {
-          const kids = Array.from(body.children) as HTMLElement[];
-          const spacers: HTMLElement[] = [];
-          let gap = (targetH - naturalH) / (kids.length + 1);
-          for (let i = 0; i <= kids.length; i++) {
-            const spacer = document.createElement('div');
-            spacer.style.height = `${gap}px`;
-            spacer.style.fontSize = '0';
-            spacer.style.lineHeight = '0';
-            body.insertBefore(spacer, kids[i] ?? null);
-            spacers.push(spacer);
-          }
-          // 插入占位块后相邻 margin 不再折叠，实测回校几轮直到与目标高度一致。
-          for (let i = 0; i < 4; i++) {
-            const diff = targetH - poster.getBoundingClientRect().height;
-            if (Math.abs(diff) < 0.5) break;
-            gap = Math.max(0, gap + diff / spacers.length);
-            for (const spacer of spacers) spacer.style.height = `${gap}px`;
-          }
-        }
-        poster.style.height = `${targetH}px`;
-        // SVG 图片里的字体度量可能与页面 DOM 略有差异；给 CTA 的底色多留一点余量，
-        // 让它一直铺到卡片下沿（超出卡片高度的部分会被 overflow:hidden 裁掉）。
+        // SVG 栅格化的行高与页面 DOM 可能有约 2px/行 的差异（我们实测约 11–12px）。
+        // 量完高度后把 CTA 底色再向下多铺 16px，由 viewBox 裁掉，避免最底部露出一条
+        // 海报底色的细白边；这不会改变文字位置，也不会把卡片撑长。
         const cta = poster.querySelector('.sp-cta') as HTMLElement | null;
-        if (cta) cta.style.paddingBottom = '100px';
-        h = Math.ceil(poster.getBoundingClientRect().height);
+        if (cta) cta.style.paddingBottom = '28px';
       }
       // 清晰度拉满：手机按设备 DPR 做 4–6× 超采样（约 1200 万像素以内），桌面 2×；PNG 无损。
       const dpr = window.devicePixelRatio || 1;
@@ -416,10 +386,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
             <div className="share-scaler" style={{ transform: `scale(${fit.scale})` }}>
               <div ref={posterRef}>
                 <style>{POSTER_CSS}</style>
-                <div
-                  className={`share-poster${isMobile ? ' sp-mobile' : ''}`}
-                  style={isMobile ? { minHeight: mobilePosterMinH } : undefined}
-                >
+                <div className={`share-poster${isMobile ? ' sp-mobile' : ''}`}>
               <div className="sp-brand">
                 <Star />
                 <span className="sp-brand-name">PRIMARY MARKET BILLBOARD</span>
