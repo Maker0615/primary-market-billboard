@@ -302,6 +302,12 @@ body::after {
 .chart { width: 100%; height: auto; display: block; }
 .q-legend { display: flex; align-items: center; gap: 14px; font-size: var(--t-xs); color: var(--ink-70); margin: -4px 0 2px; font-family: var(--mono); }
 .q-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.q-legend-btn {
+  background: none; border: none; padding: 2px 5px; margin: -2px -5px; border-radius: 4px;
+  cursor: pointer; color: inherit; font: inherit; transition: opacity 0.15s, background 0.15s;
+}
+.q-legend-btn:hover { background: var(--gold-tint); color: var(--ink); }
+.q-legend-off { opacity: 0.35; }
 .q-legend-item i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .q-legend-note { margin-left: auto; color: var(--ink-50); }
 .q-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 2px; }

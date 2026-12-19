@@ -33,6 +33,7 @@ const RANGES = [
 
 export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; onUnitChange?: (unit: string) => void }) {
   const [rangeKey, setRangeKey] = useState<string>('all');
+  const [mktFilter, setMktFilter] = useState<'CN' | 'US' | null>(null);
   const range = RANGES.find((r) => r.key === rangeKey) ?? RANGES[RANGES.length - 1];
   const view: RhythmPoint[] = useMemo(() => {
     if (range.unit === '周度') return weekly(range.n);
@@ -41,24 +42,44 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
   }, [range, data]);
   const W = 560, H = 246, PL = 34, PR = 46, PT = 26, PB = 30;
   const iw = W - PL - PR, ih = H - PT - PB;
-  const maxC = Math.max(1, ...view.flatMap((d) => [d.cn.count, d.us.count]));
-  const maxA = Math.max(1, ...view.flatMap((d) => [d.cn.usdM, d.us.usdM]));
+  const showCN = mktFilter !== 'US';
+  const showUS = mktFilter !== 'CN';
+  const maxC = Math.max(1, ...view.flatMap((d) => [showCN ? d.cn.count : 0, showUS ? d.us.count : 0]));
+  const maxA = Math.max(1, ...view.flatMap((d) => [showCN ? d.cn.usdM : 0, showUS ? d.us.usdM : 0]));
   const bw = Math.min(26, (iw / view.length) * 0.32);
   const gap = 3;
   const x = (i: number) => PL + (iw / view.length) * (i + 0.5);
   const yC = (c: number) => PT + ih - (c / maxC) * ih;
   const yA = (a: number) => PT + ih - (a / maxA) * ih;
-  const cnLine = view.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${yA(d.cn.usdM)}`).join(' ');
-  const usLine = view.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${yA(d.us.usdM)}`).join(' ');
   const CN_RED = 'var(--cn-red)', US_BLUE = 'var(--us-blue)';
+  const series = [
+    ...(showCN ? [{ m: 'cn' as const, color: CN_RED, label: '中国' }] : []),
+    ...(showUS ? [{ m: 'us' as const, color: US_BLUE, label: '美国' }] : []),
+  ];
   const ON_BAR = 'var(--on-mkt-bar)';
   // 短柱笔数标签仍用底色光晕；金额标签用圆角小底牌，压柱时更清晰
   const halo = { paintOrder: 'stroke', stroke: 'var(--bg-raise)', strokeWidth: 3, strokeLinejoin: 'round' } as const;
   return (
     <>
       <div className="q-legend">
-        <span className="q-legend-item"><i style={{ background: CN_RED }} />中国</span>
-        <span className="q-legend-item"><i style={{ background: US_BLUE }} />美国</span>
+        <button
+          type="button"
+          className={`q-legend-item q-legend-btn ${showCN ? '' : 'q-legend-off'}`}
+          aria-pressed={mktFilter === 'CN'}
+          title="点击仅看中国，再次点击恢复全部"
+          onClick={() => setMktFilter((cur) => (cur === 'CN' ? null : 'CN'))}
+        >
+          <i style={{ background: CN_RED }} />中国
+        </button>
+        <button
+          type="button"
+          className={`q-legend-item q-legend-btn ${showUS ? '' : 'q-legend-off'}`}
+          aria-pressed={mktFilter === 'US'}
+          title="点击仅看美国，再次点击恢复全部"
+          onClick={() => setMktFilter((cur) => (cur === 'US' ? null : 'US'))}
+        >
+          <i style={{ background: US_BLUE }} />美国
+        </button>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="chart">
         {/* 网格 */}
@@ -67,10 +88,9 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
         ))}
         {view.map((d, i) => (
           <g key={d.label}>
-            {([
-              { m: d.cn, color: CN_RED, cx: x(i) - (bw + gap) / 2, label: '中国' },
-              { m: d.us, color: US_BLUE, cx: x(i) + (bw + gap) / 2, label: '美国' },
-            ]).map(({ m, color, cx, label }) => {
+            {series.map(({ m: mk, color, label }) => {
+              const m = d[mk];
+              const cx = x(i) + (series.length === 2 ? (mk === 'cn' ? -(bw + gap) / 2 : (bw + gap) / 2) : 0);
               const bh = PT + ih - yC(m.count);
               return (
                 <g key={label}>
@@ -90,18 +110,20 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
             <text x={x(i)} y={H - 10} textAnchor="middle" fontSize="9.5" style={{ fill: GRAY }}>{d.label}</text>
           </g>
         ))}
-        <path d={usLine} fill="none" style={{ stroke: US_BLUE }} strokeWidth="1.4" />
-        <path d={cnLine} fill="none" style={{ stroke: CN_RED }} strokeWidth="1.4" />
+        {series.map(({ m: mk, color }) => (
+          <path key={mk} d={view.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${yA(d[mk].usdM)}`).join(' ')} fill="none" style={{ stroke: color }} strokeWidth="1.4" />
+        ))}
         {view.map((d, i) => {
           const usHigher = d.us.usdM >= d.cn.usdM;
           return (
             <g key={i}>
-              {([
-                { m: d.us, color: US_BLUE, dy: usHigher ? -8 : 14, label: '美国' },
-                { m: d.cn, color: CN_RED, dy: usHigher ? 14 : -8, label: '中国' },
-              ]).map(({ m, color, dy: rawDy, label }) => {
+              {series.map(({ m: mk, color, label }) => {
+                const m = d[mk];
+                const rawDy = series.length === 1 ? -8 : (mk === 'us' ? (usHigher ? -8 : 14) : (usHigher ? 14 : -8));
                 // 贴底点下方标签会压横轴季度文字，改放上方
                 const dy = rawDy > 0 && yA(m.usdM) + rawDy > H - 26 ? -8 : rawDy;
+                // 单市场置顶时若压顶边则改放下方
+                const dyFinal = series.length === 1 && yA(m.usdM) + dy < PT - 4 ? 14 : dy;
                 return (
                   <g key={label}>
                     <circle cx={x(i)} cy={yA(m.usdM)} r={2.5} style={{ fill: BG, stroke: color }} strokeWidth="1.3">
@@ -110,10 +132,10 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
                     {m.usdM > 0 && (
                       <g>
                         <rect
-                          x={x(i) - 20} y={yA(m.usdM) + dy - 10} width={40} height={13} rx={3}
+                          x={x(i) - 20} y={yA(m.usdM) + dyFinal - 10} width={40} height={13} rx={3}
                           style={{ fill: 'var(--bg-raise)', stroke: HAIRLINE }} strokeWidth="0.5" opacity={0.9}
                         />
-                        <text x={x(i)} y={yA(m.usdM) + dy} textAnchor="middle" fontSize="9" style={{ fill: color }}>{fmtUSDm(m.usdM)}</text>
+                        <text x={x(i)} y={yA(m.usdM) + dyFinal} textAnchor="middle" fontSize="9" style={{ fill: color }}>{fmtUSDm(m.usdM)}</text>
                       </g>
                     )}
                   </g>
