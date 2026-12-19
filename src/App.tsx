@@ -26,6 +26,7 @@ export default function App() {
   };
   // 移动端手势返回：弹窗入栈历史，滑动返回/系统返回键只关弹窗不退出站点
   const pushedRef = useRef(false);
+  const shareClosingRef = useRef(false);
   const touchX = useRef<number | null>(null);
 
   useEffect(() => {
@@ -66,6 +67,22 @@ export default function App() {
       if (!viaPop) window.history.back();
     }
   };
+  // 分享层也单独入栈：手势返回/系统返回先回到交易详情，再次返回才关闭详情
+  const openShare = () => {
+    if (shareOpen) return;
+    window.history.pushState({ pmb: 'share' }, '');
+    shareClosingRef.current = false;
+    setShareOpen(true);
+  };
+  const closeShare = () => {
+    if (shareClosingRef.current) return;
+    setShareOpen(false);
+    const layer = (window.history.state as { pmb?: string } | null)?.pmb;
+    if (layer === 'share') {
+      shareClosingRef.current = true;
+      window.history.back();
+    }
+  };
   // 详情弹窗内左右切换（按当前列表顺序循环）
   const navDeal = (dir: 1 | -1) => {
     setShareOpen(false);
@@ -78,23 +95,27 @@ export default function App() {
   };
   const selIdx = selDeal ? dealList.findIndex((d) => d.id === selDeal.id) : -1;
 
-  // 系统返回（含 iOS 边缘滑动手势）→ 关闭弹窗
+  // 系统返回（含 iOS 边缘滑动手势）按历史层逐级关闭：分享 → 详情 → 主页
   useEffect(() => {
     const onPop = () => {
-      if (pushedRef.current) {
-        pushedRef.current = false;
-        setShareOpen(false);
+      shareClosingRef.current = false;
+      const layer = (window.history.state as { pmb?: string } | null)?.pmb;
+      if (layer === 'share') { setShareOpen(true); return; }
+      setShareOpen(false);
+      if (layer !== 'deal') {
         setSelDeal(null);
+        pushedRef.current = false;
       }
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  // Esc 关闭详情弹窗；← / → 切换上/下一笔
+  // Esc 先关闭分享、再关闭详情；← / → 切换上/下一笔（分享打开时不穿透）
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { closeDeal(); return; }
+      if (e.key === 'Escape') { if (shareOpen) closeShare(); else closeDeal(); return; }
+      if (shareOpen) return;
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
@@ -109,7 +130,7 @@ export default function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dealList]);
+  }, [dealList, shareOpen]);
 
   // 弹窗打开时锁定背景滚动
   useEffect(() => {
@@ -220,7 +241,7 @@ export default function App() {
               {selIdx >= 0 && dealList.length > 1 && (
                 <span className="modal-idx">{selIdx + 1} / {dealList.length}</span>
               )}
-              <button className="modal-share" onClick={() => setShareOpen(true)} title="分享这张交易卡片">
+              <button className="modal-share" onClick={openShare} title="分享这张交易卡片">
                 <Share2 size={12} strokeWidth={1.6} /> 分享
               </button>
               <button className="modal-close" onClick={() => closeDeal()} aria-label="关闭">✕</button>
@@ -237,7 +258,7 @@ export default function App() {
       )}
 
       {/* ── 交易卡片分享弹窗 ── */}
-      {selDeal && shareOpen && <ShareDialog deal={selDeal} onClose={() => setShareOpen(false)} />}
+      {selDeal && shareOpen && <ShareDialog deal={selDeal} onClose={closeShare} />}
     </div>
   );
 }

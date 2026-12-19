@@ -44,12 +44,12 @@ const POSTER_CSS = `
 
 /* 手机端专用版式：360px 原稿（不再把 600px 桌面稿缩到 56%）。
    字号/内边距按手机阅读距离重排，导出时再高倍率栅格化。 */
-.share-poster.sp-mobile { width: 360px; border: 0; border-radius: 0; display: flex; flex-direction: column; }
+.share-poster.sp-mobile { width: 360px; border: 0; border-radius: 0; }
 .sp-mobile .sp-brand { padding: 8px 132px 8px 18px; gap: 6px; min-height: 44px; }
 .sp-mobile .sp-star { width: 12px; height: 12px; }
 .sp-mobile .sp-brand-name { font-size: 10.5px; letter-spacing: 0.04em; }
 .sp-mobile .sp-brand-url { display: none; }
-.sp-mobile .sp-body { padding: 14px 18px 12px; display: flex; flex-direction: column; justify-content: space-evenly; flex: 1 1 auto; }
+.sp-mobile .sp-body { padding: 14px 18px 12px; }
 .sp-mobile .sp-co { font-size: 22px; line-height: 1.3; }
 .sp-mobile .sp-meta { font-size: 11.5px; gap: 5px; margin-top: 5px; }
 .sp-mobile .sp-figs { gap: 20px; margin: 12px 0 2px; flex-wrap: wrap; row-gap: 6px; }
@@ -60,8 +60,9 @@ const POSTER_CSS = `
 .sp-mobile .sp-sec-label { font-size: 11.5px; margin-bottom: 4px; }
 .sp-mobile .sp-sec-body { font-size: 14px; line-height: 1.68; }
 .sp-mobile .sp-links { font-size: 12.5px; line-height: 1.8; }
-.sp-mobile .sp-cta { padding: 10px 18px 50px; gap: 3px 6px; font-size: 11px; flex-wrap: wrap; }
-.sp-mobile .sp-cta-url { flex-basis: 100%; margin-left: 18px; font-size: 10.5px; }
+.sp-mobile .sp-cta { display: block; padding: 10px 18px 50px; font-size: 11px; line-height: 1.5; }
+.sp-mobile .sp-cta > .sp-star { display: inline-block; vertical-align: -1px; margin-right: 6px; }
+.sp-mobile .sp-cta-url { margin-left: 18px; font-size: 10.5px; white-space: nowrap; opacity: 1; }
 `;
 
 function Star() {
@@ -203,14 +204,51 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
     const host = document.createElement('div');
     host.style.cssText = 'position:fixed;left:-9999px;top:0;pointer-events:none;';
     const clone = src.cloneNode(true) as HTMLDivElement;
+    // 导出前去掉调试插件附加的 code-path 属性，保持 SVG 干净、各端生成同一张图。
+    clone.querySelectorAll('[code-path]').forEach((el) => el.removeAttribute('code-path'));
     host.appendChild(clone);
     document.body.appendChild(host);
     try {
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const poster = clone.querySelector('.share-poster') as HTMLElement;
-      const rect = poster.getBoundingClientRect();
-      const w = Math.round(rect.width);
-      const h = Math.ceil(rect.height);
+      const w = Math.round(poster.getBoundingClientRect().width);
+      let h = Math.ceil(poster.getBoundingClientRect().height);
+      if (isMobile) {
+        const targetH = h;
+        // WebKit 的 SVG foreignObject 对 flex 增高/换行的处理与页面 DOM 不一致：
+        // 这里改用普通块级流 + 实测高度的等距占位块，确保各端导出的 PNG 都是
+        // “最后一行卡片 CTA 贴住卡片下沿”，而不是底部多出一大块空白。
+        poster.style.minHeight = '0px';
+        poster.style.height = 'auto';
+        const naturalH = Math.ceil(poster.getBoundingClientRect().height);
+        const body = poster.querySelector('.sp-body') as HTMLElement | null;
+        if (targetH > naturalH + 1 && body) {
+          const kids = Array.from(body.children) as HTMLElement[];
+          const spacers: HTMLElement[] = [];
+          let gap = (targetH - naturalH) / (kids.length + 1);
+          for (let i = 0; i <= kids.length; i++) {
+            const spacer = document.createElement('div');
+            spacer.style.height = `${gap}px`;
+            spacer.style.fontSize = '0';
+            spacer.style.lineHeight = '0';
+            body.insertBefore(spacer, kids[i] ?? null);
+            spacers.push(spacer);
+          }
+          // 插入占位块后相邻 margin 不再折叠，实测回校几轮直到与目标高度一致。
+          for (let i = 0; i < 4; i++) {
+            const diff = targetH - poster.getBoundingClientRect().height;
+            if (Math.abs(diff) < 0.5) break;
+            gap = Math.max(0, gap + diff / spacers.length);
+            for (const spacer of spacers) spacer.style.height = `${gap}px`;
+          }
+        }
+        poster.style.height = `${targetH}px`;
+        // SVG 图片里的字体度量可能与页面 DOM 略有差异；给 CTA 的底色多留一点余量，
+        // 让它一直铺到卡片下沿（超出卡片高度的部分会被 overflow:hidden 裁掉）。
+        const cta = poster.querySelector('.sp-cta') as HTMLElement | null;
+        if (cta) cta.style.paddingBottom = '100px';
+        h = Math.ceil(poster.getBoundingClientRect().height);
+      }
       // 清晰度拉满：手机按设备 DPR 做 4–6× 超采样（约 1200 万像素以内），桌面 2×；PNG 无损。
       const dpr = window.devicePixelRatio || 1;
       const want = isMobile ? Math.max(4, Math.min(6, Math.ceil(dpr * 2))) : 2;
@@ -385,7 +423,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
               <div className="sp-brand">
                 <Star />
                 <span className="sp-brand-name">PRIMARY MARKET BILLBOARD</span>
-                <span className="sp-brand-url">astralseek.ai</span>
+                {!isMobile && <span className="sp-brand-url">astralseek.ai</span>}
               </div>
               <div className="sp-body">
                 <div className="sp-co">{deal.co}</div>
@@ -428,6 +466,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                   <div className="sp-cta">
                     <Star />
                     <span>打开卡片链接，查看可点击来源与完整详情 ↗</span>
+                    {isMobile && <br />}
                     <span className="sp-cta-url">astralseek.ai/?deal={deal.id}</span>
                   </div>
                 </div>
