@@ -54,8 +54,8 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
   const CN_RED = 'var(--cn-red)', US_BLUE = 'var(--us-blue)';
   const CN_RED_INK = 'var(--cn-red-ink)', US_BLUE_INK = 'var(--us-blue-ink)';
   const series = [
-    ...(showCN ? [{ m: 'cn' as const, color: CN_RED, ink: CN_RED_INK, label: '中国' }] : []),
-    ...(showUS ? [{ m: 'us' as const, color: US_BLUE, ink: US_BLUE_INK, label: '美国' }] : []),
+    ...(showCN ? [{ m: 'cn' as const, color: CN_RED, ink: CN_RED_INK, badge: 'var(--mkt-badge-cn)', label: '中国' }] : []),
+    ...(showUS ? [{ m: 'us' as const, color: US_BLUE, ink: US_BLUE_INK, badge: 'var(--mkt-badge-us)', label: '美国' }] : []),
   ];
   const ON_BAR = 'var(--on-mkt-bar)';
   // 短柱笔数标签仍用底色光晕；金额标签用圆角小底牌，压柱时更清晰
@@ -118,7 +118,7 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
           const usHigher = d.us.usdM >= d.cn.usdM;
           return (
             <g key={i}>
-              {series.map(({ m: mk, color, label }) => {
+              {series.map(({ m: mk, color, badge, label }) => {
                 const m = d[mk];
                 const rawDy = series.length === 1 ? -8 : (mk === 'us' ? (usHigher ? -8 : 14) : (usHigher ? 14 : -8));
                 // 贴底点下方标签会压横轴季度文字，改放上方
@@ -134,9 +134,9 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
                       <g>
                         <rect
                           x={x(i) - 23} y={yA(m.usdM) + dyFinal - 11} width={46} height={15} rx={3}
-                          style={{ fill: 'var(--ink)', stroke: 'var(--gold-dim)' }} strokeWidth="0.5"
+                          style={{ fill: 'var(--mkt-badge-bg)', stroke: 'var(--gold-dim)' }} strokeWidth="0.5"
                         />
-                        <text x={x(i)} y={yA(m.usdM) + dyFinal} textAnchor="middle" fontSize="10.5" fontWeight="600" style={{ fill: color }}>{fmtUSDm(m.usdM)}</text>
+                        <text x={x(i)} y={yA(m.usdM) + dyFinal} textAnchor="middle" fontSize="10.5" fontWeight="600" style={{ fill: badge }}>{fmtUSDm(m.usdM)}</text>
                       </g>
                     )}
                   </g>

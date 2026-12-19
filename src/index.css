@@ -44,12 +44,15 @@
   --donut-5: #6b6353;
   --donut-6: #a68b5b;
   --donut-7: #3e392f;
-  /* 季度交易节奏：星夜柱体用加深红/蓝配白字；金额标签小字用亮一档的红/蓝墨保证暗底可读 */
+  /* 季度交易节奏：星夜柱体用加深红/蓝配白字；金额标签统一暖白底牌 + 深红/蓝字（与星昼一致） */
   --cn-red: #c23b32;
   --us-blue: #2f6fae;
   --cn-red-ink: #d95d52;
   --us-blue-ink: #5b9bd5;
   --on-mkt-bar: #ffffff;
+  --mkt-badge-bg: #f5f0e8;
+  --mkt-badge-cn: #c23b32;
+  --mkt-badge-us: #2f6fae;
   /* 字体（2026-12-19 与 Card Ladder 仪表盘统一：全站单一无衬线体，粗黑标题 + 常规正文 + 加粗数字） */
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
@@ -87,12 +90,15 @@
   --donut-5: #6b6353;
   --donut-6: #a68b5b;
   --donut-7: #d8cbae;
-  /* 季度交易节奏：星昼柱体用较亮红/蓝配深字；金额标签小字用加深一档的红/蓝墨保证浅底可读 */
+  /* 季度交易节奏：星昼柱体用较亮红/蓝配深字；金额标签沿用星夜的暖白底牌 + 深红/蓝字 */
   --cn-red: #d95d52;
   --us-blue: #5b9bd5;
   --cn-red-ink: #c23b32;
   --us-blue-ink: #2f6fae;
   --on-mkt-bar: #0a0908;
+  --mkt-badge-bg: #f5f0e8;
+  --mkt-badge-cn: #c23b32;
+  --mkt-badge-us: #2f6fae;
 }
 
 /* ── 字阶（2026-12-19 与 Card Ladder 仪表盘统一：标注 12 / 正文·UI 14 / 节标题 25 / 品牌 34） ── */
