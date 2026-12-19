@@ -1,7 +1,7 @@
 // ── 交易卡片分享：预览 + 导出同款卡片图（PNG）+ 可点击来源的深链 ─────────────
 import { useEffect, useRef, useState } from 'react';
 import { Check, Download, Image as ImageIcon, Link2, Share2, X } from 'lucide-react';
-import { dealValuation, themeLabel, type Deal } from '../lib/universe';
+import { dealValuation, formatMoney, themeLabel, type Deal } from '../lib/universe';
 
 const POSTER_CSS = `
 .share-poster {
@@ -27,6 +27,7 @@ const POSTER_CSS = `
 .sp-fig-label { font-size: 10px; letter-spacing: 0.22em; color: #8a857e; }
 .sp-fig-val { font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif; font-size: 23px; color: #1c1a17; margin-top: 3px; line-height: 1.2; }
 .sp-fig-val.gold { color: #8a6b35; }
+.sp-fig-val-bold { font-weight: 600; }
 .sp-fig-sub { font-family: Menlo, Consolas, "Courier New", monospace; font-size: 10px; color: #8a857e; margin-top: 3px; }
 .sp-sec { border-top: 1px solid rgba(28, 26, 23, 0.09); padding: 10px 0 2px; margin-top: 10px; }
 .sp-sec-label { font-size: 10px; letter-spacing: 0.22em; color: #7d6132; margin-bottom: 5px; }
@@ -170,7 +171,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
       const blob = await renderPngBlob();
       const file = new File([blob], `astralseek-${deal.id}.png`, { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: `${deal.co} · ${deal.round}`, text: `${deal.co} ${deal.round} 融资 ${deal.amt}`, url: shareUrl });
+        await navigator.share({ files: [file], title: `${deal.co} · ${deal.round}`, text: `${deal.co} ${deal.round} 融资 ${formatMoney(deal.amt)}`, url: shareUrl });
       }
     } catch (e) {
       if ((e as Error)?.name !== 'AbortError') setError('系统分享已取消或不可用，可复制链接或保存图片');
@@ -204,12 +205,12 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                 <div className="sp-figs">
                   <div>
                     <div className="sp-fig-label">披露金额</div>
-                    <div className="sp-fig-val">{deal.amt}</div>
+                    <div className="sp-fig-val">{formatMoney(deal.amt)}</div>
                     <div className="sp-fig-sub">≈${deal.amtUSDm}M</div>
                   </div>
                   <div>
                     <div className="sp-fig-label">本轮估值</div>
-                    <div className={`sp-fig-val ${v.estimated ? '' : 'gold'}`}>{v.short}</div>
+                    <div className={`sp-fig-val ${v.estimated ? '' : 'gold'} sp-fig-val-bold`}>{v.short}</div>
                     <div className="sp-fig-sub">{v.estimated ? '推算 · 融资额÷10%股比' : '公开披露口径'}</div>
                   </div>
                 </div>
@@ -221,7 +222,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                 )}
                 {deal.progress && (
                   <div className="sp-sec">
-                    <div className="sp-sec-label">项目方发展情况</div>
+                    <div className="sp-sec-label">项目发展情况</div>
                     <div className="sp-sec-body">{deal.progress}</div>
                   </div>
                 )}

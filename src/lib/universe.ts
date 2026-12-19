@@ -65,11 +65,60 @@ export const DEALS: Deal[] = Object.values(dealGlob)
   .map((m) => m.default)
   .sort((a, b) => a.id - b.id);
 
+function trimNum(n: number): string {
+  return parseFloat(n.toFixed(4)).toString();
+}
+
+// 统一金额与估值单位：美元采用 M / B（与推算估值一致），人民币保留 亿、万换算为 M；去掉「万 / 元」中文字
+export function formatMoney(s: string): string {
+  if (!s) return s;
+  let out = s.trim();
+  out = out
+    .replace(/超\s*1\s*亿元人民币|超\s*亿人民币|超\s*亿\s*元/g, '超¥1亿')
+    .replace(/近\s*亿人民币|近\s*亿\s*元/g, '近¥1亿')
+    .replace(/约\s*([\d,]+(?:\.\d+)?)\s*亿\s*元/g, '约¥$1亿')
+    .replace(/([超近约])\s*([\d,]+(?:\.\d+)?)\s*亿\s*元/g, '$1¥$2亿')
+    .replace(/数\s*十\s*亿\s*美元/g, '~$1B+')
+    .replace(/数\s*亿\s*美\s*元/g, '~$100M+')
+    .replace(/数\s*亿\s*元?\s*人民币|数\s*亿\s*元/g, '~¥100M+')
+    .replace(/亿\s*元\s*级\s*人民币/g, '~¥100M')
+    .replace(/超\s*千\s*万\s*人民币/g, '超¥10M')
+    .replace(/千\s*万\s*元?\s*级\s*人民币|千\s*万\s*元\s*级/g, '~¥10M')
+    .replace(/¥\s*数\s*千\s*万/g, '~¥10M+')
+    .replace(/近\s*千\s*万\s*级?\s*美元/g, '近$10M')
+    .replace(/数\s*千\s*万\s*美元/g, '~$10M+')
+    .replace(/数\s*百\s*万\s*美元/g, '~$1M+')
+    .replace(/千\s*万\s*级?\s*美元/g, '~$10M')
+    .replace(/数\s*千\s*万\s*元?\s*人民币|数\s*千\s*万\s*元|数\s*千\s*万/g, '~¥10M+')
+    .replace(/数\s*百\s*万\s*元?\s*人民币|数\s*百\s*万\s*元|数\s*百\s*万/g, '~¥1M+');
+
+  out = out.replace(/([$¥€£])\s*([\d,]+(?:\.\d+)?)\s*([万亿BM])?/g, (m, cur: string, num: string, unit?: string) => {
+    const n = parseFloat(num.replace(/,/g, ''));
+    if (!Number.isFinite(n)) return m;
+    if (unit === 'M') return `${cur}${trimNum(n)}M`;
+    if (unit === 'B') return `${cur}${trimNum(n)}B`;
+    if (unit === '万') return `${cur}${trimNum(n / 100)}M`;
+    if (unit === '亿') {
+      if (cur === '¥') return `¥${trimNum(n)}亿`;
+      const mVal = n * 100;
+      return mVal >= 1000 ? `$${trimNum(mVal / 1000)}B` : `$${trimNum(mVal)}M`;
+    }
+    return m;
+  });
+
+  out = out.replace(/([\d,]+(?:\.\d+)?)\s*万\s*元/g, (m, num: string) => {
+    const n = parseFloat(num.replace(/,/g, ''));
+    return Number.isFinite(n) ? `¥${trimNum(n / 100)}M` : m;
+  });
+  return out;
+}
+
 // 本轮估值：公开披露优先，否则按 融资额 ÷ 10% 股比稀释 推算投后
 export function dealValuation(d: Deal): { text: string; short: string; estimated: boolean } {
   if (d.val) {
-    const m = d.val.match(/[¥$][\d,\.]+[亿万BM]?/);
-    return { text: d.val, short: m ? m[0] : d.val, estimated: false };
+    const formatted = formatMoney(d.val);
+    const m = formatted.match(/[¥$][\d,\.]+[亿BM]?/);
+    return { text: formatted, short: m ? m[0] : formatted, estimated: false };
   }
   const postUSDm = d.amtUSDm * 10;
   const usd = postUSDm >= 1000 ? `$${(postUSDm / 1000).toFixed(1)}B` : `$${postUSDm.toFixed(0)}M`;
@@ -79,7 +128,7 @@ export function dealValuation(d: Deal): { text: string; short: string; estimated
 
 // 历史轮次估值：公开披露优先，否则按该轮融资额 ÷ 10% 股比稀释推算投后
 export function histValuation(h: HistRound): { text: string; estimated: boolean } {
-  if (h.val) return { text: `估值 ${h.val}`, estimated: false };
+  if (h.val) return { text: `估值 ${formatMoney(h.val)}`, estimated: false };
   if (h.amtUSDm && h.amtUSDm > 0) {
     const postUSDm = h.amtUSDm * 10;
     const usd = postUSDm >= 1000 ? `≈$${(postUSDm / 1000).toFixed(1)}B` : `≈$${Math.round(postUSDm)}M`;

@@ -1,6 +1,6 @@
 // ── 面板组件：四维统计 / 一级市场交易 / 详情 / 数据源 ───────────────────────
 import { useEffect, useMemo, useState } from 'react';
-import { DEALS, DATA_ASOF, dealValuation, histValuation, dealTheme, dealDir, themeLabel, type Deal, type HistRound } from '../lib/universe';
+import { DEALS, DATA_ASOF, dealValuation, histValuation, formatMoney, dealTheme, dealDir, themeLabel, type Deal, type HistRound } from '../lib/universe';
 import { quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix } from '../lib/stats';
 import { QuarterlyChart, HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, IVORY, GRAY, DONUT_COLORS } from './charts';
 
@@ -134,7 +134,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
               <span className="c-mkt hide-sm" style={{ color: GRAY }}>{d.mkt}</span>
               <span className="c-round ellipsis" style={{ color: GOLD }}>{d.round}</span>
               <span className="c-theme hide-sm ellipsis">{themeLabel(d)}</span>
-              <span className="c-amt num" style={{ color: IVORY }}>{d.amt}</span>
+              <span className="c-amt num" style={{ color: IVORY }}>{formatMoney(d.amt)}</span>
               <span className="c-val hide-sm num ellipsis" style={{ color: v.estimated ? GRAY : GOLD }}>
                 {v.short}{v.estimated ? '*' : ''}
               </span>
@@ -165,6 +165,9 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
     );
   }
   const v = dealValuation(deal);
+  const amtFmt = formatMoney(deal.amt);
+  const plainUsd = `$${deal.amtUSDm}M`;
+  const amtSub = `≈${plainUsd}`;
   return (
     <div className="panel detail">
       <div className="detail-co">{deal.co}</div>
@@ -174,22 +177,21 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
       <div className="detail-figures">
         <div className="dfig">
           <div className="dfig-label">披露金额</div>
-          <div className="dfig-val">{deal.amt}</div>
-          <div className="dfig-sub">≈${deal.amtUSDm}M</div>
+          <div className="dfig-val">{amtFmt}</div>
+          {amtFmt !== plainUsd && <div className="dfig-sub">{amtSub}</div>}
         </div>
         <div className="dfig">
           <div className="dfig-label">本轮估值</div>
-          <div className="dfig-val" style={{ color: v.estimated ? GRAY : GOLD }}>{v.short}</div>
+          <div className="dfig-val dfig-val-bold" style={{ color: v.estimated ? GRAY : GOLD }}>{v.short}</div>
           <div className="dfig-sub">{v.estimated ? '推算 · 融资额÷10%股比' : '公开披露口径'}</div>
         </div>
       </div>
-      <HistorySection deal={deal} />
       <div className="dsec">
         <div className="dsec-label">本轮参与机构</div>
         <div className="dsec-body">{deal.investors}</div>
       </div>
       <div className="dsec">
-        <div className="dsec-label">项目方发展情况</div>
+        <div className="dsec-label">项目发展情况</div>
         <div className="dsec-body">{deal.progress}</div>
         {deal.site && (
           <div className="dsec-body" style={{ marginTop: 6 }}>
@@ -198,6 +200,7 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
           </div>
         )}
       </div>
+      <HistorySection deal={deal} />
       <div className="dsec">
         <div className="dsec-label">数据来源链接</div>
         {deal.links.length === 0 && <div className="dsec-body" style={{ color: GRAY }}>暂无公开链接（统计口径样本）</div>}
@@ -229,28 +232,32 @@ function HistorySection({ deal }: { deal: Deal }) {
       {items.length === 0 && (
         <div className="dsec-body" style={{ color: GRAY }}>暂无更早公开融资记录</div>
       )}
-      {items.map((h, i) => {
-        const hv = histValuation(h);
-        return (
-          <div key={`${h.date}-${h.round}-${i}`} className="hist-item">
-            <span className="hist-dot" />
-            <span className="hist-date">{h.date}</span>
-            {h.url ? (
-              <a href={h.url} target="_blank" rel="noreferrer" className="hist-round newslink">{h.round}</a>
-            ) : (
-              <span className="hist-round">{h.round}</span>
-            )}
-            <span
-              className={hv.estimated ? 'hist-val est' : 'hist-val'}
-              title={hv.estimated ? '未披露估值时，按该轮融资额 ÷ 10% 股比稀释推算投后' : '公开披露估值'}
-            >
-              {hv.text}
-            </span>
-            <span className="hist-sep">·</span>
-            <span className="hist-inv">{h.investors}</span>
-          </div>
-        );
-      })}
+      <div className="hist-list">
+        {items.map((h, i) => {
+          const hv = histValuation(h);
+          return (
+            <div key={`${h.date}-${h.round}-${i}`} className="hist-item">
+              <span className="hist-dot" />
+              <div className="hist-body">
+                <span className="hist-date">{h.date}</span>
+                {h.url ? (
+                  <a href={h.url} target="_blank" rel="noreferrer" className="hist-round newslink">{h.round}</a>
+                ) : (
+                  <span className="hist-round">{h.round}</span>
+                )}
+                <span
+                  className={hv.estimated ? 'hist-val est' : 'hist-val'}
+                  title={hv.estimated ? '未披露估值时，按该轮融资额 ÷ 10% 股比稀释推算投后' : '公开披露估值'}
+                >
+                  {hv.text}
+                </span>
+                <span className="hist-sep">·</span>
+                <span className="hist-inv">{h.investors}</span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
       {items.some((h) => histValuation(h).estimated && histValuation(h).text !== '估值未披露') && (
         <div className="hist-note">* 估值优先取公开披露口径；标注 ≈ 者按该轮融资额 ÷ 10% 股比稀释推算投后</div>
       )}
