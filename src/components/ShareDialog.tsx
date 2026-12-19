@@ -204,7 +204,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                 </div>
                 <div className="sp-figs">
                   <div>
-                    <div className="sp-fig-label">披露金额</div>
+                    <div className="sp-fig-label">融资金额</div>
                     <div className="sp-fig-val">{formatMoney(deal.amt)}</div>
                     <div className="sp-fig-sub">≈${deal.amtUSDm}M</div>
                   </div>

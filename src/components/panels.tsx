@@ -25,7 +25,7 @@ export function StatsPanel() {
       <ChartCard no="01" title="交易节奏" sub={rhythmUnit}>
         <QuarterlyChart data={q} onUnitChange={setRhythmUnit} />
         <div className="chart-foot">
-          样本 {DEALS.length} 笔 · 披露金额合计 ≈ ${(total / 1000).toFixed(1)}B · 未披露按样本估计
+          样本 {DEALS.length} 笔 · 融资金额合计 ≈ ${(total / 1000).toFixed(1)}B · 未披露按样本估计
         </div>
       </ChartCard>
       <ChartCard no="02" title="轮次分布">
@@ -175,7 +175,7 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
       </div>
       <div className="detail-figures">
         <div className="dfig">
-          <div className="dfig-label">披露金额</div>
+          <div className="dfig-label">融资金额</div>
           <div className="dfig-val">{amtFmt}</div>
           {amtFmt !== plainUsd && <div className="dfig-sub">{amtSub}</div>}
         </div>
