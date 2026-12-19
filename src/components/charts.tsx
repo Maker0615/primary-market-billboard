@@ -52,9 +52,10 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
   const yC = (c: number) => PT + ih - (c / maxC) * ih;
   const yA = (a: number) => PT + ih - (a / maxA) * ih;
   const CN_RED = 'var(--cn-red)', US_BLUE = 'var(--us-blue)';
+  const CN_RED_INK = 'var(--cn-red-ink)', US_BLUE_INK = 'var(--us-blue-ink)';
   const series = [
-    ...(showCN ? [{ m: 'cn' as const, color: CN_RED, label: '中国' }] : []),
-    ...(showUS ? [{ m: 'us' as const, color: US_BLUE, label: '美国' }] : []),
+    ...(showCN ? [{ m: 'cn' as const, color: CN_RED, ink: CN_RED_INK, label: '中国' }] : []),
+    ...(showUS ? [{ m: 'us' as const, color: US_BLUE, ink: US_BLUE_INK, label: '美国' }] : []),
   ];
   const ON_BAR = 'var(--on-mkt-bar)';
   // 短柱笔数标签仍用底色光晕；金额标签用圆角小底牌，压柱时更清晰
@@ -88,7 +89,7 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
         ))}
         {view.map((d, i) => (
           <g key={d.label}>
-            {series.map(({ m: mk, color, label }) => {
+            {series.map(({ m: mk, color, ink, label }) => {
               const m = d[mk];
               const cx = x(i) + (series.length === 2 ? (mk === 'cn' ? -(bw + gap) / 2 : (bw + gap) / 2) : 0);
               const bh = PT + ih - yC(m.count);
@@ -102,7 +103,7 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
                     <text x={cx} y={yC(m.count) + 13} textAnchor="middle" fontSize="11" fontWeight="600" style={{ fill: ON_BAR }}>{m.count}</text>
                   )}
                   {m.count > 0 && bh < 18 && (
-                    <text x={cx} y={yC(m.count) - 4} textAnchor="middle" fontSize="10.5" fontWeight="600" style={{ fill: color, ...halo }}>{m.count}</text>
+                    <text x={cx} y={yC(m.count) - 4} textAnchor="middle" fontSize="10.5" fontWeight="600" style={{ fill: ink, ...halo }}>{m.count}</text>
                   )}
                 </g>
               );
@@ -117,7 +118,7 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
           const usHigher = d.us.usdM >= d.cn.usdM;
           return (
             <g key={i}>
-              {series.map(({ m: mk, color, label }) => {
+              {series.map(({ m: mk, color, ink, label }) => {
                 const m = d[mk];
                 const rawDy = series.length === 1 ? -8 : (mk === 'us' ? (usHigher ? -8 : 14) : (usHigher ? 14 : -8));
                 // 贴底点下方标签会压横轴季度文字，改放上方
@@ -135,7 +136,7 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
                           x={x(i) - 23} y={yA(m.usdM) + dyFinal - 11} width={46} height={15} rx={3}
                           style={{ fill: 'var(--bg-raise)', stroke: HAIRLINE }} strokeWidth="0.5" opacity={0.9}
                         />
-                        <text x={x(i)} y={yA(m.usdM) + dyFinal} textAnchor="middle" fontSize="10.5" fontWeight="600" style={{ fill: color }}>{fmtUSDm(m.usdM)}</text>
+                        <text x={x(i)} y={yA(m.usdM) + dyFinal} textAnchor="middle" fontSize="10.5" fontWeight="600" style={{ fill: ink }}>{fmtUSDm(m.usdM)}</text>
                       </g>
                     )}
                   </g>
@@ -283,10 +284,10 @@ export function ThemeDonut({ data, colorOf, active, onActive }: {
             />
           );
         })}
-        <text x={CX} y={CY - 6} textAnchor="middle" fontSize="30" style={{ fill: IVORY }} className="donut-num">
+        <text x={CX} y={CY} textAnchor="middle" fontSize="30" style={{ fill: IVORY }} className="donut-num">
           {activeIdx === null || activeIdx < 0 ? total : segs[activeIdx].d.count}
         </text>
-        <text x={CX} y={CY + 15} textAnchor="middle" fontSize="11" style={{ fill: GRAY }} letterSpacing="1">
+        <text x={CX} y={CY + 21} textAnchor="middle" fontSize="11" style={{ fill: GRAY }} letterSpacing="1">
           {activeIdx === null || activeIdx < 0 ? '笔交易' : segs[activeIdx].d.key}
         </text>
       </svg>
