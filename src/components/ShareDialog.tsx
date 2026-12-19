@@ -1,5 +1,5 @@
 // ── 交易卡片分享：预览 + 导出同款卡片图（PNG）+ 可点击来源的深链 ─────────────
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Check, Download, Image as ImageIcon, Link2, Share2, X } from 'lucide-react';
 import { dealValuation, formatMoney, themeLabel, type Deal } from '../lib/universe';
 
@@ -44,12 +44,12 @@ const POSTER_CSS = `
 
 /* 手机端专用版式：360px 原稿（不再把 600px 桌面稿缩到 56%）。
    字号/内边距按手机阅读距离重排，导出时再高倍率栅格化。 */
-.share-poster.sp-mobile { width: 360px; border-radius: 14px; }
-.sp-mobile .sp-brand { padding: 11px 18px 9px; gap: 6px; }
+.share-poster.sp-mobile { width: 360px; border: 0; border-radius: 0; display: flex; flex-direction: column; }
+.sp-mobile .sp-brand { padding: 8px 132px 8px 18px; gap: 6px; min-height: 44px; }
 .sp-mobile .sp-star { width: 12px; height: 12px; }
 .sp-mobile .sp-brand-name { font-size: 10.5px; letter-spacing: 0.04em; }
-.sp-mobile .sp-brand-url { font-size: 10px; }
-.sp-mobile .sp-body { padding: 14px 18px 12px; }
+.sp-mobile .sp-brand-url { display: none; }
+.sp-mobile .sp-body { padding: 14px 18px 12px; display: flex; flex-direction: column; justify-content: space-evenly; flex: 1 1 auto; }
 .sp-mobile .sp-co { font-size: 22px; line-height: 1.3; }
 .sp-mobile .sp-meta { font-size: 11.5px; gap: 5px; margin-top: 5px; }
 .sp-mobile .sp-figs { gap: 20px; margin: 12px 0 2px; flex-wrap: wrap; row-gap: 6px; }
@@ -60,7 +60,7 @@ const POSTER_CSS = `
 .sp-mobile .sp-sec-label { font-size: 11.5px; margin-bottom: 4px; }
 .sp-mobile .sp-sec-body { font-size: 14px; line-height: 1.68; }
 .sp-mobile .sp-links { font-size: 12.5px; line-height: 1.8; }
-.sp-mobile .sp-cta { padding: 10px 18px; gap: 3px 6px; font-size: 11px; flex-wrap: wrap; }
+.sp-mobile .sp-cta { padding: 10px 18px 50px; gap: 3px 6px; font-size: 11px; flex-wrap: wrap; }
 .sp-mobile .sp-cta-url { flex-basis: 100%; margin-left: 18px; font-size: 10.5px; }
 `;
 
@@ -70,6 +70,14 @@ function Star() {
       <path d="M32 12l5.7 14.3L52 32l-14.3 5.7L32 52l-5.7-14.3L12 32l14.3-5.7z" fill="#b39468" />
     </svg>
   );
+}
+
+function readShareViewport() {
+  if (typeof window === 'undefined') return { w: 360, h: 780 };
+  return {
+    w: Math.max(1, Math.round(window.innerWidth || document.documentElement.clientWidth || 360)),
+    h: Math.max(1, Math.round(window.visualViewport?.height || window.innerHeight || 780)),
+  };
 }
 
 export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: () => void }) {
@@ -83,6 +91,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
   const [mobileShot, setMobileShot] = useState<{ url: string; blob: Blob } | null>(null);
   const [mobileBusy, setMobileBusy] = useState(false);
   const [genNonce, setGenNonce] = useState(0);
+  const [shareVp, setShareVp] = useState(readShareViewport);
   const [canNativeShare] = useState(() => {
     if (typeof navigator === 'undefined' || !navigator.canShare) return false;
     const probe = new File([new Blob([''], { type: 'image/png' })], 'probe.png', { type: 'image/png' });
@@ -91,6 +100,11 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
   const v = dealValuation(deal);
   const shareUrl = `${window.location.origin}/?deal=${deal.id}`;
   const links = deal.links.slice(0, 3);
+  // 手机端卡片以 360px 为设计宽，显示宽随手机屏幕（最高 480px）等比放大；
+  // 高度按当前屏幕宽高比补足，使短卡片也能从屏幕顶铺到屏幕底（长内容则自然向下滚动）。
+  const mobileDisplayW = Math.min(shareVp.w, 480);
+  const mobileScale = Math.max(1, mobileDisplayW / 360);
+  const mobilePosterMinH = Math.floor(360 * shareVp.h / mobileDisplayW);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
@@ -125,14 +139,37 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  // 地址栏收起/展开、旋屏等会改变可视高度：跟随屏幕，让卡片始终贴住屏幕上下沿。
+  useEffect(() => {
+    const onChange = () => {
+      const next = readShareViewport();
+      setShareVp((prev) => (prev.w === next.w && prev.h === next.h ? prev : next));
+    };
+    window.addEventListener('resize', onChange);
+    window.addEventListener('orientationchange', onChange);
+    window.visualViewport?.addEventListener('resize', onChange);
+    return () => {
+      window.removeEventListener('resize', onChange);
+      window.removeEventListener('orientationchange', onChange);
+      window.visualViewport?.removeEventListener('resize', onChange);
+    };
+  }, []);
+
   // 手机端：打开弹窗即离屏生成高清 PNG，主预览直接是可长按保存/转发的 <img>。
+  // 换交易/重试时才清空旧图；可视高度变化（地址栏收起等）静默重生成，不闪加载态。
   useEffect(() => {
     if (!isMobile) { setMobileShot(null); setMobileBusy(false); return; }
-    let cancelled = false;
     setMobileShot(null);
+    setMobileBusy(false);
+    setError('');
+  }, [isMobile, deal.id, genNonce]);
+
+  useEffect(() => {
+    if (!isMobile) return;
+    let cancelled = false;
     setMobileBusy(true);
     setError('');
-    (async () => {
+    const timer = window.setTimeout(async () => {
       try {
         if (document.fonts?.ready) await document.fonts.ready;
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -152,11 +189,12 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
       } finally {
         if (!cancelled) setMobileBusy(false);
       }
-    })();
+    }, 120);
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
-  }, [isMobile, deal.id, genNonce]);
+  }, [isMobile, deal.id, genNonce, shareVp.w, shareVp.h]);
 
   async function renderPngBlob(): Promise<Blob> {
     const src = posterRef.current;
@@ -269,7 +307,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
         await navigator.share({ files: [file], title: `${deal.co} · ${deal.round}`, text: `${deal.co} ${deal.round} 融资 ${formatMoney(deal.amt)}`, url: shareUrl });
       }
     } catch (e) {
-      if ((e as Error)?.name !== 'AbortError') setError('系统分享已取消或不可用，可复制链接或保存图片');
+      if ((e as Error)?.name !== 'AbortError') setError(isMobile ? '系统分享已取消或不可用，可长按图片保存或复制链接' : '系统分享已取消或不可用，可复制链接或保存图片');
     } finally {
       setBusy(false);
     }
@@ -277,11 +315,46 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
 
   return (
     <div className="share-mask" onClick={onClose}>
-      <div className="share-dialog" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="分享交易卡片">
-        <div className="share-head">
-          <span>分享交易卡片</span>
-          <button className="modal-close" onClick={onClose} aria-label="关闭"><X size={14} /></button>
-        </div>
+      <div
+        className="share-dialog"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-label="分享交易卡片"
+        style={isMobile ? ({ '--share-k': mobileScale } as CSSProperties) : undefined}
+      >
+        {isMobile ? (
+          <div className="share-mobile-top">
+            {canNativeShare && (
+              <button
+                type="button"
+                className="share-mobile-btn"
+                onClick={nativeShare}
+                disabled={busy || mobileBusy || !mobileShot}
+                aria-label="分享卡片与链接"
+                title="分享卡片与链接"
+              >
+                <Share2 />
+              </button>
+            )}
+            <button
+              type="button"
+              className="share-mobile-btn"
+              onClick={copyLink}
+              aria-label={copied === 'link' ? '已复制链接' : '复制卡片链接'}
+              title="复制卡片链接"
+            >
+              {copied === 'link' ? <Check /> : <Link2 />}
+            </button>
+            <button type="button" className="share-mobile-btn" onClick={onClose} aria-label="关闭" title="关闭">
+              <X />
+            </button>
+          </div>
+        ) : (
+          <div className="share-head">
+            <span>分享交易卡片</span>
+            <button className="modal-close" onClick={onClose} aria-label="关闭"><X size={14} /></button>
+          </div>
+        )}
         <div className="share-preview" ref={previewRef}>
           {isMobile && (
             <div className="share-mobile">
@@ -305,7 +378,10 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
             <div className="share-scaler" style={{ transform: `scale(${fit.scale})` }}>
               <div ref={posterRef}>
                 <style>{POSTER_CSS}</style>
-                <div className={`share-poster${isMobile ? ' sp-mobile' : ''}`}>
+                <div
+                  className={`share-poster${isMobile ? ' sp-mobile' : ''}`}
+                  style={isMobile ? { minHeight: mobilePosterMinH } : undefined}
+                >
               <div className="sp-brand">
                 <Star />
                 <span className="sp-brand-name">PRIMARY MARKET BILLBOARD</span>
@@ -359,14 +435,15 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
             </div>
           </div>
         </div>
-        <div className="share-foot">
-          {isMobile && <p className="share-foot-hint">长按图片可保存到相册或发送给朋友</p>}
-          {canNativeShare && (
-            <button className="fnkey fnkey-primary" onClick={nativeShare} disabled={busy || (isMobile && (mobileBusy || !mobileShot))}>
-              <Share2 size={12} /> 分享卡片与链接
-            </button>
-          )}
-          {!isMobile && (
+        {isMobile ? (
+          mobileShot && <p className="share-mobile-hint">长按图片可保存到相册或发送给朋友</p>
+        ) : (
+          <div className="share-foot">
+            {canNativeShare && (
+              <button className="fnkey fnkey-primary" onClick={nativeShare} disabled={busy}>
+                <Share2 size={12} /> 分享卡片与链接
+              </button>
+            )}
             <>
               <button className="fnkey" onClick={copyImage} disabled={busy} title="复制卡片图片到剪贴板（不支持时自动下载）">
                 {copied === 'image' ? <Check size={12} /> : <ImageIcon size={12} />} {copied === 'image' ? '已复制图' : '复制卡片图'}
@@ -375,11 +452,11 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                 <Download size={12} /> 保存图片
               </button>
             </>
-          )}
-          <button className="fnkey fnkey-primary" onClick={copyLink} title="复制后对方打开即为 astralseek.ai 上的这张卡片，来源链接可点击">
-            {copied === 'link' ? <Check size={12} /> : <Link2 size={12} />} {copied === 'link' ? '已复制链接' : '复制卡片链接'}
-          </button>
-        </div>
+            <button className="fnkey fnkey-primary" onClick={copyLink} title="复制后对方打开即为 astralseek.ai 上的这张卡片，来源链接可点击">
+              {copied === 'link' ? <Check size={12} /> : <Link2 size={12} />} {copied === 'link' ? '已复制链接' : '复制卡片链接'}
+            </button>
+          </div>
+        )}
         {error && <div className="share-tip">{error}</div>}
       </div>
     </div>
