@@ -514,7 +514,10 @@ body::after {
   transition: all 0.2s; padding: 0 0 3px;
   border-radius: 50%; /* 2026-12-05 老板令：按钮圆弧四角→圆形箭头 */
 }
-.modal-nav:hover { border-color: var(--gold); background: var(--gold-tint); }
+.modal-nav:hover {
+  border-color: var(--gold); background: var(--gold); color: var(--on-gold);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); transform: translateY(-50%) scale(1.06);
+}
 .modal-nav-l { left: 26px; }
 .modal-nav-r { right: 26px; }
 .modal-body { padding: 16px 20px 18px; overflow-y: auto; }
