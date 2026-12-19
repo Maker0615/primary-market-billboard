@@ -129,7 +129,6 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
   useEffect(() => {
     if (!isMobile) { setMobileShot(null); setMobileBusy(false); return; }
     let cancelled = false;
-    let objectUrl: string | null = null;
     setMobileShot(null);
     setMobileBusy(true);
     setError('');
@@ -139,15 +138,15 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         const blob = await renderPngBlob();
         if (cancelled) return;
-        objectUrl = URL.createObjectURL(blob);
-        await new Promise<void>((resolve, reject) => {
-          const probe = new Image();
-          probe.onload = () => resolve();
-          probe.onerror = () => reject(new Error('卡片图加载失败'));
-          probe.src = objectUrl!;
+        // 用 data URL 作为 <img> 的 src：微信/Safari 内置浏览器的长按「保存图片 / 发送给朋友」最稳。
+        const url = await new Promise<string>((resolve, reject) => {
+          const fr = new FileReader();
+          fr.onload = () => resolve(String(fr.result));
+          fr.onerror = () => reject(new Error('图片读取失败'));
+          fr.readAsDataURL(blob);
         });
         if (cancelled) return;
-        setMobileShot({ url: objectUrl, blob });
+        setMobileShot({ url, blob });
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : '生成卡片失败');
       } finally {
@@ -156,7 +155,6 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
     })();
     return () => {
       cancelled = true;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [isMobile, deal.id, genNonce]);
 
