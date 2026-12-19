@@ -23,17 +23,19 @@ function fmtUSDm(usdM: number): string {
 
 // ═══ ① 季度：中美双柱（笔数）× 中美双线（金额）双轴 ════════════════════════
 export function QuarterlyChart({ data }: { data: QuarterPoint[] }) {
+  const [rangeQ, setRangeQ] = useState(0); // 0 = 全部，4 = 近 1 年，8 = 近 2 年
+  const view = rangeQ > 0 ? data.slice(-rangeQ) : data;
   const W = 560, H = 246, PL = 34, PR = 46, PT = 26, PB = 30;
   const iw = W - PL - PR, ih = H - PT - PB;
-  const maxC = Math.max(1, ...data.flatMap((d) => [d.cn.count, d.us.count]));
-  const maxA = Math.max(1, ...data.flatMap((d) => [d.cn.usdM, d.us.usdM]));
-  const bw = Math.min(20, (iw / data.length) * 0.32);
+  const maxC = Math.max(1, ...view.flatMap((d) => [d.cn.count, d.us.count]));
+  const maxA = Math.max(1, ...view.flatMap((d) => [d.cn.usdM, d.us.usdM]));
+  const bw = Math.min(26, (iw / view.length) * 0.32);
   const gap = 3;
-  const x = (i: number) => PL + (iw / data.length) * (i + 0.5);
+  const x = (i: number) => PL + (iw / view.length) * (i + 0.5);
   const yC = (c: number) => PT + ih - (c / maxC) * ih;
   const yA = (a: number) => PT + ih - (a / maxA) * ih;
-  const cnLine = data.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${yA(d.cn.usdM)}`).join(' ');
-  const usLine = data.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${yA(d.us.usdM)}`).join(' ');
+  const cnLine = view.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${yA(d.cn.usdM)}`).join(' ');
+  const usLine = view.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${yA(d.us.usdM)}`).join(' ');
   const CN_RED = 'var(--cn-red)', US_BLUE = 'var(--us-blue)';
   const ON_BAR = 'var(--on-mkt-bar)';
   // 文字底色光晕：压在线条/柱体上仍清晰可读
@@ -50,7 +52,7 @@ export function QuarterlyChart({ data }: { data: QuarterPoint[] }) {
         {[0.25, 0.5, 0.75, 1].map((f) => (
           <line key={f} x1={PL} x2={W - PR} y1={PT + ih * (1 - f)} y2={PT + ih * (1 - f)} style={{ stroke: HAIRLINE }} strokeWidth="0.6" />
         ))}
-        {data.map((d, i) => (
+        {view.map((d, i) => (
           <g key={d.q}>
             {([
               { m: d.cn, color: CN_RED, cx: x(i) - (bw + gap) / 2, label: '中国' },
@@ -77,7 +79,7 @@ export function QuarterlyChart({ data }: { data: QuarterPoint[] }) {
         ))}
         <path d={usLine} fill="none" style={{ stroke: US_BLUE }} strokeWidth="1.4" />
         <path d={cnLine} fill="none" style={{ stroke: CN_RED }} strokeWidth="1.4" />
-        {data.map((d, i) => {
+        {view.map((d, i) => {
           const usHigher = d.us.usdM >= d.cn.usdM;
           return (
             <g key={i}>
@@ -102,6 +104,18 @@ export function QuarterlyChart({ data }: { data: QuarterPoint[] }) {
           );
         })}
       </svg>
+      <div className="q-toolbar">
+        <select
+          className="q-range-select"
+          aria-label="调整时间轴范围"
+          value={rangeQ}
+          onChange={(e) => setRangeQ(Number(e.target.value))}
+        >
+          {data.length > 4 && <option value={4}>近 1 年</option>}
+          <option value={8}>近 2 年</option>
+          <option value={0}>全部</option>
+        </select>
+      </div>
     </>
   );
 }
