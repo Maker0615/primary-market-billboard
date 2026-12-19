@@ -3,9 +3,22 @@ import { DEALS, type Deal, dealTheme, dealDir, SCIENCE_DIRS } from './universe';
 
 export interface Bucket { key: string; count: number; usdM: number }
 export interface MarketStat { count: number; usdM: number }
-export interface QuarterPoint { q: string; count: number; usdM: number; cn: MarketStat; us: MarketStat }
+export interface RhythmPoint { label: string; fullLabel: string; cn: MarketStat; us: MarketStat }
+export type QuarterPoint = RhythmPoint;
 
 const emptyMarket = (): MarketStat => ({ count: 0, usdM: 0 });
+
+function accumulate(target: MarketStat, usdM: number) {
+  target.count++; target.usdM += usdM;
+}
+
+function pushDeal(p: RhythmPoint, d: Deal) {
+  // CN/US 跨境项目沿用列表筛选口径，中美两侧同时计入；欧洲等其他市场不计入中美曲线
+  if (d.mkt === 'CN' || d.mkt === 'CN/US') accumulate(p.cn, d.amtUSDm);
+  if (d.mkt === 'US' || d.mkt === 'CN/US') accumulate(p.us, d.amtUSDm);
+}
+
+const maxDealDate = () => DEALS.reduce((a, d) => (d.date > a ? d.date : a), '');
 
 function quarterOf(date: string): string {
   const [y, m] = date.split('-').map(Number);
@@ -17,11 +30,8 @@ export function quarterly(): QuarterPoint[] {
   const map = new Map<string, QuarterPoint>();
   for (const d of DEALS) {
     const q = quarterOf(d.date);
-    const p = map.get(q) ?? { q, count: 0, usdM: 0, cn: emptyMarket(), us: emptyMarket() };
-    p.count++; p.usdM += d.amtUSDm;
-    // CN/US 跨境项目沿用列表筛选口径，中美两侧同时计入；欧洲等其他市场不计入中美曲线
-    if (d.mkt === 'CN' || d.mkt === 'CN/US') { p.cn.count++; p.cn.usdM += d.amtUSDm; }
-    if (d.mkt === 'US' || d.mkt === 'CN/US') { p.us.count++; p.us.usdM += d.amtUSDm; }
+    const p = map.get(q) ?? { label: q, fullLabel: q, cn: emptyMarket(), us: emptyMarket() };
+    pushDeal(p, d);
     map.set(q, p);
   }
   const keys = [...map.keys()].sort();
@@ -32,10 +42,59 @@ export function quarterly(): QuarterPoint[] {
   const [ey, eq] = [Number(keys[keys.length - 1].slice(0, 4)), Number(keys[keys.length - 1].slice(-1))];
   while (y < ey || (y === ey && q <= eq)) {
     const k = `${y}Q${q}`;
-    out.push(map.get(k) ?? { q: k, count: 0, usdM: 0, cn: emptyMarket(), us: emptyMarket() });
+    out.push(map.get(k) ?? { label: k, fullLabel: k, cn: emptyMarket(), us: emptyMarket() });
     q++; if (q > 4) { q = 1; y++; }
   }
   return out;
+}
+
+// ①b 月度节奏：最近 n 个自然月（含最新数据月）
+export function monthly(n: number): RhythmPoint[] {
+  const endYm = maxDealDate().slice(0, 7);
+  let [y, m] = endYm.split('-').map(Number);
+  const keys: string[] = [];
+  for (let i = 0; i < n; i++) {
+    keys.unshift(`${y}-${String(m).padStart(2, '0')}`);
+    m--; if (m < 1) { m = 12; y--; }
+  }
+  const map = new Map<string, RhythmPoint>();
+  for (const d of DEALS) {
+    const ym = d.date.slice(0, 7);
+    if (ym < keys[0] || ym > endYm) continue;
+    const p = map.get(ym) ?? { label: ym.slice(2), fullLabel: ym, cn: emptyMarket(), us: emptyMarket() };
+    pushDeal(p, d);
+    map.set(ym, p);
+  }
+  return keys.map((k) => map.get(k) ?? { label: k.slice(2), fullLabel: k, cn: emptyMarket(), us: emptyMarket() });
+}
+
+function mondayOf(date: string): string {
+  const dt = new Date(`${date}T00:00:00Z`);
+  const day = dt.getUTCDay() || 7;
+  dt.setUTCDate(dt.getUTCDate() - day + 1);
+  return dt.toISOString().slice(0, 10);
+}
+
+// ①c 周度节奏：最近 n 个自然周（周一至周日，以最新数据周为末尾）
+export function weekly(n: number): RhythmPoint[] {
+  const endMonday = mondayOf(maxDealDate());
+  const startDt = new Date(`${endMonday}T00:00:00Z`);
+  startDt.setUTCDate(startDt.getUTCDate() - 7 * (n - 1));
+  const startMonday = startDt.toISOString().slice(0, 10);
+  const buckets: Array<{ key: string; label: string; fullLabel: string; cn: MarketStat; us: MarketStat }> = [];
+  for (let i = 0; i < n; i++) {
+    const dt = new Date(`${startMonday}T00:00:00Z`);
+    dt.setUTCDate(dt.getUTCDate() + 7 * i);
+    const key = dt.toISOString().slice(0, 10);
+    const mmdd = `${Number(key.slice(5, 7))}/${Number(key.slice(8, 10))}`;
+    buckets.push({ key, label: mmdd, fullLabel: `${key} 当周`, cn: emptyMarket(), us: emptyMarket() });
+  }
+  for (const d of DEALS) {
+    const wk = mondayOf(d.date);
+    const b = buckets.find((x) => x.key === wk);
+    if (b) pushDeal(b, d);
+  }
+  return buckets;
 }
 
 // 轮次归一化：种子·天使 / A / B / C / D+ / 成长·战略 / IPO·Pre-IPO

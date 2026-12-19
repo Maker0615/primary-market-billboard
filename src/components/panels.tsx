@@ -7,6 +7,7 @@ import { QuarterlyChart, HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, I
 // ═══ 四维统计 ═══════════════════════════════════════════════════════════════
 export function StatsPanel() {
   const q = useMemo(quarterly, []);
+  const [rhythmUnit, setRhythmUnit] = useState('季度');
   const themes = useMemo(byTheme, []);
   const dirs = useMemo(byScienceDir, []);
   const themeOrder = useMemo(() => themes.map((t) => t.key), [themes]);
@@ -21,8 +22,8 @@ export function StatsPanel() {
   const total = totalUSDm();
   return (
     <div className="stats-grid">
-      <ChartCard no="01" title="季度交易节奏">
-        <QuarterlyChart data={q} />
+      <ChartCard no="01" title="交易节奏" sub={rhythmUnit}>
+        <QuarterlyChart data={q} onUnitChange={setRhythmUnit} />
         <div className="chart-foot">
           样本 {DEALS.length} 笔 · 披露金额合计 ≈ ${(total / 1000).toFixed(1)}B · 未披露按样本估计
         </div>

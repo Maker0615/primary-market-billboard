@@ -2,7 +2,7 @@
 // 颜色全部走 CSS 变量（style 属性下发，SVG 表现属性不支持 var()），
 // 星昼/星夜切换零 JS 重渲染。
 import { useMemo, useState } from 'react';
-import type { Bucket, QuarterPoint } from '../lib/stats';
+import { monthly, weekly, type Bucket, type QuarterPoint, type RhythmPoint } from '../lib/stats';
 
 export const GOLD = 'var(--gold)';
 export const GOLD_DIM = 'var(--gold-dim)';
@@ -21,10 +21,24 @@ function fmtUSDm(usdM: number): string {
   return usdM >= 1000 ? `$${(usdM / 1000).toFixed(1)}B` : `$${Math.round(usdM)}M`;
 }
 
-// ═══ ① 季度：中美双柱（笔数）× 中美双线（金额）双轴 ════════════════════════
-export function QuarterlyChart({ data }: { data: QuarterPoint[] }) {
-  const [rangeQ, setRangeQ] = useState(0); // 0 = 全部，4 = 近 1 年，8 = 近 2 年
-  const view = rangeQ > 0 ? data.slice(-rangeQ) : data;
+// ═══ ① 节奏：中美双柱（笔数）× 中美双线（金额）双轴，支持周/月/季 ══════════
+const RANGES = [
+  { key: '1m', label: '1个月', unit: '周度', n: 5 },
+  { key: '3m', label: '3个月', unit: '月度', n: 3 },
+  { key: '6m', label: '6个月', unit: '月度', n: 6 },
+  { key: '1y', label: '近 1 年', unit: '季度', n: 4 },
+  { key: '2y', label: '近 2 年', unit: '季度', n: 8 },
+  { key: 'all', label: '全部', unit: '季度', n: 0 },
+] as const;
+
+export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; onUnitChange?: (unit: string) => void }) {
+  const [rangeKey, setRangeKey] = useState<string>('all');
+  const range = RANGES.find((r) => r.key === rangeKey) ?? RANGES[RANGES.length - 1];
+  const view: RhythmPoint[] = useMemo(() => {
+    if (range.unit === '周度') return weekly(range.n);
+    if (range.unit === '月度') return monthly(range.n);
+    return range.n > 0 ? data.slice(-range.n) : data;
+  }, [range, data]);
   const W = 560, H = 246, PL = 34, PR = 46, PT = 26, PB = 30;
   const iw = W - PL - PR, ih = H - PT - PB;
   const maxC = Math.max(1, ...view.flatMap((d) => [d.cn.count, d.us.count]));
@@ -38,14 +52,13 @@ export function QuarterlyChart({ data }: { data: QuarterPoint[] }) {
   const usLine = view.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${yA(d.us.usdM)}`).join(' ');
   const CN_RED = 'var(--cn-red)', US_BLUE = 'var(--us-blue)';
   const ON_BAR = 'var(--on-mkt-bar)';
-  // 文字底色光晕：压在线条/柱体上仍清晰可读
+  // 短柱笔数标签仍用底色光晕；金额标签用圆角小底牌，压柱时更清晰
   const halo = { paintOrder: 'stroke', stroke: 'var(--bg-raise)', strokeWidth: 3, strokeLinejoin: 'round' } as const;
   return (
     <>
       <div className="q-legend">
         <span className="q-legend-item"><i style={{ background: CN_RED }} />中国</span>
         <span className="q-legend-item"><i style={{ background: US_BLUE }} />美国</span>
-        <span className="q-legend-note">柱＝笔数（左） · 线＝金额（右）</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="chart">
         {/* 网格 */}
@@ -53,7 +66,7 @@ export function QuarterlyChart({ data }: { data: QuarterPoint[] }) {
           <line key={f} x1={PL} x2={W - PR} y1={PT + ih * (1 - f)} y2={PT + ih * (1 - f)} style={{ stroke: HAIRLINE }} strokeWidth="0.6" />
         ))}
         {view.map((d, i) => (
-          <g key={d.q}>
+          <g key={d.label}>
             {([
               { m: d.cn, color: CN_RED, cx: x(i) - (bw + gap) / 2, label: '中国' },
               { m: d.us, color: US_BLUE, cx: x(i) + (bw + gap) / 2, label: '美国' },
@@ -63,7 +76,7 @@ export function QuarterlyChart({ data }: { data: QuarterPoint[] }) {
                 <g key={label}>
                   <rect x={cx - bw / 2} y={yC(m.count)} width={bw} height={Math.max(bh, m.count > 0 ? 2 : 0)}
                     style={{ fill: m.count ? color : 'transparent' }} opacity={0.88}>
-                    <title>{`${d.q} ${label}：${m.count} 笔 · ${fmtUSDm(m.usdM)}`}</title>
+                    <title>{`${d.fullLabel} ${label}：${m.count} 笔 · ${fmtUSDm(m.usdM)}`}</title>
                   </rect>
                   {m.count > 0 && bh >= 18 && (
                     <text x={cx} y={yC(m.count) + 12} textAnchor="middle" fontSize="9.5" style={{ fill: ON_BAR }}>{m.count}</text>
@@ -74,7 +87,7 @@ export function QuarterlyChart({ data }: { data: QuarterPoint[] }) {
                 </g>
               );
             })}
-            <text x={x(i)} y={H - 10} textAnchor="middle" fontSize="9.5" style={{ fill: GRAY }}>{d.q}</text>
+            <text x={x(i)} y={H - 10} textAnchor="middle" fontSize="9.5" style={{ fill: GRAY }}>{d.label}</text>
           </g>
         ))}
         <path d={usLine} fill="none" style={{ stroke: US_BLUE }} strokeWidth="1.4" />
@@ -92,10 +105,16 @@ export function QuarterlyChart({ data }: { data: QuarterPoint[] }) {
                 return (
                   <g key={label}>
                     <circle cx={x(i)} cy={yA(m.usdM)} r={2.5} style={{ fill: BG, stroke: color }} strokeWidth="1.3">
-                      <title>{`${d.q} ${label}金额：${fmtUSDm(m.usdM)}`}</title>
+                      <title>{`${d.fullLabel} ${label}金额：${fmtUSDm(m.usdM)}`}</title>
                     </circle>
                     {m.usdM > 0 && (
-                      <text x={x(i)} y={yA(m.usdM) + dy} textAnchor="middle" fontSize="9" style={{ fill: color, ...halo }}>{fmtUSDm(m.usdM)}</text>
+                      <g>
+                        <rect
+                          x={x(i) - 20} y={yA(m.usdM) + dy - 10} width={40} height={13} rx={3}
+                          style={{ fill: 'var(--bg-raise)', stroke: HAIRLINE }} strokeWidth="0.5" opacity={0.9}
+                        />
+                        <text x={x(i)} y={yA(m.usdM) + dy} textAnchor="middle" fontSize="9" style={{ fill: color }}>{fmtUSDm(m.usdM)}</text>
+                      </g>
                     )}
                   </g>
                 );
@@ -108,12 +127,16 @@ export function QuarterlyChart({ data }: { data: QuarterPoint[] }) {
         <select
           className="q-range-select"
           aria-label="调整时间轴范围"
-          value={rangeQ}
-          onChange={(e) => setRangeQ(Number(e.target.value))}
+          value={rangeKey}
+          onChange={(e) => {
+            const next = RANGES.find((r) => r.key === e.target.value) ?? RANGES[RANGES.length - 1];
+            setRangeKey(next.key);
+            onUnitChange?.(next.unit);
+          }}
         >
-          {data.length > 4 && <option value={4}>近 1 年</option>}
-          <option value={8}>近 2 年</option>
-          <option value={0}>全部</option>
+          {RANGES.map((r) => (
+            <option key={r.key} value={r.key}>{r.label}</option>
+          ))}
         </select>
       </div>
     </>
