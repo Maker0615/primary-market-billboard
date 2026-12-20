@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, Filter, Search } from 'lucide-react';
-import { DEALS, DATA_ASOF, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, dealDir, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
+import { DEALS, DATA_ASOF, ROBOT_USE_AGENT_DIR, dealDateLabel, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, dealDir, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
 import { quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance } from '../lib/stats';
 import { QuarterlyChart, HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, IVORY, GRAY, DONUT_COLORS } from './charts';
 import { useIsMobile } from '../lib/useIsMobile';
@@ -113,7 +113,7 @@ function WeekGlanceBand({ onSelect, filter, onTheme }: {
           </span>
         </div>
         <div className="week-card">
-          <span className="week-label">本周融资</span>
+          <span className="week-label">交易金额</span>
           <span className="week-value week-value-trend">
             <span className="week-value-txt">≈{moneyShort(g.usdM)}</span>
             <TrendArrow dir={trendDir(g.usdM, g.prevUsdM)} />
@@ -154,9 +154,8 @@ function WeekGlanceBand({ onSelect, filter, onTheme }: {
 }
 
 // ═══ 一级市场交易 ════════════════════════════════════════════════════════════
-// 一级分类页签（虚拟细胞并入 AI4S，不再单独成页签；顺序：AI4S/Physical AI/大健康/生物科技/脑机接口/AI4AI）
-const THEME_TABS = ['全部', 'AI4S', 'Physical AI', '大健康', '生物科技', '脑机接口', 'AI4AI'] as const;
-const SUB_DIR_TABS: readonly string[] = [];
+// 一级分类页签；robot-use-agent 是 Physical AI 下的专项切片，紧邻 Physical AI。
+const THEME_TABS = ['全部', 'AI4S', 'Physical AI', 'robot-use-agent', '大健康', '生物科技', '脑机接口', 'AI4AI', '具身智能'] as const;
 // deal flow 默认显示条数，其余经「更多」展开
 const DEFAULT_COUNT = 20;
 // 截断文本 hover 的气泡：fixed + portal，尺寸/位置都不参与表格布局
@@ -165,7 +164,7 @@ type CellTip = { text: string; anchor: HTMLElement; style: CSSProperties };
 function matchThemeTab(d: Deal, f: string): boolean {
   if (f === '全部') return true;
   const t = dealTheme(d);
-  if (SUB_DIR_TABS.includes(f)) return t === 'AI4S' && dealDir(d) === f;
+  if (f === 'robot-use-agent') return t === 'Physical AI' && dealDir(d) === ROBOT_USE_AGENT_DIR;
   return t === f;
 }
 
@@ -178,6 +177,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
   const [showAll, setShowAll] = useState(false);
   const [query, setQuery] = useState('');
   const [cellTip, setCellTip] = useState<CellTip | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   // 失焦/滚动/缩放/Esc 即收起；提示层挂 body，不挤占行高也不撑开表格
   useEffect(() => {
@@ -225,6 +225,13 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
   const totalUSDmRows = all.reduce((s, d) => s + d.amtUSDm, 0);
   // 移动端金额细金条：相对当前可见列表最大单笔（同屏可比）
   const maxRowUSDm = Math.max(1, ...rows.map((d) => d.amtUSDm));
+  // 展开后按钮会随长列表落到屏幕外：给用户一个始终可见的收起入口，收回时回到列表顶部。
+  const collapseDeals = () => {
+    setShowAll(false);
+    window.requestAnimationFrame(() => {
+      panelRef.current?.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
   // 移动端：题材 7 页签 + 市场 3 页签收进一行筛选按钮，点开才显示
   const [mFilterOpen, setMFilterOpen] = useState(false);
   const [mFilterUp, setMFilterUp] = useState(false);
@@ -293,7 +300,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
     onSelect(d);
   };
   return (
-    <div className="panel">
+    <div className="panel" ref={panelRef}>
       <WeekGlanceBand
         onSelect={onSelect}
         filter={filter}
@@ -400,7 +407,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
           const barW = Math.max(1.5, (d.amtUSDm / maxRowUSDm) * 100);
           return (
             <div key={d.id} className={`trow ${selected === d.id ? 'trow-on' : ''}`} onClick={() => handleRowClick(d)}>
-              <span className="c-date" style={{ color: GRAY }}>{d.date}</span>
+              <span className="c-date" style={{ color: GRAY }}>{dealDateLabel(d)}</span>
               <span className="c-co ellipsis" data-expandable="1" data-field="co" data-full={d.co} style={{ color: IVORY }} onPointerEnter={openCellTip} onPointerLeave={closeCellTip}>{d.co}</span>
               <span className="c-mkt" style={{ color: GRAY }}>{d.mkt}</span>
               <span className="c-round ellipsis" data-expandable="1" data-field="round" data-full={d.round} style={{ color: IVORY }} onPointerEnter={openCellTip} onPointerLeave={closeCellTip}>{d.round}</span>
@@ -418,7 +425,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
                   <span className="trow-m-sep" aria-hidden="true">·</span>
                   <span className="trow-m-theme ellipsis" data-expandable="1" data-field="m-theme" data-full={themeTxt} onPointerEnter={openCellTip} onPointerLeave={closeCellTip}>{themeTxt}</span>
                   <span className="trow-m-sep" aria-hidden="true">·</span>
-                  <span className="trow-m-date">{d.date.slice(5)}</span>
+                  <span className="trow-m-date">{dealDateLabel(d).slice(5)}</span>
                   <span
                     className={`trow-m-val${v.estimated ? ' trow-m-val-est' : ''}`}
                     title={v.estimated ? '未披露估值时，按融资额 ÷ 10% 股比稀释推算投后' : '公开披露估值'}
@@ -435,13 +442,25 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
       <div className="panel-foot" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
         {(hiddenCount > 0 || showAll) && (
           <button
-            className="more-btn" onClick={() => setShowAll(!showAll)} aria-expanded={showAll}
+            className="more-btn" onClick={() => (showAll ? collapseDeals() : setShowAll(true))} aria-expanded={showAll}
             aria-label={showAll ? '收起交易列表' : '展开全部交易'} title={showAll ? '收起' : '展开全部交易'}
           >
             {showAll ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
           </button>
         )}
       </div>
+      {showAll && !query.trim() && all.length > DEFAULT_COUNT && createPortal(
+        <button
+          type="button"
+          className="deals-collapse-fab"
+          onClick={collapseDeals}
+          aria-label="收起交易列表并回到顶部"
+        >
+          <ChevronUp size={15} strokeWidth={2} aria-hidden="true" />
+          收起交易列表
+        </button>,
+        document.body,
+      )}
       {cellTip && createPortal(
         <span className="cell-tip" role="tooltip" style={cellTip.style}>{cellTip.text}</span>,
         document.body,
@@ -473,7 +492,7 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
     <div className="panel detail">
       <div className="detail-co">{deal.co}</div>
       <div className="detail-meta">
-        <span>{deal.mkt}</span><i>·</i><span>{themeLabel(deal)}</span><i>·</i><span>{deal.date}</span><i>·</i>
+        <span>{deal.mkt}</span><i>·</i><span>{themeLabel(deal)}</span><i>·</i><span>{dealDateLabel(deal)}</span><i>·</i>
         <span className="detail-round">
           {roundParts.main}
           {roundParts.note && <InfoTip small label="轮次补充说明">{roundParts.note}</InfoTip>}

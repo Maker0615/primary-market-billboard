@@ -9,17 +9,21 @@ const dealGlob = import.meta.glob('./deals/d*.json', { eager: true }) as Record<
 
 export const DATA_ASOF: string = metaGlob['./deals/meta.json'].default.asOf;
 
-export type Theme = 'AI4S' | 'AI4AI' | 'Physical AI' | '生物科技' | '大健康' | '脑机接口';
+export type Theme = 'AI4S' | 'AI4AI' | '具身智能' | 'Physical AI' | '生物科技' | '大健康' | '脑机接口';
 
 // AI4S 细分方向（AI4S 为一级类别，AI制药并入其中）
 export type ScienceDir = 'AI制药' | '虚拟细胞' | '泛科学智能';
 export const SCIENCE_DIRS: ScienceDir[] = ['AI制药', '虚拟细胞', '泛科学智能'];
+// Physical AI 下的前沿细分方向：通过工具/接口/通用智能体操作真实机器人
+export const ROBOT_USE_AGENT_DIR = 'robot-use-agent' as const;
+export type PhysicalAiDir = typeof ROBOT_USE_AGENT_DIR;
+export type DealDir = ScienceDir | PhysicalAiDir;
 
 // 兼容旧数据：theme 为 AI制药 的记录自动归入 AI4S/AI制药
 export function dealTheme(d: Pick<Deal, 'theme' | 'dir'>): Theme {
   return d.theme === ('AI制药' as string) ? 'AI4S' : d.theme;
 }
-export function dealDir(d: Pick<Deal, 'theme' | 'dir'>): ScienceDir | undefined {
+export function dealDir(d: Pick<Deal, 'theme' | 'dir'>): DealDir | undefined {
   if (d.dir) return d.dir;
   return d.theme === ('AI制药' as string) ? 'AI制药' : undefined;
 }
@@ -45,9 +49,10 @@ export interface Deal {
   co: string;
   mkt: 'CN' | 'US' | 'CN/US';
   date: string;
+  datePrecision?: 'month'; // 历史补录若原始来源仅披露年月，date 存当月 1 日但界面只显示到月
   round: string;
   theme: Theme;
-  dir?: ScienceDir;   // AI4S 细分方向：AI制药 / 虚拟细胞 / 泛科学智能
+  dir?: DealDir;      // AI4S：AI制药 / 虚拟细胞 / 泛科学智能；Physical AI：robot-use-agent
   amt: string;        // 披露口径金额
   amtUSDm: number;    // 折算美元（百万），用于统计
   val?: string;       // 本轮估值（公开披露口径）；缺失时按股比稀释10%推算投后
@@ -154,4 +159,9 @@ export function priorHistory(deal: Pick<Deal, 'date' | 'hist'>): HistRound[] {
   return [...(deal.hist ?? [])]
     .filter((h) => monthKey(h) < currentMonth)
     .sort((a, b) => monthKey(a).localeCompare(monthKey(b)));
+}
+
+/** 列表、详情与分享卡统一日期显示：历史轮次只披露到月份的记录不伪造“日”。 */
+export function dealDateLabel(d: Pick<Deal, 'date' | 'datePrecision'>): string {
+  return d.datePrecision === 'month' ? d.date.slice(0, 7) : d.date;
 }

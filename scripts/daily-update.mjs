@@ -50,8 +50,9 @@ const TOOLS = USE_BUILTIN_SEARCH
         },
       },
     ];
-const ALLOWED_THEMES = ['AI4S', 'AI4AI', 'Physical AI', '生物科技', '大健康', '脑机接口'];
-const ALLOWED_DIRS = ['AI制药', '虚拟细胞', '泛科学智能'];
+const ALLOWED_THEMES = ['AI4S', 'AI4AI', '具身智能', 'Physical AI', '生物科技', '大健康', '脑机接口'];
+const SCIENCE_DIRS = ['AI制药', '虚拟细胞', '泛科学智能'];
+const ROBOT_USE_AGENT_DIR = 'robot-use-agent';
 const ALLOWED_MKT = ['CN', 'US', 'CN/US'];
 
 // 外部检索凭据：与 moonshot-key.txt 同放仓库 .secrets/（不入仓）
@@ -125,8 +126,14 @@ const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天
 检索方式（硬性要求）：必须调用 web_search 工具发起检索，按细分主题分多次检索（如「AI4S 融资 2026年11月」「AI制药 融资 本周」「脑机接口 融资 2026」「生物科技 融资 公告」等），不得凭记忆或训练数据编造交易。每条交易必须来自检索结果里的真实链接。
 
 收录范围（全部条件必须满足）：
-- 题材仅限：AI4S（AI for Science，含细分方向 dir：AI制药 / 虚拟细胞 / 泛科学智能）、AI4AI（服务 AI 产业的 Agent 平台/基础设施/算力芯片，及非健康场景的具身智能/机器人/AI 硬件）、Physical AI（健康/医疗场景的 AI 应用，如临床文书/影像 AI/患者助理/健管护理 AI/AI 原生健康险企）、生物科技、大健康（非 AI 核心的医疗服务与器械）、脑机接口。不收通用 C 端应用，不收港股（HK）市场，不收 2025 年之前的交易
-- AI4S 交易必须给出 dir 字段标明细分方向；AI制药已并入 AI4S，不再作为独立题材
+- 题材仅限（七个一级赛道）：
+  · AI4S（AI for Science，含细分方向 dir：AI制药 / 虚拟细胞 / 泛科学智能）
+  · AI4AI（服务 AI 产业的 Agent 平台/基础设施/算力芯片/AI 软件，不含以机器人本体、灵巧手或具身大模型为核心的硬件与具身智能公司）
+  · 具身智能（机器人本体、人形机器人、灵巧手/执行器、VLA 与具身基座模型、让 AI 在开放物理世界移动与操作的公司；无论是否医疗场景，都单独归入本赛道，不再并入 AI4AI 或 Physical AI）
+  · Physical AI（健康/医疗场景的 AI 应用，如临床文书/影像 AI/患者助理/健管护理 AI/AI 原生健康险企；其下新增细分赛道 robot-use-agent：以通用基础模型/智能体通过工具接口与闭环反馈操作真实机器人完成任务，此类交易必须带 dir:"${ROBOT_USE_AGENT_DIR}"）
+  · 生物科技、大健康（非 AI 核心的医疗服务与器械）、脑机接口
+  不收通用 C 端应用，不收港股（HK）市场，不收 2025 年之前的交易
+- AI4S 交易必须给出 dir 字段标明细分方向；AI制药已并入 AI4S，不再作为独立题材。robot-use-agent 是 Physical AI 的细分方向，输出 theme:"Physical AI"、dir:"${ROBOT_USE_AGENT_DIR}"；其余 Physical AI 不带 dir 或保持空
 - 轮次仅限：种子轮、天使轮、Pre-A、A 轮（含 A+/extension）、B 轮、C 轮、创立融资；**不收录** D 轮及以后、上市 IPO/定增、纯债权融资
 - 金额门槛：单笔 ≥ $1,000 万美元（≈ ¥7,000 万）
 - 每笔必须有可验证的公开报道/公告链接（中文交易优先 36氪/腾讯/新浪/网易/亿欧/微信公众号原文 mp.weixin.qq.com；海外交易用英文原始源；财新标注付费墙）
@@ -138,7 +145,8 @@ const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天
   "newDeals": [
     {
       "co": "公司名", "mkt": "CN|US|CN/US", "date": "YYYY-MM-DD", "round": "轮次",
-      "theme": "六大题材之一", "dir": "仅 AI4S 需要：AI制药|虚拟细胞|泛科学智能",
+      "theme": "七大题材之一：AI4S|AI4AI|具身智能|Physical AI|生物科技|大健康|脑机接口",
+      "dir": "AI4S 必填：AI制药|虚拟细胞|泛科学智能；Physical AI 的 robot-use-agent 细分填 robot-use-agent；其余省略",
       "amt": "披露口径金额（如 ¥3.3亿 / $4,000万）",
       "amtUSDm": 折算美元百万数字, "val": "本轮估值（公开口径，无则省略此字段）",
       "inv": ["机构名"], "investors": "机构描述", "progress": "项目方发展情况一句话",
@@ -282,8 +290,12 @@ function validateDeal(d) {
   if (!d || typeof d.co !== 'string' || !d.co.trim()) return false;
   if (!ALLOWED_MKT.includes(d.mkt)) return false;
   if (!ALLOWED_THEMES.includes(d.theme)) return false;
-  if (d.theme === 'AI4S' && !ALLOWED_DIRS.includes(d.dir)) return false;
-  if (d.dir && !ALLOWED_DIRS.includes(d.dir)) return false;
+  if (d.theme === 'AI4S' && !SCIENCE_DIRS.includes(d.dir)) return false;
+  if (d.theme === 'Physical AI') {
+    if (d.dir && d.dir !== ROBOT_USE_AGENT_DIR) return false;
+  } else if (d.dir) {
+    return false;
+  }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return false;
   if (d.date < '2025-01-01' || d.date > todayCN()) return false;
   if (typeof d.amt !== 'string' || !d.amt) return false;

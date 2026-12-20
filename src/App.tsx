@@ -325,7 +325,6 @@ export default function App() {
                   onClick={() => setVisOpen((v) => !v)}
                   aria-expanded={visOpen}
                   aria-label={`今日访问人数 ${visitors.today}，点按查看近 7 天`}
-                  title={`近 7 天访问人数：${visitors.week} 人（按自然日统计，同一 IP 同一天仅计 1 次）\n${visitors.days.map((d) => `${d.day.slice(5)}  ${d.visitors} 人`).join('\n')}`}
                 >
                   <Eye size={12} aria-hidden="true" /> {visitors.today}
                 </button>

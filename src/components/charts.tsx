@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown } from 'lucide-react';
-import { monthly, weekly, type Bucket, type QuarterPoint, type RhythmPoint } from '../lib/stats';
+import { monthly, weekly, quarterly, RHYTHM_TRACKS, type Bucket, type QuarterPoint, type RhythmPoint } from '../lib/stats';
 import { useIsMobile } from '../lib/useIsMobile';
 import { shieldNextClick } from '../lib/overlayDismiss';
 import { InfoTip } from './InfoTip';
@@ -31,12 +31,13 @@ const RANGES = [
   { key: '1m', label: '1个月', unit: '周度', n: 5 },
   { key: '3m', label: '3个月', unit: '周度', n: 13 },
   { key: '6m', label: '6个月', unit: '月度', n: 6 },
-  { key: '1y', label: '近 1 年', unit: '季度', n: 4 },
+  { key: '1y', label: '近 1 年', unit: '月度', n: 12 },
   { key: 'all', label: '全部', unit: '季度', n: 0 },
 ] as const;
 
 export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; onUnitChange?: (unit: string) => void }) {
   const [rangeKey, setRangeKey] = useState<string>('all');
+  const [track, setTrack] = useState<string>('全部赛道');
   const [mktFilter, setMktFilter] = useState<'CN' | 'US' | null>(null);
   // 浮窗挂 body（fixed）：不被后一张玻璃卡片盖住，也不占用图表排版
   const [rangePos, setRangePos] = useState<(CSSProperties & { up: boolean }) | null>(null);
@@ -46,11 +47,15 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
   const rangePopRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   const range = RANGES.find((r) => r.key === rangeKey) ?? RANGES[RANGES.length - 1];
+  const quarterData = useMemo(
+    () => (track === '全部赛道' ? data : quarterly(track)),
+    [data, track],
+  );
   const view: RhythmPoint[] = useMemo(() => {
-    if (range.unit === '周度') return weekly(range.n);
-    if (range.unit === '月度') return monthly(range.n);
-    return range.n > 0 ? data.slice(-range.n) : data;
-  }, [range, data]);
+    if (range.unit === '周度') return weekly(range.n, track);
+    if (range.unit === '月度') return monthly(range.n, track);
+    return range.n > 0 ? quarterData.slice(-range.n) : quarterData;
+  }, [range, track, quarterData]);
   // 移动端时间窗选择器：点空白 / 滚动 / Esc 收起；下方空间不足时向上展开
   useEffect(() => {
     if (!rangeOpen) return;
@@ -207,6 +212,17 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
         })}
       </svg>
       <div className="q-toolbar">
+        <select
+          className="q-range-select q-theme-select"
+          aria-label="选择赛道，筛选交易节奏"
+          title="按赛道筛选交易节奏"
+          value={track}
+          onChange={(e) => setTrack(e.target.value)}
+        >
+          {RHYTHM_TRACKS.map((t) => (
+            <option key={t} value={t}>{t}</option>
+          ))}
+        </select>
         {isMobile ? (
           <div className="q-range-anchor" ref={rangeAnchorRef}>
             <button

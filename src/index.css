@@ -202,6 +202,21 @@ body::after {
 }
 .more-btn:hover { border-color: var(--gold); background: var(--gold-tint); }
 
+/* 展开全部交易后固定在视口内的收起入口，避免用户滚到长列表底部才能收起 */
+.deals-collapse-fab {
+  position: fixed; right: 24px; bottom: 24px; z-index: 180;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 38px; padding: 8px 15px;
+  border: 1px solid var(--gold); border-radius: 999px;
+  background: var(--bg-raise); color: var(--ink);
+  box-shadow: 0 8px 24px var(--card-shadow);
+  font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.02em;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.deals-collapse-fab:hover { background: var(--gold-tint); }
+.deals-collapse-fab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
 /* ⓘ 口径说明：长脚注收起，点按展开（2026-12-20 文字减法） */
 .info-tip { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; }
 .info-btn {
@@ -256,7 +271,6 @@ body::after {
 }
 .week-card:first-child { border-left-color: transparent; padding-left: 2px; }
 .week-card-btn { cursor: pointer; border-radius: 8px; transition: background-color 0.15s; }
-.week-card-btn:hover { background: var(--gold-tint); }
 .week-card-btn:focus-visible { outline: 1px solid var(--gold); outline-offset: -1px; }
 .week-card-on { background: var(--gold-tint); }
 .week-label { display: flex; align-items: center; gap: 2px; color: var(--ink-50); font-family: var(--sans); font-size: 11px; font-weight: 500; line-height: 1.5; letter-spacing: 0.04em; }
@@ -311,11 +325,10 @@ body::after {
   border: none; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.brand-visitors:hover { color: var(--ink); }
 .vis-pop {
   position: absolute; left: -10px; top: calc(100% + 10px); z-index: 30;
   display: block; min-width: 172px; text-align: left;
-  padding: 10px 12px; border: 1px solid var(--hairline-strong); border-radius: 12px;
+  padding: 10px 12px; border: 0; border-radius: 12px;
   background: var(--bg-raise); box-shadow: 0 10px 28px var(--card-shadow);
   color: var(--ink-70); font-family: var(--sans); font-size: var(--t-xs);
   line-height: 1.6; letter-spacing: 0.01em; font-weight: 400;
@@ -441,7 +454,7 @@ button.chart-toggle {
 .chart-chev-open { transform: rotate(180deg); }
 .chart-head > .info-tip { align-self: center; }
 .chart-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-.chart-no { font-family: var(--sans); font-weight: 600; color: var(--gold); font-size: 13px; }
+.chart-no { font-family: var(--sans); font-weight: 600; color: var(--ink); font-size: 13px; }
 .chart-title {
   font-size: 15px; font-weight: 600; letter-spacing: 0.02em;
   text-transform: uppercase; color: var(--ink);
@@ -458,7 +471,7 @@ button.chart-toggle {
 .q-legend-off { opacity: 0.35; }
 .q-legend-item i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .q-legend-note { margin-left: auto; color: var(--ink-50); }
-.q-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 2px; }
+.q-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 2px; flex-wrap: wrap; }
 .q-range-select {
   appearance: none; -webkit-appearance: none;
   border: 1px solid var(--hairline); border-radius: 999px;
@@ -471,6 +484,7 @@ button.chart-toggle {
 }
 .q-range-select:hover, .q-range-select:focus { border-color: var(--gold); background-color: var(--gold-tint); outline: none; }
 .q-range-select option { background: var(--bg-raise); color: var(--ink); }
+.q-theme-select { max-width: 126px; text-overflow: ellipsis; }
 .chart-foot { margin-top: auto; padding-top: 10px; color: var(--ink-50); font-size: var(--t-xs); letter-spacing: 0.01em; font-family: var(--sans); }
 .chart-foot-end { display: flex; align-items: center; justify-content: flex-end; }
 
@@ -822,6 +836,10 @@ button.chart-toggle {
   .chart-card:nth-child(n) { border-bottom: 1px solid var(--hairline); }
   .chart-card:last-child { border-bottom: none; }
   .chart-sub { display: none; }
+  .deals-collapse-fab {
+    right: 50%; bottom: calc(16px + env(safe-area-inset-bottom));
+    transform: translateX(50%); min-height: 40px;
+  }
   .donut-wrap { flex-direction: column; align-items: flex-start; gap: 14px; }
   /* 2026-12-20：移动端四张图默认只留标题行，点哪张展开哪张 */
   .chart-toggle { align-items: center; gap: 10px; }

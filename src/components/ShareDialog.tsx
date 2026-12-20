@@ -1,7 +1,7 @@
 // ── 交易卡片分享：预览 + 导出同款卡片图（PNG）+ 可点击来源的深链 ─────────────
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Check, Download, Image as ImageIcon, Link2, Share2, X } from 'lucide-react';
-import { dealValuation, formatMoney, histValuation, priorHistory, themeLabel, type Deal } from '../lib/universe';
+import { dealDateLabel, dealValuation, formatMoney, histValuation, priorHistory, themeLabel, type Deal } from '../lib/universe';
 import { getTheme } from '../lib/theme';
 import BrandMark from './BrandMark';
 
@@ -428,7 +428,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                 <div className="sp-co">{deal.co}</div>
                 <div className="sp-meta">
                   <span>{deal.mkt}</span><i>·</i><span>{themeLabel(deal)}</span><i>·</i>
-                  <span>{deal.date}</span><i>·</i><span>{deal.round}</span>
+                  <span>{dealDateLabel(deal)}</span><i>·</i><span>{deal.round}</span>
                 </div>
                 <div className="sp-figs">
                   <div>

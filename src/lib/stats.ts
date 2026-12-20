@@ -1,5 +1,5 @@
 // ── 一级市场交易四维统计聚合 ────────────────────────────────────────────────
-import { DEALS, type Deal, dealTheme, dealDir, SCIENCE_DIRS } from './universe';
+import { DEALS, type Deal, dealTheme, dealDir, SCIENCE_DIRS, ROBOT_USE_AGENT_DIR } from './universe';
 
 export interface Bucket { key: string; count: number; usdM: number }
 export interface MarketStat { count: number; usdM: number }
@@ -20,15 +20,27 @@ function pushDeal(p: RhythmPoint, d: Deal) {
 
 const maxDealDate = () => DEALS.reduce((a, d) => (d.date > a ? d.date : a), '');
 
+// 交易节奏的赛道筛选：一级题材 + Physical AI 下的 robot-use-agent 专项切片。
+export const RHYTHM_TRACKS = [
+  '全部赛道', 'AI4S', 'Physical AI', 'robot-use-agent', '大健康', '生物科技', '脑机接口', 'AI4AI', '具身智能',
+] as const;
+
+export function inRhythmTrack(d: Deal, track: string): boolean {
+  if (!track || track === '全部赛道') return true;
+  if (track === 'robot-use-agent') return dealTheme(d) === 'Physical AI' && dealDir(d) === ROBOT_USE_AGENT_DIR;
+  return dealTheme(d) === track;
+}
+
 function quarterOf(date: string): string {
   const [y, m] = date.split('-').map(Number);
   return `${y}Q${Math.ceil(m / 3)}`;
 }
 
 // ① 季度交易事件数量 + 融资金额（$M）
-export function quarterly(): QuarterPoint[] {
+export function quarterly(track = '全部赛道'): QuarterPoint[] {
   const map = new Map<string, QuarterPoint>();
   for (const d of DEALS) {
+    if (!inRhythmTrack(d, track)) continue;
     const q = quarterOf(d.date);
     const p = map.get(q) ?? { label: q, fullLabel: q, cn: emptyMarket(), us: emptyMarket() };
     pushDeal(p, d);
@@ -49,7 +61,7 @@ export function quarterly(): QuarterPoint[] {
 }
 
 // ①b 月度节奏：最近 n 个自然月（含最新数据月）
-export function monthly(n: number): RhythmPoint[] {
+export function monthly(n: number, track = '全部赛道'): RhythmPoint[] {
   const endYm = maxDealDate().slice(0, 7);
   let [y, m] = endYm.split('-').map(Number);
   const keys: string[] = [];
@@ -59,6 +71,7 @@ export function monthly(n: number): RhythmPoint[] {
   }
   const map = new Map<string, RhythmPoint>();
   for (const d of DEALS) {
+    if (!inRhythmTrack(d, track)) continue;
     const ym = d.date.slice(0, 7);
     if (ym < keys[0] || ym > endYm) continue;
     const p = map.get(ym) ?? { label: ym.slice(2), fullLabel: ym, cn: emptyMarket(), us: emptyMarket() };
@@ -76,7 +89,7 @@ function mondayOf(date: string): string {
 }
 
 // ①c 周度节奏：最近 n 个自然周（周一至周日，以最新数据周为末尾）
-export function weekly(n: number): RhythmPoint[] {
+export function weekly(n: number, track = '全部赛道'): RhythmPoint[] {
   const endMonday = mondayOf(maxDealDate());
   const startDt = new Date(`${endMonday}T00:00:00Z`);
   startDt.setUTCDate(startDt.getUTCDate() - 7 * (n - 1));
@@ -90,6 +103,7 @@ export function weekly(n: number): RhythmPoint[] {
     buckets.push({ key, label: mmdd, fullLabel: `${key} 当周`, cn: emptyMarket(), us: emptyMarket() });
   }
   for (const d of DEALS) {
+    if (!inRhythmTrack(d, track)) continue;
     const wk = mondayOf(d.date);
     const b = buckets.find((x) => x.key === wk);
     if (b) pushDeal(b, d);
@@ -140,6 +154,7 @@ export function byTheme(): Bucket[] {
 export function byScienceDir(): Bucket[] {
   const m = new Map<string, Bucket>();
   for (const d of DEALS) {
+    if (dealTheme(d) !== 'AI4S') continue;
     const dir = dealDir(d);
     if (!dir) continue;
     const b = m.get(dir) ?? { key: dir, count: 0, usdM: 0 };
