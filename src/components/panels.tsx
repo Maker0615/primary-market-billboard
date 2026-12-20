@@ -604,8 +604,10 @@ function HistorySection({ deal }: { deal: Deal }) {
                       <span className="hist-round">{h.round}</span>
                     )}
                     <span
-                      className={hv.estimated ? 'hist-val est' : 'hist-val'}
-                      title={hv.estimated ? '未披露估值时，按该轮融资额 ÷ 10% 股比稀释推算投后' : '公开披露估值'}
+                      className={hv.estimated ? 'hist-val est' : hv.unavailable ? 'hist-val unavailable' : 'hist-val'}
+                      title={hv.estimated
+                        ? '未披露估值时，按该轮融资额 ÷ 10% 股比稀释推算投后'
+                        : hv.unavailable ? '该轮融资金额未披露或仅有累计口径，无法按规则推算估值' : '公开披露估值'}
                     >
                       {hv.text}
                     </span>

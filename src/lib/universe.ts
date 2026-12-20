@@ -40,7 +40,7 @@ export interface HistRound {
   date: string;      // 融资时间：YYYY-MM（或仅年份 YYYY）
   round: string;     // 轮次，如 "种子轮" / "A轮" / "B+轮"
   amt: string;       // 原始披露币种金额（数据底稿保留，弹窗不展示）
-  amtUSDm?: number;  // 折算美元（百万），用于未披露估值时按 10% 股比稀释推算
+  amtUSDm?: number;  // 折算美元（百万）；未披露估值时必有，用于按 10% 股比稀释推算
   val?: string;      // 该轮公开披露估值，如 "$35亿" / "投前约$90亿"
   investors: string; // 领投与主要跟投机构，如 "GV、Kleiner Perkins领投"
   url?: string;      // 该轮次信息来源链接（点击轮次跳转）
@@ -142,15 +142,16 @@ export function dealValuation(d: Deal): { text: string; short: string; estimated
   return { text: `≈ ${cny} / ${usd} 投后（按股比稀释10%推算）`, short: `≈${usd}`, estimated: true };
 }
 
-// 历史轮次估值：公开披露优先，否则按该轮融资额 ÷ 10% 股比稀释推算投后
-export function histValuation(h: HistRound): { text: string; estimated: boolean } {
+// 历史轮次估值：公开披露优先，否则按该轮融资额 ÷ 10% 股比稀释推算投后。
+// 只有该轮融资金额本身未披露（含仅有累计融资口径）时才无法推算。
+export function histValuation(h: HistRound): { text: string; estimated: boolean; unavailable?: boolean } {
   if (h.val) return { text: `估值 ${formatMoney(h.val)}`, estimated: false };
   if (h.amtUSDm && h.amtUSDm > 0) {
     const postUSDm = h.amtUSDm * 10;
     const usd = postUSDm >= 1000 ? `≈$${(postUSDm / 1000).toFixed(1)}B` : `≈$${Math.round(postUSDm)}M`;
     return { text: usd, estimated: true };
   }
-  return { text: '估值未披露', estimated: true };
+  return { text: '单轮融资额未披露', estimated: false, unavailable: true };
 }
 
 // 历史融资（详情页与各端分享卡片共用同一口径）：只取早于本轮月份的公开轮次，按时间从早到晚。

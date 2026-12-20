@@ -306,6 +306,7 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
 .hist-round { color: var(--ink-70); font-weight: 400; margin-right: 8px; }
 .hist-val { color: var(--ink); font-weight: 600; }
 .hist-val.est { color: var(--ink); cursor: help; }
+.hist-val.unavailable { color: var(--ink-50); font-weight: 400; cursor: help; }
 .hist-sep { margin: 0 6px 0 4px; color: var(--ink-35); }
 .hist-inv { color: var(--ink-70); }
 /* 历史融资折叠头：标题 + 条数 + 箭头（默认收起） */

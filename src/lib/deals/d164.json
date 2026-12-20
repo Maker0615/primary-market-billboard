@@ -46,6 +46,7 @@
       "date": "2022-01",
       "round": "A轮",
       "amt": "数亿元",
+      "amtUSDm": 41.7,
       "investors": "基石资本、大湾区共同家园发展基金领投，同威资本、华盛资本、深圳天使母基金跟投",
       "url": "https://big5.cri.cn/gate/big5/gr.cri.cn/2022-01-13/f63cd41e-6e3e-7353-6180-d27c9af7449a.html"
     },
@@ -53,6 +54,7 @@
       "date": "2024-04",
       "round": "A+轮",
       "amt": "数亿元",
+      "amtUSDm": 41.7,
       "investors": "金浦投资上海金融科技基金领投，华大松禾天使基金、岩山科技战略跟投，将门创投等老股东跟投",
       "url": "http://moffettai.com/mobile/news/544.shtml"
     },
@@ -60,6 +62,7 @@
       "date": "2024-04",
       "round": "B轮",
       "amt": "数亿元",
+      "amtUSDm": 41.7,
       "investors": "蚂蚁集团领投，盛景嘉成跟投",
       "url": "http://moffettai.com/mobile/news/544.shtml"
     },
