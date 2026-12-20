@@ -13,9 +13,12 @@
 ## 数据与自动更新
 
 - 数据文件：`src/lib/deals/`（每笔交易一个文件 d{id}.json，`meta.json` 记录数据截止日期）
-- 每周六 09:00（北京时间）由 Kimi 侧全量更新：全网检索捕捉新交易并复核既有样本 → 构建把关 → 推送 main → 触发 Cloudflare Pages 重建部署
-- 备用链路：GitHub Actions（根目录 `daily-update.yml.example`，复制为 `.github/workflows/daily-update.yml` 启用；Secrets：`MOONSHOT_API_KEY`，Variables：`MOONSHOT_BASE_URL`/`MOONSHOT_MODEL`；`CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` 用于部署）
-- 注意：Kimi Code key 官方使用范围限定为编码工具；coding 端点若无内置联网检索，脚本会直接失败（宁可断更不产出无源数据）
+- **云端自动更新**：由 GitHub Actions 工作流 `.github/workflows/daily-update.yml` 执行，每周六 09:00（北京时间）自动启动，无需本机开机或 DSH 定时任务。
+- 执行链路：Kimi + 联网检索 → 校验、去重并写入数据 → `npm run build` 构建把关 → 仅在数据有变化时提交并推送 main → Cloudflare Pages 重建。无变化时不产生空提交。
+- 检索降级：配置 `TAVILY_API_KEY` 时优先走 Tavily；未配置或 Tavily 请求失败时，自动改用必应新闻 RSS（Google News RSS 兜底）。召回内容仍只包含真实新闻标题、链接与公开摘要。
+- 仓库配置：Secrets 需要 `MOONSHOT_API_KEY`，可选 `TAVILY_API_KEY`；Variables 可选 `MOONSHOT_BASE_URL`、`MOONSHOT_MODEL`。手动执行入口：Actions → weekly-update → Run workflow。
+- 构建失败或检索/模型异常时该次运行标红，不会提交半成品数据；是否新增、更新或修正了交易以运行日志为准。
+- 注意：Kimi Code key 官方使用范围限定为编码工具；coding 端点使用脚本内置的 Tavily 外部检索，缺少检索凭据时会直接失败（宁可断更，不产出无源数据）
 
 ## 技术栈
 

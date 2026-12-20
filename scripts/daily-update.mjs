@@ -1,13 +1,15 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// 每周全量更新脚本（GitHub Actions 每周六 09:00 北京时间触发）
+// 每周全量更新脚本（由 .github/workflows/daily-update.yml 每周六 09:00 北京时间触发）
 // 流程：调用 Kimi API（内置 $web_search）全网检索 → 严格 JSON 校验 → 合并去重
 //       → 更新 asOf → 写回 src/lib/deals/（构建在 CI 中把关，失败不提交）
 // Secrets：MOONSHOT_API_KEY（必需；可填开放平台 key 或 Kimi Code key）
+//          TAVILY_API_KEY（可选，配置后优先走 Tavily；未配置自动降级到免密新闻 RSS）
 // Variables：MOONSHOT_BASE_URL / MOONSHOT_MODEL（可选覆盖，见下）
 // ─────────────────────────────────────────────────────────────────────────────
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { formatSearchResults, searchKeylessNews } from './news-search.mjs';
 
 // 数据层：每笔交易一个文件 src/lib/deals/d{id}.json + meta.json（asOf）
 const DATA_DIR = 'src/lib/deals';
@@ -23,8 +25,10 @@ const MODEL = BASE_URL.includes('coding')
   ? 'kimi-for-coding'
   : (process.env.MOONSHOT_MODEL || 'kimi-k2-0905-preview');
 // 联网检索：开放平台走内置 $web_search；coding 端点已停用该 builtin（2026-11-30 实测 400
-// "builtin_function $web_search is no longer supported"），改由本脚本调外部检索（Tavily）
-// 以 function calling 形式回灌，模型侧行为不变（仍然是「先检索、再产 JSON」）。
+// "builtin_function $web_search is no longer supported"），改由本脚本调外部检索
+// 以 function calling 形式回灌，模型侧行为不变（仍然是「先检索、再产出 JSON」）。
+// 外部检索优先 Tavily；运行时没有 TAVILY_API_KEY（例如旧云端工作流未注入）时，
+// 自动改用必应新闻 RSS（Google News RSS 兜底）。两条路都只返回真实新闻链接与公开摘要。
 const USE_BUILTIN_SEARCH =
   !BASE_URL.includes('coding') && process.env.SEARCH_MODE !== 'external';
 const TOOLS = USE_BUILTIN_SEARCH
@@ -61,9 +65,7 @@ function readSecret(name) {
 }
 const TAVILY_KEY = process.env.TAVILY_API_KEY || readSecret('tavily-key.txt');
 
-async function externalSearch(query, maxResults) {
-  if (!TAVILY_KEY) throw new Error('未配置检索凭据：.secrets/tavily-key.txt 或 TAVILY_API_KEY');
-  const n = Math.min(Math.max(Number(maxResults) || 6, 1), 8);
+async function tavilySearch(query, n) {
   const resp = await fetch('https://api.tavily.com/search', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${TAVILY_KEY}` },
@@ -82,6 +84,20 @@ async function externalSearch(query, maxResults) {
     (r) => `- ${r.title ?? ''}\n  ${r.url ?? ''}\n  ${String(r.content ?? '').slice(0, 700)}`
   );
   return rows.length ? rows.join('\n') : '(无结果)';
+}
+
+async function externalSearch(query, maxResults) {
+  const n = Math.min(Math.max(Number(maxResults) || 6, 1), 8);
+  if (TAVILY_KEY) {
+    try {
+      return await tavilySearch(query, n);
+    } catch (e) {
+      console.warn(`  ! Tavily 检索失败（${e.message}），改用免密新闻 RSS`);
+    }
+  }
+  const { provider, rows } = await searchKeylessNews(query, n);
+  console.log(`  ↳ ${provider}: ${rows.length} 条`);
+  return formatSearchResults(rows);
 }
 
 const todayCN = () =>
@@ -238,8 +254,7 @@ function validateDeal(d) {
 async function main() {
   const apiKey = process.env.MOONSHOT_API_KEY;
   if (!apiKey) {
-    console.log('MOONSHOT_API_KEY 未配置，跳过本次更新。');
-    return;
+    throw new Error('MOONSHOT_API_KEY 未配置，中止本次更新');
   }
   console.log(`endpoint: ${BASE_URL} · model: ${MODEL}`);
   const data = readData();
