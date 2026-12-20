@@ -1,6 +1,10 @@
 // ── 一级市场交易四维统计聚合 ────────────────────────────────────────────────
 import { DEALS, type Deal, dealTheme, dealDir, SCIENCE_DIRS } from './universe';
 
+// 自动化更新可在 data 层追加新机构官网；人工逐家核实的 INVESTOR_URLS 始终优先。
+const investorUrlGlob = import.meta.glob('./deals/investor-urls.json', { eager: true }) as Record<string, { default: Record<string, string> }>;
+const INVESTOR_URL_ADDITIONS = investorUrlGlob['./deals/investor-urls.json']?.default ?? {};
+
 export interface Bucket { key: string; count: number; usdM: number }
 export interface MarketStat { count: number; usdM: number }
 export interface RhythmPoint { label: string; fullLabel: string; cn: MarketStat; us: MarketStat }
@@ -459,7 +463,7 @@ export function topInvestors(n = 10): InvestorBucket[] {
   return [...m.values()]
     .sort((a, b) => b.count - a.count || b.usdM - a.usdM)
     .slice(0, n)
-    .map((b) => ({ ...b, url: INVESTOR_URLS[b.key] }));
+    .map((b) => ({ ...b, url: INVESTOR_URLS[b.key] ?? INVESTOR_URL_ADDITIONS[b.key] }));
 }
 
 // ⑤ 轮次 × 题材矩阵（轮次条按题材占比分段着色）

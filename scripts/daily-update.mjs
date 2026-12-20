@@ -13,6 +13,7 @@ import { formatSearchResults, searchKeylessNews } from './news-search.mjs';
 
 // 数据层：每笔交易一个文件 src/lib/deals/d{id}.json + meta.json（asOf）
 const DATA_DIR = 'src/lib/deals';
+const INVESTOR_URLS_FILE = path.join(DATA_DIR, 'investor-urls.json');
 // 端点可通过仓库 Variables 覆盖：
 //   MOONSHOT_BASE_URL（默认开放平台 https://api.moonshot.cn/v1；
 //     若用 Kimi Code 订阅 key，设为 https://api.kimi.com/coding/v1，模型会被强制为 kimi-for-coding）
@@ -136,6 +137,7 @@ const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天
 - AI4S 交易必须给出 dir 字段标明细分方向；AI制药已并入 AI4S，不再作为独立题材。robot-use-agent 是 Physical AI 的细分方向，输出 theme:"Physical AI"、dir:"${ROBOT_USE_AGENT_DIR}"；其余 Physical AI 不带 dir 或保持空
 - 轮次仅限：种子轮、天使轮、Pre-A、A 轮（含 A+/extension）、B 轮、C 轮、创立融资；**不收录** D 轮及以后、上市 IPO/定增、纯债权融资
 - **历史融资（强制执行，老板 2026-12-20 令）**：每笔新增交易都必须同时检索并补齐本轮之前所有公开披露的融资轮次，写入 hist（时间从早到晚，每条含 date/round/amt/investors/url，可带 amtUSDm/val；本轮不写入自己的 hist，历史轮次不受上面新交易轮次限制）。只要查到历史融资就必须补齐，不能只录本轮；查证确无公开历史融资的写 hist: []。不得编造无来源的轮次。
+- **活跃投资机构（每次同步，老板 2026-12-20 令）**：每笔新增交易必须把本轮公开披露的所有机构投资方逐名写入 inv（领投、跟投、参投均列出，只写机构规范名称，不写个人或描述；同一机构沿用统一名称，如 a16z、GV、General Catalyst）。确实未披露才可 inv: []，并在 investors 说明；不得漏填或只写领投。活跃机构榜由全部交易的 inv 实时聚合。对 newDeals 的 inv 中官网可核实的机构，在顶层 investorLinks 填 name（与 inv 完全一致）+ url（仅机构官网首页，不是新闻、数据库或社交链接）；查不到或没有官网就省略，系统会自行去重。
 - 金额门槛：单笔 ≥ $1,000 万美元（≈ ¥7,000 万）
 - 每笔必须有可验证的公开报道/公告链接（中文交易优先 36氪/腾讯/新浪/网易/亿欧/微信公众号原文 mp.weixin.qq.com；海外交易用英文原始源；财新标注付费墙）
 - 信源渠道：网页公开报道、微信公众号（elsewhere别处发生、DeepTech深科技、BioTender 观测日志、36氪/投中/动脉网/医药魔方等，经搜狗微信检索）、Y Combinator 各批次名录、YZi Labs、Fierce Biotech 融资追踪、BioBucks、PR Newswire、Business Wire、公司官方博客、SEC Form D、FinSMEs、PitchBook 档案、WSGR AI医疗交易周报
@@ -155,10 +157,11 @@ const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天
       "hist": [{ "date": "YYYY-MM", "round": "历史轮次", "amt": "金额", "amtUSDm": 数字, "investors": "主要投资方", "url": "该轮来源链接" }]
     }
   ],
+  "investorLinks": [{ "name": "与 inv 完全一致的机构名", "url": "https://机构官网" }],
   "progressUpdates": [{ "co": "既有公司名", "progress": "更新后的进展全文" }],
   "corrections": [{ "co": "既有公司名", "field": "字段名", "value": "修正值", "reason": "依据" }]
 }
-没有新内容就返回空数组。`;
+发现既有交易 inv 漏填或错填时，可在 corrections 中用 field="inv"、value=["机构名"] 修正。新增交易必须同时带 hist 与 inv；没有新内容时 newDeals 为空数组。`;
 
 async function callKimi(apiKey) {
   const messages = [
@@ -242,6 +245,41 @@ function validUrl(u) {
   return typeof u === 'string' && /^https?:\/\//.test(u) && u.length < 500;
 }
 
+function validHistEntry(h) {
+  if (!h || typeof h !== 'object') return false;
+  if (typeof h.date !== 'string' || !/^\d{4}(?:-(?:0[1-9]|1[0-2]))?$/.test(h.date)) return false;
+  if (typeof h.round !== 'string' || !h.round.trim()) return false;
+  if (typeof h.amt !== 'string' || !h.amt.trim()) return false;
+  if (typeof h.investors !== 'string' || !h.investors.trim()) return false;
+  if (!validUrl(h.url)) return false;
+  if (h.amtUSDm !== undefined && (typeof h.amtUSDm !== 'number' || !(h.amtUSDm > 0))) return false;
+  if (h.val !== undefined && typeof h.val !== 'string') return false;
+  return true;
+}
+
+function readInvestorUrlExtras() {
+  try {
+    const parsed = JSON.parse(readFileSync(INVESTOR_URLS_FILE, 'utf8'));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function cleanInvestorLinks(items, names) {
+  const wanted = new Set(names);
+  const accepted = new Map();
+  if (!Array.isArray(items)) return accepted;
+  for (const item of items) {
+    if (!item || typeof item.name !== 'string' || typeof item.url !== 'string') continue;
+    const name = item.name.trim();
+    const url = item.url.trim();
+    if (!wanted.has(name) || !validUrl(url)) continue;
+    accepted.set(name, url);
+  }
+  return accepted;
+}
+
 // 模型常把同一个轮次写成「C轮 / C 轮」、「A轮 / A-2 轮（Series A-2）」。
 // 仅用原始字符串查重会漏掉这些同一笔融资的变体，因此落库前统一成规范轮次。
 function normalizeRound(value) {
@@ -292,8 +330,9 @@ function validateDeal(d) {
   if (!d || typeof d.co !== 'string' || !d.co.trim()) return false;
   if (!ALLOWED_MKT.includes(d.mkt)) return false;
   if (!ALLOWED_THEMES.includes(d.theme)) return false;
-  if (d.theme === 'AI4S' && !SCIENCE_DIRS.includes(d.dir)) return false;
-  if (d.theme === 'Physical AI') {
+  if (d.theme === 'AI4S') {
+    if (!SCIENCE_DIRS.includes(d.dir)) return false;
+  } else if (d.theme === 'Physical AI') {
     if (d.dir && d.dir !== ROBOT_USE_AGENT_DIR) return false;
   } else if (d.dir) {
     return false;
@@ -302,11 +341,16 @@ function validateDeal(d) {
   if (d.date < '2025-01-01' || d.date > todayCN()) return false;
   if (typeof d.amt !== 'string' || !d.amt) return false;
   if (typeof d.amtUSDm !== 'number' || !(d.amtUSDm > 0)) return false;
-  if (!Array.isArray(d.inv)) d.inv = [];
+  if (!Array.isArray(d.inv) || !d.inv.every((x) => typeof x === 'string' && x.trim())) return false;
+  d.inv = [...new Set(d.inv.map((x) => x.trim()))];
   if (typeof d.investors !== 'string') return false;
   if (typeof d.progress !== 'string') return false;
   if (!Array.isArray(d.links) || !d.links.length) return false;
   if (!d.links.every((l) => l && typeof l.label === 'string' && validUrl(l.url))) return false;
+  if (!Array.isArray(d.hist) || !d.hist.every(validHistEntry)) return false;
+  const dealMonth = d.date.slice(0, 7);
+  if (d.hist.some((h) => h.date.length >= 7 && h.date.slice(0, 7) > dealMonth)) return false;
+  d.hist = [...d.hist].sort((a, b) => String(a.date).localeCompare(String(b.date)));
   if (typeof d.round !== 'string' || !d.round) return false;
   const round = normalizeRound(d.round);
   if (!round) return false;
@@ -326,6 +370,9 @@ async function main() {
 
   let nextId = Math.max(...data.deals.map((d) => d.id)) + 1;
   let added = 0, progressed = 0, corrected = 0;
+  const investorUrlExtras = readInvestorUrlExtras();
+  let linkedInvestors = 0;
+  const newInvestorNames = new Set();
 
   for (const d of result.newDeals ?? []) {
     if (!validateDeal(d)) { console.log('× 校验失败，跳过:', d?.co); continue; }
@@ -333,6 +380,7 @@ async function main() {
     const deal = { id: nextId++, ...d };
     data.deals.push(deal);
     writeDeal(deal);
+    for (const name of d.inv) newInvestorNames.add(name);
     added++;
     console.log('✓ 新增:', d.co, d.round, d.amt);
   }
@@ -347,9 +395,24 @@ async function main() {
     }
   }
 
+  const incomingInvestorLinks = cleanInvestorLinks(result.investorLinks, newInvestorNames);
+  for (const [name, url] of incomingInvestorLinks) {
+    if (investorUrlExtras[name] === url) continue;
+    investorUrlExtras[name] = url;
+    linkedInvestors++;
+    console.log('↗ 机构官网:', name, url);
+  }
+  if (linkedInvestors > 0) {
+    writeFileSync(INVESTOR_URLS_FILE, JSON.stringify(investorUrlExtras, null, 2) + '\n');
+  }
+
   for (const c of result.corrections ?? []) {
     const hit = data.deals.find((d) => d.co.toLowerCase().includes(String(c.co).toLowerCase()));
-    if (hit && ['amt', 'round', 'date', 'investors'].includes(c.field)) {
+    if (hit && ['amt', 'round', 'date', 'investors', 'inv'].includes(c.field)) {
+      if (c.field === 'inv') {
+        if (!Array.isArray(c.value) || !c.value.every((x) => typeof x === 'string' && x.trim())) continue;
+        c.value = [...new Set(c.value.map((x) => x.trim()))];
+      }
       console.log(`⚠ 修正 ${hit.co}.${c.field}: ${hit[c.field]} → ${c.value}（${c.reason}）`);
       hit[c.field] = c.value;
       writeDeal(hit);
@@ -357,16 +420,16 @@ async function main() {
     }
   }
 
-  if (added + progressed + corrected > 0) {
+  if (added + progressed + corrected + linkedInvestors > 0) {
     data.asOf = todayCN();
     writeMeta(data.asOf);
-    console.log(`完成：新增 ${added}，进展 ${progressed}，修正 ${corrected}，asOf=${data.asOf}`);
+    console.log(`完成：新增 ${added}，进展 ${progressed}，修正 ${corrected}，机构官网 ${linkedInvestors}，asOf=${data.asOf}`);
   } else {
     console.log('无变更。');
   }
 }
 
-export { normalizeRound, companyKeys, isDuplicateDeal, validateDeal };
+export { normalizeRound, companyKeys, isDuplicateDeal, validateDeal, cleanInvestorLinks };
 
 const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : '';
 if (invokedPath === fileURLToPath(import.meta.url)) {

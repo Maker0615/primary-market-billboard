@@ -430,11 +430,10 @@ export default function App() {
       {/* ── 状态栏 ── */}
       <footer className="statusbar">
         <BrandMark variant="core" className="status-mark" />
-        <span className="status-updated">更新于 {DATA_ASOF} · 每周全网汇总</span>
-        <span className="status-version" title="Primary Market Billboard 网站版本">v{APP_VERSION}</span>
+        <span className="status-lab">AstralSeek Lab</span>
+        <span className="status-version" title="AstralSeek Lab 网站版本">v{APP_VERSION}</span>
         <span className="status-right">
           <span className="status-time">{clock.toLocaleTimeString('zh-CN', { hour12: false })}</span>
-          <span className="status-disc"> · 非投资建议</span>
         </span>
       </footer>
 
