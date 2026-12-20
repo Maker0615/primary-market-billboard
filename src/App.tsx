@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CalendarDays, ChartColumn, Database, Eye, Handshake, Moon, Share2, Sun } from 'lucide-react';
 import { DealsPanel, StatsPanel, DetailPanel, DataSourcePanel } from './components/panels';
 import BgField from './components/BgField';
+import BrandMark from './components/BrandMark';
 import ShareDialog from './components/ShareDialog';
 import { DATA_ASOF, DEALS, type Deal } from './lib/universe';
 import { getTheme, setTheme, type Theme } from './lib/theme';
@@ -249,9 +250,7 @@ export default function App() {
       <BgField />
       {/* ── 品牌栏 ── */}
       <header ref={headerRef} className="brandbar">
-        <svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M32 12l5.7 14.3L52 32l-14.3 5.7L32 52l-5.7-14.3L12 32l14.3-5.7z" />
-        </svg>
+        <BrandMark variant="coin" className="brand-mark" />
         <div className="brand-text">
           <div className="brand-title">Primary Market Billboard</div>
           <div className="brand-sub">
@@ -357,7 +356,7 @@ export default function App() {
 
       {/* ── 状态栏 ── */}
       <footer className="statusbar">
-        <span className="status-dot">●</span>
+        <BrandMark variant="core" className="status-mark" />
         <span className="status-updated">更新于 {DATA_ASOF} · 每周全网汇总</span>
         <span className="status-right">
           <span className="status-time">{clock.toLocaleTimeString('zh-CN', { hour12: false })}</span>

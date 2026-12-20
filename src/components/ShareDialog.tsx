@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Check, Download, Image as ImageIcon, Link2, Share2, X } from 'lucide-react';
 import { dealValuation, formatMoney, histValuation, priorHistory, themeLabel, type Deal } from '../lib/universe';
 import { getTheme } from '../lib/theme';
+import BrandMark from './BrandMark';
 
 const POSTER_CSS = `
 .share-poster {
@@ -97,14 +98,6 @@ const POSTER_CSS = `
 .sp-mobile .sp-cta > .sp-star { display: inline-block; vertical-align: -1px; margin-right: 6px; }
 .sp-mobile .sp-cta-url { margin-left: 18px; font-size: 10.5px; white-space: nowrap; opacity: 1; }
 `;
-
-function Star() {
-  return (
-    <svg className="sp-star" viewBox="0 0 64 64" aria-hidden="true">
-      <path d="M32 12l5.7 14.3L52 32l-14.3 5.7L32 52l-5.7-14.3L12 32l14.3-5.7z" fill="currentColor" />
-    </svg>
-  );
-}
 
 function readShareViewport() {
   if (typeof window === 'undefined') return { w: 360, h: 780 };
@@ -427,7 +420,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                 <style>{POSTER_CSS}</style>
                 <div className={`share-poster${isMobile ? ' sp-mobile' : ''}${isDark ? ' sp-dark' : ''}`}>
               <div className="sp-brand">
-                <Star />
+                <BrandMark variant="coin" className="sp-star" />
                 <span className="sp-brand-name">PRIMARY MARKET BILLBOARD</span>
                 {!isMobile && <span className="sp-brand-url">astralseek.ai</span>}
               </div>
@@ -498,7 +491,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                 )}
               </div>
                   <div className="sp-cta">
-                    <Star />
+                    <BrandMark variant="core" className="sp-star sp-star-core" />
                     <span>打开卡片链接，查看可点击来源与完整详情 ↗</span>
                     {isMobile && <br />}
                     <span className="sp-cta-url">astralseek.ai/?deal={deal.id}</span>

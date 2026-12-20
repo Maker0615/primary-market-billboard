@@ -771,7 +771,8 @@ button.chart-toggle {
   color: var(--ink-50); font-size: var(--t-xs); letter-spacing: 0.02em; font-family: var(--sans);
   margin-top: 10px;
 }
-.status-dot { color: var(--gold); font-size: 8px; }
+.status-mark { width: 12px; height: 12px; flex-shrink: 0; color: var(--gold); }
+.status-mark path { fill: currentColor; }
 .status-right { margin-left: auto; }
 
 /* 滚动条 */
