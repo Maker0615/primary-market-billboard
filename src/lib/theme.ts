@@ -9,8 +9,8 @@ export type Theme = 'light' | 'dark';
 
 /** 主题三件套钉色表（与 index.html boot 脚本共用同一份字面量，不得漂移） */
 export const THEME_PINS: Record<Theme, { bg: string; colorScheme: string; themeColor: string }> = {
-  light: { bg: '#faf8f4', colorScheme: 'light', themeColor: '#FAF8F4' },
-  dark: { bg: '#0a0908', colorScheme: 'dark', themeColor: '#0A0908' },
+  light: { bg: '#ffffff', colorScheme: 'light', themeColor: '#FFFFFF' },
+  dark: { bg: '#000000', colorScheme: 'dark', themeColor: '#000000' },
 };
 
 /** 当前主题：以 boot 脚本写到 <html data-theme> 上的为准 */

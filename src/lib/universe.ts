@@ -113,6 +113,15 @@ export function formatMoney(s: string): string {
   return out;
 }
 
+/** 拆分末尾括号口径（如「$180M（三轮早期融资合计…）」→ 主值「$180M」+ 注释）。拆不出则原样返回。 */
+export function splitTrailingNote(s: string): { main: string; note?: string } {
+  const m = s.match(/^(.*?)\s*[（(]([^（）()]*)[）)]\s*$/);
+  const main = m?.[1]?.trim() ?? '';
+  const note = m?.[2]?.trim() ?? '';
+  if (!main || !note) return { main: s };
+  return { main, note };
+}
+
 // 本轮估值：公开披露优先，否则按 融资额 ÷ 10% 股比稀释 推算投后
 export function dealValuation(d: Deal): { text: string; short: string; estimated: boolean } {
   if (d.val) {

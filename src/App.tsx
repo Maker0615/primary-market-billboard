@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Share2 } from 'lucide-react';
+import { CalendarDays, ChartColumn, Database, Eye, Handshake, Moon, Share2, Sun } from 'lucide-react';
 import { DealsPanel, StatsPanel, DetailPanel, DataSourcePanel } from './components/panels';
 import BgField from './components/BgField';
 import ShareDialog from './components/ShareDialog';
@@ -8,6 +8,14 @@ import { getTheme, setTheme, type Theme } from './lib/theme';
 
 type VisitStats = { today: number; week: number; days: { day: string; visitors: number }[] };
 
+// 顶栏图标导航（2026-12-20）：交易=握手（钱/商业合作），统计=柱状图，数据源=数据库
+const NAV_SECTIONS = [
+  { id: 'deals', label: '交易', Icon: Handshake },
+  { id: 'stats', label: '统计', Icon: ChartColumn },
+  { id: 'source', label: '数据源', Icon: Database },
+] as const;
+type NavId = (typeof NAV_SECTIONS)[number]['id'];
+
 export default function App() {
   const [selDeal, setSelDeal] = useState<Deal | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
@@ -15,6 +23,13 @@ export default function App() {
   const [dealList, setDealList] = useState<Deal[]>([]);
   const [clock, setClock] = useState(new Date());
   const [visitors, setVisitors] = useState<VisitStats | null>(null);
+  // 访客明细：眼睛图标 + 数字，点按展开近 7 天明细
+  const [visOpen, setVisOpen] = useState(false);
+  // 顶栏图标导航当前区块（随滚动联动）
+  const [activeSection, setActiveSection] = useState<NavId>('deals');
+  const headerRef = useRef<HTMLElement>(null);
+  const navLockRef = useRef<NavId | null>(null);
+  const sourceIntentRef = useRef(false);
   // 数据源卡片默认折叠，点击标题行展开（2026-12-12 老板令）
   const [sourceOpen, setSourceOpen] = useState(false);
   // 星昼/星夜：初值取 boot 脚本写到 <html data-theme> 上的结果
@@ -41,6 +56,97 @@ export default function App() {
       .then((d: VisitStats | null) => { if (d && typeof d.week === 'number') setVisitors(d); })
       .catch(() => {});
   }, []);
+
+  // 访客明细弹层：点空白处收起
+  useEffect(() => {
+    if (!visOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (!(e.target as HTMLElement | null)?.closest('.brand-visitors-wrap')) setVisOpen(false);
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, [visOpen]);
+
+  // 吸顶栏高度写进 CSS 变量：锚点跳转与 scrollspy 用同一把尺，区块标题不被吸顶栏遮住
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const apply = () => root.style.setProperty('--header-h', `${el.offsetHeight}px`);
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty('--header-h');
+    };
+  }, []);
+
+  // 点导航先把高亮锁到目标区块 1.1 秒：锚点平滑滚动期间、以及手机短页滚不到目标顶部时，
+  // 不会被 scrollspy 抢走；用户自己滚轮/触摸/按键时立即释放锁，交还滚动联动。
+  const pinNav = (id: NavId) => {
+    navLockRef.current = id;
+    sourceIntentRef.current = id === 'source';
+    setActiveSection(id);
+    window.setTimeout(() => { if (navLockRef.current === id) navLockRef.current = null; }, 1100);
+  };
+
+  // 导航当前项（滚动联动）：桌面看「吸顶栏 + 24px」线，到页底算数据源；
+  // 手机页尾很短：在「顶部 ≤ 视口 55%」的候选里取离吸顶栏最近者；展开数据源时以数据源为准
+  useEffect(() => {
+    const ids: NavId[] = ['deals', 'stats', 'source'];
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (navLockRef.current) return;
+      const mobile = window.matchMedia('(max-width: 900px)').matches;
+      const barH = headerRef.current?.offsetHeight ?? 0;
+      const anchor = barH + 24;
+      let cur: NavId = 'deals';
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (mobile) {
+        // 手机页尾短：在「顶部 ≤ 视口 55%」的候选区块里，取离吸顶栏下沿最近的那个；
+        // 这样页底小屏也能高亮统计，展开数据源后点统计也不会被下面的数据源抢走。
+        const line = window.innerHeight * 0.55;
+        let best = Infinity;
+        for (const id of ids) {
+          const el = document.getElementById(id);
+          if (!el) continue;
+          const top = el.getBoundingClientRect().top;
+          if (top > line) continue;
+          const dist = Math.abs(top - anchor);
+          if (dist < best) { best = dist; cur = id; }
+        }
+      } else {
+        for (const id of ids) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= anchor) cur = id;
+        }
+        if (atBottom) cur = 'source';
+      }
+      if (sourceOpen && sourceIntentRef.current) {
+        const src = document.getElementById('source');
+        if (src && src.getBoundingClientRect().top < window.innerHeight - 80) cur = 'source';
+      }
+      setActiveSection(cur);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const release = () => { navLockRef.current = null; };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('wheel', release, { passive: true });
+    window.addEventListener('touchmove', release, { passive: true });
+    window.addEventListener('keydown', release);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('wheel', release);
+      window.removeEventListener('touchmove', release);
+      window.removeEventListener('keydown', release);
+    };
+  }, [sourceOpen]);
 
   // 支持 ?deal=<id> 直达某笔交易详情（可分享链接）
   useEffect(() => {
@@ -142,30 +248,70 @@ export default function App() {
     <div className="term">
       <BgField />
       {/* ── 品牌栏 ── */}
-      <header className="brandbar">
+      <header ref={headerRef} className="brandbar">
         <svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <path d="M32 12l5.7 14.3L52 32l-14.3 5.7L32 52l-5.7-14.3L12 32l14.3-5.7z" />
         </svg>
         <div className="brand-text">
           <div className="brand-title">Primary Market Billboard</div>
           <div className="brand-sub">
-            <span className="brand-date">更新于 {DATA_ASOF}</span>
+            <span className="brand-date" title={`数据更新于 ${DATA_ASOF}`} aria-label={`数据更新于 ${DATA_ASOF}`}>
+              <CalendarDays size={12} aria-hidden="true" /> {DATA_ASOF.slice(5)}
+            </span>
             {visitors && (
-              <span
-                className="brand-visitors"
-                title={`近 7 天访问人数：${visitors.week} 人（按自然日统计，同一 IP 同一天仅计 1 次）\n${visitors.days.map((d) => `${d.day.slice(5)}  ${d.visitors} 人`).join('\n')}`}
-              >
-                <i>·</i>今日访问人数：<b>{visitors.today}</b>
+              <span className="brand-visitors-wrap">
+                <button
+                  type="button"
+                  className="brand-visitors"
+                  onClick={() => setVisOpen((v) => !v)}
+                  aria-expanded={visOpen}
+                  aria-label={`今日访问人数 ${visitors.today}，点按查看近 7 天`}
+                  title={`近 7 天访问人数：${visitors.week} 人（按自然日统计，同一 IP 同一天仅计 1 次）\n${visitors.days.map((d) => `${d.day.slice(5)}  ${d.visitors} 人`).join('\n')}`}
+                >
+                  <Eye size={12} aria-hidden="true" /> {visitors.today}
+                </button>
+                {visOpen && (
+                  <span className="vis-pop" role="note">
+                    <span className="vis-pop-head">近 7 天访问 <b>{visitors.week}</b></span>
+                    <span className="vis-pop-list">
+                      {visitors.days.map((d) => (
+                        <span key={d.day} className="vis-pop-row">
+                          <span>{d.day.slice(5)}</span><b>{d.visitors}</b>
+                        </span>
+                      ))}
+                    </span>
+                    <span className="vis-pop-foot">同一 IP 同一天仅计 1 次</span>
+                  </span>
+                )}
               </span>
             )}
           </div>
         </div>
-        <nav className="fnkeys">
-          <a href="#deals" className="fnkey">01 交易</a>
-          <a href="#stats" className="fnkey">02 统计</a>
-          <a href="#source" className="fnkey">03 数据源</a>
-          <button className="fnkey theme-btn" onClick={toggleTheme} title="切换 星昼 / 星夜">
-            {theme === 'dark' ? '星昼' : '星夜'}
+        <nav className="fnkeys" aria-label="站内导航">
+          {NAV_SECTIONS.map(({ id, label, Icon }) => {
+            const current = activeSection === id;
+            return (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={`fnkey fnkey-icon${current ? ' fnkey-current' : ''}`}
+                aria-label={label}
+                aria-current={current ? 'true' : undefined}
+                data-tip={label}
+                onClick={() => pinNav(id)}
+              >
+                <Icon size={14} strokeWidth={1.8} aria-hidden="true" />
+              </a>
+            );
+          })}
+          <button
+            type="button" className="fnkey fnkey-icon theme-btn" onClick={toggleTheme}
+            aria-label={theme === 'dark' ? '切换到星昼' : '切换到星夜'}
+            data-tip={theme === 'dark' ? '切到星昼' : '切到星夜'}
+          >
+            {theme === 'dark'
+              ? <Sun size={14} strokeWidth={1.8} aria-hidden="true" />
+              : <Moon size={14} strokeWidth={1.8} aria-hidden="true" />}
           </button>
         </nav>
       </header>
@@ -191,7 +337,7 @@ export default function App() {
         <button
           type="button"
           className="section-head section-toggle"
-          onClick={() => setSourceOpen(!sourceOpen)}
+          onClick={() => { setSourceOpen(!sourceOpen); pinNav('source'); }}
           aria-expanded={sourceOpen}
           aria-controls="source-body"
         >
@@ -212,9 +358,10 @@ export default function App() {
       {/* ── 状态栏 ── */}
       <footer className="statusbar">
         <span className="status-dot">●</span>
-        <span>更新于 {DATA_ASOF} · 每周全网汇总</span>
+        <span className="status-updated">更新于 {DATA_ASOF} · 每周全网汇总</span>
         <span className="status-right">
-          {clock.toLocaleTimeString('zh-CN', { hour12: false })} · 非投资建议
+          <span className="status-time">{clock.toLocaleTimeString('zh-CN', { hour12: false })}</span>
+          <span className="status-disc"> · 非投资建议</span>
         </span>
       </footer>
 
@@ -241,8 +388,8 @@ export default function App() {
               {selIdx >= 0 && dealList.length > 1 && (
                 <span className="modal-idx">{selIdx + 1} / {dealList.length}</span>
               )}
-              <button className="modal-share" onClick={openShare} title="分享这张交易卡片">
-                <Share2 size={12} strokeWidth={1.6} /> 分享
+              <button className="modal-share" onClick={openShare} aria-label="分享这张交易卡片" title="分享这张交易卡片">
+                <Share2 size={14} strokeWidth={1.7} aria-hidden="true" />
               </button>
               <button className="modal-close" onClick={() => closeDeal()} aria-label="关闭">✕</button>
             </div>

@@ -1,8 +1,10 @@
 // ── 黑白金 SVG 图表库：季度双轴图 / 横向条形 / 环形图 ───────────────────────
 // 颜色全部走 CSS 变量（style 属性下发，SVG 表现属性不支持 var()），
 // 星昼/星夜切换零 JS 重渲染。
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { monthly, weekly, type Bucket, type QuarterPoint, type RhythmPoint } from '../lib/stats';
+import { InfoTip } from './InfoTip';
 
 export const GOLD = 'var(--gold)';
 export const GOLD_DIM = 'var(--gold-dim)';
@@ -171,6 +173,12 @@ export function HBars({ data, labelW = 132, showUSD = true }: { data: Array<Buck
   const max = Math.max(1, ...data.map((d) => d.count));
   return (
     <div className="hbars">
+      <div className="hbar-row hbar-head" aria-hidden="true">
+        <span className="hbar-label" style={{ width: labelW }} />
+        <span className="hbar-track hbar-track-head" />
+        <span className="hbar-val">笔</span>
+        {showUSD && <span className="hbar-usd" />}
+      </div>
       {data.map((d) => (
         <div key={d.key} className="hbar-row">
           {d.url ? (
@@ -183,7 +191,7 @@ export function HBars({ data, labelW = 132, showUSD = true }: { data: Array<Buck
           <span className="hbar-track">
             <span className="hbar-fill" style={{ width: `${(d.count / max) * 100}%` }} />
           </span>
-          <span className="hbar-val">{d.count} 笔</span>
+          <span className="hbar-val">{d.count}</span>
           {showUSD && <span className="hbar-usd">{fmtUSDm(d.usdM)}</span>}
         </div>
       ))}
@@ -203,6 +211,12 @@ export function RoundStackedBars({ data, colorOf, active, onActive, labelW = 132
   const max = Math.max(1, ...data.map((d) => d.count));
   return (
     <div className="hbars">
+      <div className="hbar-row hbar-head" aria-hidden="true">
+        <span className="hbar-label" style={{ width: labelW }} />
+        <span className="hbar-track hbar-track-head" />
+        <span className="hbar-val">笔</span>
+        <span className="hbar-usd" />
+      </div>
       {data.map((d) => (
         <div key={d.key} className="hbar-row">
           <span className="hbar-label" style={{ width: labelW }}>{d.key}</span>
@@ -229,7 +243,7 @@ export function RoundStackedBars({ data, colorOf, active, onActive, labelW = 132
               );
             })}
           </span>
-          <span className="hbar-val">{d.count} 笔</span>
+          <span className="hbar-val">{d.count}</span>
           <span className="hbar-usd">{fmtUSDm(d.usdM)}</span>
         </div>
       ))}
@@ -292,6 +306,12 @@ export function ThemeDonut({ data, colorOf, active, onActive }: {
         </text>
       </svg>
       <div className="donut-legend">
+        <div className="donut-li donut-li-head" aria-hidden="true">
+          <span className="donut-dot" style={{ visibility: 'hidden' }} />
+          <span className="donut-key" />
+          <span className="donut-val">笔</span>
+          <span className="donut-usd" />
+        </div>
         {segs.map((s, i) => (
           <div
             key={i}
@@ -302,7 +322,7 @@ export function ThemeDonut({ data, colorOf, active, onActive }: {
           >
             <span className="donut-dot" style={{ background: colorOf(s.d.key) }} />
             <span className="donut-key">{s.d.key}</span>
-            <span className="donut-val">{s.d.count} 笔</span>
+            <span className="donut-val">{s.d.count}</span>
             <span className="donut-usd">{fmtUSDm(s.d.usdM)}</span>
           </div>
         ))}
@@ -312,15 +332,45 @@ export function ThemeDonut({ data, colorOf, active, onActive }: {
 }
 
 // ═══ 图表卡片容器 ════════════════════════════════════════════════════════════
-export function ChartCard({ no, title, sub, children }: { no: string; title: string; sub?: string; children: React.ReactNode }) {
+export function ChartCard({ no, title, sub, note, open, onToggle, children }: {
+  no: string; title: string; sub?: string; note?: ReactNode;
+  /** 移动端折叠态（桌面始终展开）；不传 onToggle 时始终展开 */
+  open?: boolean; onToggle?: () => void;
+  children: React.ReactNode;
+}) {
+  const expanded = open !== false;
   return (
-    <section className="chart-card">
+    <section className={`chart-card${expanded ? ' chart-card-open' : ''}`}>
       <header className="chart-head">
-        <span className="chart-no">{no}</span>
-        <span className="chart-title">{title}</span>
-        {sub ? <span className="chart-sub">{sub}</span> : null}
+        {onToggle ? (
+          <button
+            type="button"
+            className="chart-toggle"
+            onClick={onToggle}
+            aria-expanded={expanded}
+            aria-controls={`chart-body-${no}`}
+          >
+            <span className="chart-no">{no}</span>
+            <span className="chart-title">{title}</span>
+            {sub ? <span className="chart-sub">{sub}</span> : null}
+          </button>
+        ) : (
+          <div className="chart-toggle">
+            <span className="chart-no">{no}</span>
+            <span className="chart-title">{title}</span>
+            {sub ? <span className="chart-sub">{sub}</span> : null}
+          </div>
+        )}
+        {note ? <InfoTip label={`${title}口径说明`}>{note}</InfoTip> : null}
+        {onToggle ? (
+          <span className="chart-chev-btn" aria-hidden="true" onClick={onToggle}>
+            <ChevronDown size={15} className={`chart-chev${expanded ? ' chart-chev-open' : ''}`} />
+          </span>
+        ) : null}
       </header>
-      {children}
+      <div className="chart-body" id={`chart-body-${no}`}>
+        {children}
+      </div>
     </section>
   );
 }

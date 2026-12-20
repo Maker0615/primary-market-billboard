@@ -2,61 +2,73 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Check, Download, Image as ImageIcon, Link2, Share2, X } from 'lucide-react';
 import { dealValuation, formatMoney, histValuation, priorHistory, themeLabel, type Deal } from '../lib/universe';
+import { getTheme } from '../lib/theme';
 
 const POSTER_CSS = `
 .share-poster {
-  width: 600px; box-sizing: border-box; background: #faf8f4; color: #1c1a17;
-  border: 1px solid rgba(179, 148, 104, 0.35); border-radius: 16px; overflow: hidden;
+  width: 600px; box-sizing: border-box; background: var(--sp-bg); color: var(--sp-ink);
+  border: 1px solid var(--sp-border); border-radius: 16px; overflow: hidden;
+  --sp-bg: #ffffff; --sp-ink: #000000; --sp-ink-soft: #383838; --sp-muted: #5b5b5b;
+  --sp-line: rgba(0, 0, 0, 0.08); --sp-line-strong: rgba(0, 0, 0, 0.09); --sp-border: rgba(43, 109, 23, 0.3);
+  --sp-accent: #2b6d17; --sp-accent-strong: #557f00; --sp-accent-line: rgba(85, 127, 0, 0.5);
+  --sp-dot-rule: rgba(43, 109, 23, 0.35); --sp-sep: rgba(0, 0, 0, 0.35);
   /* 导出 PNG 时 foreignObject 若引用页面加载的 Google Web Font 会污染 canvas，这里统一用本地无衬线字体栈 */
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   text-align: left;
 }
+.share-poster.sp-dark {
+  --sp-bg: #111111; --sp-ink: #ffffff; --sp-ink-soft: rgba(255, 255, 255, 0.78); --sp-muted: rgba(255, 255, 255, 0.56);
+  --sp-line: rgba(255, 255, 255, 0.12); --sp-line-strong: rgba(255, 255, 255, 0.15); --sp-border: rgba(188, 255, 47, 0.36);
+  --sp-accent: #bcff2f; --sp-accent-strong: #bcff2f; --sp-accent-line: rgba(188, 255, 47, 0.5);
+  --sp-dot-rule: rgba(188, 255, 47, 0.45); --sp-sep: rgba(255, 255, 255, 0.35);
+}
 .share-poster * { box-sizing: border-box; }
 .sp-brand {
   display: flex; align-items: center; gap: 8px; padding: 16px 24px 12px;
-  border-bottom: 1px solid rgba(28, 26, 23, 0.08);
+  border-bottom: 1px solid var(--sp-line);
 }
-.sp-star { width: 15px; height: 15px; flex-shrink: 0; }
-.sp-brand-name { font-family: inherit; font-size: 13px; letter-spacing: 0.06em; color: #8a6b35; font-weight: 700; }
-.sp-brand-url { margin-left: auto; font-family: inherit; font-size: 11px; color: #7d6132; font-weight: 500; letter-spacing: 0.02em; }
+.sp-star { width: 15px; height: 15px; flex-shrink: 0; color: var(--sp-accent-strong); }
+.sp-brand-name { font-family: inherit; font-size: 13px; letter-spacing: 0.06em; color: var(--sp-accent); font-weight: 700; }
+.sp-brand-url { margin-left: auto; font-family: inherit; font-size: 11px; color: var(--sp-accent-strong); font-weight: 500; letter-spacing: 0.02em; }
 .sp-body { padding: 18px 24px 16px; }
-.sp-co { font-family: inherit; font-size: 28px; font-weight: 800; line-height: 1.25; color: #1c1a17; letter-spacing: -0.01em; }
-.sp-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; font-family: inherit; font-size: 12px; color: #7a756e; letter-spacing: 0.02em; }
-.sp-meta i { color: rgba(179, 148, 104, 0.6); font-style: normal; }
+.sp-co { font-family: inherit; font-size: 28px; font-weight: 800; line-height: 1.25; color: var(--sp-ink); letter-spacing: -0.01em; }
+.sp-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; font-family: inherit; font-size: 12px; color: var(--sp-muted); letter-spacing: 0.02em; }
+.sp-meta i { color: var(--sp-accent-line); font-style: normal; }
 .sp-figs { display: flex; gap: 36px; margin: 16px 0 4px; }
-.sp-fig-label { font-size: 12px; letter-spacing: 0.02em; color: #8a857e; }
-.sp-fig-val { font-family: inherit; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; color: #1c1a17; margin-top: 3px; line-height: 1.2; }
-.sp-fig-val.gold { color: #8a6b35; }
+.sp-fig-label { font-size: 12px; letter-spacing: 0.02em; color: var(--sp-muted); }
+.sp-fig-val { font-family: inherit; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; color: var(--sp-ink); margin-top: 3px; line-height: 1.2; }
+.sp-fig-val.gold { color: var(--sp-accent); }
 .sp-fig-val-bold { font-weight: 700; }
-.sp-fig-sub { font-family: inherit; font-size: 11px; color: #8a857e; margin-top: 3px; }
-.sp-sec { border-top: 1px solid rgba(28, 26, 23, 0.09); padding: 10px 0 2px; margin-top: 10px; }
-.sp-sec-label { font-size: 12px; letter-spacing: 0.02em; color: #7d6132; margin-bottom: 5px; }
-.sp-sec-body { font-size: 13.5px; line-height: 1.7; color: #403c36; }
+.sp-fig-sub { font-family: inherit; font-size: 11px; color: var(--sp-muted); margin-top: 3px; }
+.sp-sec { border-top: 1px solid var(--sp-line-strong); padding: 10px 0 2px; margin-top: 10px; }
+.sp-sec-label { font-size: 12px; letter-spacing: 0.02em; color: var(--sp-accent); margin-bottom: 5px; }
+.sp-sec-body { font-size: 13.5px; line-height: 1.7; color: var(--sp-ink-soft); }
 .sp-hist-list { margin-top: 1px; }
 .sp-hist-item {
   display: flex; align-items: flex-start; gap: 8px;
-  font-size: 12.5px; line-height: 1.75; color: #403c36; padding: 2px 0;
+  font-size: 12.5px; line-height: 1.75; color: var(--sp-ink-soft); padding: 2px 0;
 }
 .sp-hist-dot {
-  width: 6px; height: 6px; border-radius: 50%; background: #b39468;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--sp-accent-strong);
   flex-shrink: 0; margin-top: 0.64em;
 }
 .sp-hist-body { min-width: 0; }
-.sp-hist-date { font-size: 12px; color: #8a857e; margin-right: 8px; white-space: nowrap; }
-.sp-hist-round { color: #7d6132; font-weight: 600; margin-right: 6px; text-decoration: none; border-bottom: 1px dotted rgba(125, 97, 50, 0.45); }
-.sp-hist-val { color: #1c1a17; font-weight: 600; white-space: nowrap; }
-.sp-hist-sep { margin: 0 4px; color: rgba(28, 26, 23, 0.35); }
-.sp-hist-inv { color: #565049; }
-.sp-hist-empty { font-size: 12.5px; line-height: 1.7; color: #8a857e; }
-.sp-links { margin-top: 8px; font-size: 12.5px; line-height: 1.8; color: #7d6132; }
+.sp-hist-date { font-size: 12px; color: var(--sp-muted); margin-right: 8px; white-space: nowrap; }
+.sp-hist-round { color: var(--sp-accent); font-weight: 600; margin-right: 6px; text-decoration: none; border-bottom: 1px dotted var(--sp-dot-rule); }
+.sp-hist-val { color: var(--sp-ink); font-weight: 600; white-space: nowrap; }
+.sp-hist-sep { margin: 0 4px; color: var(--sp-sep); }
+.sp-hist-inv { color: var(--sp-ink-soft); }
+.sp-hist-empty { font-size: 12.5px; line-height: 1.7; color: var(--sp-muted); }
+.sp-links { margin-top: 8px; font-size: 12.5px; line-height: 1.8; color: var(--sp-accent); }
 .sp-links div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sp-links a { color: #7d6132; text-decoration: none; border-bottom: 1px dotted rgba(125, 97, 50, 0.45); }
+.sp-links a { color: var(--sp-accent); text-decoration: none; border-bottom: 1px dotted var(--sp-dot-rule); }
 .sp-cta {
   display: flex; align-items: center; gap: 8px; padding: 12px 24px;
-  background: rgba(179, 148, 104, 0.12); border-top: 1px solid rgba(179, 148, 104, 0.22);
-  font-size: 12px; color: #6d5226; letter-spacing: 0.03em;
+  background: #bcff2f; border-top: 1px solid #bcff2f;
+  font-size: 12px; color: #000000; letter-spacing: 0.03em;
 }
 .sp-cta-url { margin-left: auto; font-family: inherit; font-size: 11px; font-weight: 500; opacity: 0.85; }
+.sp-cta .sp-star { color: #557f00; }
 
 /* 手机端专用版式：360px 原稿（不再把 600px 桌面稿缩到 56%）。
    字号/内边距按手机阅读距离重排，导出时再高倍率栅格化。 */
@@ -89,7 +101,7 @@ const POSTER_CSS = `
 function Star() {
   return (
     <svg className="sp-star" viewBox="0 0 64 64" aria-hidden="true">
-      <path d="M32 12l5.7 14.3L52 32l-14.3 5.7L32 52l-5.7-14.3L12 32l14.3-5.7z" fill="#b39468" />
+      <path d="M32 12l5.7 14.3L52 32l-14.3 5.7L32 52l-5.7-14.3L12 32l14.3-5.7z" fill="currentColor" />
     </svg>
   );
 }
@@ -103,6 +115,7 @@ function readShareViewport() {
 }
 
 export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: () => void }) {
+  const isDark = getTheme() === 'dark';
   const posterRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState({ scale: 1, height: 0 });
@@ -262,7 +275,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
       const ctx = canvas.getContext('2d')!;
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      ctx.fillStyle = '#faf8f4';
+      ctx.fillStyle = isDark ? '#111111' : '#ffffff';
       ctx.fillRect(0, 0, pw, ph);
       ctx.drawImage(img, 0, 0, pw, ph);
       return await new Promise<Blob>((resolve, reject) => {
@@ -412,7 +425,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
             <div className="share-scaler" style={{ transform: `scale(${fit.scale})` }}>
               <div ref={posterRef}>
                 <style>{POSTER_CSS}</style>
-                <div className={`share-poster${isMobile ? ' sp-mobile' : ''}`}>
+                <div className={`share-poster${isMobile ? ' sp-mobile' : ''}${isDark ? ' sp-dark' : ''}`}>
               <div className="sp-brand">
                 <Star />
                 <span className="sp-brand-name">PRIMARY MARKET BILLBOARD</span>

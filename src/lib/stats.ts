@@ -244,3 +244,50 @@ export function roundThemeMix(themeOrder: string[]): RoundMix[] {
 export function totalUSDm(): number {
   return DEALS.reduce((s, d) => s + d.amtUSDm, 0);
 }
+
+// ⑥ 本周速览：以最新一笔交易所在的自然周（周一至周日）为「本周」，对比上一周。
+// 口径与交易列表一致：DEALS 全样本，金额用折算美元 amtUSDm，题材按合并后的 dealTheme。
+export interface WeekGlance {
+  weekStart: string;
+  weekEnd: string;
+  count: number;
+  prevCount: number;
+  usdM: number;
+  prevUsdM: number;
+  topTheme: { key: string; count: number } | null;
+  topDeal: Deal | null;
+}
+
+function addDays(date: string, days: number): string {
+  const dt = new Date(`${date}T00:00:00Z`);
+  dt.setUTCDate(dt.getUTCDate() + days);
+  return dt.toISOString().slice(0, 10);
+}
+
+export function weekGlance(): WeekGlance {
+  const weekStart = mondayOf(maxDealDate());
+  const weekEnd = addDays(weekStart, 6);
+  const prevStart = addDays(weekStart, -7);
+  const cur = DEALS.filter((d) => d.date >= weekStart && d.date <= weekEnd);
+  const prev = DEALS.filter((d) => d.date >= prevStart && d.date < weekStart);
+  const themeCount = new Map<string, number>();
+  for (const d of cur) {
+    const t = dealTheme(d);
+    themeCount.set(t, (themeCount.get(t) ?? 0) + 1);
+  }
+  const topTheme = [...themeCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+  const topDeal = cur.reduce<Deal | null>(
+    (best, d) => (best === null || d.amtUSDm > best.amtUSDm ? d : best),
+    null,
+  );
+  return {
+    weekStart,
+    weekEnd,
+    count: cur.length,
+    prevCount: prev.length,
+    usdM: cur.reduce((s, d) => s + d.amtUSDm, 0),
+    prevUsdM: prev.reduce((s, d) => s + d.amtUSDm, 0),
+    topTheme: topTheme ? { key: topTheme[0], count: topTheme[1] } : null,
+    topDeal,
+  };
+}
