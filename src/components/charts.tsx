@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
 import { ChevronDown } from 'lucide-react';
 import { monthly, weekly, type Bucket, type QuarterPoint, type RhythmPoint } from '../lib/stats';
 import { useIsMobile } from '../lib/useIsMobile';
+import { shieldNextClick } from '../lib/overlayDismiss';
 import { InfoTip } from './InfoTip';
 
 export const GOLD = 'var(--gold)';
@@ -58,6 +59,7 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
       const pop = rangePopRef.current;
       if (ev.target instanceof Node && (anchor?.contains(ev.target) || pop?.contains(ev.target))) return;
       setRangePos(null);
+      shieldNextClick();
     };
     const close = () => setRangePos(null);
     const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape') setRangePos(null); };
@@ -246,7 +248,6 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
         >
           <div className="q-range-pop-head">
             <span className="q-range-pop-title">时间范围</span>
-            <span className="q-range-pop-hint">点选即生效</span>
           </div>
           <div className="q-range-list">
             {RANGES.map((r) => (

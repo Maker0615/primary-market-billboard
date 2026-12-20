@@ -6,6 +6,7 @@ import BrandMark from './components/BrandMark';
 import ShareDialog from './components/ShareDialog';
 import { DATA_ASOF, DEALS, type Deal } from './lib/universe';
 import { getTheme, setTheme, type Theme } from './lib/theme';
+import { AUTO_HIDE_MS, shieldNextClick } from './lib/overlayDismiss';
 
 type VisitStats = { today: number; week: number; days: { day: string; visitors: number }[] };
 
@@ -18,7 +19,6 @@ const NAV_SECTIONS = [
 type NavId = (typeof NAV_SECTIONS)[number]['id'];
 type TipKey = NavId | 'theme';
 type NavTipState = { key: TipKey; autoHide: boolean };
-const TIP_AUTO_HIDE_MS = 2000;
 
 export default function App() {
   const [selDeal, setSelDeal] = useState<Deal | null>(null);
@@ -67,10 +67,12 @@ export default function App() {
   useEffect(() => {
     if (!visOpen) return;
     const onDown = (e: PointerEvent) => {
-      if (!(e.target as HTMLElement | null)?.closest('.brand-visitors-wrap')) setVisOpen(false);
+      if ((e.target as HTMLElement | null)?.closest('.brand-visitors-wrap')) return;
+      setVisOpen(false);
+      shieldNextClick();
     };
-    document.addEventListener('pointerdown', onDown);
-    return () => document.removeEventListener('pointerdown', onDown);
+    document.addEventListener('pointerdown', onDown, true);
+    return () => document.removeEventListener('pointerdown', onDown, true);
   }, [visOpen]);
 
   // 提示计时：同一时刻只保留一个；每次触发都换新对象，旧计时自动清掉并从头计 2 秒
@@ -78,7 +80,7 @@ export default function App() {
     if (!navTip?.autoHide) return;
     const timer = window.setTimeout(() => {
       setNavTip((cur) => (cur === navTip ? null : cur));
-    }, TIP_AUTO_HIDE_MS);
+    }, AUTO_HIDE_MS);
     return () => window.clearTimeout(timer);
   }, [navTip]);
   const mobileTipAutoHide = () =>
@@ -112,7 +114,10 @@ export default function App() {
     if (!navTip) return;
     const onDown = (e: PointerEvent) => {
       const el = e.target instanceof Element ? e.target : null;
-      if (!el?.closest('.fnkeys .fnkey')) setNavTip(null);
+      if (el?.closest('.fnkeys .fnkey')) return;
+      setNavTip(null);
+      // 鼠标悬停提示不是浮窗；只有触屏轻点展开的提示才拦截背景的本次点击。
+      if (e.pointerType !== 'mouse') shieldNextClick();
     };
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setNavTip(null); };
     document.addEventListener('pointerdown', onDown, true);

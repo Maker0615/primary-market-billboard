@@ -2,20 +2,22 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Info } from 'lucide-react';
+import { AUTO_HIDE_MS, shieldNextClick } from '../lib/overlayDismiss';
 
 export function InfoTip({ label, children, up = false, small = false }: { label: string; children: ReactNode; up?: boolean; small?: boolean }) {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<CSSProperties | null>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
+  const popRef = useRef<HTMLSpanElement>(null);
 
-  // 小字号说明气泡挂 body（fixed）：不被 modal 的 overflow:hidden 裁切，不撑动排版。
+  // 桌面、触屏统一：点开后 2 秒自动消失；点空白先收起且不让背景同时响应。
   useEffect(() => {
-    if (!small || !open) return;
+    if (!open) return;
+    const timer = window.setTimeout(() => setOpen(false), AUTO_HIDE_MS);
     const onDown = (ev: PointerEvent) => {
-      if (ev.target instanceof Node && btnRef.current?.contains(ev.target)) return;
-      const t = ev.target instanceof Element ? ev.target : null;
-      if (t?.closest('.info-pop-float')) return;
+      if (ev.target instanceof Node && (btnRef.current?.contains(ev.target) || popRef.current?.contains(ev.target))) return;
       setOpen(false);
+      shieldNextClick();
     };
     const close = () => setOpen(false);
     const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape') setOpen(false); };
@@ -24,12 +26,13 @@ export function InfoTip({ label, children, up = false, small = false }: { label:
     window.addEventListener('resize', close);
     document.addEventListener('keydown', onKey);
     return () => {
+      window.clearTimeout(timer);
       document.removeEventListener('pointerdown', onDown, true);
       window.removeEventListener('scroll', close, true);
       window.removeEventListener('resize', close);
       document.removeEventListener('keydown', onKey);
     };
-  }, [small, open]);
+  }, [open]);
 
   const place = () => {
     const r = btnRef.current?.getBoundingClientRect();
@@ -60,8 +63,8 @@ export function InfoTip({ label, children, up = false, small = false }: { label:
         <Info size={13} strokeWidth={1.8} aria-hidden="true" />
       </button>
       {open && (small
-        ? createPortal(<span className="info-pop info-pop-float" role="note" style={pos ?? undefined}>{children}</span>, document.body)
-        : <span className="info-pop" role="note">{children}</span>)}
+        ? createPortal(<span ref={popRef} className="info-pop info-pop-float" role="note" style={pos ?? undefined}>{children}</span>, document.body)
+        : <span ref={popRef} className="info-pop" role="note">{children}</span>)}
     </span>
   );
 }

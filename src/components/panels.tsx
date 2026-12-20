@@ -6,6 +6,7 @@ import { DEALS, DATA_ASOF, dealValuation, histValuation, priorHistory, formatMon
 import { quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance } from '../lib/stats';
 import { QuarterlyChart, HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, IVORY, GRAY, DONUT_COLORS } from './charts';
 import { useIsMobile } from '../lib/useIsMobile';
+import { shieldNextClick } from '../lib/overlayDismiss';
 import { InfoTip } from './InfoTip';
 
 // ═══ 四维统计 ═══════════════════════════════════════════════════════════════
@@ -239,6 +240,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
       const anchor = mFilterRef.current;
       if (anchor && ev.target instanceof Node && anchor.contains(ev.target)) return;
       setMFilterOpen(false);
+      shieldNextClick();
     };
     const close = () => setMFilterOpen(false);
     const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape') setMFilterOpen(false); };
@@ -332,7 +334,6 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
             >
               <div className="m-filter-pop-head">
                 <span className="m-filter-pop-title">筛选交易</span>
-                <span className="m-filter-pop-hint">点选即生效</span>
               </div>
               <div className="m-filter-group">
                 <span className="m-filter-group-label">题材</span>
