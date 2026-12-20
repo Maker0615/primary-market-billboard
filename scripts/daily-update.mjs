@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // 每周全量更新脚本（由 .github/workflows/daily-update.yml 每周六 09:00 北京时间触发）
-// 流程：调用 Kimi API（内置 $web_search）全网检索 → 严格 JSON 校验 → 合并去重
+// 流程：调用 Kimi API + 检索工具全网检索 → 严格 JSON 校验 → 规范轮次/公司名去重
 //       → 更新 asOf → 写回 src/lib/deals/（构建在 CI 中把关，失败不提交）
 // Secrets：MOONSHOT_API_KEY（必需；可填开放平台 key 或 Kimi Code key）
 //          TAVILY_API_KEY（可选，配置后优先走 Tavily；未配置自动降级到免密新闻 RSS）
@@ -28,7 +28,7 @@ const MODEL = BASE_URL.includes('coding')
 // "builtin_function $web_search is no longer supported"），改由本脚本调外部检索
 // 以 function calling 形式回灌，模型侧行为不变（仍然是「先检索、再产出 JSON」）。
 // 外部检索优先 Tavily；运行时没有 TAVILY_API_KEY（例如旧云端工作流未注入）时，
-// 自动改用必应新闻 RSS（Google News RSS 兜底）。两条路都只返回真实新闻链接与公开摘要。
+// 自动改用必应新闻 RSS 与 Google News RSS 并行检索。两种方式都只返回真实新闻链接与公开摘要。
 const USE_BUILTIN_SEARCH =
   !BASE_URL.includes('coding') && process.env.SEARCH_MODE !== 'external';
 const TOOLS = USE_BUILTIN_SEARCH
@@ -232,6 +232,52 @@ function validUrl(u) {
   return typeof u === 'string' && /^https?:\/\//.test(u) && u.length < 500;
 }
 
+// 模型常把同一个轮次写成「C轮 / C 轮」、「A轮 / A-2 轮（Series A-2）」。
+// 仅用原始字符串查重会漏掉这些同一笔融资的变体，因此落库前统一成规范轮次。
+function normalizeRound(value) {
+  if (typeof value !== 'string') return null;
+  const compact = value.normalize('NFKC').replace(/\s+/g, '');
+  const base = compact.replace(/\([^)]*\)/g, '');
+  if (/^(?:种子轮|种子|pre-?seed|seed)$/i.test(base)) return '种子轮';
+  if (/^(?:天使轮|天使\+轮|angel)$/i.test(base)) return '天使轮';
+  if (/^(?:创立融资|创立轮)$/.test(base)) return '创立融资';
+  if (/^pre-?a\+?轮?$/i.test(base)) return 'Pre-A轮';
+  if (/^a(?:轮|\+轮|\+|\d+轮|-\d+轮)?(?:追加|系列)?$/i.test(base) || /^seriesa(?:-\d+)?$/i.test(base))
+    return 'A轮';
+  if (/^b(?:轮|\+轮|\+|\d+轮|-\d+轮)?(?:追加|系列)?$/i.test(base) || /^seriesb(?:-\d+)?$/i.test(base))
+    return 'B轮';
+  if (/^c(?:轮|\+轮|\+|\d+轮|-\d+轮)?(?:追加|系列)?$/i.test(base) || /^seriesc(?:-\d+)?$/i.test(base))
+    return 'C轮';
+  return null;
+}
+
+// 公司名里的中英文括注、空格、标点不参与查重：
+// 「生鹜医药（Biowings Therapeutics）」与「生鹜医药」应视为同一主体。
+function companyKeys(value) {
+  if (typeof value !== 'string') return [];
+  const normalized = value.normalize('NFKC').toLowerCase();
+  const pieces = new Set([normalized, normalized.replace(/\([^)]*\)/g, '')]);
+  for (const m of normalized.matchAll(/\(([^)]+)\)/g)) pieces.add(m[1]);
+  return [...new Set(
+    [...pieces].map((s) => s.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean)
+  )];
+}
+
+const DUPLICATE_WINDOW_MS = 45 * 24 * 60 * 60 * 1000;
+
+function isDuplicateDeal(existingDeals, candidate) {
+  const round = normalizeRound(candidate.round);
+  const candidateKeys = new Set(companyKeys(candidate.co));
+  const day = Date.parse(`${candidate.date}T00:00:00Z`);
+  if (!round || !candidateKeys.size || !Number.isFinite(day)) return false;
+  return existingDeals.some((existing) => {
+    if (normalizeRound(existing.round) !== round) return false;
+    if (!companyKeys(existing.co).some((key) => candidateKeys.has(key))) return false;
+    const existingDay = Date.parse(`${existing.date}T00:00:00Z`);
+    return Number.isFinite(existingDay) && Math.abs(existingDay - day) <= DUPLICATE_WINDOW_MS;
+  });
+}
+
 function validateDeal(d) {
   if (!d || typeof d.co !== 'string' || !d.co.trim()) return false;
   if (!ALLOWED_MKT.includes(d.mkt)) return false;
@@ -248,6 +294,9 @@ function validateDeal(d) {
   if (!Array.isArray(d.links) || !d.links.length) return false;
   if (!d.links.every((l) => l && typeof l.label === 'string' && validUrl(l.url))) return false;
   if (typeof d.round !== 'string' || !d.round) return false;
+  const round = normalizeRound(d.round);
+  if (!round) return false;
+  d.round = round;
   return true;
 }
 
@@ -261,17 +310,12 @@ async function main() {
   const raw = await callKimi(apiKey);
   const result = extractJson(raw);
 
-  const existing = new Set(
-    data.deals.map((d) => `${d.co.toLowerCase()}|${d.round}|${d.date}`)
-  );
   let nextId = Math.max(...data.deals.map((d) => d.id)) + 1;
   let added = 0, progressed = 0, corrected = 0;
 
   for (const d of result.newDeals ?? []) {
     if (!validateDeal(d)) { console.log('× 校验失败，跳过:', d?.co); continue; }
-    const key = `${d.co.toLowerCase()}|${d.round}|${d.date}`;
-    if (existing.has(key)) { console.log('× 重复，跳过:', d.co); continue; }
-    existing.add(key);
+    if (isDuplicateDeal(data.deals, d)) { console.log('× 重复（同公司、同轮次近 45 天），跳过:', d.co); continue; }
     const deal = { id: nextId++, ...d };
     data.deals.push(deal);
     writeDeal(deal);
@@ -308,4 +352,9 @@ async function main() {
   }
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+export { normalizeRound, companyKeys, isDuplicateDeal, validateDeal };
+
+const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : '';
+if (invokedPath === fileURLToPath(import.meta.url)) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}

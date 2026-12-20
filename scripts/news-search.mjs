@@ -1,4 +1,4 @@
-// 免密新闻检索兜底：当运行时没有注入 TAVILY_API_KEY 时，用公开的新闻 RSS 完成 web_search。
+// 免密新闻检索兜底：当运行时没有注入 TAVILY_API_KEY 时，用必应/Google News 的公开 RSS 完成 web_search。
 // 只做“检索与摘录”，不生成任何交易事实；最终每条交易仍由模型按原始链接输出、脚本再校验。
 const REQUEST_TIMEOUT_MS = 20_000;
 const USER_AGENT = 'Mozilla/5.0 (compatible; PrimaryMarketBillboard/1.0; +https://astralseek.ai/)';
