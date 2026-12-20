@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FocusEvent as ReactFocusEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { CalendarDays, ChartColumn, Database, Eye, Handshake, Moon, Share2, Sun } from 'lucide-react';
 import { DealsPanel, StatsPanel, DetailPanel, DataSourcePanel } from './components/panels';
 import BgField from './components/BgField';
@@ -16,6 +16,9 @@ const NAV_SECTIONS = [
   { id: 'source', label: '数据源', Icon: Database },
 ] as const;
 type NavId = (typeof NAV_SECTIONS)[number]['id'];
+type TipKey = NavId | 'theme';
+type NavTipState = { key: TipKey; autoHide: boolean };
+const TIP_AUTO_HIDE_MS = 2000;
 
 export default function App() {
   const [selDeal, setSelDeal] = useState<Deal | null>(null);
@@ -44,6 +47,8 @@ export default function App() {
   const pushedRef = useRef(false);
   const shareClosingRef = useRef(false);
   const touchX = useRef<number | null>(null);
+  // 顶栏图标提示：桌面鼠标悬停常驻；窄屏 / 触屏出现后 2 秒自动收起
+  const [navTip, setNavTip] = useState<NavTipState | null>(null);
 
   useEffect(() => {
     const t = setInterval(() => setClock(new Date()), 1000);
@@ -67,6 +72,56 @@ export default function App() {
     document.addEventListener('pointerdown', onDown);
     return () => document.removeEventListener('pointerdown', onDown);
   }, [visOpen]);
+
+  // 提示计时：同一时刻只保留一个；每次触发都换新对象，旧计时自动清掉并从头计 2 秒
+  useEffect(() => {
+    if (!navTip?.autoHide) return;
+    const timer = window.setTimeout(() => {
+      setNavTip((cur) => (cur === navTip ? null : cur));
+    }, TIP_AUTO_HIDE_MS);
+    return () => window.clearTimeout(timer);
+  }, [navTip]);
+  const mobileTipAutoHide = () =>
+    window.matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)').matches;
+  const showNavTip = (key: TipKey, autoHide: boolean) => {
+    setNavTip({ key, autoHide });
+  };
+  const tipPointerEnter = (key: TipKey) => (e: ReactPointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    showNavTip(key, mobileTipAutoHide());
+  };
+  const tipPointerLeave = (key: TipKey) => (e: ReactPointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    setNavTip((cur) => (cur?.key === key ? null : cur));
+  };
+  const tipPointerDown = (key: TipKey) => (e: ReactPointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'mouse') return;
+    showNavTip(key, true);
+  };
+  const tipFocus = (key: TipKey) => (e: ReactFocusEvent<HTMLElement>) => {
+    if (!e.currentTarget.matches(':focus-visible')) return;
+    showNavTip(key, mobileTipAutoHide());
+  };
+  const tipBlur = (e: ReactFocusEvent<HTMLElement>) => {
+    // 轻触后浏览器会立刻 blur；此时交给 2 秒计时器，不要提前熄灭
+    if (navTip?.autoHide) return;
+    if (e.currentTarget.matches(':hover')) return;
+    setNavTip(null);
+  };
+  useEffect(() => {
+    if (!navTip) return;
+    const onDown = (e: PointerEvent) => {
+      const el = e.target instanceof Element ? e.target : null;
+      if (!el?.closest('.fnkeys .fnkey')) setNavTip(null);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setNavTip(null); };
+    document.addEventListener('pointerdown', onDown, true);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown, true);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [navTip]);
 
   // 吸顶栏高度写进 CSS 变量：锚点跳转与 scrollspy 用同一把尺，区块标题不被吸顶栏遮住
   useEffect(() => {
@@ -293,10 +348,15 @@ export default function App() {
               <a
                 key={id}
                 href={`#${id}`}
-                className={`fnkey fnkey-icon${current ? ' fnkey-current' : ''}`}
+                className={`fnkey fnkey-icon${current ? ' fnkey-current' : ''}${navTip?.key === id ? ' fnkey-tip-open' : ''}`}
                 aria-label={label}
                 aria-current={current ? 'true' : undefined}
                 data-tip={label}
+                onPointerEnter={tipPointerEnter(id)}
+                onPointerLeave={tipPointerLeave(id)}
+                onPointerDown={tipPointerDown(id)}
+                onFocus={tipFocus(id)}
+                onBlur={tipBlur}
                 onClick={() => pinNav(id)}
               >
                 <Icon size={14} strokeWidth={1.8} aria-hidden="true" />
@@ -304,9 +364,14 @@ export default function App() {
             );
           })}
           <button
-            type="button" className="fnkey fnkey-icon theme-btn" onClick={toggleTheme}
+            type="button" className={`fnkey fnkey-icon theme-btn${navTip?.key === 'theme' ? ' fnkey-tip-open' : ''}`} onClick={toggleTheme}
             aria-label={theme === 'dark' ? '切换到星昼' : '切换到星夜'}
             data-tip={theme === 'dark' ? '切到星昼' : '切到星夜'}
+            onPointerEnter={tipPointerEnter('theme')}
+            onPointerLeave={tipPointerLeave('theme')}
+            onPointerDown={tipPointerDown('theme')}
+            onFocus={tipFocus('theme')}
+            onBlur={tipBlur}
           >
             {theme === 'dark'
               ? <Sun size={14} strokeWidth={1.8} aria-hidden="true" />

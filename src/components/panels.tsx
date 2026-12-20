@@ -1,5 +1,5 @@
 // ── 面板组件：四维统计 / 一级市场交易 / 详情 / 数据源 ───────────────────────
-import { useEffect, useMemo, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, Filter, Search } from 'lucide-react';
 import { DEALS, DATA_ASOF, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, dealDir, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
@@ -177,6 +177,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
   const [showAll, setShowAll] = useState(false);
   const [query, setQuery] = useState('');
   const [cellTip, setCellTip] = useState<CellTip | null>(null);
+  const isMobile = useIsMobile();
   // 失焦/滚动/缩放/Esc 即收起；提示层挂 body，不挤占行高也不撑开表格
   useEffect(() => {
     if (!cellTip) return;
@@ -225,10 +226,43 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
   const maxRowUSDm = Math.max(1, ...rows.map((d) => d.amtUSDm));
   // 移动端：题材 7 页签 + 市场 3 页签收进一行筛选按钮，点开才显示
   const [mFilterOpen, setMFilterOpen] = useState(false);
+  const [mFilterUp, setMFilterUp] = useState(false);
+  const mFilterRef = useRef<HTMLDivElement>(null);
   const filterSummary = filter === '全部'
     ? (mkt === '全部' ? '全部' : mkt)
     : `${filter}${mkt === '全部' ? '' : ` · ${mkt}`}`;
   const tabsNote = `${query.trim() ? '全库搜索 · ' : ''}${all.length} 笔 · 合计 ≈ $${(totalUSDmRows / 1000).toFixed(1)}B`;
+  // 移动端筛选抽屉：选择或点空白 / 滚动 / Esc 收起；空间不足时向上展开
+  useEffect(() => {
+    if (!mFilterOpen) return;
+    const onDown = (ev: PointerEvent) => {
+      const anchor = mFilterRef.current;
+      if (anchor && ev.target instanceof Node && anchor.contains(ev.target)) return;
+      setMFilterOpen(false);
+    };
+    const close = () => setMFilterOpen(false);
+    const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape') setMFilterOpen(false); };
+    document.addEventListener('pointerdown', onDown, true);
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('scroll', close, true);
+    window.addEventListener('resize', close);
+    return () => {
+      document.removeEventListener('pointerdown', onDown, true);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', close, true);
+      window.removeEventListener('resize', close);
+    };
+  }, [mFilterOpen]);
+  const toggleMFilter = () => {
+    if (mFilterOpen) {
+      setMFilterOpen(false);
+      return;
+    }
+    const r = mFilterRef.current?.getBoundingClientRect();
+    const below = r ? window.innerHeight - r.bottom : 0;
+    setMFilterUp(!!r && below < 320 && r.top > below);
+    setMFilterOpen(true);
+  };
   // 全量筛选列表上抛：详情弹窗左右切换可切到未展开的项目（本质全项目可切换）
   useEffect(() => { onList?.(all); }, [all, onList]);
   // 真被截断的单元格：鼠标 hover 显示全文气泡（触屏不触发）；点击一律打开交易详情
@@ -280,17 +314,58 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
         />
       </div>
       <div className="m-filter-row">
-        <button
-          type="button" className="m-filter-btn" onClick={() => setMFilterOpen((v) => !v)}
-          aria-expanded={mFilterOpen} aria-label="筛选题材与市场"
-        >
-          <Filter size={13} aria-hidden="true" />
-          <span>{filterSummary}</span>
-          <ChevronDown size={13} className={mFilterOpen ? 'm-filter-chev-open' : ''} aria-hidden="true" />
-        </button>
+        <div className="m-filter-anchor" ref={mFilterRef}>
+          <button
+            type="button" className="m-filter-btn" onClick={toggleMFilter}
+            aria-expanded={mFilterOpen} aria-controls="m-filter-drawer" aria-haspopup="dialog"
+            aria-label="筛选题材与市场"
+          >
+            <Filter size={13} aria-hidden="true" />
+            <span>{filterSummary}</span>
+            <ChevronDown size={13} className={mFilterOpen ? 'm-filter-chev-open' : ''} aria-hidden="true" />
+          </button>
+          {mFilterOpen && isMobile && (
+            <div
+              id="m-filter-drawer"
+              className={`m-filter-pop${mFilterUp ? ' m-filter-pop-up' : ''}`}
+              role="dialog" aria-label="筛选交易"
+            >
+              <div className="m-filter-pop-head">
+                <span className="m-filter-pop-title">筛选交易</span>
+                <span className="m-filter-pop-hint">点选即生效</span>
+              </div>
+              <div className="m-filter-group">
+                <span className="m-filter-group-label">题材</span>
+                <div className="m-filter-opts">
+                  {THEME_TABS.map((t) => (
+                    <button
+                      key={t} type="button"
+                      className={`m-filter-opt${filter === t ? ' m-filter-opt-on' : ''}`}
+                      aria-pressed={filter === t}
+                      onClick={() => { setFilter(t); setMFilterOpen(false); }}
+                    >{t}</button>
+                  ))}
+                </div>
+              </div>
+              <div className="m-filter-group">
+                <span className="m-filter-group-label">市场</span>
+                <div className="m-filter-opts">
+                  {(['全部', 'CN', 'US'] as const).map((t) => (
+                    <button
+                      key={t} type="button"
+                      className={`m-filter-opt${mkt === t ? ' m-filter-opt-on' : ''}`}
+                      aria-pressed={mkt === t}
+                      onClick={() => { setMkt(t); setMFilterOpen(false); }}
+                    >{t}</button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
         <span className="tabs-note tabs-note-m">{tabsNote}</span>
       </div>
-      <div className={`tabs-wrap${mFilterOpen ? ' tabs-wrap-open' : ''}`}>
+      <div className="tabs-wrap">
         <div className="tabs" style={{ flexWrap: 'wrap' }}>
           {THEME_TABS.map((t) => (
             <button

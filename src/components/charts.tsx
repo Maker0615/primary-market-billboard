@@ -1,9 +1,11 @@
 // ── 黑白金 SVG 图表库：季度双轴图 / 横向条形 / 环形图 ───────────────────────
 // 颜色全部走 CSS 变量（style 属性下发，SVG 表现属性不支持 var()），
 // 星昼/星夜切换零 JS 重渲染。
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronDown } from 'lucide-react';
 import { monthly, weekly, type Bucket, type QuarterPoint, type RhythmPoint } from '../lib/stats';
+import { useIsMobile } from '../lib/useIsMobile';
 import { InfoTip } from './InfoTip';
 
 export const GOLD = 'var(--gold)';
@@ -26,28 +28,82 @@ function fmtUSDm(usdM: number): string {
 // ═══ ① 节奏：中美双柱（笔数）× 中美双线（金额）双轴，支持周/月/季 ══════════
 const RANGES = [
   { key: '1m', label: '1个月', unit: '周度', n: 5 },
-  { key: '3m', label: '3个月', unit: '月度', n: 3 },
+  { key: '3m', label: '3个月', unit: '周度', n: 13 },
   { key: '6m', label: '6个月', unit: '月度', n: 6 },
   { key: '1y', label: '近 1 年', unit: '季度', n: 4 },
-  { key: '2y', label: '近 2 年', unit: '季度', n: 8 },
   { key: 'all', label: '全部', unit: '季度', n: 0 },
 ] as const;
 
 export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; onUnitChange?: (unit: string) => void }) {
   const [rangeKey, setRangeKey] = useState<string>('all');
   const [mktFilter, setMktFilter] = useState<'CN' | 'US' | null>(null);
+  // 浮窗挂 body（fixed）：不被后一张玻璃卡片盖住，也不占用图表排版
+  const [rangePos, setRangePos] = useState<(CSSProperties & { up: boolean }) | null>(null);
+  const rangeOpen = rangePos !== null;
+  const rangeUp = rangePos?.up ?? false;
+  const rangeAnchorRef = useRef<HTMLDivElement>(null);
+  const rangePopRef = useRef<HTMLDivElement>(null);
+  const isMobile = useIsMobile();
   const range = RANGES.find((r) => r.key === rangeKey) ?? RANGES[RANGES.length - 1];
   const view: RhythmPoint[] = useMemo(() => {
     if (range.unit === '周度') return weekly(range.n);
     if (range.unit === '月度') return monthly(range.n);
     return range.n > 0 ? data.slice(-range.n) : data;
   }, [range, data]);
+  // 移动端时间窗选择器：点空白 / 滚动 / Esc 收起；下方空间不足时向上展开
+  useEffect(() => {
+    if (!rangeOpen) return;
+    const onDown = (ev: PointerEvent) => {
+      const anchor = rangeAnchorRef.current;
+      const pop = rangePopRef.current;
+      if (ev.target instanceof Node && (anchor?.contains(ev.target) || pop?.contains(ev.target))) return;
+      setRangePos(null);
+    };
+    const close = () => setRangePos(null);
+    const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape') setRangePos(null); };
+    document.addEventListener('pointerdown', onDown, true);
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('scroll', close, true);
+    window.addEventListener('resize', close);
+    return () => {
+      document.removeEventListener('pointerdown', onDown, true);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', close, true);
+      window.removeEventListener('resize', close);
+    };
+  }, [rangeOpen]);
+  const selectRange = (next: (typeof RANGES)[number]) => {
+    setRangeKey(next.key);
+    onUnitChange?.(next.unit);
+    setRangePos(null);
+  };
+  const toggleRangeOpen = () => {
+    if (rangeOpen) {
+      setRangePos(null);
+      return;
+    }
+    const r = rangeAnchorRef.current?.getBoundingClientRect();
+    if (!r) return;
+    const vh = window.innerHeight;
+    const vw = window.innerWidth;
+    const below = vh - r.bottom;
+    const up = below < 280 && r.top > below;
+    // 右缘与小触发器对齐；若太靠左（极窄屏）至少留 12px 边距
+    const right = Math.max(12, vw - r.right);
+    setRangePos(up
+      ? { position: 'fixed', left: 'auto', right, bottom: vh - r.top + 9, top: 'auto', up: true }
+      : { position: 'fixed', left: 'auto', right, top: r.bottom + 9, bottom: 'auto', up: false });
+  };
   const W = 560, H = 246, PL = 34, PR = 46, PT = 26, PB = 30;
   const iw = W - PL - PR, ih = H - PT - PB;
   const showCN = mktFilter !== 'US';
   const showUS = mktFilter !== 'CN';
   const maxC = Math.max(1, ...view.flatMap((d) => [showCN ? d.cn.count : 0, showUS ? d.us.count : 0]));
   const maxA = Math.max(1, ...view.flatMap((d) => [showCN ? d.cn.usdM : 0, showUS ? d.us.usdM : 0]));
+  // 13 周这类密集周度窗：柱子/折线/悬浮明细保留每一周，金额牌与横轴刻度隔周标，
+  // 避免 46 宽的金额牌在 37 的周间距里互相压住（端点必标）。
+  const dense = view.length > 8;
+  const labeled = (i: number) => !dense || i % 2 === 0 || i === view.length - 1;
   const bw = Math.min(26, (iw / view.length) * 0.32);
   const gap = 3;
   const x = (i: number) => PL + (iw / view.length) * (i + 0.5);
@@ -110,7 +166,7 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
                 </g>
               );
             })}
-            <text x={x(i)} y={H - 10} textAnchor="middle" fontSize="11.5" style={{ fill: GRAY }}>{d.label}</text>
+            {labeled(i) && <text x={x(i)} y={H - 10} textAnchor="middle" fontSize="11.5" style={{ fill: GRAY }}>{d.label}</text>}
           </g>
         ))}
         {series.map(({ m: mk, color }) => (
@@ -132,7 +188,7 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
                     <circle cx={x(i)} cy={yA(m.usdM)} r={2.5} style={{ fill: BG, stroke: color }} strokeWidth="1.3">
                       <title>{`${d.fullLabel} ${label}金额：${fmtUSDm(m.usdM)}`}</title>
                     </circle>
-                    {m.usdM > 0 && (
+                    {m.usdM > 0 && labeled(i) && (
                       <g>
                         <rect
                           x={x(i) - 23} y={yA(m.usdM) + dyFinal - 11} width={46} height={15} rx={3}
@@ -149,21 +205,66 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
         })}
       </svg>
       <div className="q-toolbar">
-        <select
-          className="q-range-select"
-          aria-label="调整时间轴范围"
-          value={rangeKey}
-          onChange={(e) => {
-            const next = RANGES.find((r) => r.key === e.target.value) ?? RANGES[RANGES.length - 1];
-            setRangeKey(next.key);
-            onUnitChange?.(next.unit);
-          }}
-        >
-          {RANGES.map((r) => (
-            <option key={r.key} value={r.key}>{r.label}</option>
-          ))}
-        </select>
+        {isMobile ? (
+          <div className="q-range-anchor" ref={rangeAnchorRef}>
+            <button
+              type="button"
+              className="q-range-trigger"
+              aria-label={`调整时间轴范围，当前 ${range.label}，${range.unit}`}
+              aria-expanded={rangeOpen}
+              aria-controls="q-range-drawer"
+              aria-haspopup="dialog"
+              onClick={toggleRangeOpen}
+            >
+              <span>{range.label}</span>
+              <ChevronDown size={12} strokeWidth={2} className={rangeOpen ? 'q-range-chev-open' : ''} aria-hidden="true" />
+            </button>
+          </div>
+        ) : (
+          <select
+            className="q-range-select"
+            aria-label="调整时间轴范围"
+            value={rangeKey}
+            onChange={(e) => {
+              const next = RANGES.find((r) => r.key === e.target.value) ?? RANGES[RANGES.length - 1];
+              selectRange(next);
+            }}
+          >
+            {RANGES.map((r) => (
+              <option key={r.key} value={r.key}>{r.label}</option>
+            ))}
+          </select>
+        )}
       </div>
+      {rangePos && createPortal(
+        <div
+          ref={rangePopRef}
+          id="q-range-drawer"
+          className={`q-range-pop${rangeUp ? ' q-range-pop-up' : ''}`}
+          role="dialog" aria-label="选择时间范围"
+          style={{ position: 'fixed', left: 'auto', right: rangePos.right, top: rangePos.top, bottom: rangePos.bottom }}
+        >
+          <div className="q-range-pop-head">
+            <span className="q-range-pop-title">时间范围</span>
+            <span className="q-range-pop-hint">点选即生效</span>
+          </div>
+          <div className="q-range-list">
+            {RANGES.map((r) => (
+              <button
+                key={r.key}
+                type="button"
+                className={`q-range-opt${rangeKey === r.key ? ' q-range-opt-on' : ''}`}
+                aria-pressed={rangeKey === r.key}
+                onClick={() => selectRange(r)}
+              >
+                <span>{r.label}</span>
+                <span className="q-range-unit">{r.unit}</span>
+              </button>
+            ))}
+          </div>
+        </div>,
+        document.body,
+      )}
     </>
   );
 }
