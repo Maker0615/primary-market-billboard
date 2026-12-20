@@ -1,7 +1,7 @@
 // ── 黑白金 SVG 图表库：季度双轴图 / 横向条形 / 环形图 ───────────────────────
 // 颜色全部走 CSS 变量（style 属性下发，SVG 表现属性不支持 var()），
 // 星昼/星夜切换零 JS 重渲染。
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown, Maximize2, Minimize2, X } from 'lucide-react';
 import { monthly, weekly, quarterly, RHYTHM_TRACKS, type Bucket, type QuarterPoint, type RhythmPoint } from '../lib/stats';
@@ -59,9 +59,13 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
   const [fullMode, setFullMode] = useState<'mobile' | 'desktop' | null>(null);
   const full = fullMode !== null;
   const fullMobile = fullMode === 'mobile';
+  // 全屏后保持进入时的控件形态，旋屏或跨过 900px 断点时不会突然换一套控件。
+  const mobileControls = full ? fullMobile : isMobile;
   const fullRef = useRef(false);
   fullRef.current = full;
   const fsCloseRef = useRef<HTMLButtonElement>(null);
+  const chartFrameRef = useRef<HTMLDivElement>(null);
+  const [fsFrameSize, setFsFrameSize] = useState<{ w: number; h: number } | null>(null);
   // 手机端锁 body 滚动时浏览器会把 scrollY 夹到新的最大可滚动位置；退出全屏要回到进入前的位置。
   const savedScrollRef = useRef(0);
   // 双击（鼠标 dblclick / 触屏 double-tap）统一用 pointerup 计时判定，避免浏览器只对鼠标派发 dblclick。
@@ -230,6 +234,29 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
       window.scrollTo({ top: savedY, behavior: 'instant' as ScrollBehavior });
     };
   }, [full]);
+  // 全屏图表按实际可用画布比例绘制，而不是固定 560:246 后在剩余空间里居中留白：
+  // 手机竖屏画布会旋转 90°，量到的是旋转前的逻辑画布；平板/桌面则按横向画布铺满。
+  useLayoutEffect(() => {
+    if (!full) { setFsFrameSize(null); return; }
+    const el = chartFrameRef.current;
+    if (!el) return;
+    const measure = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w <= 0 || h <= 0) return;
+      setFsFrameSize((prev) => (prev?.w === w && prev.h === h ? prev : { w, h }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener('resize', measure);
+    window.addEventListener('orientationchange', measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('orientationchange', measure);
+    };
+  }, [full, fullMode]);
   useEffect(() => {
     if (!full) return;
     const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape' && !menu) exitFull(); };
@@ -252,7 +279,9 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
 
-  const W = 560, H = 246, PL = 34, PR = 46, PT = 26, PB = 30;
+  const W = 560;
+  const H = full && fsFrameSize ? Math.round((W * fsFrameSize.h / fsFrameSize.w) * 100) / 100 : 246;
+  const PL = full ? 22 : 34, PR = full ? 24 : 46, PT = full ? 20 : 26, PB = full ? 26 : 30;
   const iw = W - PL - PR, ih = H - PT - PB;
   const showCN = mktFilter !== 'US';
   const showUS = mktFilter !== 'CN';
@@ -298,72 +327,76 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
           <i style={{ background: US_BLUE }} />美国
         </button>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart">
-        {/* 网格 */}
-        {[0.25, 0.5, 0.75, 1].map((f) => (
-          <line key={f} x1={PL} x2={W - PR} y1={PT + ih * (1 - f)} y2={PT + ih * (1 - f)} style={{ stroke: HAIRLINE }} strokeWidth="0.6" />
-        ))}
-        {view.map((d, i) => (
-          <g key={d.label}>
-            {series.map(({ m: mk, color, ink, label }) => {
-              const m = d[mk];
-              const cx = x(i) + (series.length === 2 ? (mk === 'cn' ? -(bw + gap) / 2 : (bw + gap) / 2) : 0);
-              const bh = PT + ih - yC(m.count);
+      <div className="q-chart-stage">
+        <div className="q-chart-frame" ref={chartFrameRef}>
+          <svg viewBox={`0 0 ${W} ${H}`} className="chart">
+            {/* 网格 */}
+            {[0.25, 0.5, 0.75, 1].map((f) => (
+              <line key={f} x1={PL} x2={W - PR} y1={PT + ih * (1 - f)} y2={PT + ih * (1 - f)} style={{ stroke: HAIRLINE }} strokeWidth="0.6" />
+            ))}
+            {view.map((d, i) => (
+              <g key={d.label}>
+                {series.map(({ m: mk, color, ink, label }) => {
+                  const m = d[mk];
+                  const cx = x(i) + (series.length === 2 ? (mk === 'cn' ? -(bw + gap) / 2 : (bw + gap) / 2) : 0);
+                  const bh = PT + ih - yC(m.count);
+                  return (
+                    <g key={label}>
+                      <rect x={cx - bw / 2} y={yC(m.count)} width={bw} height={Math.max(bh, m.count > 0 ? 2 : 0)}
+                        style={{ fill: m.count ? color : 'transparent' }} opacity={0.88}>
+                        <title>{`${d.fullLabel} ${label}：${m.count} 笔 · ${fmtUSDm(m.usdM)}`}</title>
+                      </rect>
+                      {m.count > 0 && bh >= 18 && (
+                        <text x={cx} y={yC(m.count) + 13} textAnchor="middle" fontSize="11" fontWeight="600" style={{ fill: ON_BAR }}>{m.count}</text>
+                      )}
+                      {m.count > 0 && bh < 18 && (
+                        <text x={cx} y={yC(m.count) - 4} textAnchor="middle" fontSize="10.5" fontWeight="600" style={{ fill: ink, ...halo }}>{m.count}</text>
+                      )}
+                    </g>
+                  );
+                })}
+                {labeled(i) && <text x={x(i)} y={H - 10} textAnchor="middle" fontSize="11.5" style={{ fill: GRAY }}>{d.label}</text>}
+              </g>
+            ))}
+            {series.map(({ m: mk, color }) => (
+              <path key={mk} d={view.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${yA(d[mk].usdM)}`).join(' ')} fill="none" style={{ stroke: color }} strokeWidth="1.4" />
+            ))}
+            {view.map((d, i) => {
+              const usHigher = d.us.usdM >= d.cn.usdM;
               return (
-                <g key={label}>
-                  <rect x={cx - bw / 2} y={yC(m.count)} width={bw} height={Math.max(bh, m.count > 0 ? 2 : 0)}
-                    style={{ fill: m.count ? color : 'transparent' }} opacity={0.88}>
-                    <title>{`${d.fullLabel} ${label}：${m.count} 笔 · ${fmtUSDm(m.usdM)}`}</title>
-                  </rect>
-                  {m.count > 0 && bh >= 18 && (
-                    <text x={cx} y={yC(m.count) + 13} textAnchor="middle" fontSize="11" fontWeight="600" style={{ fill: ON_BAR }}>{m.count}</text>
-                  )}
-                  {m.count > 0 && bh < 18 && (
-                    <text x={cx} y={yC(m.count) - 4} textAnchor="middle" fontSize="10.5" fontWeight="600" style={{ fill: ink, ...halo }}>{m.count}</text>
-                  )}
+                <g key={i}>
+                  {series.map(({ m: mk, color, badge, label }) => {
+                    const m = d[mk];
+                    const rawDy = series.length === 1 ? -8 : (mk === 'us' ? (usHigher ? -8 : 14) : (usHigher ? 14 : -8));
+                    // 贴底点下方标签会压横轴季度文字，改放上方
+                    const dy = rawDy > 0 && yA(m.usdM) + rawDy > H - 26 ? -8 : rawDy;
+                    // 单市场置顶时若压顶边则改放下方
+                    const dyFinal = series.length === 1 && yA(m.usdM) + dy < PT - 4 ? 14 : dy;
+                    return (
+                      <g key={label}>
+                        <circle cx={x(i)} cy={yA(m.usdM)} r={2.5} style={{ fill: BG, stroke: color }} strokeWidth="1.3">
+                          <title>{`${d.fullLabel} ${label}金额：${fmtUSDm(m.usdM)}`}</title>
+                        </circle>
+                        {m.usdM > 0 && labeled(i) && (
+                          <g>
+                            <rect
+                              x={x(i) - 23} y={yA(m.usdM) + dyFinal - 11} width={46} height={15} rx={3}
+                              style={{ fill: 'var(--mkt-badge-bg)', stroke: 'var(--gold-dim)' }} strokeWidth="0.5"
+                            />
+                            <text x={x(i)} y={yA(m.usdM) + dyFinal} textAnchor="middle" fontSize="10.5" fontWeight="600" style={{ fill: badge }}>{fmtUSDm(m.usdM)}</text>
+                          </g>
+                        )}
+                      </g>
+                    );
+                  })}
                 </g>
               );
             })}
-            {labeled(i) && <text x={x(i)} y={H - 10} textAnchor="middle" fontSize="11.5" style={{ fill: GRAY }}>{d.label}</text>}
-          </g>
-        ))}
-        {series.map(({ m: mk, color }) => (
-          <path key={mk} d={view.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${yA(d[mk].usdM)}`).join(' ')} fill="none" style={{ stroke: color }} strokeWidth="1.4" />
-        ))}
-        {view.map((d, i) => {
-          const usHigher = d.us.usdM >= d.cn.usdM;
-          return (
-            <g key={i}>
-              {series.map(({ m: mk, color, badge, label }) => {
-                const m = d[mk];
-                const rawDy = series.length === 1 ? -8 : (mk === 'us' ? (usHigher ? -8 : 14) : (usHigher ? 14 : -8));
-                // 贴底点下方标签会压横轴季度文字，改放上方
-                const dy = rawDy > 0 && yA(m.usdM) + rawDy > H - 26 ? -8 : rawDy;
-                // 单市场置顶时若压顶边则改放下方
-                const dyFinal = series.length === 1 && yA(m.usdM) + dy < PT - 4 ? 14 : dy;
-                return (
-                  <g key={label}>
-                    <circle cx={x(i)} cy={yA(m.usdM)} r={2.5} style={{ fill: BG, stroke: color }} strokeWidth="1.3">
-                      <title>{`${d.fullLabel} ${label}金额：${fmtUSDm(m.usdM)}`}</title>
-                    </circle>
-                    {m.usdM > 0 && labeled(i) && (
-                      <g>
-                        <rect
-                          x={x(i) - 23} y={yA(m.usdM) + dyFinal - 11} width={46} height={15} rx={3}
-                          style={{ fill: 'var(--mkt-badge-bg)', stroke: 'var(--gold-dim)' }} strokeWidth="0.5"
-                        />
-                        <text x={x(i)} y={yA(m.usdM) + dyFinal} textAnchor="middle" fontSize="10.5" fontWeight="600" style={{ fill: badge }}>{fmtUSDm(m.usdM)}</text>
-                      </g>
-                    )}
-                  </g>
-                );
-              })}
-            </g>
-          );
-        })}
-      </svg>
+          </svg>
+        </div>
+      </div>
       <div className="q-toolbar">
-        {isMobile ? (
+        {mobileControls ? (
           <div className="q-range-anchor" ref={trackAnchorRef}>
             <button
               type="button"
@@ -391,7 +424,7 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
             ))}
           </select>
         )}
-        {isMobile ? (
+        {mobileControls ? (
           <div className="q-range-anchor" ref={rangeAnchorRef}>
             <button
               type="button"
@@ -421,8 +454,9 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
             ))}
           </select>
         )}
-        {!isMobile && (
+        {!mobileControls && (
           <button
+            ref={fsCloseRef}
             type="button"
             className="q-fs-btn"
             onClick={() => (full ? exitFull() : enterFull())}
@@ -494,21 +528,21 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
             <span className="chart-title">交易节奏</span>
             {note ? <InfoTip label="交易节奏口径说明">{note}</InfoTip> : null}
             <span className="chart-sub">{range.unit}</span>
-            <button
-              ref={fsCloseRef}
-              type="button"
-              className="rhythm-fs-close"
-              onClick={exitFull}
-              aria-label="退出全屏"
-              title="退出全屏"
-            >
-              <X size={19} aria-hidden="true" />
-            </button>
+            {fullMobile && (
+              <button
+                ref={fsCloseRef}
+                type="button"
+                className="rhythm-fs-close"
+                onClick={exitFull}
+                aria-label="退出全屏"
+                title="退出全屏"
+              >
+                <X size={19} aria-hidden="true" />
+              </button>
+            )}
           </div>
           <div className="rhythm-fs-body">{chartBody}</div>
-          <p className="rhythm-fs-hint">
-            {fullMobile ? '双击屏幕或向下滑动退出全屏' : '双击空白处、按 Esc 或点右上角 × 退出全屏'}
-          </p>
+          {fullMobile && <p className="rhythm-fs-hint">双击屏幕或向下滑动退出全屏</p>}
         </div>
       </div>,
       document.body,
