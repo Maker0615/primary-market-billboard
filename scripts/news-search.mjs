@@ -110,28 +110,52 @@ export async function searchKeylessNews(query, maxResults = 6) {
   bing.searchParams.set('format', 'rss');
   bing.searchParams.set('setlang', chinese ? 'zh-cn' : 'en-us');
 
-  const errors = [];
-  try {
-    const rows = parseBingRss(await fetchFeed(bing), limit);
-    if (rows.length) return { provider: 'bing-news-rss', rows };
-    errors.push('Bing RSS 无可用结果');
-  } catch (e) {
-    errors.push(`Bing RSS: ${e.message}`);
-  }
-
   const google = new URL('https://news.google.com/rss/search');
   google.searchParams.set('q', query);
   google.searchParams.set('hl', chinese ? 'zh-CN' : 'en-US');
   google.searchParams.set('gl', chinese ? 'CN' : 'US');
   google.searchParams.set('ceid', chinese ? 'CN:zh-Hans' : 'US:en');
-  try {
-    const rows = parseGoogleNewsRss(await fetchFeed(google), limit);
-    if (rows.length) return { provider: 'google-news-rss', rows };
-    errors.push('Google News RSS 无可用结果');
-  } catch (e) {
-    errors.push(`Google News RSS: ${e.message}`);
+
+  // 两个公开源并行查，取满 n 条真实结果；某个源超时/限流不影响另一个。
+  const [bingResult, googleResult] = await Promise.allSettled([
+    fetchFeed(bing).then((xml) => parseBingRss(xml, limit)),
+    fetchFeed(google).then((xml) => parseGoogleNewsRss(xml, limit)),
+  ]);
+  const errors = [];
+  const rows = [];
+  let providersResponded = 0;
+  if (bingResult.status === 'fulfilled') {
+    providersResponded++;
+    rows.push(...bingResult.value);
+  } else {
+    errors.push(`Bing RSS: ${bingResult.reason.message}`);
   }
-  throw new Error(`免密新闻检索失败（${errors.join('；')}）`);
+  if (googleResult.status === 'fulfilled') {
+    providersResponded++;
+    rows.push(...googleResult.value);
+  } else {
+    errors.push(`Google News RSS: ${googleResult.reason.message}`);
+  }
+
+  // 同一篇报道在两个源里的标题常相差一个“ - 来源”后缀；按去后缀标题去重。
+  const seenTitle = new Set();
+  const seenUrl = new Set();
+  const merged = [];
+  for (const row of rows) {
+    const titleKey = row.title
+      .toLowerCase()
+      .replace(/\s+[-–—|]\s+[^-–—|]{1,40}$/u, '')
+      .replace(/[^\p{L}\p{N}]/gu, '');
+    if (seenTitle.has(titleKey) || seenUrl.has(row.url)) continue;
+    seenTitle.add(titleKey);
+    seenUrl.add(row.url);
+    merged.push(row);
+    if (merged.length >= limit) break;
+  }
+  if (merged.length) return { provider: 'bing + google news RSS', rows: merged };
+  if (!providersResponded) throw new Error(`免密新闻检索失败（${errors.join('；')}）`);
+  // 某个/两个源正常响应但没有结果，是合法的“这一问本周没有新报道”，交回模型继续。
+  return { provider: 'news RSS', rows: [] };
 }
 
 export function formatSearchResults(rows) {
