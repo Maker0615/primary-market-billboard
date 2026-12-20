@@ -889,8 +889,8 @@ button.chart-toggle {
   .q-range-pop {
     position: absolute; top: calc(100% + 9px); left: 0; z-index: 120;
     width: min(340px, calc(100vw - 48px));
-    max-height: min(360px, calc(100vh - 150px));
-    max-height: min(360px, calc(100dvh - 150px));
+    max-height: min(400px, calc(100vh - 150px));
+    max-height: min(400px, calc(100dvh - 150px));
     overflow-y: auto; overscroll-behavior: contain;
     padding: 14px 15px 15px;
     background: var(--bg-raise); color: var(--ink);
@@ -946,10 +946,10 @@ button.chart-toggle {
   }
   .q-range-pop.q-range-pop-up { transform-origin: bottom right; }
   .q-range-pop-head { margin-bottom: 8px; }
-  .q-range-list { display: flex; flex-direction: column; gap: 4px; }
+  .q-range-list { display: flex; flex-direction: column; gap: 3px; }
   .q-range-opt {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    width: 100%; min-height: 36px; padding: 6px 11px;
+    width: 100%; min-height: 34px; padding: 5px 11px;
     border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ink-70);
     font-family: var(--sans); font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: 0.01em;
     text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;

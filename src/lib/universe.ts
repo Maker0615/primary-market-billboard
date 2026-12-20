@@ -16,6 +16,7 @@ export type ScienceDir = 'AI制药' | '虚拟细胞' | '泛科学智能';
 export const SCIENCE_DIRS: ScienceDir[] = ['AI制药', '虚拟细胞', '泛科学智能'];
 // Physical AI 下的前沿细分方向：通过工具/接口/通用智能体操作真实机器人
 export const ROBOT_USE_AGENT_DIR = 'robot-use-agent' as const;
+export const RUA_LABEL = 'RUA' as const;
 export type PhysicalAiDir = typeof ROBOT_USE_AGENT_DIR;
 export type DealDir = ScienceDir | PhysicalAiDir;
 
@@ -29,7 +30,8 @@ export function dealDir(d: Pick<Deal, 'theme' | 'dir'>): DealDir | undefined {
 }
 export function themeLabel(d: Pick<Deal, 'theme' | 'dir'>): string {
   const dir = dealDir(d);
-  return dir ? `${dealTheme(d)}·${dir}` : dealTheme(d);
+  const shownDir = dir === ROBOT_USE_AGENT_DIR ? RUA_LABEL : dir;
+  return shownDir ? `${dealTheme(d)}·${shownDir}` : dealTheme(d);
 }
 
 export interface NewsLink { label: string; url: string }

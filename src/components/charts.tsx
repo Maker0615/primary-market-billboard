@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import { createPortal } from 'react-dom';
 import { ChevronDown } from 'lucide-react';
 import { monthly, weekly, quarterly, RHYTHM_TRACKS, type Bucket, type QuarterPoint, type RhythmPoint } from '../lib/stats';
+import { RUA_LABEL } from '../lib/universe';
 import { useIsMobile } from '../lib/useIsMobile';
 import { shieldNextClick } from '../lib/overlayDismiss';
 import { InfoTip } from './InfoTip';
@@ -35,16 +36,20 @@ const RANGES = [
   { key: 'all', label: '全部', unit: '季度', n: 0 },
 ] as const;
 
+type MobileMenu = 'range' | 'track';
+
 export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; onUnitChange?: (unit: string) => void }) {
   const [rangeKey, setRangeKey] = useState<string>('all');
   const [track, setTrack] = useState<string>('全部赛道');
   const [mktFilter, setMktFilter] = useState<'CN' | 'US' | null>(null);
-  // 浮窗挂 body（fixed）：不被后一张玻璃卡片盖住，也不占用图表排版
-  const [rangePos, setRangePos] = useState<(CSSProperties & { up: boolean }) | null>(null);
-  const rangeOpen = rangePos !== null;
-  const rangeUp = rangePos?.up ?? false;
+  // 移动端的赛道与时间范围共用同一套浮窗状态、定位和样式；浮窗挂 body（fixed），
+  // 不被后一张玻璃卡片盖住，也不占用图表排版。
+  const [menu, setMenu] = useState<(CSSProperties & { kind: MobileMenu; up: boolean }) | null>(null);
+  const rangeOpen = menu?.kind === 'range';
+  const trackOpen = menu?.kind === 'track';
   const rangeAnchorRef = useRef<HTMLDivElement>(null);
-  const rangePopRef = useRef<HTMLDivElement>(null);
+  const trackAnchorRef = useRef<HTMLDivElement>(null);
+  const menuPopRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   const range = RANGES.find((r) => r.key === rangeKey) ?? RANGES[RANGES.length - 1];
   const quarterData = useMemo(
@@ -56,50 +61,64 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
     if (range.unit === '月度') return monthly(range.n, track);
     return range.n > 0 ? quarterData.slice(-range.n) : quarterData;
   }, [range, track, quarterData]);
-  // 移动端时间窗选择器：点空白 / 滚动 / Esc 收起；下方空间不足时向上展开
+  // 移动端选择浮窗：点空白 / 滚动 / Esc 收起；下方空间不足时向上展开。
+  // 两个触发器互相点击时直接切换，不吞掉这一下点击。
   useEffect(() => {
-    if (!rangeOpen) return;
+    if (!menu) return;
     const onDown = (ev: PointerEvent) => {
-      const anchor = rangeAnchorRef.current;
-      const pop = rangePopRef.current;
-      if (ev.target instanceof Node && (anchor?.contains(ev.target) || pop?.contains(ev.target))) return;
-      setRangePos(null);
+      if (!(ev.target instanceof Node)) return;
+      if (rangeAnchorRef.current?.contains(ev.target) || trackAnchorRef.current?.contains(ev.target) ||
+          menuPopRef.current?.contains(ev.target)) return;
+      setMenu(null);
       shieldNextClick();
     };
-    const close = () => setRangePos(null);
-    const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape') setRangePos(null); };
+    const onScroll = (ev: Event) => {
+      // 矮屏上的赛道菜单会在浮窗内部滚动，不能因此把菜单收起。
+      if (ev.target instanceof Node && menuPopRef.current?.contains(ev.target)) return;
+      setMenu(null);
+    };
+    const onResize = () => setMenu(null);
+    const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape') setMenu(null); };
     document.addEventListener('pointerdown', onDown, true);
     document.addEventListener('keydown', onKey);
-    window.addEventListener('scroll', close, true);
-    window.addEventListener('resize', close);
+    window.addEventListener('scroll', onScroll, true);
+    window.addEventListener('resize', onResize);
     return () => {
       document.removeEventListener('pointerdown', onDown, true);
       document.removeEventListener('keydown', onKey);
-      window.removeEventListener('scroll', close, true);
-      window.removeEventListener('resize', close);
+      window.removeEventListener('scroll', onScroll, true);
+      window.removeEventListener('resize', onResize);
     };
-  }, [rangeOpen]);
+  }, [menu]);
   const selectRange = (next: (typeof RANGES)[number]) => {
     setRangeKey(next.key);
     onUnitChange?.(next.unit);
-    setRangePos(null);
+    setMenu(null);
   };
-  const toggleRangeOpen = () => {
-    if (rangeOpen) {
-      setRangePos(null);
+  const selectTrack = (next: string) => {
+    setTrack(next);
+    setMenu(null);
+  };
+  const toggleMenu = (kind: MobileMenu) => {
+    if (menu?.kind === kind) {
+      setMenu(null);
       return;
     }
-    const r = rangeAnchorRef.current?.getBoundingClientRect();
+    const anchor = kind === 'track' ? trackAnchorRef.current : rangeAnchorRef.current;
+    const r = anchor?.getBoundingClientRect();
     if (!r) return;
     const vh = window.innerHeight;
     const vw = window.innerWidth;
     const below = vh - r.bottom;
-    const up = below < 280 && r.top > below;
-    // 右缘与小触发器对齐；若太靠左（极窄屏）至少留 12px 边距
-    const right = Math.max(12, vw - r.right);
-    setRangePos(up
-      ? { position: 'fixed', left: 'auto', right, bottom: vh - r.top + 9, top: 'auto', up: true }
-      : { position: 'fixed', left: 'auto', right, top: r.bottom + 9, bottom: 'auto', up: false });
+    const up = below - 21 < 400 && r.top > below;
+    // 给浮窗留出 12px 的视口安全边距；矮屏时缩短并允许列表内部滚动。
+    const maxHeight = Math.max(160, Math.min(400, up ? r.top - 21 : below - 21));
+    // 菜单默认右缘对齐自己的触发器；极窄屏时夹在左右各 12px 的安全区内。
+    const width = Math.min(220, vw - 24);
+    const right = Math.max(12, Math.min(vw - r.right, vw - width - 12));
+    setMenu(up
+      ? { kind, position: 'fixed', left: 'auto', right, bottom: vh - r.top + 9, top: 'auto', up: true, maxHeight }
+      : { kind, position: 'fixed', left: 'auto', right, top: r.bottom + 9, bottom: 'auto', up: false, maxHeight });
   };
   const W = 560, H = 246, PL = 34, PR = 46, PT = 26, PB = 30;
   const iw = W - PL - PR, ih = H - PT - PB;
@@ -212,17 +231,34 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
         })}
       </svg>
       <div className="q-toolbar">
-        <select
-          className="q-range-select q-theme-select"
-          aria-label="选择赛道，筛选交易节奏"
-          title="按赛道筛选交易节奏"
-          value={track}
-          onChange={(e) => setTrack(e.target.value)}
-        >
-          {RHYTHM_TRACKS.map((t) => (
-            <option key={t} value={t}>{t}</option>
-          ))}
-        </select>
+        {isMobile ? (
+          <div className="q-range-anchor" ref={trackAnchorRef}>
+            <button
+              type="button"
+              className="q-range-trigger q-track-trigger"
+              aria-label={`选择交易赛道，当前 ${track}`}
+              aria-expanded={trackOpen}
+              aria-controls="q-track-drawer"
+              aria-haspopup="dialog"
+              onClick={() => toggleMenu('track')}
+            >
+              <span>{track}</span>
+              <ChevronDown size={12} strokeWidth={2} className={trackOpen ? 'q-range-chev-open' : ''} aria-hidden="true" />
+            </button>
+          </div>
+        ) : (
+          <select
+            className="q-range-select q-theme-select"
+            aria-label="选择赛道，筛选交易节奏"
+            title="按赛道筛选交易节奏"
+            value={track}
+            onChange={(e) => setTrack(e.target.value)}
+          >
+            {RHYTHM_TRACKS.map((t) => (
+              <option key={t} value={t}>{t}</option>
+            ))}
+          </select>
+        )}
         {isMobile ? (
           <div className="q-range-anchor" ref={rangeAnchorRef}>
             <button
@@ -232,7 +268,7 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
               aria-expanded={rangeOpen}
               aria-controls="q-range-drawer"
               aria-haspopup="dialog"
-              onClick={toggleRangeOpen}
+              onClick={() => toggleMenu('range')}
             >
               <span>{range.label}</span>
               <ChevronDown size={12} strokeWidth={2} className={rangeOpen ? 'q-range-chev-open' : ''} aria-hidden="true" />
@@ -254,31 +290,48 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
           </select>
         )}
       </div>
-      {rangePos && createPortal(
+      {menu && createPortal(
         <div
-          ref={rangePopRef}
-          id="q-range-drawer"
-          className={`q-range-pop${rangeUp ? ' q-range-pop-up' : ''}`}
-          role="dialog" aria-label="选择时间范围"
-          style={{ position: 'fixed', left: 'auto', right: rangePos.right, top: rangePos.top, bottom: rangePos.bottom }}
+          ref={menuPopRef}
+          id={menu.kind === 'track' ? 'q-track-drawer' : 'q-range-drawer'}
+          className={`q-range-pop${menu.kind === 'track' ? ' q-track-pop' : ''}${menu.up ? ' q-range-pop-up' : ''}`}
+          role="dialog" aria-label={menu.kind === 'track' ? '选择交易赛道' : '选择时间范围'}
+          style={{ position: 'fixed', left: 'auto', right: menu.right, top: menu.top, bottom: menu.bottom, maxHeight: menu.maxHeight }}
         >
           <div className="q-range-pop-head">
-            <span className="q-range-pop-title">时间范围</span>
+            <span className="q-range-pop-title">{menu.kind === 'track' ? '交易赛道' : '时间范围'}</span>
           </div>
-          <div className="q-range-list">
-            {RANGES.map((r) => (
-              <button
-                key={r.key}
-                type="button"
-                className={`q-range-opt${rangeKey === r.key ? ' q-range-opt-on' : ''}`}
-                aria-pressed={rangeKey === r.key}
-                onClick={() => selectRange(r)}
-              >
-                <span>{r.label}</span>
-                <span className="q-range-unit">{r.unit}</span>
-              </button>
-            ))}
-          </div>
+          {menu.kind === 'range' ? (
+            <div className="q-range-list">
+              {RANGES.map((r) => (
+                <button
+                  key={r.key}
+                  type="button"
+                  className={`q-range-opt${rangeKey === r.key ? ' q-range-opt-on' : ''}`}
+                  aria-pressed={rangeKey === r.key}
+                  onClick={() => selectRange(r)}
+                >
+                  <span>{r.label}</span>
+                  <span className="q-range-unit">{r.unit}</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="q-range-list q-track-list">
+              {RHYTHM_TRACKS.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  className={`q-range-opt${track === t ? ' q-range-opt-on' : ''}`}
+                  aria-pressed={track === t}
+                  onClick={() => selectTrack(t)}
+                >
+                  <span>{t}</span>
+                  {t === RUA_LABEL && <span className="q-range-unit">Physical AI 细分</span>}
+                </button>
+              ))}
+            </div>
+          )}
         </div>,
         document.body,
       )}
