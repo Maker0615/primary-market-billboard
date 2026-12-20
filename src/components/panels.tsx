@@ -29,15 +29,25 @@ export function StatsPanel() {
   // 轮次 × 题材 联动：悬停任一侧的分段/扇区，另一侧同步高亮
   const [activeTheme, setActiveTheme] = useState<string | null>(null);
   const investors = useMemo(() => topInvestors(invAll ? 200 : 10), [invAll]);
+  const invCardRef = useRef<HTMLElement>(null);
+  // 展开全部机构后「更多」按钮会落到长榜底部：给一个始终可见的收起入口，收回时回到机构榜顶部。
+  const collapseInvestors = () => {
+    setInvAll(false);
+    window.requestAnimationFrame(() => {
+      invCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
   const total = totalUSDm();
+  const rhythmNote = `样本 ${DEALS.length} 笔 · 融资金额合计 ≈ $${(total / 1000).toFixed(1)}B · 未披露按样本估计`;
   return (
+    <>
     <div className="stats-grid">
       <ChartCard
         no="01" title="交易节奏" sub={rhythmUnit} open={chartOpen('01')}
         onToggle={isMobile ? () => toggleChart('01') : undefined}
-        note={`样本 ${DEALS.length} 笔 · 融资金额合计 ≈ $${(total / 1000).toFixed(1)}B · 未披露按样本估计`}
+        note={rhythmNote}
       >
-        <QuarterlyChart data={q} onUnitChange={setRhythmUnit} />
+        <QuarterlyChart data={q} onUnitChange={setRhythmUnit} note={rhythmNote} />
       </ChartCard>
       <ChartCard no="02" title="轮次分布" open={chartOpen('02')} onToggle={isMobile ? () => toggleChart('02') : undefined}>
         <RoundStackedBars data={roundMix} colorOf={colorOf} active={activeTheme} onActive={setActiveTheme} />
@@ -53,11 +63,12 @@ export function StatsPanel() {
         no="04" title="活跃投资机构" sub={`按参与样本交易笔数排名${invAll ? '（全部）' : ' TOP10'}`}
         open={chartOpen('04')} onToggle={isMobile ? () => toggleChart('04') : undefined}
         note="仅统计已披露机构 · 同一机构跨多笔重复计数"
+        rootRef={invCardRef}
       >
         <HBars data={investors} labelW={150} />
         <div className="chart-foot chart-foot-end">
           <button
-            className="more-btn" onClick={() => setInvAll(!invAll)} aria-expanded={invAll}
+            className="more-btn" onClick={() => (invAll ? collapseInvestors() : setInvAll(true))} aria-expanded={invAll}
             aria-label={invAll ? '收起机构榜' : '展开全部机构'} title={invAll ? '收起' : '展开全部机构'}
           >
             {invAll ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
@@ -65,6 +76,19 @@ export function StatsPanel() {
         </div>
       </ChartCard>
     </div>
+    {invAll && chartOpen('04') && investors.length > 10 && createPortal(
+      <button
+        type="button"
+        className="collapse-fab investors-collapse-fab"
+        onClick={collapseInvestors}
+        aria-label="收起机构列表并回到顶部"
+      >
+        <ChevronUp size={15} strokeWidth={2} aria-hidden="true" />
+        收起机构列表
+      </button>,
+      document.body,
+    )}
+    </>
   );
 }
 
@@ -450,7 +474,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
       {showAll && !query.trim() && all.length > DEFAULT_COUNT && createPortal(
         <button
           type="button"
-          className="deals-collapse-fab"
+          className="collapse-fab deals-collapse-fab"
           onClick={collapseDeals}
           aria-label="收起交易列表并回到顶部"
         >

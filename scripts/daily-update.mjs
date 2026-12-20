@@ -135,6 +135,7 @@ const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天
   不收通用 C 端应用，不收港股（HK）市场，不收 2025 年之前的交易
 - AI4S 交易必须给出 dir 字段标明细分方向；AI制药已并入 AI4S，不再作为独立题材。robot-use-agent 是 Physical AI 的细分方向，输出 theme:"Physical AI"、dir:"${ROBOT_USE_AGENT_DIR}"；其余 Physical AI 不带 dir 或保持空
 - 轮次仅限：种子轮、天使轮、Pre-A、A 轮（含 A+/extension）、B 轮、C 轮、创立融资；**不收录** D 轮及以后、上市 IPO/定增、纯债权融资
+- **历史融资（强制执行，老板 2026-12-20 令）**：每笔新增交易都必须同时检索并补齐本轮之前所有公开披露的融资轮次，写入 hist（时间从早到晚，每条含 date/round/amt/investors/url，可带 amtUSDm/val；本轮不写入自己的 hist，历史轮次不受上面新交易轮次限制）。只要查到历史融资就必须补齐，不能只录本轮；查证确无公开历史融资的写 hist: []。不得编造无来源的轮次。
 - 金额门槛：单笔 ≥ $1,000 万美元（≈ ¥7,000 万）
 - 每笔必须有可验证的公开报道/公告链接（中文交易优先 36氪/腾讯/新浪/网易/亿欧/微信公众号原文 mp.weixin.qq.com；海外交易用英文原始源；财新标注付费墙）
 - 信源渠道：网页公开报道、微信公众号（elsewhere别处发生、DeepTech深科技、BioTender 观测日志、36氪/投中/动脉网/医药魔方等，经搜狗微信检索）、Y Combinator 各批次名录、YZi Labs、Fierce Biotech 融资追踪、BioBucks、PR Newswire、Business Wire、公司官方博客、SEC Form D、FinSMEs、PitchBook 档案、WSGR AI医疗交易周报
@@ -150,7 +151,8 @@ const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天
       "amt": "披露口径金额（如 ¥3.3亿 / $4,000万）",
       "amtUSDm": 折算美元百万数字, "val": "本轮估值（公开口径，无则省略此字段）",
       "inv": ["机构名"], "investors": "机构描述", "progress": "项目方发展情况一句话",
-      "links": [{ "label": "来源名+日期", "url": "https://..." }]
+      "links": [{ "label": "来源名+日期", "url": "https://..." }],
+      "hist": [{ "date": "YYYY-MM", "round": "历史轮次", "amt": "金额", "amtUSDm": 数字, "investors": "主要投资方", "url": "该轮来源链接" }]
     }
   ],
   "progressUpdates": [{ "co": "既有公司名", "progress": "更新后的进展全文" }],

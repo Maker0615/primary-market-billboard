@@ -3,7 +3,7 @@
 // 星昼/星夜切换零 JS 重渲染。
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Maximize2, Minimize2, X } from 'lucide-react';
 import { monthly, weekly, quarterly, RHYTHM_TRACKS, type Bucket, type QuarterPoint, type RhythmPoint } from '../lib/stats';
 import { useIsMobile } from '../lib/useIsMobile';
 import { shieldNextClick } from '../lib/overlayDismiss';
@@ -37,7 +37,11 @@ const RANGES = [
 
 type MobileMenu = 'range' | 'track';
 
-export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; onUnitChange?: (unit: string) => void }) {
+// Screen Orientation 的 lock/unlock 尚未进入 TS 的 DOM 类型；iOS 也不支持，全部按可选能力调用。
+type LockableOrientation = { lock?: (orientation: string) => Promise<void>; unlock?: () => void };
+const orientationApi = () => screen.orientation as unknown as LockableOrientation | undefined;
+
+export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoint[]; onUnitChange?: (unit: string) => void; note?: ReactNode }) {
   const [rangeKey, setRangeKey] = useState<string>('all');
   const [track, setTrack] = useState<string>('全部赛道');
   const [mktFilter, setMktFilter] = useState<'CN' | 'US' | null>(null);
@@ -50,6 +54,19 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
   const trackAnchorRef = useRef<HTMLDivElement>(null);
   const menuPopRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
+  // 全屏浮层：null=正常；mobile=手机端（含原生全屏 + 尝试横屏）；desktop=保留 banner 的整屏浮层。
+  // 进入时锁定布局模式，横竖屏切换 / 视口跨过 900px 断点后仍保持同一套控件，不闪回桌面样式。
+  const [fullMode, setFullMode] = useState<'mobile' | 'desktop' | null>(null);
+  const full = fullMode !== null;
+  const fullMobile = fullMode === 'mobile';
+  const fullRef = useRef(false);
+  fullRef.current = full;
+  const fsCloseRef = useRef<HTMLButtonElement>(null);
+  // 手机端锁 body 滚动时浏览器会把 scrollY 夹到新的最大可滚动位置；退出全屏要回到进入前的位置。
+  const savedScrollRef = useRef(0);
+  // 双击（鼠标 dblclick / 触屏 double-tap）统一用 pointerup 计时判定，避免浏览器只对鼠标派发 dblclick。
+  const lastTapRef = useRef<{ x: number; y: number; t: number; type: string } | null>(null);
+  const swipeRef = useRef<{ x: number; y: number; t: number } | null>(null);
   const range = RANGES.find((r) => r.key === rangeKey) ?? RANGES[RANGES.length - 1];
   const quarterData = useMemo(
     () => (track === '全部赛道' ? data : quarterly(track)),
@@ -119,6 +136,122 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
       ? { kind, position: 'fixed', left: 'auto', right, bottom: vh - r.top + 9, top: 'auto', up: true, maxHeight }
       : { kind, position: 'fixed', left: 'auto', right, top: r.bottom + 9, bottom: 'auto', up: false, maxHeight });
   };
+
+  // ── 交易节奏全屏查看 ────────────────────────────────────────────────────────
+  // 桌面：不进浏览器原生全屏，浮层从吸顶栏下沿铺到视口底部（banner 仍可见、不遮挡）；
+  // 手机：双指点按进入，尝试原生全屏 + 锁定横屏，失败时退化为铺满视口的浮层。
+  const isInteractive = (target: EventTarget | null) =>
+    target instanceof Element && !!target.closest('button, a, select, option, input, textarea, label, [role="button"]');
+
+  const enterFull = () => {
+    if (fullRef.current) return;
+    const mode = isMobile ? 'mobile' : 'desktop';
+    savedScrollRef.current = window.scrollY;
+    lastTapRef.current = null;
+    swipeRef.current = null;
+    setMenu(null);
+    setFullMode(mode);
+    if (mode === 'mobile') {
+      try {
+        const el = document.documentElement;
+        if (typeof el.requestFullscreen === 'function') {
+          void el.requestFullscreen().then(() => {
+            try { void orientationApi()?.lock?.('landscape')?.catch(() => {}); } catch { /* ignore */ }
+          }).catch(() => {});
+        }
+      } catch { /* 原生全屏不可用时用页面内浮层兜底 */ }
+    }
+  };
+  const exitFull = () => {
+    if (!fullRef.current) return;
+    fullRef.current = false;
+    lastTapRef.current = null;
+    swipeRef.current = null;
+    setMenu(null);
+    setFullMode(null);
+    try { orientationApi()?.unlock?.(); } catch { /* ignore */ }
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+  };
+
+  // 双击进入 / 退出：鼠标与触屏统一用 pointerup 的时间 + 距离判定（触屏不一定会派发 dblclick）。
+  const handleRhythmPointerUp = (e: React.PointerEvent<HTMLDivElement>, action: () => void) => {
+    if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (isInteractive(e.target)) { lastTapRef.current = null; return; }
+    const now = performance.now();
+    const prev = lastTapRef.current;
+    const isDouble = !!prev && prev.type === e.pointerType && now - prev.t < 380 &&
+      Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < 32;
+    if (isDouble) {
+      lastTapRef.current = null;
+      action();
+    } else {
+      lastTapRef.current = { x: e.clientX, y: e.clientY, t: now, type: e.pointerType };
+    }
+  };
+  const onFsPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isInteractive(e.target)) { swipeRef.current = null; lastTapRef.current = null; return; }
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    swipeRef.current = { x: e.clientX, y: e.clientY, t: performance.now() };
+  };
+  const onFsPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const s = swipeRef.current;
+    swipeRef.current = null;
+    if (isInteractive(e.target)) { lastTapRef.current = null; return; }
+    if (s && e.pointerType !== 'mouse') {
+      const dy = e.clientY - s.y;
+      const dx = e.clientX - s.x;
+      if (performance.now() - s.t < 900 && dy > 64 && Math.abs(dy) > Math.abs(dx) * 1.25) {
+        lastTapRef.current = null;
+        exitFull();
+        return;
+      }
+    }
+    handleRhythmPointerUp(e, exitFull);
+  };
+
+  // 全屏期间：锁背景滚动（补偿滚动条宽度）、隐藏长列表浮钮、聚焦关闭按钮。
+  useEffect(() => {
+    if (!full) return;
+    const root = document.documentElement;
+    root.classList.add('rhythm-fs-open');
+    const prevOverflow = document.body.style.overflow;
+    const prevPad = document.body.style.paddingRight;
+    const scrollGap = window.innerWidth - root.clientWidth;
+    document.body.style.overflow = 'hidden';
+    if (scrollGap > 0) document.body.style.paddingRight = `${scrollGap}px`;
+    const focusTimer = window.setTimeout(() => fsCloseRef.current?.focus({ preventScroll: true }), 40);
+    const savedY = savedScrollRef.current;
+    return () => {
+      window.clearTimeout(focusTimer);
+      root.classList.remove('rhythm-fs-open');
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPad;
+      // 锁滚动期间移动端 scrollY 会被浏览器夹小；退出后恢复用户原来的阅读位置。
+      window.scrollTo({ top: savedY, behavior: 'instant' as ScrollBehavior });
+    };
+  }, [full]);
+  useEffect(() => {
+    if (!full) return;
+    const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape' && !menu) exitFull(); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [full, menu]);
+  // 用户用系统返回 / 原生全屏自身手势退出时，同步收起浮层。
+  useEffect(() => {
+    const onFsChange = () => {
+      if (!document.fullscreenElement && fullRef.current) {
+        fullRef.current = false;
+        setFullMode(null);
+        setMenu(null);
+        lastTapRef.current = null;
+        swipeRef.current = null;
+        try { orientationApi()?.unlock?.(); } catch { /* ignore */ }
+      }
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
   const W = 560, H = 246, PL = 34, PR = 46, PT = 26, PB = 30;
   const iw = W - PL - PR, ih = H - PT - PB;
   const showCN = mktFilter !== 'US';
@@ -143,7 +276,7 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
   const ON_BAR = 'var(--on-mkt-bar)';
   // 短柱笔数标签仍用底色光晕；金额标签用圆角小底牌，压柱时更清晰
   const halo = { paintOrder: 'stroke', stroke: 'var(--bg-raise)', strokeWidth: 3, strokeLinejoin: 'round' } as const;
-  return (
+  const chartBody = (
     <>
       <div className="q-legend">
         <button
@@ -288,12 +421,23 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
             ))}
           </select>
         )}
+        {!isMobile && (
+          <button
+            type="button"
+            className="q-fs-btn"
+            onClick={() => (full ? exitFull() : enterFull())}
+            aria-label={full ? '退出全屏' : '全屏查看交易节奏'}
+            title={full ? '退出全屏' : '全屏查看交易节奏'}
+          >
+            {full ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}
+          </button>
+        )}
       </div>
       {menu && createPortal(
         <div
           ref={menuPopRef}
           id={menu.kind === 'track' ? 'q-track-drawer' : 'q-range-drawer'}
-          className={`q-range-pop${menu.kind === 'track' ? ' q-track-pop' : ''}${menu.up ? ' q-range-pop-up' : ''}`}
+          className={`q-range-pop${menu.kind === 'track' ? ' q-track-pop' : ''}${menu.up ? ' q-range-pop-up' : ''}${full ? ' q-range-pop-fs' : ''}`}
           role="dialog" aria-label={menu.kind === 'track' ? '选择交易赛道' : '选择时间范围'}
           style={{ position: 'fixed', left: 'auto', right: menu.right, top: menu.top, bottom: menu.bottom, maxHeight: menu.maxHeight }}
         >
@@ -334,6 +478,50 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
         document.body,
       )}
     </>
+  );
+
+  if (full) {
+    return createPortal(
+      <div
+        className={`rhythm-fs${fullMobile ? ' rhythm-fs-mobile' : ''}`}
+        role="dialog" aria-label="交易节奏全屏"
+        onPointerDown={onFsPointerDown}
+        onPointerUp={onFsPointerUp}
+      >
+        <div className="rhythm-fs-inner">
+          <div className="rhythm-fs-head">
+            <span className="chart-no">01</span>
+            <span className="chart-title">交易节奏</span>
+            {note ? <InfoTip label="交易节奏口径说明">{note}</InfoTip> : null}
+            <span className="chart-sub">{range.unit}</span>
+            <button
+              ref={fsCloseRef}
+              type="button"
+              className="rhythm-fs-close"
+              onClick={exitFull}
+              aria-label="退出全屏"
+              title="退出全屏"
+            >
+              <X size={19} aria-hidden="true" />
+            </button>
+          </div>
+          <div className="rhythm-fs-body">{chartBody}</div>
+          <p className="rhythm-fs-hint">
+            {fullMobile ? '双击屏幕或向下滑动退出全屏' : '双击空白处、按 Esc 或点右上角 × 退出全屏'}
+          </p>
+        </div>
+      </div>,
+      document.body,
+    );
+  }
+
+  return (
+    <div
+      className="rhythm-root"
+      onPointerUp={(e) => handleRhythmPointerUp(e, enterFull)}
+    >
+      {chartBody}
+    </div>
   );
 }
 
@@ -501,15 +689,17 @@ export function ThemeDonut({ data, colorOf, active, onActive }: {
 }
 
 // ═══ 图表卡片容器 ════════════════════════════════════════════════════════════
-export function ChartCard({ no, title, sub, note, open, onToggle, children }: {
+export function ChartCard({ no, title, sub, note, open, onToggle, rootRef, children }: {
   no: string; title: string; sub?: string; note?: ReactNode;
   /** 移动端折叠态（桌面始终展开）；不传 onToggle 时始终展开 */
   open?: boolean; onToggle?: () => void;
+  /** 卡片根节点引用：长列表收起后把卡片滚回视口 */
+  rootRef?: React.Ref<HTMLElement>;
   children: React.ReactNode;
 }) {
   const expanded = open !== false;
   return (
-    <section className={`chart-card${expanded ? ' chart-card-open' : ''}`}>
+    <section ref={rootRef} className={`chart-card${expanded ? ' chart-card-open' : ''}`}>
       <header className="chart-head">
         {onToggle ? (
           <button

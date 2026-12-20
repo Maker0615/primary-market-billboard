@@ -7,8 +7,12 @@ import ShareDialog from './components/ShareDialog';
 import { DATA_ASOF, DEALS, type Deal } from './lib/universe';
 import { getTheme, setTheme, type Theme } from './lib/theme';
 import { AUTO_HIDE_MS, shieldNextClick } from './lib/overlayDismiss';
+import pkg from '../package.json';
 
 type VisitStats = { today: number; week: number; days: { day: string; visitors: number }[] };
+
+// 站点版本：单一来源为 app/package.json 的 version（2026-12-20 起从 0.0.1 开始）
+const APP_VERSION = pkg.version;
 
 // 顶栏图标导航（2026-12-20）：交易=握手（钱/商业合作），统计=柱状图，数据源=数据库
 const NAV_SECTIONS = [
@@ -427,6 +431,7 @@ export default function App() {
       <footer className="statusbar">
         <BrandMark variant="core" className="status-mark" />
         <span className="status-updated">更新于 {DATA_ASOF} · 每周全网汇总</span>
+        <span className="status-version" title="Primary Market Billboard 网站版本">v{APP_VERSION}</span>
         <span className="status-right">
           <span className="status-time">{clock.toLocaleTimeString('zh-CN', { hour12: false })}</span>
           <span className="status-disc"> · 非投资建议</span>

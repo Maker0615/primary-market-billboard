@@ -202,11 +202,13 @@ body::after {
 }
 .more-btn:hover { border-color: var(--gold); background: var(--gold-tint); }
 
-/* 展开全部交易后固定在视口内的收起入口，避免用户滚到长列表底部才能收起 */
-.deals-collapse-fab {
-  position: fixed; right: 24px; bottom: 24px; z-index: 180;
+/* 长列表展开后固定在视口内的收起入口，避免用户滚到长列表底部才能收起（交易列表 / 活跃投资机构共用）。
+   两个浮钮同时出现时上下堆叠（机构榜在上、交易列表在下），互不遮挡。 */
+.collapse-fab {
+  --fab-bottom: 24px; --fab-height: 38px;
+  position: fixed; right: 24px; bottom: var(--fab-bottom); z-index: 180;
   display: inline-flex; align-items: center; gap: 6px;
-  min-height: 38px; padding: 8px 15px;
+  min-height: var(--fab-height); padding: 8px 15px;
   border: 1px solid var(--gold); border-radius: 999px;
   background: var(--bg-raise); color: var(--ink);
   box-shadow: 0 8px 24px var(--card-shadow);
@@ -214,8 +216,9 @@ body::after {
   cursor: pointer; -webkit-tap-highlight-color: transparent;
   transition: background-color 0.15s, border-color 0.15s;
 }
-.deals-collapse-fab:hover { background: var(--gold-tint); }
-.deals-collapse-fab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.collapse-fab:hover { background: var(--gold-tint); }
+.collapse-fab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-bottom) + var(--fab-height) + 10px); }
 
 /* ⓘ 口径说明：长脚注收起，点按展开（2026-12-20 文字减法） */
 .info-tip { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; }
@@ -430,6 +433,7 @@ body::after {
   grid-template-columns: 1fr 1fr;
 }
 .chart-card {
+  scroll-margin-top: calc(var(--header-h, 110px) + 14px);
   padding: 8px 22px 14px;
   border-right: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
@@ -485,6 +489,80 @@ button.chart-toggle {
 .q-range-select:hover, .q-range-select:focus { border-color: var(--gold); background-color: var(--gold-tint); outline: none; }
 .q-range-select option { background: var(--bg-raise); color: var(--ink); }
 .q-theme-select { max-width: 126px; text-overflow: ellipsis; }
+
+/* ── 交易节奏 · 全屏查看 ──
+   桌面：浮层从吸顶 banner 下沿铺到视口底部，banner 保持可见、不被覆盖；
+   手机：铺满整屏（原生全屏可用时进入并尝试锁定横屏，否则同款页面内全屏兜底）。 */
+.rhythm-root { display: flex; flex-direction: column; touch-action: manipulation; }
+.q-fs-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; padding: 0; flex-shrink: 0;
+  border: 1px solid var(--hairline); border-radius: 999px;
+  background: transparent; color: var(--ink-50); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+.q-fs-btn:hover { border-color: var(--gold); color: var(--ink); background: var(--gold-tint); }
+.q-fs-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.rhythm-fs {
+  position: fixed; top: var(--header-h, 110px); left: 0; right: 0; bottom: 0;
+  z-index: 96;
+  display: flex; flex-direction: column;
+  padding: 16px 28px 14px;
+  background: var(--bg-raise); color: var(--ink);
+  overflow: hidden; overscroll-behavior: contain;
+  touch-action: none;
+  animation: rhythmFsIn 0.18s ease-out;
+}
+.rhythm-fs-inner {
+  flex: 1; min-height: 0; width: 100%; max-width: 1680px; margin: 0 auto;
+  display: flex; flex-direction: column;
+}
+.rhythm-fs-head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 2px 2px 10px; margin-bottom: 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+.rhythm-fs-head .chart-no { font-size: 14px; }
+.rhythm-fs-head .chart-title { font-size: 18px; letter-spacing: 0.03em; }
+.rhythm-fs-head .info-tip { align-self: center; }
+.rhythm-fs-head .chart-sub { margin-left: auto; font-size: var(--t-xs); }
+.rhythm-fs-close {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; padding: 0; flex-shrink: 0;
+  border: 1px solid var(--hairline-strong); border-radius: 999px;
+  background: transparent; color: var(--ink); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+.rhythm-fs-close:hover { border-color: var(--gold); color: var(--gold-text); background: var(--gold-tint); }
+.rhythm-fs-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.rhythm-fs-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.rhythm-fs-body .chart {
+  flex: 1 1 auto; min-height: 0; height: auto; width: 100%;
+}
+.rhythm-fs-body .q-legend { margin: 0 0 4px; flex-shrink: 0; }
+.rhythm-fs-body .q-toolbar { flex-shrink: 0; margin-top: 8px; }
+.rhythm-fs-hint {
+  flex-shrink: 0; margin: 8px 0 0; padding: 0; text-align: center;
+  color: var(--ink-50); font-family: var(--sans); font-size: var(--t-xs); letter-spacing: 0.02em;
+}
+.rhythm-fs-mobile {
+  top: 0; z-index: 400;
+  padding: calc(10px + env(safe-area-inset-top)) 16px calc(8px + env(safe-area-inset-bottom));
+}
+.rhythm-fs-mobile .rhythm-fs-inner { max-width: none; }
+.rhythm-fs-mobile .rhythm-fs-head { padding: 2px 0 8px; margin-bottom: 8px; gap: 8px; }
+.rhythm-fs-mobile .chart-no { font-size: 12px; }
+.rhythm-fs-mobile .chart-title { font-size: 17px; }
+.rhythm-fs-mobile .chart-sub { display: inline; font-size: 12px; }
+.rhythm-fs-mobile .rhythm-fs-close { width: 42px; height: 42px; }
+.rhythm-fs-mobile .rhythm-fs-body .q-toolbar { justify-content: center; gap: 10px; margin-top: 10px; }
+.rhythm-fs-mobile .rhythm-fs-body .q-legend { justify-content: center; }
+.rhythm-fs-mobile .rhythm-fs-hint { margin-top: 10px; }
+.q-range-pop.q-range-pop-fs { z-index: 460; }
+html.rhythm-fs-open .collapse-fab { display: none; }
+@keyframes rhythmFsIn { from { opacity: 0; } to { opacity: 1; } }
 .chart-foot { margin-top: auto; padding-top: 10px; color: var(--ink-50); font-size: var(--t-xs); letter-spacing: 0.01em; font-family: var(--sans); }
 .chart-foot-end { display: flex; align-items: center; justify-content: flex-end; }
 
@@ -784,6 +862,12 @@ button.chart-toggle {
 }
 .status-mark { width: 12px; height: 12px; flex-shrink: 0; color: var(--gold); }
 .status-mark path { fill: currentColor; }
+.status-version {
+  flex-shrink: 0; padding: 0 8px;
+  border: 1px solid var(--hairline); border-radius: 999px;
+  color: var(--ink-50); font-family: var(--sans); font-size: 11px;
+  line-height: 1.7; letter-spacing: 0.04em; white-space: nowrap;
+}
 .status-right { margin-left: auto; }
 
 /* 滚动条 */
@@ -836,9 +920,9 @@ button.chart-toggle {
   .chart-card:nth-child(n) { border-bottom: 1px solid var(--hairline); }
   .chart-card:last-child { border-bottom: none; }
   .chart-sub { display: none; }
-  .deals-collapse-fab {
-    right: 50%; bottom: calc(16px + env(safe-area-inset-bottom));
-    transform: translateX(50%); min-height: 40px;
+  .collapse-fab {
+    --fab-bottom: calc(16px + env(safe-area-inset-bottom)); --fab-height: 40px;
+    right: 50%; transform: translateX(50%);
   }
   .donut-wrap { flex-direction: column; align-items: flex-start; gap: 14px; }
   /* 2026-12-20：移动端四张图默认只留标题行，点哪张展开哪张 */
