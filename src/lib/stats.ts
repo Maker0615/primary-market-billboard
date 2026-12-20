@@ -1,5 +1,5 @@
 // ── 一级市场交易四维统计聚合 ────────────────────────────────────────────────
-import { DEALS, type Deal, dealTheme, dealDir, SCIENCE_DIRS, ROBOT_USE_AGENT_DIR, RUA_LABEL } from './universe';
+import { DEALS, type Deal, dealTheme, dealDir, SCIENCE_DIRS } from './universe';
 
 export interface Bucket { key: string; count: number; usdM: number }
 export interface MarketStat { count: number; usdM: number }
@@ -20,14 +20,13 @@ function pushDeal(p: RhythmPoint, d: Deal) {
 
 const maxDealDate = () => DEALS.reduce((a, d) => (d.date > a ? d.date : a), '');
 
-// 交易节奏的赛道筛选：一级题材 + Physical AI 下的 RUA 专项切片（数据 dir 仍为 robot-use-agent）。
+// 交易节奏的赛道筛选只列一级题材；RUA 保留为 Physical AI 下的方向细分，不单独作为赛道标签。
 export const RHYTHM_TRACKS = [
-  '全部赛道', 'AI4S', 'Physical AI', RUA_LABEL, '大健康', '生物科技', '脑机接口', 'AI4AI', '具身智能',
+  '全部赛道', 'AI4S', 'Physical AI', '大健康', '生物科技', '脑机接口', 'AI4AI', '具身智能',
 ] as const;
 
 export function inRhythmTrack(d: Deal, track: string): boolean {
   if (!track || track === '全部赛道') return true;
-  if (track === RUA_LABEL) return dealTheme(d) === 'Physical AI' && dealDir(d) === ROBOT_USE_AGENT_DIR;
   return dealTheme(d) === track;
 }
 

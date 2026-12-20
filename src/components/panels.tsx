@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, Filter, Search } from 'lucide-react';
-import { DEALS, DATA_ASOF, ROBOT_USE_AGENT_DIR, RUA_LABEL, dealDateLabel, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, dealDir, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
+import { DEALS, DATA_ASOF, dealDateLabel, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
 import { quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance } from '../lib/stats';
 import { QuarterlyChart, HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, IVORY, GRAY, DONUT_COLORS } from './charts';
 import { useIsMobile } from '../lib/useIsMobile';
@@ -154,8 +154,8 @@ function WeekGlanceBand({ onSelect, filter, onTheme }: {
 }
 
 // ═══ 一级市场交易 ════════════════════════════════════════════════════════════
-// 一级分类页签；对外简称 RUA 是 Physical AI 下的专项切片，紧邻 Physical AI。
-const THEME_TABS = ['全部', 'AI4S', 'Physical AI', RUA_LABEL, '大健康', '生物科技', '脑机接口', 'AI4AI', '具身智能'] as const;
+// 一级分类页签。RUA 只是 Physical AI 的方向细分，不单独占用一级赛道页签。
+const THEME_TABS = ['全部', 'AI4S', 'Physical AI', '大健康', '生物科技', '脑机接口', 'AI4AI', '具身智能'] as const;
 // deal flow 默认显示条数，其余经「更多」展开
 const DEFAULT_COUNT = 20;
 // 截断文本 hover 的气泡：fixed + portal，尺寸/位置都不参与表格布局
@@ -163,9 +163,7 @@ type CellTip = { text: string; anchor: HTMLElement; style: CSSProperties };
 
 function matchThemeTab(d: Deal, f: string): boolean {
   if (f === '全部') return true;
-  const t = dealTheme(d);
-  if (f === RUA_LABEL) return t === 'Physical AI' && dealDir(d) === ROBOT_USE_AGENT_DIR;
-  return t === f;
+  return dealTheme(d) === f;
 }
 
 export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {

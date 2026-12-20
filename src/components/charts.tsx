@@ -5,7 +5,6 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import { createPortal } from 'react-dom';
 import { ChevronDown } from 'lucide-react';
 import { monthly, weekly, quarterly, RHYTHM_TRACKS, type Bucket, type QuarterPoint, type RhythmPoint } from '../lib/stats';
-import { RUA_LABEL } from '../lib/universe';
 import { useIsMobile } from '../lib/useIsMobile';
 import { shieldNextClick } from '../lib/overlayDismiss';
 import { InfoTip } from './InfoTip';
@@ -327,7 +326,6 @@ export function QuarterlyChart({ data, onUnitChange }: { data: QuarterPoint[]; o
                   onClick={() => selectTrack(t)}
                 >
                   <span>{t}</span>
-                  {t === RUA_LABEL && <span className="q-range-unit">Physical AI 细分</span>}
                 </button>
               ))}
             </div>
