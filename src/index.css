@@ -199,6 +199,7 @@ body::after {
 
 /* ── 品牌栏 ── */
 .brandbar {
+  --brand-action-w: 36px; --brand-action-h: 32px; --brand-action-icon: 16px;
   display: flex; align-items: center; gap: 12px;
   min-height: 72px; padding: 15px 26px;
   border-bottom: 1px solid var(--hairline);
@@ -412,7 +413,8 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
 .vis-pop-row { display: flex; justify-content: space-between; gap: 24px; white-space: nowrap; color: var(--ink-50); }
 .vis-pop-row b { color: var(--ink-70); font-weight: 500; }
 .vis-pop-foot { display: block; margin-top: 5px; color: var(--ink-50); font-size: 11px; }
-.fnkeys { margin-left: 6px; display: flex; gap: 6px; align-items: center; }
+.brand-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.fnkeys { margin-left: 0; display: flex; gap: 6px; align-items: center; }
 .fnkey {
   border: 1px solid var(--hairline); color: var(--gold-text);
   font-family: var(--sans); font-weight: 500;
@@ -422,24 +424,25 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
 }
 .fnkey:hover { border-color: var(--gold); background: var(--gold-tint); }
 .theme-btn {
-  flex-shrink: 0; width: 40px; height: 40px; padding: 0;
+  flex-shrink: 0; width: var(--brand-action-w); height: var(--brand-action-h); padding: 0;
   white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; line-height: 1;
   border-radius: 999px; color: var(--gold-text);
 }
-.theme-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+.theme-btn svg { width: var(--brand-action-icon); height: var(--brand-action-icon); flex-shrink: 0; }
 .theme-btn:hover { border-color: var(--gold); background: var(--gold-tint); }
 .theme-btn:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
 
-/* 顶栏图标导航：交易=握手、统计=柱状图、数据源=数据库；纯图标 + 当前区块高亮（与 OKX banner 同尺寸的 40px 图标按钮）。
+/* 顶栏图标导航：交易=握手、统计=柱状图、数据源=数据库；纯图标 + 当前区块高亮。
+   桌面 36×32、移动端 34×30 的圆角胶囊，移动端与主题按钮四项同一行。
    只作用于顶栏 .fnkeys，分享弹窗里复用 .fnkey 的文字按钮不受影响 */
 .fnkeys .fnkey {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
-  flex: 0 0 auto; width: 40px; height: 40px; padding: 0; line-height: 1;
+  flex: 0 0 auto; width: var(--brand-action-w); height: var(--brand-action-h); padding: 0; line-height: 1;
   border-color: var(--hairline); background: none; color: var(--gold-text);
   transition: color 0.2s, background-color 0.2s, border-color 0.2s;
   -webkit-tap-highlight-color: transparent;
 }
-.fnkeys .fnkey svg { width: 18px; height: 18px; flex-shrink: 0; }
+.fnkeys .fnkey svg { width: var(--brand-action-icon); height: var(--brand-action-icon); flex-shrink: 0; }
 .fnkeys .fnkey:hover, .fnkeys .fnkey:focus-visible { border-color: var(--gold); background: var(--gold-tint); }
 .fnkeys .fnkey:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
 .fnkeys .fnkey.fnkey-current { border-color: var(--brand-lime); background: var(--brand-lime); color: var(--on-brand); }
@@ -1110,8 +1113,9 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 /* ═══ 移动端适配 ═══ */
 @media (max-width: 900px) {
   .brandbar {
+    --brand-action-w: 34px; --brand-action-h: 30px; --brand-action-icon: 15px;
     display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "mark title theme" "nav nav visitors";
+    grid-template-areas: "mark title visitors" "actions actions actions";
     align-items: center; gap: 2px 8px; min-height: 0;
     padding: 8px 16px 7px;
   }
@@ -1123,9 +1127,9 @@ html.rhythm-fs-open .collapse-fab { display: none; }
     touch-action: manipulation; user-select: none; -webkit-user-select: none;
   }
   .brand-sub { grid-area: visitors; align-self: center; justify-self: end; margin-top: 0; margin-left: 0; gap: 8px; font-size: 12px; letter-spacing: 0.01em; }
-  .theme-btn { grid-area: theme; width: 40px; height: 40px; padding: 0; }
-  .fnkeys { grid-area: nav; width: 100%; margin-left: 0; gap: 8px; justify-content: flex-start; }
-  .fnkeys .fnkey { flex: 0 0 40px; width: 40px; height: 40px; padding: 0; }
+  .brand-actions { grid-area: actions; justify-self: start; gap: 6px; }
+  .fnkeys { width: auto; margin-left: 0; gap: 6px; justify-content: flex-start; }
+  .fnkeys .fnkey { flex: 0 0 var(--brand-action-w); padding: 0; }
   .fnkey { font-size: 12px; padding: 2px 8px; letter-spacing: 0.01em; white-space: nowrap; }
 
   .section { padding: 18px 16px 16px; margin: 12px 12px 0; border-radius: 12px; }

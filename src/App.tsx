@@ -393,31 +393,33 @@ export default function App() {
             )}
           </div>
         </div>
-        <nav className="fnkeys" aria-label="站内导航">
-          {NAV_SECTIONS.map(({ id, label, Icon }) => {
-            const current = activeSection === id;
-            return (
-              <a
-                key={id}
-                href={`#${id}`}
-                className={`fnkey fnkey-icon${current ? ' fnkey-current' : ''}`}
-                aria-label={label}
-                aria-current={current ? 'true' : undefined}
-                onClick={() => pinNav(id)}
-              >
-                <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
-              </a>
-            );
-          })}
-        </nav>
-        <button
-          type="button" className="fnkey theme-btn" onClick={toggleTheme}
-          aria-label={theme === 'dark' ? '切换到星昼' : '切换到星夜'}
-        >
-          {theme === 'dark'
-            ? <Sun size={18} strokeWidth={1.8} aria-hidden="true" />
-            : <Moon size={18} strokeWidth={1.8} aria-hidden="true" />}
-        </button>
+        <div className="brand-actions">
+          <nav className="fnkeys" aria-label="站内导航">
+            {NAV_SECTIONS.map(({ id, label, Icon }) => {
+              const current = activeSection === id;
+              return (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  className={`fnkey fnkey-icon${current ? ' fnkey-current' : ''}`}
+                  aria-label={label}
+                  aria-current={current ? 'true' : undefined}
+                  onClick={() => pinNav(id)}
+                >
+                  <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
+                </a>
+              );
+            })}
+          </nav>
+          <button
+            type="button" className="fnkey theme-btn" onClick={toggleTheme}
+            aria-label={theme === 'dark' ? '切换到星昼' : '切换到星夜'}
+          >
+            {theme === 'dark'
+              ? <Sun size={16} strokeWidth={1.8} aria-hidden="true" />
+              : <Moon size={16} strokeWidth={1.8} aria-hidden="true" />}
+          </button>
+        </div>
       </header>
 
       {/* ── 00 一周速览（独立卡片）── */}
