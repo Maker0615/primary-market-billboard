@@ -313,14 +313,15 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
 .week-trend-down { color: var(--trend-down); }
 .week-sub { display: block; color: var(--ink-50); font-family: var(--sans); font-size: 11px; line-height: 1.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* 历史融资时间轴（按时间从早到晚，垂直线串联节点，轮次可点击跳转来源，换行悬挂对齐） */
+/* 历史融资时间轴（按时间从早到晚；日期在节点左侧右对齐，节点右侧是轮次/估值/投资方；垂直线串联节点） */
 .hist-list { position: relative; }
 .hist-item {
-  display: grid; grid-template-columns: 12px 1fr; column-gap: 8px;
+  --hist-date-w: 70px; --hist-gap: 10px;
+  display: grid; grid-template-columns: var(--hist-date-w) 12px minmax(0, 1fr); column-gap: var(--hist-gap);
   position: relative; padding: 4px 0; font-size: var(--t-m); line-height: 1.75;
 }
 .hist-item:not(:last-child)::before {
-  content: ''; position: absolute; left: 5.5px; top: 19px; bottom: -5px;
+  content: ''; position: absolute; left: calc(var(--hist-date-w) + var(--hist-gap) + 5.5px); top: 19px; bottom: -5px;
   width: 1px; background: var(--gold-dim);
 }
 .hist-dot {
@@ -329,7 +330,11 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
   margin-top: 8px; justify-self: center; z-index: 1;
 }
 .hist-body { min-width: 0; }
-.hist-date { font-family: var(--sans); font-size: 13px; color: var(--ink-50); margin-right: 10px; }
+.hist-date {
+  align-self: start; color: var(--gold-text); font-family: var(--sans); font-size: 13px;
+  font-weight: 500; line-height: 1.75; letter-spacing: 0.02em; text-align: right; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 .hist-round { color: var(--ink-70); font-weight: 400; margin-right: 8px; }
 .hist-val { color: var(--ink); font-weight: 600; }
 .hist-val.est { color: var(--ink); cursor: help; }
@@ -1176,6 +1181,8 @@ html.rhythm-fs-open .collapse-fab { display: none; }
   .detail-co { font-size: 20px; }
   .dfig-val { font-size: 24px; }
   .detail-figures { gap: 24px; }
+  .hist-item { --hist-date-w: 58px; --hist-gap: 8px; }
+  .hist-date { font-size: 12px; }
   .weekly-report-head { padding: 13px 16px 10px; gap: 8px; }
   .weekly-report-date { font-size: 11px; }
   .weekly-report-body { padding: 18px 16px 22px; }

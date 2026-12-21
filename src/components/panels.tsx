@@ -598,9 +598,9 @@ function HistorySection({ deal }: { deal: Deal }) {
               const hv = histValuation(h);
               return (
                 <div key={`${h.date}-${h.round}-${i}`} className="hist-item">
-                  <span className="hist-dot" />
+                  <span className="hist-date">{h.date}</span>
+                  <span className="hist-dot" aria-hidden="true" />
                   <div className="hist-body">
-                    <span className="hist-date">{h.date}</span>
                     {h.url ? (
                       <a href={h.url} target="_blank" rel="noreferrer" className="hist-round newslink">{h.round}</a>
                     ) : (
