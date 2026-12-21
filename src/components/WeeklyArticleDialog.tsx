@@ -48,7 +48,7 @@ export default function WeeklyArticleDialog({ article, onClose, onShare, onBack,
         }}
       >
         <div className="modal-head weekly-report-head article-head">
-          <button type="button" className="modal-back" onClick={onBack} aria-label="返回文章列表" title="返回文章列表">
+          <button type="button" className="modal-back" onClick={onBack} aria-label="返回文章列表">
             <ArrowLeft size={16} strokeWidth={1.9} aria-hidden="true" />
           </button>
           <span className={`modal-title article-kind article-kind-${article.kind}`}>
@@ -56,9 +56,8 @@ export default function WeeklyArticleDialog({ article, onClose, onShare, onBack,
             {article.label}
           </span>
           <span className="weekly-report-date">{dmy(article.weekStart)}–{dmy(article.weekEnd)}</span>
-          <button type="button" className="modal-share article-share-btn" onClick={onShare} aria-label="分享这篇文章" title="分享文章">
-            <Share2 size={13} strokeWidth={1.8} aria-hidden="true" />
-            <span>分享</span>
+          <button type="button" className="modal-share article-share-btn" onClick={onShare} aria-label="分享这篇文章">
+            <Share2 size={14} strokeWidth={1.7} aria-hidden="true" />
           </button>
           <button type="button" className="modal-close" onClick={onClose} aria-label="关闭文章" autoFocus>✕</button>
         </div>

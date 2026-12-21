@@ -1,5 +1,5 @@
 // ── 面板组件：四维统计 / 一级市场交易 / 详情 / 数据源 ───────────────────────
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, DollarSign, Filter, Landmark, Megaphone, Search } from 'lucide-react';
 import { DEALS, DATA_ASOF, dealDateLabel, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
@@ -70,7 +70,7 @@ export function StatsPanel() {
         <div className="chart-foot chart-foot-end">
           <button
             className="more-btn" onClick={() => (invAll ? collapseInvestors() : setInvAll(true))} aria-expanded={invAll}
-            aria-label={invAll ? '收起机构榜' : '展开全部机构'} title={invAll ? '收起' : '展开全部机构'}
+            aria-label={invAll ? '收起机构榜' : '展开全部机构'}
           >
             {invAll ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
           </button>
@@ -102,7 +102,7 @@ function TrendArrow({ dir }: { dir: TrendDir }) {
   const Icon = dir === 'up' ? ArrowUp : ArrowDown;
   const label = dir === 'up' ? '较上周上升' : '较上周下降';
   return (
-    <span className={`week-trend week-trend-${dir}`} role="img" aria-label={label} title={label}>
+    <span className={`week-trend week-trend-${dir}`} role="img" aria-label={label}>
       <Icon size={20} strokeWidth={2.2} aria-hidden="true" />
     </span>
   );
@@ -169,7 +169,6 @@ export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpe
             onClick={() => onOpenArticle(active.id)}
             aria-haspopup="dialog"
             aria-label={`${active.label}：${active.headline}，打开文章`}
-            title={`打开${active.label}`}
           >
             <ActiveIcon className="week-ticker-icon" size={16} strokeWidth={1.9} aria-hidden="true" />
             <span className={`week-ticker-tag week-ticker-tag-${active.kind}`}>{active.label}</span>
@@ -203,7 +202,6 @@ export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpe
             className={`week-card week-card-btn${themeOn ? ' week-card-on' : ''}`}
             onClick={() => onTheme(topTheme.key)}
             aria-pressed={themeOn}
-            title={themeOn ? '恢复全部题材' : `只看 ${topTheme.key} 题材`}
           >
             <span className="week-label">
               热门题材<ChevronRight size={12} strokeWidth={1.8} className="week-arrow" aria-hidden="true" />
@@ -217,7 +215,6 @@ export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpe
             type="button"
             className="week-card week-card-btn"
             onClick={() => onSelect(topDeal)}
-            title={`查看 ${topDeal.co} 交易详情`}
           >
             <span className="week-label">
               最大单笔<ChevronRight size={12} strokeWidth={1.8} className="week-arrow" aria-hidden="true" />
@@ -236,9 +233,6 @@ export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpe
 const THEME_TABS = ['全部', 'AI4S', 'Physical AI', '大健康', '生物科技', '脑机接口', 'AI4AI', '具身智能'] as const;
 // deal flow 默认显示条数，其余经「更多」展开
 const DEFAULT_COUNT = 20;
-// 截断文本 hover 的气泡：fixed + portal，尺寸/位置都不参与表格布局
-type CellTip = { text: string; anchor: HTMLElement; style: CSSProperties };
-
 function matchThemeTab(d: Deal, f: string): boolean {
   if (f === '全部') return true;
   return dealTheme(d) === f;
@@ -252,30 +246,8 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
   const [mkt, setMkt] = useState<'全部' | 'CN' | 'US'>('全部');
   const [showAll, setShowAll] = useState(false);
   const [query, setQuery] = useState('');
-  const [cellTip, setCellTip] = useState<CellTip | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
-  // 失焦/滚动/缩放/Esc 即收起；提示层挂 body，不挤占行高也不撑开表格
-  useEffect(() => {
-    if (!cellTip) return;
-    const anchor = cellTip.anchor;
-    const onDown = (ev: PointerEvent) => {
-      if (ev.target instanceof Node && anchor.contains(ev.target)) return;
-      setCellTip(null);
-    };
-    const close = () => setCellTip(null);
-    const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape') setCellTip(null); };
-    document.addEventListener('pointerdown', onDown, true);
-    window.addEventListener('scroll', close, true);
-    window.addEventListener('resize', close);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('pointerdown', onDown, true);
-      window.removeEventListener('scroll', close, true);
-      window.removeEventListener('resize', close);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [cellTip]);
   // 全量筛选结果（题材/市场/搜索，不含显示条数截断）——弹窗左右切换的遍历域
   const all = useMemo(() => {
     let r = [...DEALS].sort((a, b) => b.date.localeCompare(a.date));
@@ -350,29 +322,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
   };
   // 全量筛选列表上抛：详情弹窗左右切换可切到未展开的项目（本质全项目可切换）
   useEffect(() => { onList?.(all); }, [all, onList]);
-  // 真被截断的单元格：鼠标 hover 显示全文气泡（触屏不触发）；点击一律打开交易详情
-  const openCellTip = (e: ReactPointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    const el = e.currentTarget;
-    if (el.scrollWidth <= el.clientWidth + 1) return;
-    const text = el.dataset.full ?? el.textContent ?? '';
-    const r = el.getBoundingClientRect();
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const maxWidth = Math.min(360, vw - 16);
-    const left = Math.max(8, Math.min(r.left, vw - maxWidth - 8));
-    const above = vh - r.bottom < 132 && r.top > vh - r.bottom;
-    const style: CSSProperties = above
-      ? { left, bottom: vh - r.top + 8, maxWidth }
-      : { left, top: r.bottom + 8, maxWidth };
-    setCellTip({ text, anchor: el, style });
-  };
-  const closeCellTip = (e: ReactPointerEvent<HTMLElement>) => {
-    const el = e.currentTarget;
-    setCellTip((cur) => (cur?.anchor === el ? null : cur));
-  };
   const handleRowClick = (d: Deal) => {
-    setCellTip(null);
     onSelect(d);
   };
   return (
@@ -474,28 +424,25 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
           return (
             <div key={d.id} className={`trow ${selected === d.id ? 'trow-on' : ''}`} onClick={() => handleRowClick(d)}>
               <span className="c-date" style={{ color: GRAY }}>{dealDateLabel(d)}</span>
-              <span className="c-co ellipsis" data-expandable="1" data-field="co" data-full={d.co} style={{ color: IVORY }} onPointerEnter={openCellTip} onPointerLeave={closeCellTip}>{d.co}</span>
+              <span className="c-co ellipsis" style={{ color: IVORY }}>{d.co}</span>
               <span className="c-mkt" style={{ color: GRAY }}>{d.mkt}</span>
-              <span className="c-round ellipsis" data-expandable="1" data-field="round" data-full={d.round} style={{ color: IVORY }} onPointerEnter={openCellTip} onPointerLeave={closeCellTip}>{d.round}</span>
-              <span className="c-theme ellipsis" data-expandable="1" data-field="theme" data-full={themeTxt} onPointerEnter={openCellTip} onPointerLeave={closeCellTip}>{themeTxt}</span>
-              <span className="c-amt num ellipsis" data-expandable="1" data-field="amt" data-full={amtTxt} style={{ color: IVORY }} onPointerEnter={openCellTip} onPointerLeave={closeCellTip}>{amtTxt}</span>
-              <span className="c-val num ellipsis" data-expandable="1" data-field="val" data-full={valTxt} style={{ color: v.estimated ? IVORY : GOLD }} onPointerEnter={openCellTip} onPointerLeave={closeCellTip}>{valTxt}</span>
+              <span className="c-round ellipsis" style={{ color: IVORY }}>{d.round}</span>
+              <span className="c-theme ellipsis">{themeTxt}</span>
+              <span className="c-amt num ellipsis" style={{ color: IVORY }}>{amtTxt}</span>
+              <span className="c-val num ellipsis" style={{ color: v.estimated ? IVORY : GOLD }}>{valTxt}</span>
               {/* 移动端 OKX 式两行行：公司+金额 / 轮次·方向·日期+估值 / 金额细金条（桌面隐藏） */}
               <div className="trow-m">
                 <div className="trow-m-main">
-                  <span className="trow-m-co ellipsis" data-expandable="1" data-field="m-co" data-full={d.co} style={{ color: IVORY }} onPointerEnter={openCellTip} onPointerLeave={closeCellTip}>{d.co}</span>
-                  <span className="trow-m-amt" data-expandable="1" data-field="m-amt" data-full={amtTxt} style={{ color: IVORY }} onPointerEnter={openCellTip} onPointerLeave={closeCellTip}>{amtTxt}</span>
+                  <span className="trow-m-co ellipsis" style={{ color: IVORY }}>{d.co}</span>
+                  <span className="trow-m-amt" style={{ color: IVORY }}>{amtTxt}</span>
                 </div>
                 <div className="trow-m-meta">
-                  <span className="trow-m-round" data-expandable="1" data-field="m-round" data-full={d.round} onPointerEnter={openCellTip} onPointerLeave={closeCellTip}>{d.round}</span>
+                  <span className="trow-m-round">{d.round}</span>
                   <span className="trow-m-sep" aria-hidden="true">·</span>
-                  <span className="trow-m-theme ellipsis" data-expandable="1" data-field="m-theme" data-full={themeTxt} onPointerEnter={openCellTip} onPointerLeave={closeCellTip}>{themeTxt}</span>
+                  <span className="trow-m-theme ellipsis">{themeTxt}</span>
                   <span className="trow-m-sep" aria-hidden="true">·</span>
                   <span className="trow-m-date">{dealDateLabel(d).slice(5)}</span>
-                  <span
-                    className={`trow-m-val${v.estimated ? ' trow-m-val-est' : ''}`}
-                    title={v.estimated ? '未披露估值时，按融资额 ÷ 10% 股比稀释推算投后' : '公开披露估值'}
-                  >
+                  <span className={`trow-m-val${v.estimated ? ' trow-m-val-est' : ''}`}>
                     估值 {v.short}{v.estimated ? '*' : ''}
                   </span>
                 </div>
@@ -509,7 +456,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
         {(hiddenCount > 0 || showAll) && (
           <button
             className="more-btn" onClick={() => (showAll ? collapseDeals() : setShowAll(true))} aria-expanded={showAll}
-            aria-label={showAll ? '收起交易列表' : '展开全部交易'} title={showAll ? '收起' : '展开全部交易'}
+            aria-label={showAll ? '收起交易列表' : '展开全部交易'}
           >
             {showAll ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
           </button>
@@ -525,10 +472,6 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
           <ChevronUp size={15} strokeWidth={2} aria-hidden="true" />
           收起交易列表
         </button>,
-        document.body,
-      )}
-      {cellTip && createPortal(
-        <span className="cell-tip" role="tooltip" style={cellTip.style}>{cellTip.text}</span>,
         document.body,
       )}
     </div>
@@ -647,12 +590,7 @@ function HistorySection({ deal }: { deal: Deal }) {
                     ) : (
                       <span className="hist-round">{h.round}</span>
                     )}
-                    <span
-                      className={hv.estimated ? 'hist-val est' : hv.unavailable ? 'hist-val unavailable' : 'hist-val'}
-                      title={hv.estimated
-                        ? '未披露估值时，按该轮融资额 ÷ 10% 股比稀释推算投后'
-                        : hv.unavailable ? '该轮融资金额未披露或仅有累计口径，无法按规则推算估值' : '公开披露估值'}
-                    >
+                    <span className={hv.estimated ? 'hist-val est' : hv.unavailable ? 'hist-val unavailable' : 'hist-val'}>
                       {hv.text}
                     </span>
                     <span className="hist-sep">·</span>

@@ -370,7 +370,6 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                   onClick={nativeShare}
                   disabled={busy || mobileBusy || !mobileShot}
                   aria-label="分享卡片与链接"
-                  title="分享卡片与链接"
                 >
                   <Share2 size={12} strokeWidth={1.6} /> 分享
                 </button>
@@ -380,11 +379,10 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                 className="share-mobile-copybtn"
                 onClick={copyLink}
                 aria-label={copied === 'link' ? '已复制链接' : '复制卡片链接'}
-                title="复制卡片链接"
               >
                 {copied === 'link' ? <Check /> : <Link2 />}
               </button>
-              <button type="button" className="share-mobile-close" onClick={onClose} aria-label="关闭" title="关闭">
+              <button type="button" className="share-mobile-close" onClick={onClose} aria-label="关闭">
                 <X />
               </button>
             </div>
@@ -511,14 +509,14 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
               </button>
             )}
             <>
-              <button className="fnkey" onClick={copyImage} disabled={busy} title="复制卡片图片到剪贴板（不支持时自动下载）">
+              <button className="fnkey" onClick={copyImage} disabled={busy}>
                 {copied === 'image' ? <Check size={12} /> : <ImageIcon size={12} />} {copied === 'image' ? '已复制图' : '复制卡片图'}
               </button>
-              <button className="fnkey" onClick={saveImage} disabled={busy} title="保存 PNG 卡片到本地">
+              <button className="fnkey" onClick={saveImage} disabled={busy}>
                 <Download size={12} /> 保存图片
               </button>
             </>
-            <button className="fnkey fnkey-primary" onClick={copyLink} title="复制后对方打开即为 astralseek.ai 上的这张卡片，来源链接可点击">
+            <button className="fnkey fnkey-primary" onClick={copyLink}>
               {copied === 'link' ? <Check size={12} /> : <Link2 size={12} />} {copied === 'link' ? '已复制链接' : '复制卡片链接'}
             </button>
           </div>

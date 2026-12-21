@@ -312,7 +312,6 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
           type="button"
           className={`q-legend-item q-legend-btn ${showCN ? '' : 'q-legend-off'}`}
           aria-pressed={mktFilter === 'CN'}
-          title="点击仅看中国，再次点击恢复全部"
           onClick={() => setMktFilter((cur) => (cur === 'CN' ? null : 'CN'))}
         >
           <i style={{ background: CN_RED }} />中国
@@ -321,7 +320,6 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
           type="button"
           className={`q-legend-item q-legend-btn ${showUS ? '' : 'q-legend-off'}`}
           aria-pressed={mktFilter === 'US'}
-          title="点击仅看美国，再次点击恢复全部"
           onClick={() => setMktFilter((cur) => (cur === 'US' ? null : 'US'))}
         >
           <i style={{ background: US_BLUE }} />美国
@@ -344,7 +342,6 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
                     <g key={label}>
                       <rect x={cx - bw / 2} y={yC(m.count)} width={bw} height={Math.max(bh, m.count > 0 ? 2 : 0)}
                         style={{ fill: m.count ? color : 'transparent' }} opacity={0.88}>
-                        <title>{`${d.fullLabel} ${label}：${m.count} 笔 · ${fmtUSDm(m.usdM)}`}</title>
                       </rect>
                       {m.count > 0 && bh >= 18 && (
                         <text x={cx} y={yC(m.count) + 13} textAnchor="middle" fontSize="11" fontWeight="600" style={{ fill: ON_BAR }}>{m.count}</text>
@@ -375,7 +372,6 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
                     return (
                       <g key={label}>
                         <circle cx={x(i)} cy={yA(m.usdM)} r={2.5} style={{ fill: BG, stroke: color }} strokeWidth="1.3">
-                          <title>{`${d.fullLabel} ${label}金额：${fmtUSDm(m.usdM)}`}</title>
                         </circle>
                         {m.usdM > 0 && labeled(i) && (
                           <g>
@@ -415,7 +411,6 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
           <select
             className="q-range-select q-theme-select"
             aria-label="选择赛道，筛选交易节奏"
-            title="按赛道筛选交易节奏"
             value={track}
             onChange={(e) => setTrack(e.target.value)}
           >
@@ -461,7 +456,6 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
             className="q-fs-btn"
             onClick={() => (full ? exitFull() : enterFull())}
             aria-label={full ? '退出全屏' : '全屏查看交易节奏'}
-            title={full ? '退出全屏' : '全屏查看交易节奏'}
           >
             {full ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}
           </button>
@@ -535,7 +529,6 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
                 className="rhythm-fs-close"
                 onClick={exitFull}
                 aria-label="退出全屏"
-                title="退出全屏"
               >
                 <X size={19} aria-hidden="true" />
               </button>
@@ -598,7 +591,6 @@ export function RoundStackedBars({ data, colorOf, active, onActive, labelW = 132
   onActive?: (t: string | null) => void;
   labelW?: number;
 }) {
-  const [hoverSeg, setHoverSeg] = useState<string | null>(null);
   const max = Math.max(1, ...data.map((d) => d.count));
   return (
     <div className="hbars">
@@ -613,24 +605,19 @@ export function RoundStackedBars({ data, colorOf, active, onActive, labelW = 132
           <span className="hbar-label" style={{ width: labelW }}>{d.key}</span>
           <span className="hbar-track hbar-track-stack">
             {d.segs.map((s) => {
-              const segId = `${d.key}|${s.theme}`;
               const dim = active != null && s.theme !== active;
               return (
                 <span
                   key={s.theme}
                   className="hbar-seg"
                   style={{ width: `${(s.count / max) * 100}%`, background: colorOf(s.theme), opacity: dim ? 0.15 : 1 }}
-                  onMouseEnter={() => { setHoverSeg(segId); onActive?.(s.theme); }}
-                  onMouseLeave={() => { setHoverSeg(null); onActive?.(null); }}
+                  onMouseEnter={() => onActive?.(s.theme)}
+                  onMouseLeave={() => onActive?.(null)}
                   onClick={(e) => {
                     e.stopPropagation();
-                    const open = hoverSeg !== segId;
-                    setHoverSeg(open ? segId : null);
-                    onActive?.(open ? s.theme : null);
+                    onActive?.(active === s.theme ? null : s.theme);
                   }}
-                >
-                  {hoverSeg === segId && <span className="seg-tag">{s.theme} {s.count}笔</span>}
-                </span>
+                />
               );
             })}
           </span>

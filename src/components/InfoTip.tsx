@@ -52,7 +52,6 @@ export function InfoTip({ label, children, up = false, small = false }: { label:
         type="button"
         className="info-btn"
         aria-label={label}
-        title={label}
         aria-expanded={open}
         onClick={(e) => {
           e.stopPropagation();

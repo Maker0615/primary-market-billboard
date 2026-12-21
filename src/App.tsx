@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { CalendarDays, Eye, Moon, Share2, Sun } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { CalendarDays, ChartColumn, Database, Eye, Handshake, Moon, Share2, Sun } from 'lucide-react';
 import { DealsPanel, StatsPanel, DetailPanel, DataSourcePanel, WeekGlanceCard } from './components/panels';
 import WeeklyArticleDialog from './components/WeeklyArticleDialog';
 import ArticlesArchiveDialog from './components/ArticlesArchiveDialog';
 import ArticleShareDialog from './components/ArticleShareDialog';
 import BgField from './components/BgField';
 import BrandMark from './components/BrandMark';
+import PullToRefresh from './components/PullToRefresh';
 import ShareDialog from './components/ShareDialog';
 import { DATA_ASOF, DEALS, type Deal } from './lib/universe';
 import { weekGlance } from './lib/stats';
@@ -19,11 +20,11 @@ type VisitStats = { today: number; week: number; days: { day: string; visitors: 
 // 站点版本：单一来源为 app/package.json 的 version（2026-12-20 起从 0.0.1 开始）
 const APP_VERSION = pkg.version;
 
-// 顶栏文字导航：交易 / 统计 / 数据源，当前区块用金色下划线标记。
+// 顶栏图标导航：交易=握手、统计=柱状图、数据源=数据库；纯图标 + 当前区块高亮。
 const NAV_SECTIONS = [
-  { id: 'deals', label: '交易' },
-  { id: 'stats', label: '统计' },
-  { id: 'source', label: '数据源' },
+  { id: 'deals', label: '交易', Icon: Handshake },
+  { id: 'stats', label: '统计', Icon: ChartColumn },
+  { id: 'source', label: '数据源', Icon: Database },
 ] as const;
 type NavId = (typeof NAV_SECTIONS)[number]['id'];
 type ArticleCenterState = { view: 'list' } | { view: 'article'; id: string };
@@ -66,6 +67,25 @@ export default function App() {
   const pushedRef = useRef(false);
   const shareClosingRef = useRef(false);
   const touchX = useRef<number | null>(null);
+  const titleTapRef = useRef(0);
+  const scrollPageTop = () => {
+    const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    window.scrollTo({ top: 0, behavior });
+  };
+  // 手机端双击站名回顶：dblclick 兜底 + 触屏双点检测（360ms 内两次 pointerup）。
+  const onBrandTitlePointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse' || !window.matchMedia('(max-width: 900px)').matches) return;
+    const now = performance.now();
+    if (now - titleTapRef.current <= 360) {
+      titleTapRef.current = 0;
+      scrollPageTop();
+    } else {
+      titleTapRef.current = now;
+    }
+  };
+  const onBrandTitleDoubleClick = () => {
+    if (window.matchMedia('(max-width: 900px)').matches) scrollPageTop();
+  };
 
   useEffect(() => {
     const t = setInterval(() => setClock(new Date()), 1000);
@@ -340,13 +360,18 @@ export default function App() {
   return (
     <div className="term">
       <BgField />
+      <PullToRefresh />
       {/* ── 品牌栏 ── */}
       <header ref={headerRef} className="brandbar">
         <BrandMark variant="coin" className="brand-mark" />
         <div className="brand-text">
-          <div className="brand-title">Primary Market Billboard</div>
+          <div
+            className="brand-title"
+            onPointerUp={onBrandTitlePointerUp}
+            onDoubleClick={onBrandTitleDoubleClick}
+          >Primary Market Billboard</div>
           <div className="brand-sub">
-            <span className="brand-date" title={`数据更新于 ${DATA_ASOF}`} aria-label={`数据更新于 ${DATA_ASOF}`}>
+            <span className="brand-date" aria-label={`数据更新于 ${DATA_ASOF}`}>
               <CalendarDays size={12} aria-hidden="true" /> {DATA_ASOF.slice(5)}
             </span>
             {visitors && (
@@ -378,17 +403,18 @@ export default function App() {
           </div>
         </div>
         <nav className="fnkeys" aria-label="站内导航">
-          {NAV_SECTIONS.map(({ id, label }) => {
+          {NAV_SECTIONS.map(({ id, label, Icon }) => {
             const current = activeSection === id;
             return (
               <a
                 key={id}
                 href={`#${id}`}
-                className={`fnkey fnkey-nav${current ? ' fnkey-current' : ''}`}
+                className={`fnkey fnkey-icon${current ? ' fnkey-current' : ''}`}
+                aria-label={label}
                 aria-current={current ? 'true' : undefined}
                 onClick={() => pinNav(id)}
               >
-                {label}
+                <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
               </a>
             );
           })}
@@ -462,20 +488,19 @@ export default function App() {
       <footer className="statusbar">
         <BrandMark variant="core" className="status-mark" />
         <span className="status-credit">
-          <span className="status-by">by</span>
+          <span className="status-by">powered by</span>
           <a
             className="status-lab"
             href="https://astralseek.bio/brand"
             target="_blank"
             rel="noopener noreferrer"
-            title="在新标签页打开 AstralSeek 品牌页"
             aria-label="AstralSeek Lab（在新标签页打开 astralseek.bio/brand）"
           >
             <span className="status-lab-main">ASTRAL<em>SEEK</em></span>{' '}
             <span className="status-lab-tail">Lab</span>
           </a>
         </span>
-        <span className="status-version" title="AstralSeek Lab 网站版本">v{APP_VERSION}</span>
+        <span className="status-version">v{APP_VERSION}</span>
         <span className="status-right">
           <span className="status-time">{clock.toLocaleTimeString('zh-CN', { hour12: false })}</span>
         </span>
@@ -531,7 +556,7 @@ export default function App() {
               {selIdx >= 0 && dealList.length > 1 && (
                 <span className="modal-idx">{selIdx + 1} / {dealList.length}</span>
               )}
-              <button className="modal-share" onClick={openShare} aria-label="分享这张交易卡片" title="分享这张交易卡片">
+              <button className="modal-share" onClick={openShare} aria-label="分享这张交易卡片">
                 <Share2 size={14} strokeWidth={1.7} aria-hidden="true" />
               </button>
               <button className="modal-close" onClick={() => closeDeal()} aria-label="关闭">✕</button>

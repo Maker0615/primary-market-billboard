@@ -130,7 +130,7 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overscroll-behavior-y: contain; }
 html, body, #root { min-height: 100%; }
 
 /* 底色必须放 html（根背景画进画布、位于一切内容之下）：
@@ -169,6 +169,23 @@ body {
    ① 静态颗粒 = body::after 覆层（下），配方与门户 globals.css L76-84 逐字一致 */
 .bgField { position: fixed; inset: 0; z-index: -1; pointer-events: none; width: 100%; height: 100%; }
 
+/* 移动端下拉刷新：从吸顶栏下沿滑出的胶囊提示，只有触屏下拉时可见 */
+.pull-refresh { display: none; }
+@media (max-width: 900px) {
+  .pull-refresh {
+    position: fixed; top: calc(var(--header-h, 104px) + 6px); left: 50%; z-index: 130;
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 7px 10px;
+    border: 1px solid var(--gold-dim); border-radius: 999px;
+    background: var(--bg-raise); box-shadow: 0 8px 24px var(--card-shadow);
+    color: var(--gold-text); font-family: var(--sans); font-size: 12px; font-weight: 600;
+    line-height: 1.3; letter-spacing: 0.02em; white-space: nowrap; pointer-events: none;
+    transition: opacity 0.16s ease;
+  }
+  .pull-refresh svg { flex-shrink: 0; }
+  .pull-refresh.is-refreshing svg { animation: pullRefreshSpin 0.8s linear infinite; }
+}
+@keyframes pullRefreshSpin { to { transform: rotate(360deg); } }
+
 /* ① 静态颗粒覆层：与门户 body::after 逐字统一（160px 瓦片/0.9 频率/原始彩噪/0.032/z90） */
 body::after {
   content: "";
@@ -195,7 +212,7 @@ body::after {
 .brand-mark { width: 30px; height: 30px; flex-shrink: 0; }
 .brand-mark path { fill: var(--gold); }
 .brand-title {
-  font-family: var(--sans);
+  font-family: 'Poppins', var(--sans);
   font-size: 26px; line-height: 1.2; font-weight: 800;
   letter-spacing: -0.02em; color: var(--ink); white-space: nowrap;
 }
@@ -286,7 +303,7 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
   color: inherit; font: inherit; text-align: left; cursor: pointer;
 }
 .week-ticker-main:focus-visible { outline: 1px solid var(--gold); outline-offset: 1px; }
-.week-ticker-icon { flex-shrink: 0; color: var(--ink); }
+.week-ticker-icon { flex-shrink: 0; color: var(--gold-text); }
 .week-ticker-tag {
   flex-shrink: 0; padding-right: 8px; border-right: 1px solid var(--hairline);
   color: var(--gold-text); font-family: var(--sans); font-size: var(--t-xs); font-weight: 600;
@@ -395,7 +412,7 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
 .vis-pop-row { display: flex; justify-content: space-between; gap: 24px; white-space: nowrap; color: var(--ink-50); }
 .vis-pop-row b { color: var(--ink-70); font-weight: 500; }
 .vis-pop-foot { display: block; margin-top: 5px; color: var(--ink-50); font-size: 11px; }
-.fnkeys { margin-left: 6px; display: flex; gap: 2px; align-items: center; }
+.fnkeys { margin-left: 6px; display: flex; gap: 6px; align-items: center; }
 .fnkey {
   border: 1px solid var(--hairline); color: var(--gold-text);
   font-family: var(--sans); font-weight: 500;
@@ -413,23 +430,19 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
 .theme-btn:hover { border-color: var(--gold); background: var(--gold-tint); }
 .theme-btn:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
 
-/* 顶栏图标导航（2026-12-20）：交易=握手、统计=柱状图、数据源=数据库；纯图标 + 当前区块高亮。
+/* 顶栏图标导航：交易=握手、统计=柱状图、数据源=数据库；纯图标 + 当前区块高亮（与 OKX banner 同尺寸的 40px 图标按钮）。
    只作用于顶栏 .fnkeys，分享弹窗里复用 .fnkey 的文字按钮不受影响 */
 .fnkeys .fnkey {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
-  flex: 0 0 auto; width: auto; height: 40px; padding: 0 13px; line-height: 1;
-  border-color: transparent; background: none; color: var(--ink-70);
-  font-size: 15px; font-weight: 600; letter-spacing: 0.01em;
-  transition: color 0.2s, background-color 0.2s;
+  flex: 0 0 auto; width: 40px; height: 40px; padding: 0; line-height: 1;
+  border-color: var(--hairline); background: none; color: var(--gold-text);
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
   -webkit-tap-highlight-color: transparent;
 }
-.fnkeys .fnkey:hover, .fnkeys .fnkey:focus-visible { border-color: transparent; background: var(--gold-tint); color: var(--ink); }
+.fnkeys .fnkey svg { width: 18px; height: 18px; flex-shrink: 0; }
+.fnkeys .fnkey:hover, .fnkeys .fnkey:focus-visible { border-color: var(--gold); background: var(--gold-tint); }
 .fnkeys .fnkey:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
-.fnkeys .fnkey.fnkey-current { border-color: transparent; background: transparent; color: var(--ink); }
-.fnkeys .fnkey.fnkey-current::after {
-  content: ''; position: absolute; left: 13px; right: 13px; bottom: 5px;
-  height: 2px; border-radius: 2px; background: var(--gold);
-}
+.fnkeys .fnkey.fnkey-current { border-color: var(--brand-lime); background: var(--brand-lime); color: var(--on-brand); }
 
 /* ── 章节（三大板块 = 悬浮卡片：实底遮挡噪声场；卡片边界外与卡片之间露出噪声） ── */
 .section {
@@ -663,14 +676,8 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 
 /* 轮次堆叠条 */
 .hbar-track-stack { display: flex; height: 6px; }
-.hbar-seg { display: block; height: 100%; transition: opacity 0.15s; position: relative; cursor: pointer; }
+.hbar-seg { display: block; height: 100%; transition: opacity 0.15s; cursor: pointer; }
 .hbar-seg:hover { opacity: 0.75; }
-.seg-tag {
-  position: absolute; bottom: 12px; left: 0; z-index: 6;
-  background: var(--bg-raise); border: 1px solid var(--hairline-strong);
-  color: var(--gold-text); font-size: var(--t-xs); letter-spacing: 0.02em; font-family: var(--sans);
-  padding: 2px 7px; white-space: nowrap; pointer-events: none;
-}
 
 /* 环形图联动 */
 .donut-li { cursor: pointer; padding: 2px 4px; margin: 0 -4px; transition: background 0.15s; }
@@ -709,15 +716,20 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 .tabs-note { margin-left: auto; color: var(--ink-50); font-size: var(--t-xs); letter-spacing: 0.02em; font-family: var(--sans); }
 .m-filter-row { display: none; }
 
-/* 交易表列（2026-12-05 随 14px 字阶加宽；公司定宽收窄与市场列的空隙，金额与估值相邻成组，余量留白在估值右侧） */
-.thead, .trow { display: flex; align-items: center; gap: 6px; }
-.c-date { width: 106px; flex-shrink: 0; white-space: nowrap; }
-.c-co { width: 200px; flex-shrink: 0; }
-.c-mkt { width: 42px; flex-shrink: 0; }
-.c-round { width: 110px; flex-shrink: 0; }
-.c-theme { width: 128px; flex-shrink: 0; }
-.c-amt { width: 110px; flex-shrink: 0; text-align: right; }
-.c-val { width: 122px; flex-shrink: 0; text-align: right; font-weight: 600; }
+/* 交易表列（2026-12-21：电脑端七列按内容权重铺满整张卡片，不再把固定宽度列挤在左侧） */
+.thead, .trow {
+  display: grid; align-items: center; gap: 0 10px;
+  grid-template-columns:
+    minmax(96px, 0.92fr) minmax(160px, 2.1fr) minmax(42px, 0.38fr)
+    minmax(78px, 0.88fr) minmax(110px, 1.18fr) minmax(90px, 0.98fr) minmax(94px, 1.06fr);
+}
+.c-date { min-width: 0; white-space: nowrap; }
+.c-co { min-width: 0; }
+.c-mkt { min-width: 0; white-space: nowrap; }
+.c-round { min-width: 0; }
+.c-theme { min-width: 0; }
+.c-amt { min-width: 0; text-align: right; }
+.c-val { min-width: 0; text-align: right; font-weight: 600; }
 
 .thead {
   color: var(--ink-50); font-size: var(--t-xs); letter-spacing: 0.04em; text-transform: uppercase;
@@ -735,15 +747,6 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 .trow-m { display: none; }
 .num { font-variant-numeric: tabular-nums; font-family: var(--sans); font-size: var(--t-m); }
 .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* 截断单元格的全文气泡：挂 body 的 fixed 层，不参与表格排版，不挤行高 */
-.cell-tip {
-  position: fixed; z-index: 400; display: block;
-  padding: 8px 11px; border: 1px solid var(--hairline-strong); border-radius: 9px;
-  background: var(--bg-raise); box-shadow: 0 10px 28px var(--card-shadow);
-  color: var(--ink); font-family: var(--sans); font-size: var(--t-xs); font-weight: 400;
-  line-height: 1.65; letter-spacing: 0.01em; text-align: left; white-space: normal;
-  overflow-wrap: anywhere; pointer-events: none;
-}
 
 /* ── 详情面板 ── */
 .detail-co { font-family: var(--sans); font-size: 30px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
@@ -959,7 +962,7 @@ html.rhythm-fs-open .collapse-fab { display: none; }
   font-weight: 800; line-height: 1.34; letter-spacing: -0.01em; text-wrap: balance;
 }
 .weekly-report-headline > span { min-width: 0; }
-.weekly-report-horn { flex: 0 0 auto; margin-top: 0.12em; color: var(--ink); }
+.weekly-report-horn { flex: 0 0 auto; margin-top: 0.12em; color: var(--gold-text); }
 .weekly-report-dek { margin: 0; color: var(--ink-70); font-size: 16px; line-height: 1.8; letter-spacing: 0.01em; }
 .weekly-report-byline {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px;
@@ -1022,7 +1025,6 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 }
 .article-kind { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
 .article-kind svg { color: var(--gold-text); }
-.article-share-btn { gap: 4px; }
 
 /* 行业动态 · 往期文章列表 */
 .articles-archive-modal { width: 780px; max-width: 100%; }
@@ -1053,24 +1055,9 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 }
 .articles-archive-chev { position: absolute; right: 15px; top: 50%; color: var(--gold-text); opacity: 0.72; transform: translateY(-50%); }
 
-/* 文章分享：链接复制 + PNG 分享图 + 系统分享；沿用交易卡片分享的外层遮罩和底部操作栏 */
-.article-share-dialog { width: 560px; max-width: 100%; }
-.article-share-body { display: flex; flex-direction: column; gap: 11px; padding: 18px 20px 16px; overflow-y: auto; min-height: 0; }
-.article-share-preview { width: 100%; display: flex; justify-content: center; flex: 0 0 auto; overflow: hidden; }
-.article-share-stage { position: relative; flex: 0 0 auto; max-width: 100%; }
-.article-share-scaler { width: 600px; transform-origin: top left; }
-.article-share-label { color: var(--ink-50); font-family: var(--sans); font-size: 12px; line-height: 1.5; letter-spacing: 0.03em; }
-.article-share-link { display: flex; align-items: stretch; overflow: hidden; border: 1px solid var(--hairline); border-radius: 9px; background: var(--bg-soft); }
-.article-share-link input {
-  flex: 1 1 auto; min-width: 0; border: 0; outline: none; background: none; color: var(--ink-70);
-  font-family: var(--sans); font-size: 12.5px; line-height: 1.5; padding: 9px 10px;
-}
-.article-share-link input:focus { box-shadow: inset 0 0 0 1px var(--gold); }
-.article-share-link button { flex-shrink: 0; border: 0; border-left: 1px solid var(--hairline); padding: 0 11px; background: none; color: var(--gold-text); cursor: pointer; }
-.article-share-link button:hover { color: var(--ink); background: var(--gold-tint); }
-.article-share-link button:focus-visible { outline: 1px solid var(--gold); outline-offset: -2px; }
-.article-share-hint { margin: 0; color: var(--ink-50); font-size: 12px; line-height: 1.55; letter-spacing: 0.01em; }
-.article-share-error { margin: 0; color: var(--trend-down); font-size: 12px; line-height: 1.5; }
+/* 文章分享复用交易卡片分享的全套弹窗/预览/按钮/手机长按版式 */
+.article-share-dialog { width: 660px; max-width: 100%; }
+.article-share-offscreen { position: fixed; left: -9999px; top: 0; visibility: hidden; pointer-events: none; }
 
 /* ── 状态栏 ── */
 .statusbar {
@@ -1132,13 +1119,15 @@ html.rhythm-fs-open .collapse-fab { display: none; }
   }
   .brand-mark { grid-area: mark; width: 24px; height: 24px; }
   .brand-text { grid-area: text; display: block; min-width: 0; }
-  .brand-title { font-size: clamp(17px, 5.13vw, 20px); line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; }
+  .brand-title {
+    font-size: clamp(17px, 5.13vw, 20px); line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  }
   .brand-sub { margin-top: 3px; margin-left: 0; gap: 8px; font-size: 12px; letter-spacing: 0.01em; }
-  .theme-btn { grid-area: theme; width: 36px; height: 36px; padding: 0; }
+  .theme-btn { grid-area: theme; width: 40px; height: 40px; padding: 0; }
   .theme-btn svg { width: 16px; height: 16px; }
-  .fnkeys { grid-area: nav; width: 100%; margin-left: 0; gap: 2px; justify-content: flex-start; }
-  .fnkeys .fnkey { flex: 1 1 0; width: auto; height: 38px; padding: 0 8px; font-size: 14px; }
-  .fnkeys .fnkey.fnkey-current::after { left: 18px; right: 18px; bottom: 3px; }
+  .fnkeys { grid-area: nav; width: 100%; margin-left: 0; gap: 8px; justify-content: flex-start; }
+  .fnkeys .fnkey { flex: 0 0 40px; width: 40px; height: 40px; padding: 0; }
   .fnkey { font-size: 12px; padding: 2px 8px; letter-spacing: 0.01em; white-space: nowrap; }
 
   .section { padding: 18px 16px 16px; margin: 12px 12px 0; border-radius: 12px; }
@@ -1340,7 +1329,6 @@ html.rhythm-fs-open .collapse-fab { display: none; }
   .articles-archive-row-title { font-size: 16px; line-height: 1.5; }
   .articles-archive-row-dek { font-size: 12.5px; line-height: 1.62; }
   .articles-archive-chev { right: 10px; }
-  .article-share-body { flex: 1 1 auto; padding: 14px 14px 12px; }
 
   .statusbar { padding: 8px 16px; gap: 9px; font-size: var(--t-xs); letter-spacing: 0.01em; flex-wrap: wrap; }
   .status-credit { gap: 4px; }
