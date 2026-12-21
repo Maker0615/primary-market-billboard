@@ -354,9 +354,10 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
 .week-trend-down { color: var(--trend-down); }
 .week-sub { display: block; margin-top: 2px; color: var(--ink-50); font-family: var(--sans); font-size: 12.5px; line-height: 1.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* ── SUMMARY · 本期题材融资热力（2026-12-21）
-   一条横向融资带：有融资的大题材按金额占宽度；内部小题材同宽、按金额占高度。
-   面积/颜色均只编码本期融资额。颜色为单序热度，不表示涨跌；金额直接印在块内。 */
+/* ── SUMMARY · 热门板块（2026-12-21）
+   一条横向融资带：有融资的大题材按本周金额占宽度；内部小题材同宽、按金额占高度。
+   面积只编码本周融资额；颜色和新标签只编码周度环比：涨绿、跌红、持平中性，
+   同方向颜色越深代表幅度越大。金额不再重复印在块内。 */
 .week-heat { margin-top: 7px; padding-top: 10px; border-top: 1px solid var(--hairline-soft); }
 .week-heat-head { display: flex; align-items: center; justify-content: space-between; min-height: 18px; margin-bottom: 6px; }
 .week-heat-title { color: var(--ink-50); font-family: var(--sans); font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.06em; }
@@ -377,50 +378,71 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
 }
 button.heat-tile { appearance: none; cursor: pointer; }
 button.heat-tile:hover { filter: brightness(1.035) saturate(1.035); }
-button.heat-tile:focus-visible, .heat-tile.heat-selected { outline: 2px solid var(--ink); outline-offset: -3px; z-index: 2; }
-.heat-tile.has-rows { min-width: 78px; }
+/* 选中/键盘焦点统一白边；深色衬底让白边在浅粉、浅绿等低对比底色上仍然清楚。 */
+button.heat-tile:focus-visible, .heat-tile.heat-selected { outline: 2px solid #ffffff; outline-offset: -3px; z-index: 2; }
+.heat-tile.heat-selected::after, button.heat-tile:focus-visible::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 0 0 5px rgba(0, 0, 0, 0.38);
+}
+.heat-tile.has-rows { min-width: 88px; }
 .heat-tile-head {
   display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: baseline; gap: 1px 6px;
   min-height: 31px; padding: 8px 9px 5px;
 }
 .heat-tile-name { color: var(--heat-ink); font-size: 13px; font-weight: 700; line-height: 1.25; letter-spacing: 0.01em; }
-.heat-tile-total { margin-left: auto; color: var(--heat-ink); font-size: 12px; font-weight: 600; line-height: 1.3; white-space: nowrap; opacity: 0.86; }
+.heat-change { flex-shrink: 0; margin-left: auto; color: var(--heat-ink); font-family: var(--sans); font-size: 12px; font-weight: 600; line-height: 1.3; letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .heat-tile-rows { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow: hidden; }
-.heat-row { display: flex; flex: 1 1 0; align-items: center; min-height: 0; overflow: hidden; padding: 0 9px; background: var(--heat-bg); color: var(--heat-ink); }
+.heat-row { display: flex; flex: 1 1 0; align-items: center; gap: 5px; min-height: 0; overflow: hidden; padding: 0 9px; background: var(--heat-bg); color: var(--heat-ink); }
 .heat-row + .heat-row { box-shadow: inset 0 1px 0 var(--heat-rule); }
-.heat-row-label { overflow: hidden; font-size: 12px; font-weight: 600; line-height: 1.25; letter-spacing: 0.01em; text-overflow: ellipsis; white-space: nowrap; }
-.heat-tile-empty { flex: 0 0 76px; background: var(--heat-zero); color: var(--ink-50); box-shadow: inset 0 0 0 1px var(--hairline-soft); }
-.heat-tile-empty .heat-tile-name { color: var(--ink-50); font-weight: 600; }
-.heat-tile-empty .heat-tile-total { color: var(--ink-50); opacity: 0.7; }
-.heat-tile-empty .heat-tile-head { padding-inline: 8px; }
+.heat-row-label { flex: 0 1 auto; min-width: 0; overflow: hidden; font-size: 12px; font-weight: 600; line-height: 1.25; letter-spacing: 0.01em; text-overflow: ellipsis; white-space: nowrap; }
+.heat-row .heat-change { font-size: 11.5px; }
 
-/* 单序热度：浅昼由浅草绿到深林绿，星夜由暗林到品牌亮绿；每个档位文字对比度 ≥ 4.5。 */
-.heat-tile[data-heat='1'], .heat-row[data-heat='1'] { --heat-bg: #edf4de; --heat-ink: #34451a; --heat-rule: rgba(20, 40, 0, 0.18); }
-.heat-tile[data-heat='2'], .heat-row[data-heat='2'] { --heat-bg: #d5e8ab; --heat-ink: #263b0d; --heat-rule: rgba(20, 40, 0, 0.18); }
-.heat-tile[data-heat='3'], .heat-row[data-heat='3'] { --heat-bg: #b8db6b; --heat-ink: #172605; --heat-rule: rgba(20, 40, 0, 0.18); }
-.heat-tile[data-heat='4'], .heat-row[data-heat='4'] { --heat-bg: #95c438; --heat-ink: #0b1400; --heat-rule: rgba(20, 40, 0, 0.2); }
-.heat-tile[data-heat='5'], .heat-row[data-heat='5'] { --heat-bg: #6c9c14; --heat-ink: #071000; --heat-rule: rgba(0, 0, 0, 0.24); }
-.heat-tile[data-heat='6'], .heat-row[data-heat='6'] { --heat-bg: #4e7900; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.25); }
-[data-theme='dark'] .heat-tile[data-heat='1'], [data-theme='dark'] .heat-row[data-heat='1'] { --heat-bg: #1b2716; --heat-ink: #e9f3db; --heat-rule: rgba(255, 255, 255, 0.15); }
-[data-theme='dark'] .heat-tile[data-heat='2'], [data-theme='dark'] .heat-row[data-heat='2'] { --heat-bg: #263d19; --heat-ink: #f2f8e9; --heat-rule: rgba(255, 255, 255, 0.15); }
-[data-theme='dark'] .heat-tile[data-heat='3'], [data-theme='dark'] .heat-row[data-heat='3'] { --heat-bg: #365513; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.17); }
-[data-theme='dark'] .heat-tile[data-heat='4'], [data-theme='dark'] .heat-row[data-heat='4'] { --heat-bg: #4f7910; --heat-ink: #ffffff; --heat-rule: rgba(0, 0, 0, 0.24); }
-[data-theme='dark'] .heat-tile[data-heat='5'], [data-theme='dark'] .heat-row[data-heat='5'] { --heat-bg: #70a513; --heat-ink: #071000; --heat-rule: rgba(0, 0, 0, 0.25); }
-[data-theme='dark'] .heat-tile[data-heat='6'], [data-theme='dark'] .heat-row[data-heat='6'] { --heat-bg: #bcff2f; --heat-ink: #081000; --heat-rule: rgba(0, 0, 0, 0.28); }
-:root { --heat-zero: rgba(0, 0, 0, 0.024); }
-[data-theme='dark'] { --heat-zero: rgba(255, 255, 255, 0.035); }
+/* 涨绿跌红：与 SUMMARY 卡片的涨跌语义一致。浅昼和星夜各用一组独立明度阶；
+   固定 ±10 / 30 / 60 / 100 / 200% 档，颜色越深代表波动越大，文字对比度均 ≥ 4.5。 */
+.heat-tile[data-trend='up'][data-heat='1'], .heat-row[data-trend='up'][data-heat='1'] { --heat-bg: #edf4de; --heat-ink: #34451a; --heat-rule: rgba(20, 40, 0, 0.18); }
+.heat-tile[data-trend='up'][data-heat='2'], .heat-row[data-trend='up'][data-heat='2'] { --heat-bg: #d5e8ab; --heat-ink: #263b0d; --heat-rule: rgba(20, 40, 0, 0.18); }
+.heat-tile[data-trend='up'][data-heat='3'], .heat-row[data-trend='up'][data-heat='3'] { --heat-bg: #b8db6b; --heat-ink: #172605; --heat-rule: rgba(20, 40, 0, 0.18); }
+.heat-tile[data-trend='up'][data-heat='4'], .heat-row[data-trend='up'][data-heat='4'] { --heat-bg: #95c438; --heat-ink: #0b1400; --heat-rule: rgba(20, 40, 0, 0.2); }
+.heat-tile[data-trend='up'][data-heat='5'], .heat-row[data-trend='up'][data-heat='5'] { --heat-bg: #6c9c14; --heat-ink: #071000; --heat-rule: rgba(0, 0, 0, 0.24); }
+.heat-tile[data-trend='up'][data-heat='6'], .heat-row[data-trend='up'][data-heat='6'] { --heat-bg: #4e7900; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.25); }
+.heat-tile[data-trend='down'][data-heat='1'], .heat-row[data-trend='down'][data-heat='1'] { --heat-bg: #fbe5e7; --heat-ink: #6b1a25; --heat-rule: rgba(80, 10, 20, 0.18); }
+.heat-tile[data-trend='down'][data-heat='2'], .heat-row[data-trend='down'][data-heat='2'] { --heat-bg: #f6c8ce; --heat-ink: #5d1420; --heat-rule: rgba(80, 10, 20, 0.18); }
+.heat-tile[data-trend='down'][data-heat='3'], .heat-row[data-trend='down'][data-heat='3'] { --heat-bg: #ec9eaa; --heat-ink: #4a0c16; --heat-rule: rgba(80, 10, 20, 0.2); }
+.heat-tile[data-trend='down'][data-heat='4'], .heat-row[data-trend='down'][data-heat='4'] { --heat-bg: #dd6b7e; --heat-ink: #29050b; --heat-rule: rgba(60, 0, 10, 0.24); }
+.heat-tile[data-trend='down'][data-heat='5'], .heat-row[data-trend='down'][data-heat='5'] { --heat-bg: #bd344c; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.24); }
+.heat-tile[data-trend='down'][data-heat='6'], .heat-row[data-trend='down'][data-heat='6'] { --heat-bg: #8f1d33; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.25); }
+.heat-tile[data-trend='flat'], .heat-row[data-trend='flat'] { --heat-bg: #e9ece5; --heat-ink: #22261d; --heat-rule: rgba(20, 30, 10, 0.18); }
+[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='1'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='1'] { --heat-bg: #1b2716; --heat-ink: #e9f3db; --heat-rule: rgba(255, 255, 255, 0.15); }
+[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='2'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='2'] { --heat-bg: #263d19; --heat-ink: #f2f8e9; --heat-rule: rgba(255, 255, 255, 0.15); }
+[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='3'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='3'] { --heat-bg: #365513; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.17); }
+[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='4'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='4'] { --heat-bg: #4f7910; --heat-ink: #ffffff; --heat-rule: rgba(0, 0, 0, 0.24); }
+[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='5'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='5'] { --heat-bg: #70a513; --heat-ink: #071000; --heat-rule: rgba(0, 0, 0, 0.25); }
+[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='6'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='6'] { --heat-bg: #bcff2f; --heat-ink: #081000; --heat-rule: rgba(0, 0, 0, 0.28); }
+[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='1'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='1'] { --heat-bg: #2a171b; --heat-ink: #ffe1e5; --heat-rule: rgba(255, 255, 255, 0.15); }
+[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='2'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='2'] { --heat-bg: #431c25; --heat-ink: #ffedf0; --heat-rule: rgba(255, 255, 255, 0.15); }
+[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='3'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='3'] { --heat-bg: #61202e; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.17); }
+[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='4'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='4'] { --heat-bg: #85263a; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.18); }
+[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='5'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='5'] { --heat-bg: #b0354b; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.2); }
+[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='6'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='6'] { --heat-bg: #e4566e; --heat-ink: #170408; --heat-rule: rgba(0, 0, 0, 0.28); }
+[data-theme='dark'] .heat-tile[data-trend='flat'], [data-theme='dark'] .heat-row[data-trend='flat'] { --heat-bg: #252924; --heat-ink: #f1f3ed; --heat-rule: rgba(255, 255, 255, 0.16); }
 
-/* 极窄且未拆分的大题材（如 Physical AI）用纵向排字保住完整名称和总额；不挤掉邻块。 */
-@container (max-width: 62px) {
+/* 极窄且未拆分的大题材（如 Physical AI）用纵向排字保住完整名称和环比；不挤掉邻块。 */
+@container (max-width: 70px) {
   .heat-tile:not(.has-rows) .heat-tile-head {
     height: 100%; min-height: 0; padding: 7px 3px; flex-flow: row nowrap;
     align-items: flex-start; gap: 3px; align-content: flex-start;
   }
   .heat-tile:not(.has-rows) .heat-tile-name,
-  .heat-tile:not(.has-rows) .heat-tile-total { margin-left: 0; font-size: 10.5px; line-height: 1.1; white-space: nowrap; writing-mode: vertical-rl; }
+  .heat-tile:not(.has-rows) .heat-change { margin-left: 0; font-size: 10.5px; line-height: 1.1; white-space: nowrap; writing-mode: vertical-rl; }
 }
 @container (max-width: 32px) {
   .heat-tile:not(.has-rows) .heat-tile-head { flex-flow: column nowrap; gap: 2px; }
+}
+/* AI4S 在移动内轨中被压到最窄宽度时，给子行名称和环比让出空间。 */
+@container (max-width: 92px) {
+  .heat-row { gap: 2px; padding-inline: 6px; }
+  .heat-row-label { font-size: 11.5px; }
+  .heat-row .heat-change { font-size: 11px; }
 }
 
 /* 历史融资时间轴（按时间从早到晚；日期在节点左侧右对齐，节点右侧是轮次/估值/投资方；垂直线串联节点） */
@@ -1445,6 +1467,8 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 }
 @media (max-width: 350px) {
   .week-trend svg { width: 16px; height: 16px; }
+  /* 320 级窄屏首屏只能看到第一个大块：环比贴近名称左排，避免被右侧屏幕边界裁掉。 */
+  .week-heat .heat-tile-head .heat-change { margin-left: 0; }
 }
 @media (max-width: 340px) {
   .week-value { font-size: 17.5px; }

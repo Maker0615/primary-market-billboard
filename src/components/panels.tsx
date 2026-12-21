@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, DollarSign, F
 import { DEALS, DATA_ASOF, dealDateLabel, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
 import {
   quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance,
-  weekThemeHeat, fundingHeatLevel, type ThemeHeat,
+  weekThemeHeat, changeHeatLevel, type ThemeHeat, type HeatTrend,
 } from '../lib/stats';
 import { moneyShort, weeklyTickerArticles } from '../lib/weekly';
 import { QuarterlyChart, HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, IVORY, GRAY, DONUT_COLORS } from './charts';
@@ -96,7 +96,7 @@ export function StatsPanel() {
   );
 }
 
-// ═══ SUMMARY（原“一周速览”）：4 项周度摘要 + 题材融资热力 + 一行周更总结（点击读周报）═══
+// ═══ SUMMARY（原“一周速览”）：4 项周度摘要 + 热门板块 + 一行周更总结（点击读周报）═══
 type TrendDir = 'up' | 'down' | null;
 const trendDir = (cur: number, prev: number): TrendDir => (cur === prev ? null : cur > prev ? 'up' : 'down');
 // 与周报文案同口径：整数百分比，以上周为基数；上周为 0 时没有可比的百分比。
@@ -119,8 +119,19 @@ function TrendArrow({ dir, pct }: { dir: TrendDir; pct: number | null }) {
 
 const WEEK_TICKER_ICONS = { trade: Megaphone, exchange: Landmark, funding: DollarSign };
 
-function heatAmount(usdM: number): string {
-  return usdM > 0 ? `≈${moneyShort(usdM)}` : '$0';
+function heatChangeLabel(trend: HeatTrend, pct: number | null): string {
+  if (pct === null) return '较上周新增';
+  if (pct === 0) return '与上周持平';
+  return `较上周${trend === 'up' ? '上升' : '下降'} ${Math.abs(pct)}%`;
+}
+
+function HeatChange({ trend, pct }: { trend: HeatTrend; pct: number | null }) {
+  const text = pct === null ? '新增' : pct === 0 ? '0%' : `${pct > 0 ? '+' : '-'}${Math.abs(pct)}%`;
+  return (
+    <span className="heat-change" role="img" aria-label={heatChangeLabel(trend, pct)}>
+      {text}
+    </span>
+  );
 }
 
 function ThemeHeatStrip({ themes, active, onSelect }: {
@@ -131,24 +142,34 @@ function ThemeHeatStrip({ themes, active, onSelect }: {
   return (
     <div className="week-heat">
       <div className="week-heat-head">
-        <span className="week-heat-title">本期融资热力</span>
+        <span className="week-heat-title">热门板块</span>
         <span className="week-heat-swipe" aria-hidden="true">左右滑动查看<ChevronRight size={13} strokeWidth={1.8} /></span>
       </div>
       <div className="week-heat-scroll">
-        <div className="week-heat-strip" role="group" aria-label="本期题材融资额热力图">
+        <div className="week-heat-strip" role="group" aria-label="本期题材融资周环比热力图，面积表示本周融资额，绿涨红跌">
           {themes.map((theme) => {
-            const level = fundingHeatLevel(theme.usdM);
+            const level = changeHeatLevel(theme.changePct);
             const children = theme.children;
             const selected = active === theme.key;
-            const namedRows = children?.filter((row) => row.label) ?? [];
-            const label = theme.usdM > 0
-              ? `${theme.key}，本期融资额约 ${moneyShort(theme.usdM)}${namedRows.length ? `；${namedRows.map((row) => `${row.label} ${moneyShort(row.usdM)}`).join('、')}` : ''}。点击${selected ? '取消筛选' : '筛选'}交易`
-              : `${theme.key}，本期暂无融资`;
-            const content = (
-              <>
+            const childNotes = children?.map((row) => (
+              `${row.label ?? '其余'} ${moneyShort(row.usdM)}，${heatChangeLabel(row.trend, row.changePct)}`
+            )).join('、');
+            const label = `${theme.key}，本期融资额约 ${moneyShort(theme.usdM)}，${heatChangeLabel(theme.trend, theme.changePct)}${childNotes ? `；${childNotes}` : ''}。点击${selected ? '取消筛选' : '筛选'}交易`;
+            return (
+              <button
+                key={theme.key}
+                type="button"
+                className={`heat-tile${children ? ' has-rows' : ''}${selected ? ' heat-selected' : ''}`}
+                data-trend={theme.trend}
+                data-heat={level}
+                style={{ flexGrow: theme.usdM, flexBasis: 0 }}
+                onClick={() => onSelect(theme.key)}
+                aria-pressed={selected}
+                aria-label={label}
+              >
                 <span className="heat-tile-head">
                   <span className="heat-tile-name">{theme.key}</span>
-                  <span className="heat-tile-total">{heatAmount(theme.usdM)}</span>
+                  <HeatChange trend={theme.trend} pct={theme.changePct} />
                 </span>
                 {children && (
                   <span className="heat-tile-rows">
@@ -156,35 +177,16 @@ function ThemeHeatStrip({ themes, active, onSelect }: {
                       <span
                         key={row.key}
                         className={`heat-row${row.label ? '' : ' heat-row-unlabeled'}`}
-                        data-heat={fundingHeatLevel(row.usdM)}
+                        data-trend={row.trend}
+                        data-heat={changeHeatLevel(row.changePct)}
                         style={{ flexGrow: row.usdM, flexBasis: 0 }}
                       >
                         {row.label && <span className="heat-row-label">{row.label}</span>}
+                        <HeatChange trend={row.trend} pct={row.changePct} />
                       </span>
                     ))}
                   </span>
                 )}
-              </>
-            );
-            if (!theme.usdM) {
-              return (
-                <div key={theme.key} className="heat-tile heat-tile-empty" data-heat="0" aria-label={label}>
-                  {content}
-                </div>
-              );
-            }
-            return (
-              <button
-                key={theme.key}
-                type="button"
-                className={`heat-tile${children ? ' has-rows' : ''}${selected ? ' heat-selected' : ''}`}
-                data-heat={level}
-                style={{ flexGrow: theme.usdM, flexBasis: 0 }}
-                onClick={() => onSelect(theme.key)}
-                aria-pressed={selected}
-                aria-label={label}
-              >
-                {content}
               </button>
             );
           })}

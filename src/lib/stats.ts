@@ -541,25 +541,51 @@ export function weekGlance(): WeekGlance {
   };
 }
 
-// ⑦ SUMMARY 的题材融资热力：只取 SUMMARY 同一个自然周，不引用上一周。
-// 大板块按融资额横向分配宽度；有正式细分名称的板块再按融资额纵向分行。
+// ⑦ SUMMARY 的热门板块：与 weekGlance() 同取最新交易日所在自然周，并对比上一周。
+// 面积仍表示本期融资额；涨绿跌红及颜色深浅表示周度环比涨跌幅。
+export type HeatTrend = 'up' | 'down' | 'flat';
 export interface ThemeHeatChild {
   key: string;
   label: string | null;
   usdM: number;
+  prevUsdM: number;
+  changePct: number | null;
+  trend: HeatTrend;
 }
-export interface ThemeHeat {
-  key: Theme;
-  usdM: number;
+export interface ThemeHeat extends Omit<ThemeHeatChild, 'label'> {
   children: ThemeHeatChild[] | null;
 }
 
-// 全站固定档位，按本周融资金额的绝对值发色；不按每周七个题材的相对排名换色。
-const HEAT_LIMITS_USDM = [50, 150, 400, 800, 1500] as const;
-export function fundingHeatLevel(usdM: number): number {
-  if (usdM <= 0) return 0;
-  const at = HEAT_LIMITS_USDM.findIndex((limit) => usdM < limit);
-  return at < 0 ? HEAT_LIMITS_USDM.length + 1 : at + 1;
+// 固定百分比档位（绝对值）：<10 / <30 / <60 / <100 / <200 / ≥200%，对应 1–6 档。
+// 上周为 0、本周新增时没有有限百分比，用「新增」和最高档上涨色表示。
+const CHANGE_HEAT_LIMITS = [10, 30, 60, 100, 200] as const;
+export function changeHeatLevel(changePct: number | null): number {
+  if (changePct === null) return CHANGE_HEAT_LIMITS.length + 1;
+  const magnitude = Math.abs(changePct);
+  if (magnitude === 0) return 0;
+  const at = CHANGE_HEAT_LIMITS.findIndex((limit) => magnitude < limit);
+  return at < 0 ? CHANGE_HEAT_LIMITS.length + 1 : at + 1;
+}
+
+// 与 SUMMARY 卡片同为「本周 / 上周 - 1」，但周环比保留符号和小幅变动的方向：
+// ≥10% 取整数，<10% 保留一位小数；上周为 0 时返回 null（界面显示「新增」）。
+function heatChange(cur: number, prev: number): Pick<ThemeHeat, 'prevUsdM' | 'changePct' | 'trend'> {
+  if (prev <= 0) {
+    return cur > 0
+      ? { prevUsdM: 0, changePct: null, trend: 'up' }
+      : { prevUsdM: 0, changePct: 0, trend: 'flat' };
+  }
+  const raw = (cur / prev - 1) * 100;
+  const rounded = Math.abs(raw) >= 10 ? Math.round(raw) : Math.round(raw * 10) / 10;
+  const changePct = rounded === 0 ? 0 : rounded;
+  return { prevUsdM: prev, changePct, trend: changePct > 0 ? 'up' : changePct < 0 ? 'down' : 'flat' };
+}
+
+function heatPart(theme: Theme, d: Pick<Deal, 'theme' | 'dir'>): string {
+  const dir = dealDir(d);
+  if (theme === 'AI4S') return dir && (SCIENCE_DIRS as readonly string[]).includes(dir) ? dir : '__other';
+  if (theme === 'Physical AI') return dir === ROBOT_USE_AGENT_DIR ? ROBOT_USE_AGENT_DIR : '__other';
+  return '__all';
 }
 
 export function themeHeatForWeek(
@@ -567,54 +593,53 @@ export function themeHeatForWeek(
   weekStart: string,
   weekEnd: string,
 ): ThemeHeat[] {
-  const totals = new Map<Theme, number>();
-  const parts = new Map<Theme, Map<string, number>>();
-
-  for (const d of deals) {
-    if (d.date < weekStart || d.date > weekEnd) continue;
-    const theme = dealTheme(d);
-    totals.set(theme, (totals.get(theme) ?? 0) + d.amtUSDm);
-    const dir = dealDir(d);
-    let part = '__all';
-    if (theme === 'AI4S') {
-      part = dir && (SCIENCE_DIRS as readonly string[]).includes(dir) ? dir : '__other';
-    } else if (theme === 'Physical AI') {
-      part = dir === ROBOT_USE_AGENT_DIR ? ROBOT_USE_AGENT_DIR : '__other';
+  const collect = (start: string, end: string) => {
+    const totals = new Map<Theme, number>();
+    const parts = new Map<Theme, Map<string, number>>();
+    for (const d of deals) {
+      if (d.date < start || d.date > end) continue;
+      const theme = dealTheme(d);
+      totals.set(theme, (totals.get(theme) ?? 0) + d.amtUSDm);
+      const part = heatPart(theme, d);
+      const byPart = parts.get(theme) ?? new Map<string, number>();
+      byPart.set(part, (byPart.get(part) ?? 0) + d.amtUSDm);
+      parts.set(theme, byPart);
     }
-    const byPart = parts.get(theme) ?? new Map<string, number>();
-    byPart.set(part, (byPart.get(part) ?? 0) + d.amtUSDm);
-    parts.set(theme, byPart);
-  }
+    return { totals, parts };
+  };
+  const cur = collect(weekStart, weekEnd);
+  const prev = collect(addDays(weekStart, -7), addDays(weekStart, -1));
 
-  const blocks: ThemeHeat[] = THEME_KEYS.map((key) => {
-    const usdM = totals.get(key) ?? 0;
-    const byPart = parts.get(key);
+  // 本期没有融资的题材不进入热力图：没有面积，不再保留占位的 $0 灰块。
+  const blocks: ThemeHeat[] = THEME_KEYS.flatMap((key) => {
+    const usdM = cur.totals.get(key) ?? 0;
+    if (usdM <= 0) return [];
+    const prevUsdM = prev.totals.get(key) ?? 0;
+    const byPart = cur.parts.get(key);
+    const prevByPart = prev.parts.get(key);
     let children: ThemeHeatChild[] | null = null;
-    if (byPart && usdM > 0 && key === 'AI4S') {
+    if (byPart && key === 'AI4S') {
       const rows: ThemeHeatChild[] = [];
       for (const dir of SCIENCE_DIRS) {
         const partUSDm = byPart.get(dir) ?? 0;
-        if (partUSDm > 0) rows.push({ key: dir, label: dir, usdM: partUSDm });
+        if (partUSDm > 0) rows.push({ key: dir, label: dir, usdM: partUSDm, ...heatChange(partUSDm, prevByPart?.get(dir) ?? 0) });
       }
       const other = byPart.get('__other') ?? 0;
-      if (other > 0) rows.push({ key: 'other', label: null, usdM: other });
+      if (other > 0) rows.push({ key: 'other', label: null, usdM: other, ...heatChange(other, prevByPart?.get('__other') ?? 0) });
       if (rows.some((row) => row.label)) children = rows;
-    } else if (byPart && usdM > 0 && key === 'Physical AI') {
+    } else if (byPart && key === 'Physical AI') {
       const rows: ThemeHeatChild[] = [];
       const rua = byPart.get(ROBOT_USE_AGENT_DIR) ?? 0;
-      if (rua > 0) rows.push({ key: ROBOT_USE_AGENT_DIR, label: RUA_LABEL, usdM: rua });
+      if (rua > 0) rows.push({ key: ROBOT_USE_AGENT_DIR, label: RUA_LABEL, usdM: rua, ...heatChange(rua, prevByPart?.get(ROBOT_USE_AGENT_DIR) ?? 0) });
       const other = byPart.get('__other') ?? 0;
-      if (other > 0) rows.push({ key: 'other', label: null, usdM: other });
+      if (other > 0) rows.push({ key: 'other', label: null, usdM: other, ...heatChange(other, prevByPart?.get('__other') ?? 0) });
       if (rows.some((row) => row.label)) children = rows;
     }
-    return { key, usdM, children };
+    return [{ key, usdM, ...heatChange(usdM, prevUsdM), children }];
   });
 
-  // 有融资的题材从左到右由大到小；本期没有融资的固定尾部灰块不参与面积比例。
-  return blocks.sort((a, b) => {
-    if (a.usdM === 0 || b.usdM === 0) return a.usdM === b.usdM ? 0 : a.usdM === 0 ? 1 : -1;
-    return b.usdM - a.usdM;
-  });
+  // 有融资的题材从左到右按本期融资额由大到小；无融资题材已排除。
+  return blocks.sort((a, b) => b.usdM - a.usdM);
 }
 
 export function weekThemeHeat(): ThemeHeat[] {

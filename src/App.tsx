@@ -42,6 +42,8 @@ export default function App() {
   const [dealFilter, setDealFilter] = useState('全部');
   // 在「一周速览」卡切换题材时重置交易表（换 key 重挂载，清空搜索 / 市场筛选与展开状态）
   const [dealViewReset, setDealViewReset] = useState(0);
+  // 只记录从周卡/热门板块点进去的筛选；DEAL FLOW 页签自己设的筛选不被空白点击误清。
+  const weekThemePickedRef = useRef(false);
   const weekSnapshot = useMemo(() => weekGlance(), []);
   const weeklyArchiveList = useMemo(() => weeklyArchiveArticles(weekSnapshot), [weekSnapshot]);
   // 行业动态：列表 / 文章两态共用同一个弹窗历史层；分享层叠在文章之上。
@@ -298,11 +300,33 @@ export default function App() {
     setArticleCenter(null);
     if (!viaPop && (window.history.state as { pmb?: string } | null)?.pmb === 'articles') window.history.back();
   };
-  // 一周速览卡的「热门题材」与交易表共用题材筛选；再次点击取消
+  // 一周速览卡的「热门题材」与交易表共用题材筛选；再次点击或点页面空白处取消。
   const selectWeekTheme = (t: string) => {
-    setDealFilter((cur) => (cur === t ? '全部' : t));
+    const next = dealFilter === t ? '全部' : t;
+    weekThemePickedRef.current = next !== '全部';
+    setDealFilter(next);
     setDealViewReset((n) => n + 1);
   };
+  const setDealFilterFromPanel = (f: string) => {
+    weekThemePickedRef.current = false;
+    setDealFilter(f);
+  };
+  useEffect(() => {
+    if (dealFilter === '全部' || !weekThemePickedRef.current) return;
+    const onBlankClick = (e: MouseEvent) => {
+      if (!weekThemePickedRef.current) return;
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      // 控件、链接、输入、弹层内点击都不属于“点空白处”，交给各自的原生行为。
+      if (target.closest('button, a, input, textarea, select, label, summary, [role="button"], [role="tab"], [contenteditable="true"]')) return;
+      if (document.querySelector('[role="dialog"], [role="alertdialog"], dialog[open]')) return;
+      weekThemePickedRef.current = false;
+      setDealFilter('全部');
+      setDealViewReset((n) => n + 1);
+    };
+    document.addEventListener('click', onBlankClick, true);
+    return () => document.removeEventListener('click', onBlankClick, true);
+  }, [dealFilter]);
   // 详情弹窗内左右切换（按当前列表顺序循环）
   const navDeal = (dir: 1 | -1) => {
     setShareOpen(false);
@@ -481,7 +505,7 @@ export default function App() {
           key={dealViewReset}
           selected={selDeal?.id ?? null}
           filter={dealFilter}
-          setFilter={setDealFilter}
+          setFilter={setDealFilterFromPanel}
           onSelect={openDeal}
           onList={setDealList}
         />
