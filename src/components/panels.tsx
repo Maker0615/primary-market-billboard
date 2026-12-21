@@ -142,11 +142,16 @@ function ThemeHeatStrip({ themes, active, onSelect }: {
   return (
     <div className="week-heat">
       <div className="week-heat-head">
-        <span className="week-heat-title">热门板块</span>
+        <span className="week-label week-heat-title">热门板块</span>
         <span className="week-heat-swipe" aria-hidden="true">左右滑动查看<ChevronRight size={13} strokeWidth={1.8} /></span>
       </div>
       <div className="week-heat-scroll">
-        <div className="week-heat-strip" role="group" aria-label="本期题材融资周环比热力图，面积表示本周融资额，绿涨红跌">
+        <div
+          className="week-heat-strip"
+          data-has-selection={themes.some((theme) => theme.key === active) ? 'true' : undefined}
+          role="group"
+          aria-label="本期题材板块融资周环比热力图，面积表示本周融资额，绿涨红跌"
+        >
           {themes.map((theme) => {
             const level = changeHeatLevel(theme.changePct);
             const children = theme.children;
@@ -286,12 +291,12 @@ export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpe
         {topTheme && (
           <button
             type="button"
-            className={`week-card week-card-btn${themeOn ? ' week-card-on' : ''}`}
+            className="week-card week-card-btn"
             onClick={() => onTheme(topTheme.key)}
             aria-pressed={themeOn}
           >
             <span className="week-label">
-              热门题材<ChevronRight size={12} strokeWidth={1.8} className="week-arrow" aria-hidden="true" />
+              热门板块<ChevronRight size={12} strokeWidth={1.8} className="week-arrow" aria-hidden="true" />
             </span>
             <span className="week-value">{topTheme.key}</span>
             <span className="week-sub">{topTheme.count} 笔 · 占 {Math.round((topTheme.count / g.count) * 100)}%</span>
@@ -431,7 +436,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
           <button
             type="button" className="m-filter-btn" onClick={toggleMFilter}
             aria-expanded={mFilterOpen} aria-controls="m-filter-drawer" aria-haspopup="dialog"
-            aria-label="筛选题材与市场"
+            aria-label="筛选题材板块与市场"
           >
             <Filter size={13} aria-hidden="true" />
             <span>{filterSummary}</span>
@@ -447,7 +452,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
                 <span className="m-filter-pop-title">筛选交易</span>
               </div>
               <div className="m-filter-group">
-                <span className="m-filter-group-label">题材</span>
+                <span className="m-filter-group-label">题材板块</span>
                 <div className="m-filter-opts">
                   {THEME_TABS.map((t) => (
                     <button
@@ -499,7 +504,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
       <div className="thead">
         <span className="c-date">日期</span><span className="c-co">公司</span>
         <span className="c-mkt">市场</span><span className="c-round">轮次</span>
-        <span className="c-theme">题材</span><span className="c-amt">融资金额</span>
+        <span className="c-theme">题材板块</span><span className="c-amt">融资金额</span>
         <span className="c-val">本轮估值</span>
       </div>
       <div className="tbody">
@@ -510,7 +515,12 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
           const valTxt = `${v.short}${v.estimated ? '*' : ''}`;
           const barW = Math.max(1.5, (d.amtUSDm / maxRowUSDm) * 100);
           return (
-            <div key={d.id} className={`trow ${selected === d.id ? 'trow-on' : ''}`} onClick={() => handleRowClick(d)}>
+            <div
+              key={d.id}
+              className={`trow ${selected === d.id ? 'trow-on' : ''}`}
+              data-theme-filter-keep
+              onClick={() => handleRowClick(d)}
+            >
               <span className="c-date" style={{ color: GRAY }}>{dealDateLabel(d)}</span>
               <span className="c-co ellipsis" style={{ color: IVORY }}>{d.co}</span>
               <span className="c-mkt" style={{ color: GRAY }}>{d.mkt}</span>

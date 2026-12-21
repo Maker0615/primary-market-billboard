@@ -300,7 +300,7 @@ export default function App() {
     setArticleCenter(null);
     if (!viaPop && (window.history.state as { pmb?: string } | null)?.pmb === 'articles') window.history.back();
   };
-  // 一周速览卡的「热门题材」与交易表共用题材筛选；再次点击或点页面空白处取消。
+  // 一周速览卡的「热门板块」与交易表共用题材板块筛选；再次点击或点页面空白处取消。
   const selectWeekTheme = (t: string) => {
     const next = dealFilter === t ? '全部' : t;
     weekThemePickedRef.current = next !== '全部';
@@ -317,8 +317,8 @@ export default function App() {
       if (!weekThemePickedRef.current) return;
       const target = e.target;
       if (!(target instanceof Element)) return;
-      // 控件、链接、输入、弹层内点击都不属于“点空白处”，交给各自的原生行为。
-      if (target.closest('button, a, input, textarea, select, label, summary, [role="button"], [role="tab"], [contenteditable="true"]')) return;
+      // 控件、项目行、链接、输入、弹层内点击都不属于“点空白处”，交给各自的原生行为。
+      if (target.closest('button, a, input, textarea, select, label, summary, [role="button"], [role="tab"], [contenteditable="true"], [data-theme-filter-keep]')) return;
       if (document.querySelector('[role="dialog"], [role="alertdialog"], dialog[open]')) return;
       weekThemePickedRef.current = false;
       setDealFilter('全部');
@@ -594,7 +594,7 @@ export default function App() {
 
       {/* ── 交易详情弹窗 ── */}
       {selDeal && (
-        <div className="modal-mask" onClick={() => closeDeal()}>
+        <div className="modal-mask" role="dialog" aria-modal="true" aria-label="交易详情" onClick={() => closeDeal()}>
           {dealList.length > 1 && (
             <button className="modal-nav modal-nav-l" aria-label="上一笔"
               onClick={(e) => { e.stopPropagation(); navDeal(-1); }}>‹</button>
