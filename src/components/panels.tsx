@@ -1,10 +1,10 @@
 // ── 面板组件：四维统计 / 一级市场交易 / 详情 / 数据源 ───────────────────────
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, Filter, Megaphone, Search } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, Filter, Landmark, Megaphone, Search, Waves } from 'lucide-react';
 import { DEALS, DATA_ASOF, dealDateLabel, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
 import { quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance } from '../lib/stats';
-import { buildWeekSummary, moneyShort } from '../lib/weekly';
+import { moneyShort, weeklyTickerArticles } from '../lib/weekly';
 import { QuarterlyChart, HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, IVORY, GRAY, DONUT_COLORS } from './charts';
 import { useIsMobile } from '../lib/useIsMobile';
 import { shieldNextClick } from '../lib/overlayDismiss';
@@ -108,39 +108,95 @@ function TrendArrow({ dir }: { dir: TrendDir }) {
   );
 }
 
-export function WeekGlanceCard({ onSelect, filter, onTheme, onReadReport }: {
+const WEEK_TICKER_ICONS = { trade: Megaphone, exchange: Landmark, funding: Waves };
+
+export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpenArticles }: {
   onSelect: (d: Deal) => void;
   filter: string;
   onTheme: (t: string) => void;
-  onReadReport: () => void;
+  onOpenArticle: (id: string) => void;
+  onOpenArticles: () => void;
 }) {
   const g = useMemo(() => weekGlance(), []);
+  const ticker = useMemo(() => weeklyTickerArticles(g), [g]);
+  const tickerKey = ticker.map((a) => `${a.id}:${a.headline}`).join('|');
+  const [tickIndex, setTickIndex] = useState(0);
+  const [tickerPaused, setTickerPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const apply = () => setReducedMotion(mq.matches);
+    apply();
+    mq.addEventListener?.('change', apply);
+    return () => mq.removeEventListener?.('change', apply);
+  }, []);
+
+  // 三篇文章共用一行轮播，每 5 秒滚动替换；鼠标悬停或键盘聚焦时暂停，方便阅读和点击。
+  useEffect(() => {
+    if (ticker.length < 2 || tickerPaused || reducedMotion) return;
+    const timer = window.setInterval(() => {
+      setTickIndex((i) => (i + 1) % ticker.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [ticker.length, tickerKey, tickerPaused, reducedMotion]);
+
   if (!g.count) return null;
   const { topTheme, topDeal } = g;
   const dmy = (iso: string) => iso.slice(5).replace('-', '/');
   const themeOn = !!topTheme && filter === topTheme.key;
-  const summary = buildWeekSummary(g);
+  const active = ticker[Math.min(tickIndex, Math.max(0, ticker.length - 1))];
+  const ActiveIcon = active ? (WEEK_TICKER_ICONS[active.kind] ?? Megaphone) : Megaphone;
+  const pickTick = (i: number) => setTickIndex(((i % ticker.length) + ticker.length) % ticker.length);
   return (
     <section className="section week-band" aria-labelledby="week-title">
       <div className="week-head">
         <h2 id="week-title" className="week-title">一周速览</h2>
         <span className="week-range">{dmy(g.weekStart)}–{dmy(g.weekEnd)}</span>
-        <span className="week-asof">数据截至 {DATA_ASOF.slice(5)}</span>
       </div>
-      <button
-        type="button"
-        className="week-summary"
-        onClick={onReadReport}
-        aria-haspopup="dialog"
-        aria-label={`${summary} 打开本周综述`}
-        title="阅读本周融资综述"
-      >
-        <Megaphone className="week-summary-horn" size={16} strokeWidth={2} aria-hidden="true" />
-        <span className="week-summary-text">{summary}</span>
-        <span className="week-summary-cta" aria-hidden="true">
-          阅读全文<ChevronRight size={13} strokeWidth={2} />
-        </span>
-      </button>
+      {active && (
+        <div
+          className="week-ticker"
+          onPointerEnter={() => setTickerPaused(true)}
+          onPointerLeave={() => setTickerPaused(false)}
+          onFocusCapture={() => setTickerPaused(true)}
+          onBlurCapture={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setTickerPaused(false);
+          }}
+        >
+          <button
+            type="button"
+            className="week-ticker-main"
+            onClick={() => onOpenArticle(active.id)}
+            aria-haspopup="dialog"
+            aria-label={`${active.label}：${active.headline}，打开文章`}
+            title={`打开${active.label}`}
+          >
+            <ActiveIcon className="week-ticker-icon" size={16} strokeWidth={1.9} aria-hidden="true" />
+            <span className={`week-ticker-tag week-ticker-tag-${active.kind}`}>{active.label}</span>
+            <span key={active.id} className="week-ticker-copy">
+              <span className="week-ticker-headline">{active.headline}</span>
+            </span>
+            <ChevronRight className="week-ticker-arrow" size={15} strokeWidth={2} aria-hidden="true" />
+          </button>
+          <div className="week-ticker-dots" role="group" aria-label="切换本周三篇文章">
+            {ticker.map((article, i) => (
+              <button
+                key={article.id}
+                type="button"
+                className={`week-ticker-dot${i === tickIndex ? ' is-on' : ''}`}
+                onClick={() => pickTick(i)}
+                aria-label={`切换到${article.label}：${article.headline}`}
+                aria-pressed={i === tickIndex}
+                title={article.label}
+              />
+            ))}
+          </div>
+          <button type="button" className="week-archive-cta" onClick={onOpenArticles} aria-haspopup="dialog">
+            行业动态<ChevronRight size={13} strokeWidth={2} aria-hidden="true" />
+          </button>
+        </div>
+      )}
       <div className="week-cards">
         <div className="week-card">
           <span className="week-label">本周交易</span>

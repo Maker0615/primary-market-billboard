@@ -1,93 +1,332 @@
 {
-  "weekStart": "2026-12-14",
-  "weekEnd": "2026-12-20",
-  "asOf": "2026-12-20",
-  "summary": "投资人喊“退烧”、估值仍未降：一级市场的大额暖意，只属于少数头部项目。",
-  "headline": "28亿美元的一周：超级融资托起AI热度，投资人却说一级市场在“退烧”",
-  "dek": "本周17笔融资合计约28.08亿美元，Physical Intelligence一笔拿下15亿美元；但据证券时报报道，多位一线投资人直言热门赛道退烧、估值尚未松动。数据热与体感冷，构成这一周最鲜明的两面。",
-  "body": [
-    "据 Primary Market Billboard 样本统计，12月14日至20日共收录17笔融资，金额合计约28.08亿美元，较上周的10.35亿美元增长约171%；同期交易笔数由25笔降至17笔，减少32%。平均单笔金额升至约1.65亿美元，融资额中位数为5500万美元，高于上周的3000万美元。金额端明显升温，但17笔的数量收缩，说明这轮热度并不均衡。",
-    "热度首先来自AI。具身智能公司 Physical Intelligence 的D轮融资15亿美元、披露估值206亿美元，单笔占本周总额的53.4%；AI4AI赛道则有Goodfire（2亿美元C轮）、All Purpose（三轮早期融资合计1.8亿美元）、NetBox Labs（超8500万美元C轮）等5笔交易，合计5.36亿美元。生物科技与AI4S同样活跃：Airfield Bio以2.85亿美元A轮、Terray Therapeutics以1.57亿美元C轮、Polyphron以8150万美元A轮进入本周前十大交易。剔除 Physical Intelligence，其余16笔仍合计约13.08亿美元，较上周增长约26%。",
-    "但在融资数据之外，一级市场的“体感温度”明显更低。证券时报12月16日的报道中，中科创星创始合伙人米磊称，上半年“一周要开两次投委会”，下半年已“一周限定开一次，一次不能超过三个项目”；创东方投资总裁、合伙人肖珂直言“热度降了，估值还没有降”；合创资本合伙人林恩峰则把当前变化视为“市场回归理性的表现”，并强调不会盲目跟风。钱并非离场，而是更集中地流向少数头部项目，机构也更愿意花时间看基本面与长期价值。",
-    "更广口径的行业动向也在印证这种分化。虎嗅·曼谈AI的周报统计，12月13日至19日全网共追踪到64起融资，其中40起与AI产业链相关，占62.5%；触觉厂商正从零部件延伸到训练数据与模型，AI for Science在材料、虚拟细胞、创新药等细分方向持续获投。Goodfire创始人Eric Ho在融资公告中称，模型仍在靠试错训练、思维链越来越不透明，“失去对AI系统的控制已是当下的现实关切”。Forbion合伙人Mathias Vinter则看好Airfield Bio旗下AB-6725同时靶向TSLP与IL-33的机制，认为这一双重靶向有望应对互补的气道炎症驱动因素。",
-    "冷的一面同样清楚：本周样本中，上周还有3笔的脑机接口没有新增，大健康也挂零；Physical AI仅Ellipsis Health一笔。地域上，美国10笔、26.30亿美元，占93.6%，中国7笔、1.78亿美元且多为早期；资金和热度都向少数赛道、少数公司集中。对投资人而言，这一周更像是一场估值与耐心的压力测试：AI的产业趋势仍被普遍看好，但只有把技术、订单和长期价值说清楚的项目，才能穿越“退烧”期。"
-  ],
-  "voices": [
+  "version": 2,
+  "editions": [
     {
-      "name": "米磊",
-      "title": "中科创星创始合伙人",
-      "view": "上半年太过火爆，一周要开两次投委会。下半年逐渐放缓节奏，一周限定开一次，一次不能超过三个项目。",
-      "context": "谈一级市场投融资节奏变化",
-      "date": "2026-12-16",
-      "sourceLabel": "证券时报",
-      "url": "https://www.stcn.com/article/detail/4384246.html"
-    },
-    {
-      "name": "肖珂",
-      "title": "创东方投资总裁、合伙人",
-      "view": "热度降了，估值还没有降。从投资的角度来说，应该是更从容了。",
-      "context": "谈热门赛道退烧后的估值感受",
-      "date": "2026-12-16",
-      "sourceLabel": "证券时报",
-      "url": "https://www.stcn.com/article/detail/4384246.html"
-    },
-    {
-      "name": "林恩峰",
-      "title": "合创资本合伙人",
-      "view": "在当前市场，我们还是按照自己的投资节奏和逻辑，比如行业发展阶段、项目基本面和长期发展预期等综合评估。",
-      "context": "谈机构如何应对市场回调",
-      "date": "2026-12-16",
-      "sourceLabel": "证券时报",
-      "url": "https://www.stcn.com/article/detail/4384246.html"
-    },
-    {
-      "name": "Mathias Vinter",
-      "title": "Forbion 合伙人",
-      "view": "AB-6725 同时靶向 TSLP 与 IL-33，为应对互补的气道炎症驱动因素提供了有吸引力的方案。",
-      "context": "谈共同领投 Airfield Bio A轮",
-      "date": "2026-12-17",
-      "sourceLabel": "Forbion",
-      "url": "https://forbion.com/de/news-insights/news/forbion-co-leads-285-million-series-a-in-airfield-bio-to-advance-novel-best-in-class-biologic-therapies-in-immunology-inflammation/",
-      "note": "观点摘译"
-    },
-    {
-      "name": "Eric Ho",
-      "title": "Goodfire 创始人",
-      "view": "模型仍在靠试错训练，思维链推理越来越不透明，失去对 AI 系统的控制已是当下的现实关切。",
-      "context": "谈AI可解释性融资",
-      "date": "2026-12-15",
-      "sourceLabel": "Goodfire",
-      "url": "https://www.goodfire.com/blog/our-series-c",
-      "note": "观点摘译"
+      "weekStart": "2026-12-14",
+      "weekEnd": "2026-12-20",
+      "asOf": "2026-12-20",
+      "summary": "投资人喊“退烧”、估值仍未降：一级市场的大额暖意，只属于少数头部项目。",
+      "generatedAt": "2026-12-21T10:10:00+08:00",
+      "articles": [
+        {
+          "id": "2026-12-14-trade",
+          "kind": "trade",
+          "label": "交易观察",
+          "summary": "投资人喊“退烧”、估值仍未降：一级市场的大额暖意，只属于少数头部项目。",
+          "headline": "28亿美元的一周：超级融资托起AI热度，投资人却说一级市场在“退烧”",
+          "dek": "本周17笔融资合计约28.08亿美元，Physical Intelligence一笔拿下15亿美元；但据证券时报报道，多位一线投资人直言热门赛道退烧、估值尚未松动。数据热与体感冷，构成这一周最鲜明的两面。",
+          "body": [
+            "据 Primary Market Billboard 样本统计，12月14日至20日共收录17笔融资，金额合计约28.08亿美元，较上周的10.35亿美元增长约171%；同期交易笔数由25笔降至17笔，减少32%。平均单笔金额升至约1.65亿美元，融资额中位数为5500万美元，高于上周的3000万美元。金额端明显升温，但17笔的数量收缩，说明这轮热度并不均衡。",
+            "热度首先来自AI。具身智能公司 Physical Intelligence 的D轮融资15亿美元、披露估值206亿美元，单笔占本周总额的53.4%；AI4AI赛道则有Goodfire（2亿美元C轮）、All Purpose（三轮早期融资合计1.8亿美元）、NetBox Labs（超8500万美元C轮）等5笔交易，合计5.36亿美元。生物科技与AI4S同样活跃：Airfield Bio以2.85亿美元A轮、Terray Therapeutics以1.57亿美元C轮、Polyphron以8150万美元A轮进入本周前十大交易。剔除 Physical Intelligence，其余16笔仍合计约13.08亿美元，较上周增长约26%。",
+            "但在融资数据之外，一级市场的“体感温度”明显更低。证券时报12月16日的报道中，中科创星创始合伙人米磊称，上半年“一周要开两次投委会”，下半年已“一周限定开一次，一次不能超过三个项目”；创东方投资总裁、合伙人肖珂直言“热度降了，估值还没有降”；合创资本合伙人林恩峰则把当前变化视为“市场回归理性的表现”，并强调不会盲目跟风。钱并非离场，而是更集中地流向少数头部项目，机构也更愿意花时间看基本面与长期价值。",
+            "更广口径的行业动向也在印证这种分化。虎嗅·曼谈AI的周报统计，12月13日至19日全网共追踪到64起融资，其中40起与AI产业链相关，占62.5%；触觉厂商正从零部件延伸到训练数据与模型，AI for Science在材料、虚拟细胞、创新药等细分方向持续获投。Goodfire创始人Eric Ho在融资公告中称，模型仍在靠试错训练、思维链越来越不透明，“失去对AI系统的控制已是当下的现实关切”。Forbion合伙人Mathias Vinter则看好Airfield Bio旗下AB-6725同时靶向TSLP与IL-33的机制，认为这一双重靶向有望应对互补的气道炎症驱动因素。",
+            "冷的一面同样清楚：本周样本中，上周还有3笔的脑机接口没有新增，大健康也挂零；Physical AI仅Ellipsis Health一笔。地域上，美国10笔、26.30亿美元，占93.6%，中国7笔、1.78亿美元且多为早期；资金和热度都向少数赛道、少数公司集中。对投资人而言，这一周更像是一场估值与耐心的压力测试：AI的产业趋势仍被普遍看好，但只有把技术、订单和长期价值说清楚的项目，才能穿越“退烧”期。"
+          ],
+          "voicesTitle": "投资人与产业观点",
+          "voices": [
+            {
+              "name": "米磊",
+              "title": "中科创星创始合伙人",
+              "view": "上半年太过火爆，一周要开两次投委会。下半年逐渐放缓节奏，一周限定开一次，一次不能超过三个项目。",
+              "context": "谈一级市场投融资节奏变化",
+              "date": "2026-12-16",
+              "sourceLabel": "证券时报",
+              "url": "https://www.stcn.com/article/detail/4384246.html"
+            },
+            {
+              "name": "肖珂",
+              "title": "创东方投资总裁、合伙人",
+              "view": "热度降了，估值还没有降。从投资的角度来说，应该是更从容了。",
+              "context": "谈热门赛道退烧后的估值感受",
+              "date": "2026-12-16",
+              "sourceLabel": "证券时报",
+              "url": "https://www.stcn.com/article/detail/4384246.html"
+            },
+            {
+              "name": "林恩峰",
+              "title": "合创资本合伙人",
+              "view": "在当前市场，我们还是按照自己的投资节奏和逻辑，比如行业发展阶段、项目基本面和长期发展预期等综合评估。",
+              "context": "谈机构如何应对市场回调",
+              "date": "2026-12-16",
+              "sourceLabel": "证券时报",
+              "url": "https://www.stcn.com/article/detail/4384246.html"
+            },
+            {
+              "name": "Mathias Vinter",
+              "title": "Forbion 合伙人",
+              "view": "AB-6725 同时靶向 TSLP 与 IL-33，为应对互补的气道炎症驱动因素提供了有吸引力的方案。",
+              "context": "谈共同领投 Airfield Bio A轮",
+              "date": "2026-12-17",
+              "sourceLabel": "Forbion",
+              "url": "https://forbion.com/de/news-insights/news/forbion-co-leads-285-million-series-a-in-airfield-bio-to-advance-novel-best-in-class-biologic-therapies-in-immunology-inflammation/",
+              "note": "观点摘译"
+            },
+            {
+              "name": "Eric Ho",
+              "title": "Goodfire 创始人",
+              "view": "模型仍在靠试错训练，思维链推理越来越不透明，失去对 AI 系统的控制已是当下的现实关切。",
+              "context": "谈AI可解释性融资",
+              "date": "2026-12-15",
+              "sourceLabel": "Goodfire",
+              "url": "https://www.goodfire.com/blog/our-series-c",
+              "note": "观点摘译"
+            }
+          ],
+          "sources": [
+            {
+              "label": "证券时报：一级市场热门赛道“退烧”！投资人终于可以喘口气了",
+              "url": "https://www.stcn.com/article/detail/4384246.html",
+              "date": "2026-12-16"
+            },
+            {
+              "label": "虎嗅·曼谈AI：做机器人触觉的公司，为什么投起了训练数据？",
+              "url": "https://www.huxiu.com/article/4915021.html",
+              "date": "2026-12-20"
+            },
+            {
+              "label": "Goodfire：We raised $200M to solve interpretability",
+              "url": "https://www.goodfire.com/blog/our-series-c",
+              "date": "2026-12-15"
+            },
+            {
+              "label": "Forbion：Co-Leads $285 Million Series A in Airfield Bio",
+              "url": "https://forbion.com/de/news-insights/news/forbion-co-leads-285-million-series-a-in-airfield-bio-to-advance-novel-best-in-class-biologic-therapies-in-immunology-inflammation/",
+              "date": "2026-12-17"
+            },
+            {
+              "label": "SiliconANGLE：Physical Intelligence raises $1.5B",
+              "url": "https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/",
+              "date": "2026-12-16"
+            }
+          ],
+          "method": "editorial-research"
+        },
+        {
+          "id": "2026-12-14-exchange",
+          "kind": "exchange",
+          "label": "监管动态",
+          "coverage": ["CN", "US", "HK"],
+          "headline": "交易所的一周三题：严监管、改规则、抢时长",
+          "dek": "证监会拟对控制权交易违法主体罚没3.9亿元，沪深北交易所同提稳市与严监管；港交所拟将GEM并入主板，美股“23×5”夜盘首周成交403亿美元。交易所竞争，正从争夺上市资源延伸到交易制度、上市门槛与投资者保护。",
+          "body": [
+            "这一周，交易所和监管者的动作集中在三件事：收紧违规控制权交易的口子，重新划分上市板块，争夺更长的交易时间。它们看似分散，实际上都在回答同一个问题：当资金和优质公司可以跨市场流动，交易所拿什么吸引并留住它们。",
+            "A股的第一条主线是严监管。证监会12月18日通报，对天普股份及收购人中昊芯英等相关主体在控制权变更中的严重违法行为拟罚没合计3.9亿元，并责令改正违法收购行为；改正前，限制中昊芯英及其一致行动人行使表决权。通报称相关主体涉嫌财务造假、信息披露重大遗漏和内幕交易，涉嫌证券犯罪线索将依法移送公安机关。此前一天，证监会主席吴清召开专家企业家座谈会，听取健全中长期资金长周期考核、深化再融资和并购重组改革等建议。上交所、深交所、北交所则在12月17日同声强调稳市、服务科技创新与严监管，提出加强IPO、再融资、融资融券的逆周期调节，并协同治理资本市场“小作文”。",
+            "港股的主线是改制。港交所全资附属联交所建议把GEM整体并入主板，并引入有限度交易机制（RTM）。截至12月15日，GEM有301家上市公司、总市值约686.08亿港元，当日成交额仅7707.72万港元，116家公司零成交，结构性问题十分突出。方案拟把现有GEM发行人改为适用主板第18D章，股份代号保留但加特别标记，不设过渡期，且第18D章证券不符合港股通纳入资格。咨询期到2027年2月12日。港交所称，改革旨在优化上市规则架构，而非放宽现行GEM的核心上市要求。",
+            "美股的主线是延长交易时间，但首周热度低于市场想象。据Massive数据，12月6日启动的“23×5”夜盘首周成交额403亿美元，日均约81亿美元，仅相当于当日总成交额的0.9%；五家开办夜盘的交易所合计约129亿美元，占32%，其余68%来自场外。英伟达夜盘成交36.9亿美元，但仅占其完整交易日成交额的约2.1%；Crisil Coalition Greenwich的调查中，60%的美国机构股票交易员对全天候交易没有兴趣。与此同时，产品边界继续外扩：SEC工作人员12月15日就WisdomTree发行链上代币化ETF份额发出不采取行动函；同一天，纳斯达克关于三倍做多比特币、以太坊ETF的上市规则变更获准立即生效。",
+            "把三地放在一起看，全球交易所的竞争正在从“谁来上市、成交多少”扩展到规则供给的速度：A股以重罚和全链条监管提高违法成本，港股试图把中小企业的身份标签从GEM平移到主板，美股则以23小时交易、链上份额和杠杆产品争夺增量。短期看，延长时间未必带来等比例成交，板块合并也不会自动创造流动性；真正决定资金去向的，仍是更透明的规则、更有效的定价和更可信的投资者保护。对一级市场而言，IPO入口和退出渠道的规则变化，比单周指数波动更值得跟踪。"
+          ],
+          "voicesTitle": "监管与市场声音",
+          "voices": [
+            {
+              "name": "中国证监会座谈会与会专家",
+              "title": "12月17日专家企业家座谈会",
+              "view": "持续完善资本市场稳市机制，加强输入性风险防范应对；推动健全各类中长期资金长周期考核机制，更好促进“长钱长投”。",
+              "context": "对资本市场和金融形势提出的意见建议",
+              "date": "2026-12-18",
+              "sourceLabel": "中国证监会",
+              "url": "https://www.csrc.gov.cn/csrc/c100028/c7678684/content.shtml",
+              "note": "官方通稿摘录"
+            },
+            {
+              "name": "香港交易所",
+              "title": "联交所GEM改革咨询文件",
+              "view": "此次改革旨在优化上市规则架构，而非放宽现行GEM的核心上市要求。",
+              "context": "谈GEM并入主板的改革边界",
+              "date": "2026-12-16",
+              "sourceLabel": "证券日报",
+              "url": "https://finance.sina.com.cn/jjxw/2026-12-16/doc-inkehqca1212727.shtml"
+            },
+            {
+              "name": "齐梦林",
+              "title": "华商律师事务所执行合伙人",
+              "view": "若方案落地，对于GEM挂牌企业中成交量低且主营业务承压的公司，并入主板并不会自动触发加速出清，因为现行保障与规管措施均予保留，停牌与除牌制度仍按既有标准执行；真正有业务的公司若想转向第18A章（生物科技公司上市专章）或第18C章（特专科技公司上市专章），现行一般转板及简化转板机制均获保留，但须自行满足相应章节的更高门槛，并非自动获得资格。",
+              "context": "谈GEM并入主板后的存量公司",
+              "date": "2026-12-16",
+              "sourceLabel": "证券日报",
+              "url": "https://finance.sina.com.cn/jjxw/2026-12-16/doc-inkehqca1212727.shtml"
+            },
+            {
+              "name": "黄立冲",
+              "title": "汇生国际资本有限公司总裁",
+              "view": "通过引入风险承受能力更强的专业投资者，部分停牌公司有望重建价格发现机制。",
+              "context": "谈有限度交易机制（RTM）",
+              "date": "2026-12-16",
+              "sourceLabel": "证券日报",
+              "url": "https://finance.sina.com.cn/jjxw/2026-12-16/doc-inkehqca1212727.shtml"
+            },
+            {
+              "name": "袁梅",
+              "title": "沙利文捷利研究总监",
+              "view": "近一年港股GEM公司中，已有超10家公司完成或正在申请转主板上市。不同于本次新规，这些公司若成功转板，将获得不带特殊标识的主板身份，拥有入选恒生综合指数及港股通的机会。",
+              "context": "谈GEM公司的转板路径",
+              "date": "2026-12-16",
+              "sourceLabel": "证券日报",
+              "url": "https://finance.sina.com.cn/jjxw/2026-12-16/doc-inkehqca1212727.shtml"
+            }
+          ],
+          "sources": [
+            {
+              "label": "中国证监会：严肃查处中昊芯英、天普股份及相关主体重大违法案件",
+              "url": "https://www.csrc.gov.cn/csrc/c100028/c7678394/content.shtml",
+              "date": "2026-12-18",
+              "market": "CN"
+            },
+            {
+              "label": "中国证监会：贯彻中央经济工作会议精神 召开专家企业家座谈会",
+              "url": "https://www.csrc.gov.cn/csrc/c100028/c7678684/content.shtml",
+              "date": "2026-12-18",
+              "market": "CN"
+            },
+            {
+              "label": "北京日报：事关稳市、服务、严监管 三大交易所集体发声",
+              "url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202612/t20261217_4997942.html",
+              "date": "2026-12-17",
+              "market": "CN"
+            },
+            {
+              "label": "证券日报：港股创业板将落幕",
+              "url": "https://finance.sina.com.cn/jjxw/2026-12-16/doc-inkehqca1212727.shtml",
+              "date": "2026-12-16",
+              "market": "HK"
+            },
+            {
+              "label": "东方财富研究中心：美股夜盘首周成交403亿美元 英伟达屈居第二",
+              "url": "https://finance.eastmoney.com/a/202612143954879747.html",
+              "date": "2026-12-14",
+              "market": "US"
+            },
+            {
+              "label": "Morgan Lewis：SEC Staff Issues No-Action Letter on Tokenized ETFs",
+              "url": "https://www.morganlewis.com/fr/pubs/2026/12/sec-staff-issues-no-action-letter-on-tokenized-etfs-mutual-fund-etf-share-classes",
+              "date": "2026-12-17",
+              "market": "US"
+            },
+            {
+              "label": "Federal Register：Nasdaq Notice of Filing and Immediate Effectiveness（SR-NASDAQ-2026-118）",
+              "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-18/pdf/2026-25768.pdf",
+              "date": "2026-12-18",
+              "market": "US"
+            }
+          ],
+          "method": "editorial-research"
+        },
+        {
+          "id": "2026-12-14-funding",
+          "kind": "funding",
+          "label": "资金流向",
+          "coverage": ["CN", "US"],
+          "headline": "一周资金面：150亿银行长钱入场，美国PE巨头同周超额关账",
+          "dek": "工行、农行拟以150亿元自有资金出资中网投；中文投基金515亿元子基金群落地。美国TJC、AIP、JFLCO等大型PE同周完成大额关账。全球一级市场募资，都在向有长期资本和业绩记录的管理人集中。",
+          "body": [
+            "这一周，全球一级市场资金面的共同主题不是“钱少了”，而是“钱更挑人了”。中国出现银行系LP与国家级母基金的大额出资，美国则是多家成熟PE机构迅速超额关账。长钱仍在，但入口变得更窄，跟谁走、怎么退出，比以往任何时候都重要。",
+            "中国市场最直接的增量来自银行。12月18日盘后，工商银行、农业银行先后公告，拟以自有资金向中国互联网投资基金（有限合伙）分别出资100亿元和50亿元。中网投规划总规模1000亿元，由中央网信办、财政部共同发起，重点投向互联网基础关键技术与设施、网络安全、云计算、大数据、人工智能等。母基金研究中心指出，两家国有大行以自有资金大手笔出资具有示范效应，有望带动更多银行系资金布局股权投资。不过，银行系AIC目前更多在做直投基金管理人；一位北京VC机构IR总监直言，这一定程度上加剧了民营GP的募资竞争，对社会资本形成挤出。",
+            "国家级母基金也在密集出手。12月11日至12日，中国文化产业投资基金在深圳签约、启动总规模515亿元的子基金群，包括8只投资子基金签约、8只子基金启动，重点投向人工智能、文化内容创新、文化科技融合等方向。母基金研究中心创始人唐劲草在2026第八届中国母基金50人论坛上给出的数据更直接：2026年民营资本占创投基金总规模的比重已不足10%，国资成为资金主力并主导产业方向。地方还在尝试新的组织方式：中船智领深蓝基金总规模20亿元，由产业龙头中船投资牵头，汇聚上海、南通、辽宁的多家地方基金，试图让返投从“注册地”转向“供应链关系”。",
+            "美国这边，头部PE的募资速度同样惊人。12月15日，TJC宣布The Resolute Fund VII关账109亿美元，超过85亿美元目标，仅用五个月，规模比上一期增长59%。12月17日，American Industrial Partners的第九期基金以80亿美元硬顶完成首关暨最终关，较上一期的50亿美元增长60%，约90%的上一期LP复投。12月18日，J.F. Lehman & Company第七期基金以约40亿美元最终硬顶关账，超过27.5亿美元目标，并引入数十家全球新机构。TJC董事长兼首席执行合伙人Rich Caputo称，能在充满挑战的市场中募集这一规模，反映其与投资者数十年建立的长期一致性。",
+            "把中美两边放在一起看，“长钱”并未平均洒向市场：中国的增量主要来自银行、国资和国家级母基金，美国则流向有多年业绩记录和复投基础的成熟管理人。唐劲草表示，今年以来母基金行业复苏信号与加速出清并存，退出通道的宽窄直接决定资金敢不敢往早期走。全国金融系统工作会议12月11日再次强调防范化解金融风险；母基金研究中心12月17日则指出，私募领域真正要防的是信任崩塌，而存量基金集中到期、退出不畅是更普遍的压力。对GP来说，2027年的募资胜负手，可能不是讲新故事，而是能否用DPI、退出记录和产业资源证明自己。"
+          ],
+          "voicesTitle": "LP 与机构观点",
+          "voices": [
+            {
+              "name": "唐劲草",
+              "title": "母基金研究中心创始人、水木资本董事长",
+              "view": "存量深耕拼的是耐心，配置突围依靠专业能力。",
+              "context": "谈母基金行业的存量深耕与配置能力",
+              "date": "2026-12-15",
+              "sourceLabel": "上海证券报",
+              "url": "https://www.sohu.com/a/1115123471_120988576"
+            },
+            {
+              "name": "北京某VC机构IR总监",
+              "title": "北京某VC机构IR总监",
+              "view": "当前绝大部分AIC基金没有作为LP出资到私募股权基金，而是作为直投基金管理人募集了其他政府投资基金、国资基金的出资，某种程度上加剧了民营基金管理人在市场募资的竞争难度，对社会资本产生了一定挤出效应。我们迫切期盼在LP端能够有活水进来，支持到我们创投基金中来。",
+              "context": "谈银行系AIC资金的流向",
+              "date": "2026-12-18",
+              "sourceLabel": "母基金研究中心",
+              "url": "http://www.china-fof.com/itd/1289.html"
+            },
+            {
+              "name": "Rich Caputo",
+              "title": "TJC 董事长兼首席执行合伙人",
+              "view": "我们能够在这个充满挑战的市场中募集到如此规模的基金，反映了我们数十年来与投资者建立的长期一致性，感谢他们持续信任。",
+              "context": "谈Resolute Fund VII关账",
+              "date": "2026-12-15",
+              "sourceLabel": "PE Professional",
+              "url": "https://peprofessional.com/2026/12/tjc-stays-resolute/",
+              "note": "观点摘译"
+            },
+            {
+              "name": "Louis N. Mintz",
+              "title": "J.F. Lehman & Company 管理合伙人",
+              "view": "第七期基金让我们能够把握核心市场中极具吸引力的机会，并发挥公司30多年专注这些领域所积累的行业专长、产业关系和运营能力。",
+              "context": "谈JFL Equity Investors VII最终关账",
+              "date": "2026-12-18",
+              "sourceLabel": "J.F. Lehman & Company",
+              "url": "https://en.yna.co.kr/view/RPR20261218000200353?section=press-release/index",
+              "note": "观点摘译"
+            },
+            {
+              "name": "某VC投资人",
+              "title": "一级市场投资人",
+              "view": "以前我们是拿着钱在产业链外面敲门，现在链主直接把门打开，告诉我们哪一段最值得补。",
+              "context": "谈“链主+基金”的产业招商模式",
+              "date": "2026-12-18",
+              "sourceLabel": "母基金研究中心",
+              "url": "http://www.china-fof.com/itd/1288.html"
+            }
+          ],
+          "sources": [
+            {
+              "label": "母基金研究中心：150亿，工行、农行出手做LP了",
+              "url": "http://www.china-fof.com/itd/1289.html",
+              "date": "2026-12-18",
+              "market": "CN"
+            },
+            {
+              "label": "母基金研究中心：链主牵头，五家母基金同船，跨区域基金新模式来了",
+              "url": "http://www.china-fof.com/itd/1288.html",
+              "date": "2026-12-18",
+              "market": "CN"
+            },
+            {
+              "label": "母基金研究中心：中央金融委强调“严防爆雷”，私募怎么防",
+              "url": "http://www.china-fof.com/itd/1287.html",
+              "date": "2026-12-17",
+              "market": "CN"
+            },
+            {
+              "label": "FOFWEEKLY：515亿！国家级母基金出资了",
+              "url": "https://www.fofweekly.com/pc/info?id=1050",
+              "date": "2026-12-15",
+              "market": "CN"
+            },
+            {
+              "label": "上海证券报：水木资本唐劲草：母基金转入存量深耕 比拼退出与产业配置能力",
+              "url": "https://www.sohu.com/a/1115123471_120988576",
+              "date": "2026-12-15",
+              "market": "CN"
+            },
+            {
+              "label": "PE Professional：TJC Stays Resolute",
+              "url": "https://peprofessional.com/2026/12/tjc-stays-resolute/",
+              "date": "2026-12-15",
+              "market": "US"
+            },
+            {
+              "label": "PE Professional：American Industrial Partners Closes Ninth Fund at $8 Billion Hard Cap",
+              "url": "https://peprofessional.com/2026/12/american-industrial-partners-closes-ninth-fund-at-8-billion-hard-cap/",
+              "date": "2026-12-17",
+              "market": "US"
+            },
+            {
+              "label": "J.F. Lehman & Company：JFLCO Raises $4 Billion for Oversubscribed Fund VII",
+              "url": "https://en.yna.co.kr/view/RPR20261218000200353?section=press-release/index",
+              "date": "2026-12-18",
+              "market": "US"
+            }
+          ],
+          "method": "editorial-research"
+        }
+      ]
     }
-  ],
-  "sources": [
-    {
-      "label": "证券时报：一级市场热门赛道“退烧”！投资人终于可以喘口气了",
-      "url": "https://www.stcn.com/article/detail/4384246.html",
-      "date": "2026-12-16"
-    },
-    {
-      "label": "虎嗅·曼谈AI：做机器人触觉的公司，为什么投起了训练数据？",
-      "url": "https://www.huxiu.com/article/4915021.html",
-      "date": "2026-12-20"
-    },
-    {
-      "label": "Goodfire：We raised $200M to solve interpretability",
-      "url": "https://www.goodfire.com/blog/our-series-c",
-      "date": "2026-12-15"
-    },
-    {
-      "label": "Forbion：Co-Leads $285 Million Series A in Airfield Bio",
-      "url": "https://forbion.com/de/news-insights/news/forbion-co-leads-285-million-series-a-in-airfield-bio-to-advance-novel-best-in-class-biologic-therapies-in-immunology-inflammation/",
-      "date": "2026-12-17"
-    },
-    {
-      "label": "SiliconANGLE：Physical Intelligence raises $1.5B",
-      "url": "https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/",
-      "date": "2026-12-16"
-    }
-  ],
-  "generatedAt": "2026-12-21T09:45:00+08:00",
-  "method": "editorial-research"
+  ]
 }

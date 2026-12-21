@@ -1,13 +1,17 @@
-import { useEffect, useRef, useState, type FocusEvent as ReactFocusEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarDays, ChartColumn, Database, Eye, Handshake, Moon, Share2, Sun } from 'lucide-react';
 import { DealsPanel, StatsPanel, DetailPanel, DataSourcePanel, WeekGlanceCard } from './components/panels';
-import WeeklyReportDialog from './components/WeeklyReportDialog';
+import WeeklyArticleDialog from './components/WeeklyArticleDialog';
+import ArticlesArchiveDialog from './components/ArticlesArchiveDialog';
+import ArticleShareDialog from './components/ArticleShareDialog';
 import BgField from './components/BgField';
 import BrandMark from './components/BrandMark';
 import ShareDialog from './components/ShareDialog';
 import { DATA_ASOF, DEALS, type Deal } from './lib/universe';
+import { weekGlance } from './lib/stats';
+import { weeklyArchiveArticles } from './lib/weekly';
 import { getTheme, setTheme, type Theme } from './lib/theme';
-import { AUTO_HIDE_MS, shieldNextClick } from './lib/overlayDismiss';
+import { shieldNextClick } from './lib/overlayDismiss';
 import pkg from '../package.json';
 
 type VisitStats = { today: number; week: number; days: { day: string; visitors: number }[] };
@@ -22,8 +26,7 @@ const NAV_SECTIONS = [
   { id: 'source', label: '数据源', Icon: Database },
 ] as const;
 type NavId = (typeof NAV_SECTIONS)[number]['id'];
-type TipKey = NavId | 'theme';
-type NavTipState = { key: TipKey; autoHide: boolean };
+type ArticleCenterState = { view: 'list' } | { view: 'article'; id: string };
 
 export default function App() {
   const [selDeal, setSelDeal] = useState<Deal | null>(null);
@@ -31,7 +34,15 @@ export default function App() {
   const [dealFilter, setDealFilter] = useState('全部');
   // 在「一周速览」卡切换题材时重置交易表（换 key 重挂载，清空搜索 / 市场筛选与展开状态）
   const [dealViewReset, setDealViewReset] = useState(0);
-  const [weekReportOpen, setWeekReportOpen] = useState(false);
+  const weekSnapshot = useMemo(() => weekGlance(), []);
+  const weeklyArchiveList = useMemo(() => weeklyArchiveArticles(weekSnapshot), [weekSnapshot]);
+  // 行业动态：列表 / 文章两态共用同一个弹窗历史层；分享层叠在文章之上。
+  // ?article=<id> 在首帧直接确定文章，避免 effect 里同步 setState 引发额外渲染。
+  const [articleCenter, setArticleCenter] = useState<ArticleCenterState | null>(() => {
+    const id = new URLSearchParams(window.location.search).get('article');
+    return id && weeklyArchiveList.some((article) => article.id === id) ? { view: 'article', id } : null;
+  });
+  const [articleShareOpen, setArticleShareOpen] = useState(false);
   const [dealList, setDealList] = useState<Deal[]>([]);
   const [clock, setClock] = useState(new Date());
   const [visitors, setVisitors] = useState<VisitStats | null>(null);
@@ -55,8 +66,6 @@ export default function App() {
   const pushedRef = useRef(false);
   const shareClosingRef = useRef(false);
   const touchX = useRef<number | null>(null);
-  // 顶栏图标提示：桌面鼠标悬停常驻；窄屏 / 触屏出现后 2 秒自动收起
-  const [navTip, setNavTip] = useState<NavTipState | null>(null);
 
   useEffect(() => {
     const t = setInterval(() => setClock(new Date()), 1000);
@@ -82,59 +91,6 @@ export default function App() {
     document.addEventListener('pointerdown', onDown, true);
     return () => document.removeEventListener('pointerdown', onDown, true);
   }, [visOpen]);
-
-  // 提示计时：同一时刻只保留一个；每次触发都换新对象，旧计时自动清掉并从头计 2 秒
-  useEffect(() => {
-    if (!navTip?.autoHide) return;
-    const timer = window.setTimeout(() => {
-      setNavTip((cur) => (cur === navTip ? null : cur));
-    }, AUTO_HIDE_MS);
-    return () => window.clearTimeout(timer);
-  }, [navTip]);
-  const mobileTipAutoHide = () =>
-    window.matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)').matches;
-  const showNavTip = (key: TipKey, autoHide: boolean) => {
-    setNavTip({ key, autoHide });
-  };
-  const tipPointerEnter = (key: TipKey) => (e: ReactPointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    showNavTip(key, mobileTipAutoHide());
-  };
-  const tipPointerLeave = (key: TipKey) => (e: ReactPointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    setNavTip((cur) => (cur?.key === key ? null : cur));
-  };
-  const tipPointerDown = (key: TipKey) => (e: ReactPointerEvent<HTMLElement>) => {
-    if (e.pointerType === 'mouse') return;
-    showNavTip(key, true);
-  };
-  const tipFocus = (key: TipKey) => (e: ReactFocusEvent<HTMLElement>) => {
-    if (!e.currentTarget.matches(':focus-visible')) return;
-    showNavTip(key, mobileTipAutoHide());
-  };
-  const tipBlur = (e: ReactFocusEvent<HTMLElement>) => {
-    // 轻触后浏览器会立刻 blur；此时交给 2 秒计时器，不要提前熄灭
-    if (navTip?.autoHide) return;
-    if (e.currentTarget.matches(':hover')) return;
-    setNavTip(null);
-  };
-  useEffect(() => {
-    if (!navTip) return;
-    const onDown = (e: PointerEvent) => {
-      const el = e.target instanceof Element ? e.target : null;
-      if (el?.closest('.fnkeys .fnkey')) return;
-      setNavTip(null);
-      // 鼠标悬停提示不是浮窗；只有触屏轻点展开的提示才拦截背景的本次点击。
-      if (e.pointerType !== 'mouse') shieldNextClick();
-    };
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setNavTip(null); };
-    document.addEventListener('pointerdown', onDown, true);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('pointerdown', onDown, true);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [navTip]);
 
   // 吸顶栏高度写进 CSS 变量：锚点跳转与 scrollspy 用同一把尺，区块标题不被吸顶栏遮住
   useEffect(() => {
@@ -226,9 +182,18 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // 支持 ?article=<id> 直达某篇行业动态：首帧状态已给出文章；这里只给浏览器返回补上历史层。
+  useEffect(() => {
+    if (!articleCenter || articleCenter.view !== 'article') return;
+    if ((window.history.state as { pmb?: string } | null)?.pmb === 'articles') return;
+    window.history.pushState({ pmb: 'articles', view: 'article', id: articleCenter.id }, '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const openDeal = (d: Deal) => {
     setShareOpen(false);
-    setWeekReportOpen(false);
+    setArticleCenter(null);
+    setArticleShareOpen(false);
     setSelDeal(d);
     if (!pushedRef.current) {
       window.history.pushState({ pmb: 'deal' }, '');
@@ -259,17 +224,23 @@ export default function App() {
       window.history.back();
     }
   };
-  // 一周速览的综述弹窗：同样入历史栈，手机手势返回 / 浏览器返回优先关闭周报
-  const openWeekReport = () => {
-    if (weekReportOpen) return;
+  // 行业动态：列表 ⇄ 文章共用同一历史层；在层内切换只 replaceState，浏览器返回时才关闭整层。
+  const showArticleCenter = (next: ArticleCenterState) => {
     setShareOpen(false);
     setSelDeal(null);
-    window.history.pushState({ pmb: 'report' }, '');
-    setWeekReportOpen(true);
+    setArticleShareOpen(false);
+    const state = { pmb: 'articles', ...next };
+    if (articleCenter) window.history.replaceState(state, '');
+    else window.history.pushState(state, '');
+    setArticleCenter(next);
   };
-  const closeWeekReport = (viaPop = false) => {
-    setWeekReportOpen(false);
-    if (!viaPop && (window.history.state as { pmb?: string } | null)?.pmb === 'report') window.history.back();
+  const openArticleList = () => showArticleCenter({ view: 'list' });
+  const openArticle = (id: string) => showArticleCenter({ view: 'article', id });
+  const openArticleArchive = () => showArticleCenter({ view: 'list' });
+  const closeArticleCenter = (viaPop = false) => {
+    setArticleShareOpen(false);
+    setArticleCenter(null);
+    if (!viaPop && (window.history.state as { pmb?: string } | null)?.pmb === 'articles') window.history.back();
   };
   // 一周速览卡的「热门题材」与交易表共用题材筛选；再次点击取消
   const selectWeekTheme = (t: string) => {
@@ -288,21 +259,26 @@ export default function App() {
   };
   const selIdx = selDeal ? dealList.findIndex((d) => d.id === selDeal.id) : -1;
 
-  // 系统返回（含 iOS 边缘滑动手势）按历史层逐级关闭：分享 → 详情 → 主页
+  // 系统返回（含 iOS 边缘滑动手势）按历史层逐级关闭：分享 → 文章/列表 → 交易详情 → 主页
   useEffect(() => {
     const onPop = () => {
       shareClosingRef.current = false;
-      const layer = (window.history.state as { pmb?: string } | null)?.pmb;
+      const historyState = window.history.state as { pmb?: string; view?: 'list' | 'article'; id?: string } | null;
+      const layer = historyState?.pmb;
       if (layer === 'share') { setShareOpen(true); return; }
-      if (layer === 'report') {
+      if (layer === 'articles') {
         setShareOpen(false);
         setSelDeal(null);
         pushedRef.current = false;
-        setWeekReportOpen(true);
+        setArticleShareOpen(false);
+        setArticleCenter(historyState?.view === 'article' && historyState.id
+          ? { view: 'article', id: historyState.id }
+          : { view: 'list' });
         return;
       }
       setShareOpen(false);
-      setWeekReportOpen(false);
+      setArticleCenter(null);
+      setArticleShareOpen(false);
       if (layer !== 'deal') {
         setSelDeal(null);
         pushedRef.current = false;
@@ -317,11 +293,12 @@ export default function App() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (shareOpen) closeShare();
-        else if (weekReportOpen) closeWeekReport();
+        else if (articleShareOpen) setArticleShareOpen(false);
+        else if (articleCenter) closeArticleCenter();
         else closeDeal();
         return;
       }
-      if (shareOpen || weekReportOpen) return;
+      if (shareOpen || articleCenter) return;
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
@@ -336,13 +313,13 @@ export default function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dealList, shareOpen, weekReportOpen]);
+  }, [dealList, shareOpen, articleCenter, articleShareOpen]);
 
   // 弹窗打开时锁定背景滚动
   useEffect(() => {
-    document.body.style.overflow = selDeal || weekReportOpen ? 'hidden' : '';
+    document.body.style.overflow = selDeal || articleCenter ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
-  }, [selDeal, weekReportOpen]);
+  }, [selDeal, articleCenter]);
 
   return (
     <div className="term">
@@ -391,15 +368,9 @@ export default function App() {
               <a
                 key={id}
                 href={`#${id}`}
-                className={`fnkey fnkey-icon${current ? ' fnkey-current' : ''}${navTip?.key === id ? ' fnkey-tip-open' : ''}`}
+                className={`fnkey fnkey-icon${current ? ' fnkey-current' : ''}`}
                 aria-label={label}
                 aria-current={current ? 'true' : undefined}
-                data-tip={label}
-                onPointerEnter={tipPointerEnter(id)}
-                onPointerLeave={tipPointerLeave(id)}
-                onPointerDown={tipPointerDown(id)}
-                onFocus={tipFocus(id)}
-                onBlur={tipBlur}
                 onClick={() => pinNav(id)}
               >
                 <Icon size={14} strokeWidth={1.8} aria-hidden="true" />
@@ -407,14 +378,8 @@ export default function App() {
             );
           })}
           <button
-            type="button" className={`fnkey fnkey-icon theme-btn${navTip?.key === 'theme' ? ' fnkey-tip-open' : ''}`} onClick={toggleTheme}
+            type="button" className="fnkey fnkey-icon theme-btn" onClick={toggleTheme}
             aria-label={theme === 'dark' ? '切换到星昼' : '切换到星夜'}
-            data-tip={theme === 'dark' ? '切到星昼' : '切到星夜'}
-            onPointerEnter={tipPointerEnter('theme')}
-            onPointerLeave={tipPointerLeave('theme')}
-            onPointerDown={tipPointerDown('theme')}
-            onFocus={tipFocus('theme')}
-            onBlur={tipBlur}
           >
             {theme === 'dark'
               ? <Sun size={14} strokeWidth={1.8} aria-hidden="true" />
@@ -428,7 +393,8 @@ export default function App() {
         onSelect={openDeal}
         filter={dealFilter}
         onTheme={selectWeekTheme}
-        onReadReport={openWeekReport}
+        onOpenArticle={openArticle}
+        onOpenArticles={openArticleList}
       />
 
       {/* ── 01 一级市场交易 ── */}
@@ -500,8 +466,29 @@ export default function App() {
         </span>
       </footer>
 
-      {/* ── 一周速览 · 本周融资综述 ── */}
-      {weekReportOpen && <WeeklyReportDialog onClose={() => closeWeekReport()} />}
+      {/* ── 行业动态：往期列表 + 文章详情 + 分享 ── */}
+      {articleCenter?.view === 'list' && (
+        <ArticlesArchiveDialog articles={weeklyArchiveList} onSelect={openArticle} onClose={() => closeArticleCenter()} />
+      )}
+      {articleCenter?.view === 'article' && (() => {
+        const currentArticle = weeklyArchiveList.find((article) => article.id === articleCenter.id);
+        if (!currentArticle) {
+          return <ArticlesArchiveDialog articles={weeklyArchiveList} onSelect={openArticle} onClose={() => closeArticleCenter()} />;
+        }
+        return (
+          <>
+            <WeeklyArticleDialog
+              article={currentArticle}
+              onClose={() => closeArticleCenter()}
+              onShare={() => setArticleShareOpen(true)}
+              onOpenArchive={openArticleArchive}
+            />
+            {articleShareOpen && (
+              <ArticleShareDialog article={currentArticle} onClose={() => setArticleShareOpen(false)} />
+            )}
+          </>
+        );
+      })()}
 
       {/* ── 交易详情弹窗 ── */}
       {selDeal && (
