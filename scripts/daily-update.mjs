@@ -158,7 +158,8 @@ const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天
 - **活跃投资机构（每次同步，老板 2026-12-20 令）**：每笔新增交易必须把本轮公开披露的所有机构投资方逐名写入 inv（领投、跟投、参投均列出，只写机构规范名称，不写个人或描述；同一机构沿用统一名称，如 a16z、GV、General Catalyst）。确实未披露才可 inv: []，并在 investors 说明；不得漏填或只写领投。活跃机构榜由全部交易的 inv 实时聚合。对 newDeals 的 inv 中官网可核实的机构，在顶层 investorLinks 填 name（与 inv 完全一致）+ url（仅机构官网首页，不是新闻、数据库或社交链接）；查不到或没有官网就省略，系统会自行去重。
 - 金额门槛：单笔 ≥ $1,000 万美元（≈ ¥7,000 万）
 - 每笔必须有可验证的公开报道/公告链接（中文交易优先 36氪/腾讯/新浪/网易/亿欧/微信公众号原文 mp.weixin.qq.com；海外交易用英文原始源；财新标注付费墙）
-- 信源渠道：网页公开报道、微信公众号（elsewhere别处发生、DeepTech深科技、BioTender 观测日志、36氪/投中/动脉网/医药魔方等，经搜狗微信检索）、Y Combinator 各批次名录、YZi Labs、Fierce Biotech 融资追踪、BioBucks、PR Newswire、Business Wire、公司官方博客、SEC Form D、FinSMEs、PitchBook 档案、WSGR AI医疗交易周报
+- 信源渠道：网页公开报道、微信公众号（elsewhere别处发生、DeepTech深科技、BioTender 观测日志、清科研究、36氪/投中/动脉网/医药魔方等，经搜狗微信检索）、Y Combinator 各批次名录、YZi Labs、Fierce Biotech 融资追踪、BioBucks、PR Newswire、Business Wire、公司官方博客、SEC Form D、FinSMEs、PitchBook 档案、WSGR AI医疗交易周报
+- **周报对账（每次收尾前必做）**：至少检索一次「清科研究 PEDATA 周报 国内一级市场 投资」或当周等效标题，读取公开正文的融资金额 TOP 企业，逐家与本站已有公司及本轮 newDeals 对账。仅补符合现有七赛道、市场、日期与金额门槛而库中缺失的交易，并回到公司/投资方公告或权威媒体核验；轮次“未披露”不得凭冲突标签猜测。并购、IPO、定增、纯债权、七赛道之外项目不得混入。交易日期按实际事件/公告日填写。
 - 宁缺毋滥：找不到可靠链接的交易一律不收
 
 输出：仅输出一个 JSON 对象，不要任何额外文字：

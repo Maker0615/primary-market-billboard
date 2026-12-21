@@ -738,6 +738,7 @@ export function DataSourcePanel() {
           <span style={{ color: GOLD }}>▸ </span>elsewhere别处发生<br />
           <span style={{ color: GOLD }}>▸ </span>DeepTech深科技<br />
           <span style={{ color: GOLD }}>▸ </span>BioTender 观测日志<br />
+          <span style={{ color: GOLD }}>▸ </span>清科研究（PEDATA 周报 · 现有赛道融资交易交叉对账）<br />
           <span style={{ color: GOLD }}>▸ </span>36氪 / 投中 / 动脉网 / 医药魔方 等
         </div>
       </div>
