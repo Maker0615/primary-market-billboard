@@ -1,7 +1,7 @@
 // ── 面板组件：四维统计 / 一级市场交易 / 详情 / 数据源 ───────────────────────
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, Filter, Landmark, Megaphone, Search, Waves } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, DollarSign, Filter, Landmark, Megaphone, Search } from 'lucide-react';
 import { DEALS, DATA_ASOF, dealDateLabel, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
 import { quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance } from '../lib/stats';
 import { moneyShort, weeklyTickerArticles } from '../lib/weekly';
@@ -108,7 +108,7 @@ function TrendArrow({ dir }: { dir: TrendDir }) {
   );
 }
 
-const WEEK_TICKER_ICONS = { trade: Megaphone, exchange: Landmark, funding: Waves };
+const WEEK_TICKER_ICONS = { trade: Megaphone, exchange: Landmark, funding: DollarSign };
 
 export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpenArticles }: {
   onSelect: (d: Deal) => void;
@@ -147,7 +147,6 @@ export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpe
   const themeOn = !!topTheme && filter === topTheme.key;
   const active = ticker[Math.min(tickIndex, Math.max(0, ticker.length - 1))];
   const ActiveIcon = active ? (WEEK_TICKER_ICONS[active.kind] ?? Megaphone) : Megaphone;
-  const pickTick = (i: number) => setTickIndex(((i % ticker.length) + ticker.length) % ticker.length);
   return (
     <section className="section week-band" aria-labelledby="week-title">
       <div className="week-head">
@@ -177,23 +176,9 @@ export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpe
             <span key={active.id} className="week-ticker-copy">
               <span className="week-ticker-headline">{active.headline}</span>
             </span>
-            <ChevronRight className="week-ticker-arrow" size={15} strokeWidth={2} aria-hidden="true" />
           </button>
-          <div className="week-ticker-dots" role="group" aria-label="切换本周三篇文章">
-            {ticker.map((article, i) => (
-              <button
-                key={article.id}
-                type="button"
-                className={`week-ticker-dot${i === tickIndex ? ' is-on' : ''}`}
-                onClick={() => pickTick(i)}
-                aria-label={`切换到${article.label}：${article.headline}`}
-                aria-pressed={i === tickIndex}
-                title={article.label}
-              />
-            ))}
-          </div>
           <button type="button" className="week-archive-cta" onClick={onOpenArticles} aria-haspopup="dialog">
-            行业动态<ChevronRight size={13} strokeWidth={2} aria-hidden="true" />
+            行业动态
           </button>
         </div>
       )}

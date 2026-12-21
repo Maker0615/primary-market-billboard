@@ -182,20 +182,22 @@ body::after {
 
 /* ── 品牌栏 ── */
 .brandbar {
-  display: flex; align-items: center; gap: 24px;
-  padding: 18px 26px 14px;
+  display: flex; align-items: center; gap: 12px;
+  min-height: 72px; padding: 15px 26px;
   border-bottom: 1px solid var(--hairline);
   position: sticky; top: 0; z-index: 100;
   background: var(--glass-bg);
   -webkit-backdrop-filter: blur(18px) saturate(1.22);
   backdrop-filter: blur(18px) saturate(1.22);
+  box-shadow: 0 1px 2px var(--card-shadow), 0 12px 32px var(--card-shadow);
 }
-.brand-mark { width: 22px; height: 22px; flex-shrink: 0; }
+.brand-text { display: contents; }
+.brand-mark { width: 30px; height: 30px; flex-shrink: 0; }
 .brand-mark path { fill: var(--gold); }
 .brand-title {
   font-family: var(--sans);
-  font-size: var(--t-xl); font-weight: 800;
-  letter-spacing: -0.01em; color: var(--ink);
+  font-size: 26px; line-height: 1.2; font-weight: 800;
+  letter-spacing: -0.02em; color: var(--ink); white-space: nowrap;
 }
 
 /* 更多/缩小按钮（2026-12-05 老板令：所有按钮改圆弧四角） */
@@ -296,19 +298,6 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
   font-weight: 400; line-height: 1.6; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .week-ticker-main:hover .week-ticker-headline { color: var(--ink); }
-.week-ticker-arrow { flex-shrink: 0; color: var(--gold-text); opacity: 0.82; }
-.week-ticker-dots { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
-.week-ticker-dot {
-  position: relative; width: 15px; height: 22px; padding: 0; border: 0;
-  background: none; cursor: pointer; border-radius: 4px;
-}
-.week-ticker-dot::before {
-  content: ''; position: absolute; left: 2px; right: 2px; top: 50%; height: 2px;
-  border-radius: 2px; background: var(--hairline-strong); transform: translateY(-50%); transition: background-color 0.2s;
-}
-.week-ticker-dot.is-on::before { background: var(--gold-text); }
-.week-ticker-dot:hover::before { background: var(--gold); }
-.week-ticker-dot:focus-visible { outline: 1px solid var(--gold); outline-offset: 0; }
 .week-archive-cta {
   flex-shrink: 0; display: inline-flex; align-items: center; gap: 2px; padding: 5px 2px;
   border: 0; background: none; color: var(--gold-text); font-family: var(--sans); font-size: var(--t-xs);
@@ -383,9 +372,10 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
 .hist-chev-open { transform: rotate(180deg); }
 .hist-sec-open .hist-toggle { margin-bottom: 8px; }
 
-.brand-sub { display: flex; align-items: center; gap: 12px; color: var(--ink-50); font-size: var(--t-xs); letter-spacing: 0.02em; margin-top: 4px; font-family: var(--sans); }
+.brand-sub { display: flex; align-items: center; gap: 8px; margin-top: 0; margin-left: auto; color: var(--ink-50); font-size: 12.5px; letter-spacing: 0.02em; font-family: var(--sans); white-space: nowrap; }
 .brand-date { display: inline-flex; align-items: center; gap: 5px; color: var(--gold-text); }
 .brand-visitors-wrap { position: relative; display: inline-flex; align-items: center; }
+.brand-visitors-wrap::before { content: '·'; margin-right: 7px; color: var(--ink-35); }
 .brand-visitors {
   display: inline-flex; align-items: center; gap: 4px; padding: 0; margin: 0;
   border: none; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer;
@@ -405,7 +395,7 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
 .vis-pop-row { display: flex; justify-content: space-between; gap: 24px; white-space: nowrap; color: var(--ink-50); }
 .vis-pop-row b { color: var(--ink-70); font-weight: 500; }
 .vis-pop-foot { display: block; margin-top: 5px; color: var(--ink-50); font-size: 11px; }
-.fnkeys { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.fnkeys { margin-left: 6px; display: flex; gap: 2px; align-items: center; }
 .fnkey {
   border: 1px solid var(--hairline); color: var(--gold-text);
   font-family: var(--sans); font-weight: 500;
@@ -414,19 +404,32 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
   border-radius: 999px; /* 2026-12-05 老板令：按钮圆弧四角 */
 }
 .fnkey:hover { border-color: var(--gold); background: var(--gold-tint); }
-.theme-btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+.theme-btn {
+  flex-shrink: 0; width: 40px; height: 40px; padding: 0;
+  white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+  border-radius: 999px; color: var(--gold-text);
+}
+.theme-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+.theme-btn:hover { border-color: var(--gold); background: var(--gold-tint); }
+.theme-btn:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
 
 /* 顶栏图标导航（2026-12-20）：交易=握手、统计=柱状图、数据源=数据库；纯图标 + 当前区块高亮。
    只作用于顶栏 .fnkeys，分享弹窗里复用 .fnkey 的文字按钮不受影响 */
 .fnkeys .fnkey {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
-  flex: 0 0 auto; width: 30px; height: 24px; padding: 0; line-height: 1;
+  flex: 0 0 auto; width: auto; height: 40px; padding: 0 13px; line-height: 1;
+  border-color: transparent; background: none; color: var(--ink-70);
+  font-size: 15px; font-weight: 600; letter-spacing: 0.01em;
+  transition: color 0.2s, background-color 0.2s;
   -webkit-tap-highlight-color: transparent;
 }
-.fnkeys .fnkey svg { width: 14px; height: 14px; flex-shrink: 0; }
-.fnkeys .fnkey:hover, .fnkeys .fnkey:focus-visible { border-color: var(--gold); background: var(--gold-tint); }
+.fnkeys .fnkey:hover, .fnkeys .fnkey:focus-visible { border-color: transparent; background: var(--gold-tint); color: var(--ink); }
 .fnkeys .fnkey:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
-.fnkeys .fnkey.fnkey-current { border-color: var(--brand-lime); background: var(--brand-lime); color: var(--on-brand); }
+.fnkeys .fnkey.fnkey-current { border-color: transparent; background: transparent; color: var(--ink); }
+.fnkeys .fnkey.fnkey-current::after {
+  content: ''; position: absolute; left: 13px; right: 13px; bottom: 5px;
+  height: 2px; border-radius: 2px; background: var(--gold);
+}
 
 /* ── 章节（三大板块 = 悬浮卡片：实底遮挡噪声场；卡片边界外与卡片之间露出噪声） ── */
 .section {
@@ -798,6 +801,14 @@ html.rhythm-fs-open .collapse-fab { display: none; }
   color: var(--ink-50); font-size: 12px; cursor: pointer; padding: 2px;
 }
 .modal-close:hover { color: var(--gold-text); }
+.modal-back {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 30px; height: 30px; margin-left: -6px; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: var(--ink-50);
+  cursor: pointer; transition: color 0.2s, background-color 0.2s;
+}
+.modal-back:hover { color: var(--ink); background: var(--gold-tint); }
+.modal-back:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
 .modal-idx { margin-left: auto; color: var(--ink-50); font-size: var(--t-xs); letter-spacing: 0.02em; font-family: var(--sans); }
 .modal-share {
   margin-left: 10px; display: inline-flex; align-items: center; gap: 4px;
@@ -987,44 +998,36 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 }
 .weekly-report-voice-source:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
-/* 外部公开报道来源 */
+/* 信息来源：沿用交易详情的 ▸ 链接 + 点线格式 */
 .weekly-report-sources { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--hairline); }
-.weekly-report-source-list {
-  margin: 0; padding-left: 20px; color: var(--ink-50); font-family: var(--sans);
-  font-size: 12.5px; line-height: 1.8;
+.weekly-report-sources .weekly-report-sources-title {
+  margin-bottom: 8px; color: var(--gold-text); font-size: var(--t-m);
+  font-weight: 600; line-height: 1.6; letter-spacing: 0.04em;
 }
-.weekly-report-source-list li { margin: 2px 0; padding-left: 2px; }
-.weekly-report-source-list a { color: var(--ink-70); text-decoration: none; border-bottom: 1px dotted var(--hairline-strong); }
-.weekly-report-source-list a:hover { color: var(--gold-text); border-bottom-color: var(--gold-dim); }
-.weekly-report-source-date { color: var(--ink-35); white-space: nowrap; }
+.weekly-report-source-list {
+  margin: 0; padding: 0; list-style: none; color: var(--gold-text); font-family: var(--sans);
+  font-size: var(--t-m); line-height: 1.8;
+}
+.weekly-report-source-list li { display: flex; align-items: flex-start; gap: 6px; margin: 2px 0; }
+.weekly-report-source-list li::before { content: '▸'; flex: 0 0 auto; color: var(--gold-text); }
+.weekly-report-source-list a, .weekly-report-source-text {
+  color: var(--gold-text); text-decoration: none; border-bottom: 1px dotted var(--gold-dim);
+}
+.weekly-report-source-list a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.weekly-report-source-date { color: inherit; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .weekly-report-foot {
   display: flex; flex-direction: column; gap: 4px; margin-top: 22px; padding-top: 14px;
   border-top: 1px solid var(--hairline); color: var(--ink-50); font-size: 12.5px; line-height: 1.65;
   letter-spacing: 0.01em;
 }
-.weekly-report-more {
-  display: inline-flex; align-items: center; gap: 4px; margin-top: 14px; padding: 0;
-  border: 0; background: none; color: var(--gold-text); font-family: var(--sans);
-  font-size: 13px; font-weight: 600; line-height: 1.5; letter-spacing: 0.02em; cursor: pointer;
-}
-.weekly-report-more:hover { color: var(--ink); }
-.weekly-report-more:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
-.weekly-report-source-mkt {
-  display: inline-block; margin-right: 6px; padding: 0 5px; border: 1px solid var(--hairline);
-  border-radius: 4px; color: var(--ink-50); font-size: 11px; line-height: 1.55; letter-spacing: 0.02em;
-  vertical-align: 1px;
-}
 .article-kind { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
 .article-kind svg { color: var(--gold-text); }
 .article-share-btn { gap: 4px; }
 
-/* 行业动态 · 往期文章列表（最新在前） */
+/* 行业动态 · 往期文章列表 */
 .articles-archive-modal { width: 780px; max-width: 100%; }
+.articles-archive-head .modal-close { margin-left: auto; }
 .articles-archive-body { padding: 20px 28px 28px; }
-.articles-archive-lead {
-  margin: 0 0 14px; color: var(--ink-50); font-family: var(--sans); font-size: var(--t-xs);
-  line-height: 1.6; letter-spacing: 0.03em;
-}
 .articles-archive-empty { margin: 20px 0; color: var(--ink-50); font-size: var(--t-m); }
 .articles-archive-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .articles-archive-row {
@@ -1050,18 +1053,12 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 }
 .articles-archive-chev { position: absolute; right: 15px; top: 50%; color: var(--gold-text); opacity: 0.72; transform: translateY(-50%); }
 
-/* 文章分享：链接复制 + 系统分享；沿用交易卡片分享的外层遮罩和底部操作栏 */
+/* 文章分享：链接复制 + PNG 分享图 + 系统分享；沿用交易卡片分享的外层遮罩和底部操作栏 */
 .article-share-dialog { width: 560px; max-width: 100%; }
 .article-share-body { display: flex; flex-direction: column; gap: 11px; padding: 18px 20px 16px; overflow-y: auto; min-height: 0; }
-.article-share-card {
-  display: flex; flex-direction: column; gap: 9px; padding: 18px 18px 16px;
-  border: 1px solid var(--hairline); border-radius: 14px; background: var(--bg-soft);
-}
-.article-share-brand { color: var(--gold-text); font-family: var(--sans); font-size: 10.5px; font-weight: 700; line-height: 1.5; letter-spacing: 0.12em; }
-.article-share-meta { display: flex; align-items: center; gap: 8px; color: var(--ink-50); font-size: 12px; line-height: 1.5; letter-spacing: 0.02em; }
-.article-share-card h3 { margin: 1px 0 0; color: var(--ink); font-family: var(--sans); font-size: 22px; font-weight: 800; line-height: 1.42; letter-spacing: -0.01em; text-wrap: balance; }
-.article-share-card p { margin: 0; color: var(--ink-70); font-size: 13.5px; line-height: 1.75; letter-spacing: 0.01em; }
-.article-share-domain { color: var(--ink-35); font-family: var(--sans); font-size: 11px; line-height: 1.4; letter-spacing: 0.03em; }
+.article-share-preview { width: 100%; display: flex; justify-content: center; flex: 0 0 auto; overflow: hidden; }
+.article-share-stage { position: relative; flex: 0 0 auto; max-width: 100%; }
+.article-share-scaler { width: 600px; transform-origin: top left; }
 .article-share-label { color: var(--ink-50); font-family: var(--sans); font-size: 12px; line-height: 1.5; letter-spacing: 0.03em; }
 .article-share-link { display: flex; align-items: stretch; overflow: hidden; border: 1px solid var(--hairline); border-radius: 9px; background: var(--bg-soft); }
 .article-share-link input {
@@ -1127,14 +1124,21 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 
 /* ═══ 移动端适配 ═══ */
 @media (max-width: 900px) {
-  .brandbar { padding: 14px 16px 10px; gap: 8px 14px; flex-wrap: wrap; }
-  .brand-mark { width: 16px; height: 16px; }
-  .brand-title { font-size: 21px; letter-spacing: -0.01em; white-space: nowrap; }
-  .brand-sub { font-size: var(--t-xs); letter-spacing: 0.01em; }
-  .fnkeys { gap: 6px; width: 100%; justify-content: space-between; }
-  .fnkeys .fnkey { width: 64px; height: 28px; }
-  .fnkeys .fnkey svg { width: 15px; height: 15px; }
-  .fnkeys .fnkey::before { content: ''; position: absolute; inset: -6px -3px; }
+  .brandbar {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "mark text theme" "nav nav nav";
+    align-items: center; gap: 4px 10px; min-height: 0;
+    padding: 12px 16px 0;
+  }
+  .brand-mark { grid-area: mark; width: 24px; height: 24px; }
+  .brand-text { grid-area: text; display: block; min-width: 0; }
+  .brand-title { font-size: clamp(17px, 5.13vw, 20px); line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; }
+  .brand-sub { margin-top: 3px; margin-left: 0; gap: 8px; font-size: 12px; letter-spacing: 0.01em; }
+  .theme-btn { grid-area: theme; width: 36px; height: 36px; padding: 0; }
+  .theme-btn svg { width: 16px; height: 16px; }
+  .fnkeys { grid-area: nav; width: 100%; margin-left: 0; gap: 2px; justify-content: flex-start; }
+  .fnkeys .fnkey { flex: 1 1 0; width: auto; height: 38px; padding: 0 8px; font-size: 14px; }
+  .fnkeys .fnkey.fnkey-current::after { left: 18px; right: 18px; bottom: 3px; }
   .fnkey { font-size: 12px; padding: 2px 8px; letter-spacing: 0.01em; white-space: nowrap; }
 
   .section { padding: 18px 16px 16px; margin: 12px 12px 0; border-radius: 12px; }
@@ -1149,7 +1153,6 @@ html.rhythm-fs-open .collapse-fab { display: none; }
   .week-ticker-icon { width: 14px; height: 14px; }
   .week-ticker-tag { padding-right: 6px; font-size: 12px; }
   .week-ticker-headline { font-size: 13px; }
-  .week-ticker-dots { display: none; }
   .week-archive-cta { padding: 4px 1px; font-size: 12px; }
   .week-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 -12px; }
   .week-card { padding: 5px 12px 10px; }
@@ -1329,20 +1332,15 @@ html.rhythm-fs-open .collapse-fab { display: none; }
   .weekly-report-voice-grid { grid-template-columns: 1fr; gap: 10px; }
   .weekly-report-voice { padding: 13px 13px 12px; }
   .weekly-report-voice-quote { font-size: 14px; line-height: 1.72; }
-  .weekly-report-source-list { font-size: 12px; line-height: 1.7; }
+  .weekly-report-sources .weekly-report-sources-title { font-size: 14px; }
+  .weekly-report-source-list { font-size: 13px; line-height: 1.75; }
   .weekly-report-foot { margin-top: 18px; font-size: 12px; }
-  .weekly-report-source-mkt { margin-right: 4px; padding: 0 4px; font-size: 10.5px; }
-  .weekly-report-more { margin-top: 12px; font-size: 12.5px; }
   .articles-archive-body { padding: 16px; }
-  .articles-archive-lead { margin-bottom: 11px; font-size: 12px; }
   .articles-archive-row { gap: 5px; padding: 12px 34px 12px 12px; border-radius: 10px; }
   .articles-archive-row-title { font-size: 16px; line-height: 1.5; }
   .articles-archive-row-dek { font-size: 12.5px; line-height: 1.62; }
   .articles-archive-chev { right: 10px; }
   .article-share-body { flex: 1 1 auto; padding: 14px 14px 12px; }
-  .article-share-card { gap: 8px; padding: 14px 14px 13px; }
-  .article-share-card h3 { font-size: 19px; }
-  .article-share-card p { font-size: 13px; line-height: 1.7; }
 
   .statusbar { padding: 8px 16px; gap: 9px; font-size: var(--t-xs); letter-spacing: 0.01em; flex-wrap: wrap; }
   .status-credit { gap: 4px; }

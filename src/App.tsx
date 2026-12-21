@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CalendarDays, ChartColumn, Database, Eye, Handshake, Moon, Share2, Sun } from 'lucide-react';
+import { CalendarDays, Eye, Moon, Share2, Sun } from 'lucide-react';
 import { DealsPanel, StatsPanel, DetailPanel, DataSourcePanel, WeekGlanceCard } from './components/panels';
 import WeeklyArticleDialog from './components/WeeklyArticleDialog';
 import ArticlesArchiveDialog from './components/ArticlesArchiveDialog';
@@ -19,11 +19,11 @@ type VisitStats = { today: number; week: number; days: { day: string; visitors: 
 // 站点版本：单一来源为 app/package.json 的 version（2026-12-20 起从 0.0.1 开始）
 const APP_VERSION = pkg.version;
 
-// 顶栏图标导航（2026-12-20）：交易=握手（钱/商业合作），统计=柱状图，数据源=数据库
+// 顶栏文字导航：交易 / 统计 / 数据源，当前区块用金色下划线标记。
 const NAV_SECTIONS = [
-  { id: 'deals', label: '交易', Icon: Handshake },
-  { id: 'stats', label: '统计', Icon: ChartColumn },
-  { id: 'source', label: '数据源', Icon: Database },
+  { id: 'deals', label: '交易' },
+  { id: 'stats', label: '统计' },
+  { id: 'source', label: '数据源' },
 ] as const;
 type NavId = (typeof NAV_SECTIONS)[number]['id'];
 type ArticleCenterState = { view: 'list' } | { view: 'article'; id: string };
@@ -237,6 +237,13 @@ export default function App() {
   const openArticleList = () => showArticleCenter({ view: 'list' });
   const openArticle = (id: string) => showArticleCenter({ view: 'article', id });
   const openArticleArchive = () => showArticleCenter({ view: 'list' });
+  // 行业动态正文左右切换：沿用往期列表顺序，首尾循环；列表/文章共用历史层。
+  const navArticle = (dir: 1 | -1) => {
+    if (articleCenter?.view !== 'article' || weeklyArchiveList.length < 2) return;
+    const i = weeklyArchiveList.findIndex((article) => article.id === articleCenter.id);
+    if (i < 0) return;
+    openArticle(weeklyArchiveList[(i + dir + weeklyArchiveList.length) % weeklyArchiveList.length].id);
+  };
   const closeArticleCenter = (viaPop = false) => {
     setArticleShareOpen(false);
     setArticleCenter(null);
@@ -296,6 +303,15 @@ export default function App() {
         else if (articleShareOpen) setArticleShareOpen(false);
         else if (articleCenter) closeArticleCenter();
         else closeDeal();
+        return;
+      }
+      if (articleShareOpen) return;
+      if (articleCenter?.view === 'article') {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const tag = (e.target as HTMLElement)?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        e.preventDefault();
+        navArticle(e.key === 'ArrowRight' ? 1 : -1);
         return;
       }
       if (shareOpen || articleCenter) return;
@@ -362,30 +378,29 @@ export default function App() {
           </div>
         </div>
         <nav className="fnkeys" aria-label="站内导航">
-          {NAV_SECTIONS.map(({ id, label, Icon }) => {
+          {NAV_SECTIONS.map(({ id, label }) => {
             const current = activeSection === id;
             return (
               <a
                 key={id}
                 href={`#${id}`}
-                className={`fnkey fnkey-icon${current ? ' fnkey-current' : ''}`}
-                aria-label={label}
+                className={`fnkey fnkey-nav${current ? ' fnkey-current' : ''}`}
                 aria-current={current ? 'true' : undefined}
                 onClick={() => pinNav(id)}
               >
-                <Icon size={14} strokeWidth={1.8} aria-hidden="true" />
+                {label}
               </a>
             );
           })}
-          <button
-            type="button" className="fnkey fnkey-icon theme-btn" onClick={toggleTheme}
-            aria-label={theme === 'dark' ? '切换到星昼' : '切换到星夜'}
-          >
-            {theme === 'dark'
-              ? <Sun size={14} strokeWidth={1.8} aria-hidden="true" />
-              : <Moon size={14} strokeWidth={1.8} aria-hidden="true" />}
-          </button>
         </nav>
+        <button
+          type="button" className="fnkey theme-btn" onClick={toggleTheme}
+          aria-label={theme === 'dark' ? '切换到星昼' : '切换到星夜'}
+        >
+          {theme === 'dark'
+            ? <Sun size={18} strokeWidth={1.8} aria-hidden="true" />
+            : <Moon size={18} strokeWidth={1.8} aria-hidden="true" />}
+        </button>
       </header>
 
       {/* ── 00 一周速览（独立卡片）── */}
@@ -481,7 +496,10 @@ export default function App() {
               article={currentArticle}
               onClose={() => closeArticleCenter()}
               onShare={() => setArticleShareOpen(true)}
-              onOpenArchive={openArticleArchive}
+              onBack={openArticleArchive}
+              onPrev={() => navArticle(-1)}
+              onNext={() => navArticle(1)}
+              canNavigate={weeklyArchiveList.length > 1}
             />
             {articleShareOpen && (
               <ArticleShareDialog article={currentArticle} onClose={() => setArticleShareOpen(false)} />

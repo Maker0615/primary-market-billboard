@@ -1,9 +1,9 @@
-// 行业动态 · 全部往期文章列表：按周区间倒序（最新在前），每周三篇固定为交易观察、监管动态、资金流向。
-import { ChevronRight, Landmark, Megaphone, Waves } from 'lucide-react';
+// 行业动态 · 全部往期文章列表：按周区间倒序，每周固定为交易观察、监管动态、资金流向。
+import { ChevronRight, DollarSign, Landmark, Megaphone } from 'lucide-react';
 import type { WeeklyArticleEntry } from '../lib/weekly';
 
 const dmy = (iso: string) => iso.slice(5).replace('-', '/');
-const KIND_ICONS = { trade: Megaphone, exchange: Landmark, funding: Waves };
+const KIND_ICONS = { trade: Megaphone, exchange: Landmark, funding: DollarSign };
 
 export default function ArticlesArchiveDialog({ articles, onSelect, onClose }: {
   articles: WeeklyArticleEntry[];
@@ -21,11 +21,9 @@ export default function ArticlesArchiveDialog({ articles, onSelect, onClose }: {
       >
         <div className="modal-head weekly-report-head articles-archive-head">
           <span id="articles-archive-title" className="modal-title">行业动态</span>
-          <span className="weekly-report-date">{articles.length} 篇 · 最新在前</span>
           <button type="button" className="modal-close" onClick={onClose} aria-label="关闭行业动态" autoFocus>✕</button>
         </div>
         <div className="modal-body articles-archive-body">
-          <p className="articles-archive-lead">每周三篇：交易观察 · 监管动态 · 资金流向</p>
           {articles.length === 0 ? (
             <p className="articles-archive-empty">暂无往期文章</p>
           ) : (

@@ -1,25 +1,37 @@
 // 一周速览 · 文章弹窗：交易观察 / 监管动态 / 资金流向共用同一套“正文 + 关键声音 + 来源”版式。
-import { ArrowUpRight, Landmark, Megaphone, Share2, Waves } from 'lucide-react';
-import type { WeeklyArticleEntry, WeeklyMarket } from '../lib/weekly';
+import { useEffect, useRef } from 'react';
+import { ArrowLeft, DollarSign, Landmark, Megaphone, Share2 } from 'lucide-react';
+import type { WeeklyArticleEntry } from '../lib/weekly';
 
 const dmy = (iso: string) => iso.slice(5).replace('-', '/');
 const safeHttp = (url: string) => (/^https?:\/\//i.test(url) ? url : undefined);
-const KIND_ICONS = { trade: Megaphone, exchange: Landmark, funding: Waves };
-const MARKET_LABEL: Record<WeeklyMarket, string> = { CN: '中国', US: '美国', HK: '香港' };
+const KIND_ICONS = { trade: Megaphone, exchange: Landmark, funding: DollarSign };
 
-export default function WeeklyArticleDialog({ article, onClose, onShare, onOpenArchive }: {
+export default function WeeklyArticleDialog({ article, onClose, onShare, onBack, onPrev, onNext, canNavigate }: {
   article: WeeklyArticleEntry;
   onClose: () => void;
   onShare: () => void;
-  onOpenArchive: () => void;
+  onBack: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+  canNavigate: boolean;
 }) {
   const voices = article.voices ?? [];
   const sources = article.sources ?? [];
   const KindIcon = KIND_ICONS[article.kind] ?? Megaphone;
+  const touchX = useRef<number | null>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const titleId = `weekly-report-title-${article.id}`;
   const dekId = `weekly-report-dek-${article.id}`;
+  useEffect(() => {
+    bodyRef.current?.scrollTo({ top: 0 });
+  }, [article.id]);
   return (
     <div className="modal-mask weekly-report-mask" onClick={onClose}>
+      {canNavigate && (
+        <button className="modal-nav modal-nav-l" aria-label="上一篇文章"
+          onClick={(e) => { e.stopPropagation(); onPrev(); }}>‹</button>
+      )}
       <article
         className={`modal weekly-report-modal article-modal article-modal-${article.kind}`}
         role="dialog"
@@ -27,8 +39,18 @@ export default function WeeklyArticleDialog({ article, onClose, onShare, onOpenA
         aria-labelledby={titleId}
         aria-describedby={dekId}
         onClick={(e) => e.stopPropagation()}
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) > 60) (dx < 0 ? onNext : onPrev)();
+        }}
       >
         <div className="modal-head weekly-report-head article-head">
+          <button type="button" className="modal-back" onClick={onBack} aria-label="返回文章列表" title="返回文章列表">
+            <ArrowLeft size={16} strokeWidth={1.9} aria-hidden="true" />
+          </button>
           <span className={`modal-title article-kind article-kind-${article.kind}`}>
             <KindIcon size={16} strokeWidth={1.9} aria-hidden="true" />
             {article.label}
@@ -40,7 +62,7 @@ export default function WeeklyArticleDialog({ article, onClose, onShare, onOpenA
           </button>
           <button type="button" className="modal-close" onClick={onClose} aria-label="关闭文章" autoFocus>✕</button>
         </div>
-        <div className="modal-body weekly-report-body">
+        <div className="modal-body weekly-report-body" ref={bodyRef}>
           <header className="weekly-report-header">
             <h2 id={titleId} className="weekly-report-headline">
               <KindIcon className="weekly-report-horn" size={30} strokeWidth={2} aria-hidden="true" />
@@ -86,20 +108,22 @@ export default function WeeklyArticleDialog({ article, onClose, onShare, onOpenA
             </section>
           )}
           {sources.length > 0 && (
-            <section className="weekly-report-sources" aria-label="公开报道来源">
-              <h3 className="weekly-report-section-title">公开报道来源</h3>
+            <section className="weekly-report-sources" aria-label="信息来源">
+              <h3 className="weekly-report-section-title weekly-report-sources-title">信息来源</h3>
               <ol className="weekly-report-source-list">
                 {sources.map((s, i) => {
                   const href = safeHttp(s.url);
                   return (
                     <li key={`${s.url}-${i}`}>
-                      {s.market && <span className="weekly-report-source-mkt">{MARKET_LABEL[s.market]}</span>}
                       {href ? (
-                        <a href={href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+                        <a href={href} target="_blank" rel="noopener noreferrer">
+                          {s.label}{s.date && <span className="weekly-report-source-date"> {s.date}</span>}
+                        </a>
                       ) : (
-                        <span>{s.label}</span>
+                        <span className="weekly-report-source-text">
+                          {s.label}{s.date && <span className="weekly-report-source-date"> {s.date}</span>}
+                        </span>
                       )}
-                      {s.date && <span className="weekly-report-source-date"> · {dmy(s.date)}</span>}
                     </li>
                   );
                 })}
@@ -116,11 +140,12 @@ export default function WeeklyArticleDialog({ article, onClose, onShare, onOpenA
               <span>本文由系统基于本周公开报道整理，仅作信息交流，不构成投资建议。</span>
             )}
           </footer>
-          <button type="button" className="weekly-report-more" onClick={onOpenArchive}>
-            查看全部行业动态 <ArrowUpRight size={14} strokeWidth={1.9} aria-hidden="true" />
-          </button>
         </div>
       </article>
+      {canNavigate && (
+        <button className="modal-nav modal-nav-r" aria-label="下一篇文章"
+          onClick={(e) => { e.stopPropagation(); onNext(); }}>›</button>
+      )}
     </div>
   );
 }
