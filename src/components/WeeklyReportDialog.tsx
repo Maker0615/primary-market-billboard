@@ -10,6 +10,9 @@ export default function WeeklyReportDialog({ onClose }: { onClose: () => void })
   const g = useMemo(() => weekGlance(), []);
   // 当前周已有生成的周报就用它；周报缺失或跨周时退回由本周数据实时拼出的兜底综述。
   const report = useMemo(() => weeklyReportFor(g) ?? buildFallbackWeeklyReport(g), [g]);
+  const voices = report.voices ?? [];
+  const sources = report.sources ?? [];
+  const safeHttp = (url: string) => (/^https?:\/\//i.test(url) ? url : undefined);
 
   return (
     <div className="modal-mask weekly-report-mask" onClick={onClose}>
@@ -31,10 +34,6 @@ export default function WeeklyReportDialog({ onClose }: { onClose: () => void })
             <div className="weekly-report-meta">
               <Flame size={15} strokeWidth={1.8} fill="currentColor" aria-hidden="true" />
               <span>本周融资观察</span>
-              <span className="weekly-report-meta-sep" aria-hidden="true">|</span>
-              <span>一级市场</span>
-              <span className="weekly-report-meta-sep" aria-hidden="true">|</span>
-              <span>AI 综述</span>
             </div>
             <h2 id="weekly-report-title" className="weekly-report-headline">
               <Megaphone className="weekly-report-horn" size={30} strokeWidth={2} aria-hidden="true" />
@@ -51,9 +50,58 @@ export default function WeeklyReportDialog({ onClose }: { onClose: () => void })
               <p key={i}>{paragraph}</p>
             ))}
           </div>
+          {voices.length > 0 && (
+            <section className="weekly-report-voices" aria-labelledby="weekly-report-voices-title">
+              <h3 id="weekly-report-voices-title" className="weekly-report-section-title">投资人与产业观点</h3>
+              <div className="weekly-report-voice-grid">
+                {voices.map((v, i) => {
+                  const href = safeHttp(v.url);
+                  return (
+                    <figure key={`${v.name}-${i}`} className="weekly-report-voice">
+                      <blockquote className="weekly-report-voice-quote">“{v.view}”</blockquote>
+                      {v.context && <div className="weekly-report-voice-context">{v.context}</div>}
+                      <figcaption className="weekly-report-voice-by">
+                        <span className="weekly-report-voice-name">{v.name}</span>
+                        <span className="weekly-report-voice-title">{v.title}</span>
+                      </figcaption>
+                      {href ? (
+                        <a className="weekly-report-voice-source" href={href} target="_blank" rel="noopener noreferrer">
+                          {v.sourceLabel}{v.date ? ` · ${dmy(v.date)}` : ''}{v.note ? ` · ${v.note}` : ''} ↗
+                        </a>
+                      ) : (
+                        <span className="weekly-report-voice-source">
+                          {v.sourceLabel}{v.date ? ` · ${dmy(v.date)}` : ''}{v.note ? ` · ${v.note}` : ''}
+                        </span>
+                      )}
+                    </figure>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+          {sources.length > 0 && (
+            <section className="weekly-report-sources" aria-label="公开报道来源">
+              <h3 className="weekly-report-section-title">公开报道来源</h3>
+              <ol className="weekly-report-source-list">
+                {sources.map((s, i) => {
+                  const href = safeHttp(s.url);
+                  return (
+                    <li key={`${s.url}-${i}`}>
+                      {href ? (
+                        <a href={href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+                      ) : (
+                        <span>{s.label}</span>
+                      )}
+                      {s.date && <span className="weekly-report-source-date"> · {dmy(s.date)}</span>}
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          )}
           <footer className="weekly-report-foot">
             <span>口径：公开披露融资额折算为美元；部分为估算或合并轮次金额。</span>
-            <span>本文由系统基于本周项目库数据自动生成，仅作数据观察。</span>
+            <span>本文由系统基于本周项目库与公开报道整理，仅作数据观察。</span>
           </footer>
         </div>
       </article>

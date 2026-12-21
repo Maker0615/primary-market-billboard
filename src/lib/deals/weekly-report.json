@@ -2,14 +2,92 @@
   "weekStart": "2026-12-14",
   "weekEnd": "2026-12-20",
   "asOf": "2026-12-20",
-  "headline": "17笔融资吸金28亿美元：Physical Intelligence独占53%，AI基础设施与生物医药同步升温",
-  "dek": "本周一级市场金额端明显回暖：融资总额环比增长约171%，平均单笔融资增至近四倍；但交易笔数减少32%，脑机接口与大健康暂无新增，冷热分化依旧鲜明。",
+  "summary": "投资人喊“退烧”、估值仍未降：一级市场的大额暖意，只属于少数头部项目。",
+  "headline": "28亿美元的一周：超级融资托起AI热度，投资人却说一级市场在“退烧”",
+  "dek": "本周17笔融资合计约28.08亿美元，Physical Intelligence一笔拿下15亿美元；但据证券时报报道，多位一线投资人直言热门赛道退烧、估值尚未松动。数据热与体感冷，构成这一周最鲜明的两面。",
   "body": [
-    "据 Primary Market Billboard 样本统计，12月14日至20日一级市场共收录17笔融资，金额合计约28.08亿美元，较上周的10.35亿美元增长约171%；若剔除单笔15亿美元的 Physical Intelligence，其余16笔合计约13.08亿美元，仍较上周增长约26%。与此同时，本周交易笔数由25笔降至17笔，减少32%。平均单笔金额升至约1.65亿美元，中位数为5500万美元，高于上周的3000万美元，显示大额与中大型交易共同抬升了本周的金额面。",
-    "最受瞩目的一笔来自具身智能公司 Physical Intelligence。其D轮（Series D）融资15亿美元，披露估值206亿美元，单笔即占本周总额的53.4%。Airfield Bio以2.85亿美元A轮、Goodfire以2亿美元C轮、All Purpose以三轮早期融资合计1.8亿美元、Terray Therapeutics以1.57亿美元C轮紧随其后。前五大交易合计23.22亿美元，占本周总额的82.7%；5笔过亿美元融资合计23.22亿美元，较上周4笔、5.23亿美元明显放大。",
-    "赛道方面，具身智能以6笔成为最活跃方向，合计16.34亿美元、占总额58.2%；不过这一金额高度集中于 Physical Intelligence，其余5笔合计约1.34亿美元。AI4AI录得5笔、合计5.36亿美元，交易全部来自美国公司：Goodfire聚焦AI可解释性与模型审计，All Purpose主攻多智能体基础设施，NetBox Labs与Aurascape分别覆盖数据中心管理与企业AI安全，Folio Photonics则切入光存储。AI4S与生物科技合计5笔、5.68亿美元，其中Airfield Bio、Terray Therapeutics和Polyphron单笔均超过8000万美元，AI制药、虚拟细胞与自免生物药仍是美元大额交易的集中地。",
-    "从地域与阶段看，美国公司10笔、合计26.30亿美元，占本周金额的93.6%；中国公司7笔、合计1.78亿美元，其中4笔为种子轮或天使轮，单笔最高约3000万美元。A轮以4笔、5.63亿美元成为仅次于 Physical Intelligence D轮的大额轮次，C轮3笔、4.42亿美元紧随其后。上周还有3笔的脑机接口本周挂零，大健康也未见新增；Physical AI仅有Ellipsis Health一笔7000万美元B轮。",
-    "把这一周拆开看，金额端明显升温，数量端仍偏冷，资金更多向AI、机器人与生物医药的头部项目集中。即使剔除 Physical Intelligence，其余交易的总金额和融资额中位数仍高于上周，说明暖意并非只来自一笔超级融资；但17笔的总量收缩、两个赛道缺席，也意味着中小额融资的恢复仍不均衡。下周的观察重点，是大额交易能否继续落地，以及AI4AI与生物医药的热度能否扩散到更多项目。"
+    "据 Primary Market Billboard 样本统计，12月14日至20日共收录17笔融资，金额合计约28.08亿美元，较上周的10.35亿美元增长约171%；同期交易笔数由25笔降至17笔，减少32%。平均单笔金额升至约1.65亿美元，融资额中位数为5500万美元，高于上周的3000万美元。金额端明显升温，但17笔的数量收缩，说明这轮热度并不均衡。",
+    "热度首先来自AI。具身智能公司 Physical Intelligence 的D轮融资15亿美元、披露估值206亿美元，单笔占本周总额的53.4%；AI4AI赛道则有Goodfire（2亿美元C轮）、All Purpose（三轮早期融资合计1.8亿美元）、NetBox Labs（超8500万美元C轮）等5笔交易，合计5.36亿美元。生物科技与AI4S同样活跃：Airfield Bio以2.85亿美元A轮、Terray Therapeutics以1.57亿美元C轮、Polyphron以8150万美元A轮进入本周前十大交易。剔除 Physical Intelligence，其余16笔仍合计约13.08亿美元，较上周增长约26%。",
+    "但在融资数据之外，一级市场的“体感温度”明显更低。证券时报12月16日的报道中，中科创星创始合伙人米磊称，上半年“一周要开两次投委会”，下半年已“一周限定开一次，一次不能超过三个项目”；创东方投资总裁、合伙人肖珂直言“热度降了，估值还没有降”；合创资本合伙人林恩峰则把当前变化视为“市场回归理性的表现”，并强调不会盲目跟风。钱并非离场，而是更集中地流向少数头部项目，机构也更愿意花时间看基本面与长期价值。",
+    "更广口径的行业动向也在印证这种分化。虎嗅·曼谈AI的周报统计，12月13日至19日全网共追踪到64起融资，其中40起与AI产业链相关，占62.5%；触觉厂商正从零部件延伸到训练数据与模型，AI for Science在材料、虚拟细胞、创新药等细分方向持续获投。Goodfire创始人Eric Ho在融资公告中称，模型仍在靠试错训练、思维链越来越不透明，“失去对AI系统的控制已是当下的现实关切”。Forbion合伙人Mathias Vinter则看好Airfield Bio旗下AB-6725同时靶向TSLP与IL-33的机制，认为这一双重靶向有望应对互补的气道炎症驱动因素。",
+    "冷的一面同样清楚：本周样本中，上周还有3笔的脑机接口没有新增，大健康也挂零；Physical AI仅Ellipsis Health一笔。地域上，美国10笔、26.30亿美元，占93.6%，中国7笔、1.78亿美元且多为早期；资金和热度都向少数赛道、少数公司集中。对投资人而言，这一周更像是一场估值与耐心的压力测试：AI的产业趋势仍被普遍看好，但只有把技术、订单和长期价值说清楚的项目，才能穿越“退烧”期。"
   ],
-  "generatedAt": "2026-12-21T09:10:00+08:00"
+  "voices": [
+    {
+      "name": "米磊",
+      "title": "中科创星创始合伙人",
+      "view": "上半年太过火爆，一周要开两次投委会。下半年逐渐放缓节奏，一周限定开一次，一次不能超过三个项目。",
+      "context": "谈一级市场投融资节奏变化",
+      "date": "2026-12-16",
+      "sourceLabel": "证券时报",
+      "url": "https://www.stcn.com/article/detail/4384246.html"
+    },
+    {
+      "name": "肖珂",
+      "title": "创东方投资总裁、合伙人",
+      "view": "热度降了，估值还没有降。从投资的角度来说，应该是更从容了。",
+      "context": "谈热门赛道退烧后的估值感受",
+      "date": "2026-12-16",
+      "sourceLabel": "证券时报",
+      "url": "https://www.stcn.com/article/detail/4384246.html"
+    },
+    {
+      "name": "林恩峰",
+      "title": "合创资本合伙人",
+      "view": "在当前市场，我们还是按照自己的投资节奏和逻辑，比如行业发展阶段、项目基本面和长期发展预期等综合评估。",
+      "context": "谈机构如何应对市场回调",
+      "date": "2026-12-16",
+      "sourceLabel": "证券时报",
+      "url": "https://www.stcn.com/article/detail/4384246.html"
+    },
+    {
+      "name": "Mathias Vinter",
+      "title": "Forbion 合伙人",
+      "view": "AB-6725 同时靶向 TSLP 与 IL-33，为应对互补的气道炎症驱动因素提供了有吸引力的方案。",
+      "context": "谈共同领投 Airfield Bio A轮",
+      "date": "2026-12-17",
+      "sourceLabel": "Forbion",
+      "url": "https://forbion.com/de/news-insights/news/forbion-co-leads-285-million-series-a-in-airfield-bio-to-advance-novel-best-in-class-biologic-therapies-in-immunology-inflammation/",
+      "note": "观点摘译"
+    },
+    {
+      "name": "Eric Ho",
+      "title": "Goodfire 创始人",
+      "view": "模型仍在靠试错训练，思维链推理越来越不透明，失去对 AI 系统的控制已是当下的现实关切。",
+      "context": "谈AI可解释性融资",
+      "date": "2026-12-15",
+      "sourceLabel": "Goodfire",
+      "url": "https://www.goodfire.com/blog/our-series-c",
+      "note": "观点摘译"
+    }
+  ],
+  "sources": [
+    {
+      "label": "证券时报：一级市场热门赛道“退烧”！投资人终于可以喘口气了",
+      "url": "https://www.stcn.com/article/detail/4384246.html",
+      "date": "2026-12-16"
+    },
+    {
+      "label": "虎嗅·曼谈AI：做机器人触觉的公司，为什么投起了训练数据？",
+      "url": "https://www.huxiu.com/article/4915021.html",
+      "date": "2026-12-20"
+    },
+    {
+      "label": "Goodfire：We raised $200M to solve interpretability",
+      "url": "https://www.goodfire.com/blog/our-series-c",
+      "date": "2026-12-15"
+    },
+    {
+      "label": "Forbion：Co-Leads $285 Million Series A in Airfield Bio",
+      "url": "https://forbion.com/de/news-insights/news/forbion-co-leads-285-million-series-a-in-airfield-bio-to-advance-novel-best-in-class-biologic-therapies-in-immunology-inflammation/",
+      "date": "2026-12-17"
+    },
+    {
+      "label": "SiliconANGLE：Physical Intelligence raises $1.5B",
+      "url": "https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/",
+      "date": "2026-12-16"
+    }
+  ],
+  "generatedAt": "2026-12-21T09:45:00+08:00",
+  "method": "editorial-research"
 }

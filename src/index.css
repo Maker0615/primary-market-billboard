@@ -122,10 +122,10 @@
   --mkt-badge-us: #3438c9;
 }
 
-/* ── 字阶（2026-12-19 与 Card Ladder 仪表盘统一：标注 12 / 正文·UI 14 / 节标题 25 / 品牌 34） ── */
+/* ── 字阶（2026-12-21 按 Card Ladder 仪表盘再校准：标注 13 / 正文·UI 15 / 节标题 28 / 品牌 39） ── */
 :root {
-  --t-xs: 12px; --t-m: 14px; --t-l: 25px; --t-xl: 34px;
-  --lh-label: 1.6; --lh-body: 1.75;
+  --t-xs: 13px; --t-m: 15px; --t-l: 28px; --t-xl: 39px;
+  --lh-label: 1.55; --lh-body: 1.75;
 }
 
 * { box-sizing: border-box; }
@@ -275,7 +275,7 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
   display: flex; align-items: center; gap: 8px; width: 100%;
   margin: 0 0 10px; padding: 7px 10px;
   border: 0; border-radius: 8px; background: transparent;
-  color: var(--ink-70); font-family: var(--sans); font-size: 12.5px; font-weight: 400;
+  color: var(--ink-70); font-family: var(--sans); font-size: 14px; font-weight: 400;
   line-height: 1.6; letter-spacing: 0.01em; text-align: left; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: background-color 0.15s, color 0.15s;
@@ -286,32 +286,33 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
 .week-summary-text { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .week-summary-cta {
   display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0;
-  color: var(--gold-text); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
+  color: var(--gold-text); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
 }
 .week-summary-cta svg { transition: transform 0.15s; }
 .week-summary:hover .week-summary-text { text-decoration: underline; text-decoration-color: var(--gold-dim); text-underline-offset: 3px; }
 .week-summary:hover .week-summary-cta svg { transform: translateX(2px); }
 
-.week-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--hairline-soft); padding-top: 6px; }
+/* 四列等宽：用负外边距抵消首尾列内边距，四个标签/数值的起点间距一致，首列仍与标题左对齐 */
+.week-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 -18px; border-top: 1px solid var(--hairline-soft); padding-top: 8px; }
 .week-card {
   display: block; position: relative; min-width: 0; margin: 0;
-  padding: 1px 18px 8px; border: 0; border-left: 1px solid var(--hairline); border-radius: 0;
+  padding: 2px 18px 10px; border: 0; border-left: 1px solid var(--hairline); border-radius: 0;
   background: none; color: inherit; font: inherit; text-align: left;
   -webkit-tap-highlight-color: transparent;
 }
-.week-card:first-child { border-left-color: transparent; padding-left: 2px; }
+.week-card:first-child { border-left-color: transparent; }
 .week-card-btn { cursor: pointer; border-radius: 8px; transition: background-color 0.15s; }
 .week-card-btn:focus-visible { outline: 1px solid var(--gold); outline-offset: -1px; }
 .week-card-on { background: var(--gold-tint); }
-.week-label { display: flex; align-items: center; gap: 2px; color: var(--ink-50); font-family: var(--sans); font-size: 11px; font-weight: 500; line-height: 1.5; letter-spacing: 0.04em; }
+.week-label { display: flex; align-items: center; gap: 3px; color: var(--ink-50); font-family: var(--sans); font-size: 13px; font-weight: 500; line-height: 1.5; letter-spacing: 0.04em; }
 .week-arrow { flex-shrink: 0; color: var(--gold-dim); }
-.week-value { display: block; color: var(--ink); font-family: var(--sans); font-size: 21px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.week-value { display: block; margin-top: 2px; color: var(--ink); font-family: var(--sans); font-size: 29px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .week-value-trend { display: flex; align-items: center; gap: 6px; }
 .week-value-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .week-trend { display: inline-flex; align-items: center; flex-shrink: 0; }
 .week-trend-up { color: var(--trend-up); }
 .week-trend-down { color: var(--trend-down); }
-.week-sub { display: block; color: var(--ink-50); font-family: var(--sans); font-size: 11px; line-height: 1.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.week-sub { display: block; margin-top: 2px; color: var(--ink-50); font-family: var(--sans); font-size: 12.5px; line-height: 1.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* 历史融资时间轴（按时间从早到晚；日期在节点左侧右对齐，节点右侧是轮次/估值/投资方；垂直线串联节点） */
 .hist-list { position: relative; }
@@ -491,9 +492,9 @@ button.chart-toggle {
 .chart-chev-open { transform: rotate(180deg); }
 .chart-head > .info-tip { align-self: center; }
 .chart-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-.chart-no { font-family: var(--sans); font-weight: 600; color: var(--ink); font-size: 13px; }
+.chart-no { font-family: var(--sans); font-weight: 600; color: var(--ink); font-size: 15px; }
 .chart-title {
-  font-size: 15px; font-weight: 600; letter-spacing: 0.02em;
+  font-size: 18px; font-weight: 700; letter-spacing: 0.02em;
   text-transform: uppercase; color: var(--ink);
 }
 .chart-sub { margin-left: auto; color: var(--ink-50); font-size: var(--t-xs); letter-spacing: 0.02em; font-family: var(--sans); }
@@ -724,13 +725,13 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 }
 
 /* ── 详情面板 ── */
-.detail-co { font-family: var(--sans); font-size: 26px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.detail-co { font-family: var(--sans); font-size: 30px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
 .detail-meta { display: flex; gap: 10px; flex-wrap: wrap; color: var(--ink-50); font-size: var(--t-xs); letter-spacing: 0.02em; margin-top: 6px; font-family: var(--sans); }
 .detail-meta i { color: var(--gold-dim); font-style: normal; }
 .detail-round { display: inline-flex; align-items: center; gap: 2px; }
 .detail-figures { display: flex; gap: 40px; flex-wrap: wrap; margin: 18px 0 6px; }
-.dfig-label { color: var(--ink-50); font-size: 13px; letter-spacing: 0.02em; text-transform: uppercase; font-family: var(--sans); }
-.dfig-val { font-family: var(--sans); font-size: 30px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin-top: 4px; }
+.dfig-label { color: var(--ink-50); font-size: 15px; letter-spacing: 0.02em; text-transform: uppercase; font-family: var(--sans); }
+.dfig-val { font-family: var(--sans); font-size: 36px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin-top: 4px; }
 .dfig-val .info-tip-sm { margin-left: 6px; vertical-align: 4px; }
 .dfig-val-bold { font-weight: 700; }
 .dfig-sub { color: var(--ink-50); font-size: var(--t-xs); margin-top: 2px; font-family: var(--sans); }
@@ -771,7 +772,7 @@ html.rhythm-fs-open .collapse-fab { display: none; }
   padding: 14px 20px 10px; border-bottom: 1px solid var(--hairline);
 }
 .modal-title {
-  font-family: var(--sans); font-size: 14px; font-weight: 700;
+  font-family: var(--sans); font-size: 16px; font-weight: 700;
   letter-spacing: 0.04em; color: var(--ink);
 }
 .modal-close {
@@ -915,40 +916,72 @@ html.rhythm-fs-open .collapse-fab { display: none; }
   font-size: var(--t-xs); letter-spacing: 0.02em; white-space: nowrap;
 }
 .weekly-report-body { padding: 26px 32px 24px; }
-/* 类快讯的深色报道头：棕色元信息条（火焰）+ 白色大喇叭 + 粗体主标题 */
-.weekly-report-header {
-  padding: 15px 18px 17px; margin-bottom: 22px; border-radius: 14px;
-  border: 1px solid rgba(255, 177, 23, 0.22);
-  background: #08090a; color: #f5f0e8;
-}
+/* 无底色的报道头：仅留小号金色栏目标签（火焰）+ 喇叭大标题，沿用弹窗明暗主题 */
+.weekly-report-header { padding: 0 0 18px; margin-bottom: 20px; border-bottom: 1px solid var(--hairline); }
 .weekly-report-meta {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
-  color: #ffb117; font-family: var(--sans); font-size: 12px; font-weight: 600;
-  line-height: 1.5; letter-spacing: 0.04em;
+  display: flex; align-items: center; gap: 6px;
+  color: var(--gold-text); font-family: var(--sans); font-size: var(--t-xs); font-weight: 600;
+  line-height: 1.5; letter-spacing: 0.06em;
 }
 .weekly-report-meta svg { flex-shrink: 0; }
-.weekly-report-meta-sep { color: rgba(255, 177, 23, 0.55); }
 .weekly-report-headline {
-  display: flex; align-items: flex-start; gap: 12px; margin: 11px 0;
-  color: #f5f0e8; font-family: var(--sans); font-size: 29px;
-  font-weight: 800; line-height: 1.38; letter-spacing: -0.01em; text-wrap: balance;
+  display: flex; align-items: flex-start; gap: 12px; margin: 10px 0 12px;
+  color: var(--ink); font-family: var(--sans); font-size: 32px;
+  font-weight: 800; line-height: 1.34; letter-spacing: -0.01em; text-wrap: balance;
 }
 .weekly-report-headline > span { min-width: 0; }
-.weekly-report-horn { flex: 0 0 auto; margin-top: 0.12em; color: #f5f0e8; }
-.weekly-report-dek { margin: 0; color: rgba(245, 240, 232, 0.76); font-size: 15px; line-height: 1.8; letter-spacing: 0.01em; }
+.weekly-report-horn { flex: 0 0 auto; margin-top: 0.12em; color: var(--ink); }
+.weekly-report-dek { margin: 0; color: var(--ink-70); font-size: 16px; line-height: 1.8; letter-spacing: 0.01em; }
 .weekly-report-byline {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px;
-  color: rgba(245, 240, 232, 0.5); font-size: 11.5px; line-height: 1.5; letter-spacing: 0.02em;
+  color: var(--ink-50); font-size: 12px; line-height: 1.5; letter-spacing: 0.02em;
 }
-.weekly-report-byline span + span::before { content: '·'; margin-right: 10px; color: rgba(245, 240, 232, 0.35); }
+.weekly-report-byline span + span::before { content: '·'; margin-right: 10px; color: var(--ink-35); }
 .weekly-report-content p {
-  margin: 0 0 16px; color: var(--ink-70); font-size: 15px; line-height: 1.95; letter-spacing: 0.01em;
+  margin: 0 0 17px; color: var(--ink-70); font-size: 16px; line-height: 1.92; letter-spacing: 0.01em;
 }
 .weekly-report-content p:first-child { color: var(--ink); font-weight: 500; }
 .weekly-report-content p:last-child { margin-bottom: 0; }
+
+/* 投资人 / 产业观点：引用卡 + 可点击来源；使用页面现有金/墨色变量，不引入新色调 */
+.weekly-report-voices { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--hairline); }
+.weekly-report-section-title {
+  margin: 0 0 12px; color: var(--ink); font-family: var(--sans); font-size: 17px;
+  font-weight: 700; line-height: 1.5; letter-spacing: 0.03em;
+}
+.weekly-report-voice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.weekly-report-voice {
+  display: flex; flex-direction: column; gap: 7px; min-width: 0; margin: 0;
+  padding: 14px 15px 12px; border: 1px solid var(--hairline); border-radius: 10px;
+  background: var(--bg-soft);
+}
+.weekly-report-voice-quote {
+  margin: 0; color: var(--ink); font-family: var(--sans); font-size: 14.5px;
+  line-height: 1.75; letter-spacing: 0.01em;
+}
+.weekly-report-voice-context { color: var(--ink-50); font-size: 12px; line-height: 1.55; }
+.weekly-report-voice-by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-top: auto; }
+.weekly-report-voice-name { color: var(--ink); font-size: 14px; font-weight: 700; }
+.weekly-report-voice-title { color: var(--ink-70); font-size: 12.5px; line-height: 1.5; }
+.weekly-report-voice-source {
+  align-self: flex-start; padding-bottom: 1px; border-bottom: 1px dotted var(--gold-dim);
+  color: var(--gold-text); font-size: 12px; line-height: 1.55; text-decoration: none;
+}
+.weekly-report-voice-source:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* 外部公开报道来源 */
+.weekly-report-sources { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--hairline); }
+.weekly-report-source-list {
+  margin: 0; padding-left: 20px; color: var(--ink-50); font-family: var(--sans);
+  font-size: 12.5px; line-height: 1.8;
+}
+.weekly-report-source-list li { margin: 2px 0; padding-left: 2px; }
+.weekly-report-source-list a { color: var(--ink-70); text-decoration: none; border-bottom: 1px dotted var(--hairline-strong); }
+.weekly-report-source-list a:hover { color: var(--gold-text); border-bottom-color: var(--gold-dim); }
+.weekly-report-source-date { color: var(--ink-35); white-space: nowrap; }
 .weekly-report-foot {
   display: flex; flex-direction: column; gap: 4px; margin-top: 22px; padding-top: 14px;
-  border-top: 1px solid var(--hairline); color: var(--ink-50); font-size: 11.5px; line-height: 1.65;
+  border-top: 1px solid var(--hairline); color: var(--ink-50); font-size: 12.5px; line-height: 1.65;
   letter-spacing: 0.01em;
 }
 
@@ -963,8 +996,8 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 .status-mark path { fill: currentColor; }
 .status-credit { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; }
 .status-by {
-  flex-shrink: 0; color: var(--ink-50); font-family: var(--sans); font-size: 11px; font-style: italic;
-  font-weight: 400; line-height: 1; letter-spacing: 0.02em; white-space: nowrap;
+  flex-shrink: 0; color: var(--ink-50); font-family: var(--sans); font-size: var(--t-xs); font-style: normal;
+  font-weight: 400; line-height: 1; letter-spacing: 0.01em; white-space: nowrap;
 }
 /* by ASTRALSEEK Lab：ASTRAL 用品牌墨色、SEEK 用品牌金，Inter 800 + 0.2em 字距（同 astralseek.bio 字标） */
 .status-lab {
@@ -1005,7 +1038,7 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 @media (max-width: 900px) {
   .brandbar { padding: 14px 16px 10px; gap: 8px 14px; flex-wrap: wrap; }
   .brand-mark { width: 16px; height: 16px; }
-  .brand-title { font-size: 18px; letter-spacing: -0.01em; white-space: nowrap; }
+  .brand-title { font-size: 21px; letter-spacing: -0.01em; white-space: nowrap; }
   .brand-sub { font-size: var(--t-xs); letter-spacing: 0.01em; }
   .fnkeys { gap: 6px; width: 100%; justify-content: space-between; }
   .fnkeys .fnkey { width: 64px; height: 28px; }
@@ -1014,20 +1047,22 @@ html.rhythm-fs-open .collapse-fab { display: none; }
   .fnkey { font-size: 12px; padding: 2px 8px; letter-spacing: 0.01em; white-space: nowrap; }
 
   .section { padding: 18px 16px 16px; margin: 12px 12px 0; border-radius: 12px; }
-  .section-title { font-size: 16px; letter-spacing: 0.02em; }
+  .section-title { font-size: 20px; letter-spacing: 0.02em; }
 
   .section.week-band { padding: 15px 16px 12px; }
   .week-head { gap: 8px; padding-bottom: 5px; }
-  .week-title { font-size: 21px; }
-  .week-range { font-size: 11px; }
-  .week-asof { font-size: 10.5px; }
-  .week-summary { gap: 8px; margin-bottom: 8px; padding: 6px 8px; font-size: 12.5px; }
-  .week-summary-cta { font-size: 11px; }
-  .week-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .week-card { padding: 6px 12px 8px; }
-  .week-card:nth-child(2n+1) { border-left-color: transparent; padding-left: 2px; }
+  .week-title { font-size: 24px; }
+  .week-range { font-size: 12px; }
+  .week-asof { font-size: 11.5px; }
+  .week-summary { gap: 7px; margin-bottom: 8px; padding: 6px 8px; font-size: 13.5px; }
+  .week-summary-cta { font-size: 12px; }
+  .week-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 -12px; }
+  .week-card { padding: 5px 12px 10px; }
+  .week-card:nth-child(2n+1) { border-left-color: transparent; }
   .week-card:nth-child(n+3) { border-top: 1px solid var(--hairline-soft); }
-  .week-value { font-size: 20px; }
+  .week-label { font-size: 12.5px; }
+  .week-value { font-size: 25px; }
+  .week-sub { font-size: 12px; }
 
   /* 统计：单列 */
   .stats-grid { grid-template-columns: 1fr; }
@@ -1178,28 +1213,33 @@ html.rhythm-fs-open .collapse-fab { display: none; }
   .modal-mask { padding: 0; align-items: stretch; }
   .modal { width: 100%; max-height: 100vh; border: none; border-radius: 0; }
   .modal-nav { display: none; }
-  .detail-co { font-size: 20px; }
-  .dfig-val { font-size: 24px; }
+  .detail-co { font-size: 24px; }
+  .dfig-val { font-size: 30px; }
   .detail-figures { gap: 24px; }
   .hist-item { --hist-date-w: 58px; --hist-gap: 8px; }
   .hist-date { font-size: 12px; }
   .weekly-report-head { padding: 13px 16px 10px; gap: 8px; }
-  .weekly-report-date { font-size: 11px; }
+  .weekly-report-date { font-size: 12px; }
   .weekly-report-body { padding: 18px 16px 22px; }
-  .weekly-report-header { padding: 14px 14px 15px; border-radius: 12px; margin-bottom: 18px; }
-  .weekly-report-meta { gap: 5px; font-size: 11px; letter-spacing: 0.03em; }
-  .weekly-report-meta svg { width: 13px; height: 13px; }
-  .weekly-report-headline { gap: 9px; font-size: 23px; line-height: 1.4; margin: 9px 0; }
-  .weekly-report-horn { width: 24px; height: 24px; }
-  .weekly-report-dek { font-size: 14px; line-height: 1.75; }
-  .weekly-report-content p { font-size: 14px; line-height: 1.9; margin-bottom: 14px; }
-  .weekly-report-byline { font-size: 11px; gap: 8px; }
+  .weekly-report-header { padding: 0 0 16px; margin-bottom: 18px; }
+  .weekly-report-meta { gap: 5px; font-size: 12.5px; letter-spacing: 0.03em; }
+  .weekly-report-meta svg { width: 14px; height: 14px; }
+  .weekly-report-headline { gap: 9px; font-size: 24px; line-height: 1.38; margin: 9px 0 10px; }
+  .weekly-report-horn { width: 26px; height: 26px; }
+  .weekly-report-dek { font-size: 15px; line-height: 1.75; }
+  .weekly-report-content p { font-size: 15px; line-height: 1.88; margin-bottom: 15px; }
+  .weekly-report-byline { font-size: 12px; gap: 8px; }
   .weekly-report-byline span + span::before { margin-right: 8px; }
-  .weekly-report-foot { margin-top: 18px; font-size: 11px; }
+  .weekly-report-section-title { font-size: 16px; }
+  .weekly-report-voice-grid { grid-template-columns: 1fr; gap: 10px; }
+  .weekly-report-voice { padding: 13px 13px 12px; }
+  .weekly-report-voice-quote { font-size: 14px; line-height: 1.72; }
+  .weekly-report-source-list { font-size: 12px; line-height: 1.7; }
+  .weekly-report-foot { margin-top: 18px; font-size: 12px; }
 
   .statusbar { padding: 8px 16px; gap: 9px; font-size: var(--t-xs); letter-spacing: 0.01em; flex-wrap: wrap; }
   .status-credit { gap: 4px; }
-  .status-by { font-size: 10px; }
+  .status-by { font-size: 11.5px; }
   .status-lab { font-size: 12.5px; letter-spacing: 0.16em; gap: 0.14em; }
   .status-right { margin-left: 0; width: auto; }
 

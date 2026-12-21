@@ -385,19 +385,66 @@ function writeWeeklyReport(report) {
 }
 
 async function callWeeklyEditor(apiKey, messages) {
-  const resp = await fetch(API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({ model: MODEL, messages }),
-  });
-  if (!resp.ok) throw new Error(`Kimi API ${resp.status}: ${await resp.text()}`);
-  const data = await resp.json();
-  const content = data.choices?.[0]?.message?.content;
-  if (!content) throw new Error('empty weekly report response');
-  return content;
+  // 周报撰稿前先让模型联网检索本周的投资人观点与行业冷暖；工作副本避免重试时重复拼接消息。
+  const conversation = messages.map((m) => ({ ...m }));
+  const MAX_TURNS = 8;
+  const FORCE_FINAL = MAX_TURNS - 2;
+  let searchRounds = 0;
+  for (let i = 0; i < MAX_TURNS; i++) {
+    const forceFinal = i >= FORCE_FINAL;
+    if (i === FORCE_FINAL) {
+      conversation.push({
+        role: 'user',
+        content: '检索收尾：请停止检索，立即基于已收集到的本周事实与公开报道完成报道，并只输出最终 JSON。',
+      });
+    }
+    const resp = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        model: MODEL,
+        messages: conversation,
+        ...(forceFinal ? {} : { tools: TOOLS }),
+      }),
+    });
+    if (!resp.ok) throw new Error(`Kimi API ${resp.status}: ${await resp.text()}`);
+    const data = await resp.json();
+    const msg = data.choices?.[0]?.message;
+    if (!msg) throw new Error('empty weekly report response');
+    conversation.push(msg);
+    const calls = msg.tool_calls ?? [];
+    if (!calls.length) {
+      const content = msg.content ?? '';
+      if (!content) throw new Error('empty weekly report content');
+      return content;
+    }
+    if (forceFinal) throw new Error('模型在周报强制收尾阶段仍请求工具调用，中止本轮');
+    for (const c of calls) {
+      const name = c.function?.name ?? '';
+      let content;
+      if (name === 'web_search') {
+        let args = {};
+        try { args = JSON.parse(c.function.arguments || '{}'); } catch { args = {}; }
+        searchRounds++;
+        if (searchRounds > 6) {
+          content = '本轮检索次数已达上限，请基于已获得的资料完成 JSON，不要继续检索。';
+        } else {
+          console.log(`  ↳ 周报检索: ${args.query ?? '(空查询)'}`);
+          content = await externalSearch(args.query, Math.min(Math.max(Number(args.max_results) || 5, 1), 8));
+        }
+      } else {
+        // builtin $web_search 由平台执行，回显 arguments 即可（与 callKimi 同构）
+        if (name === '$web_search') console.log('  ↳ 周报内置检索');
+        content = c.function?.arguments || '{}';
+      }
+      conversation.push({ role: 'tool', tool_call_id: c.id, name, content });
+    }
+  }
+  throw new Error('weekly report tool loop exceeded');
 }
 
-// 每周更新完成后，用本周事实让模型写一篇媒体文风的综述；校验不过先重试，再退到数据模板。
+// 每周更新完成后，让模型用本周事实 + 联网检索到的本周投资人观点写媒体文风综述；
+// 校验不过先纠正重试，再退到数据模板（检索只引观点与行业背景，交易数字只认 facts）。
 // 周报生成失败不阻断交易数据入库（界面会退回实时数据摘要与兜底短文），但会留下明确告警日志。
 async function generateWeeklyReport(apiKey, deals, asOf) {
   const facts = buildWeeklyFacts(deals, asOf);
