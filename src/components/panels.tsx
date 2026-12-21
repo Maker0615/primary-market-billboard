@@ -48,7 +48,7 @@ export function StatsPanel() {
         onToggle={isMobile ? () => toggleChart('01') : undefined}
         note={rhythmNote}
       >
-        <QuarterlyChart data={q} onUnitChange={setRhythmUnit} note={rhythmNote} />
+        <QuarterlyChart data={q} onUnitChange={setRhythmUnit} />
       </ChartCard>
       <ChartCard no="02" title="轮次分布" open={chartOpen('02')} onToggle={isMobile ? () => toggleChart('02') : undefined}>
         <RoundStackedBars data={roundMix} colorOf={colorOf} active={activeTheme} onActive={setActiveTheme} />
