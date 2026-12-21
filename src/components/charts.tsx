@@ -560,7 +560,7 @@ export function HBars({ data, labelW = 132, showUSD = true }: { data: Array<Buck
       <div className="hbar-row hbar-head" aria-hidden="true">
         <span className="hbar-label" style={{ width: labelW }} />
         <span className="hbar-track hbar-track-head" />
-        <span className="hbar-val">笔</span>
+        <span className="hbar-val" />
         {showUSD && <span className="hbar-usd" />}
       </div>
       {data.map((d) => (
@@ -597,7 +597,7 @@ export function RoundStackedBars({ data, colorOf, active, onActive, labelW = 132
       <div className="hbar-row hbar-head" aria-hidden="true">
         <span className="hbar-label" style={{ width: labelW }} />
         <span className="hbar-track hbar-track-head" />
-        <span className="hbar-val">笔</span>
+        <span className="hbar-val" />
         <span className="hbar-usd" />
       </div>
       {data.map((d) => (
@@ -687,7 +687,7 @@ export function ThemeDonut({ data, colorOf, active, onActive }: {
         <div className="donut-li donut-li-head" aria-hidden="true">
           <span className="donut-dot" style={{ visibility: 'hidden' }} />
           <span className="donut-key" />
-          <span className="donut-val">笔</span>
+          <span className="donut-val" />
           <span className="donut-usd" />
         </div>
         {segs.map((s, i) => (

@@ -96,14 +96,20 @@ export function StatsPanel() {
 // ═══ 一周速览（2026-12-21 起独立成卡）：首屏 4 项周度摘要 + 一行周更总结（点击读周报）═══
 type TrendDir = 'up' | 'down' | null;
 const trendDir = (cur: number, prev: number): TrendDir => (cur === prev ? null : cur > prev ? 'up' : 'down');
+// 与周报文案同口径：整数百分比，以上周为基数；上周为 0 时没有可比的百分比。
+const weekChangePct = (cur: number, prev: number): number | null => (prev > 0 ? Math.round((cur / prev - 1) * 100) : null);
 
-function TrendArrow({ dir }: { dir: TrendDir }) {
+function TrendArrow({ dir, pct }: { dir: TrendDir; pct: number | null }) {
   if (!dir) return null;
   const Icon = dir === 'up' ? ArrowUp : ArrowDown;
-  const label = dir === 'up' ? '较上周上升' : '较上周下降';
+  const change = pct === null ? '新增' : `${Math.abs(pct)}%`;
+  const label = pct === null
+    ? '较上周新增'
+    : `较上周${dir === 'up' ? '上升' : '下降'} ${change}`;
   return (
     <span className={`week-trend week-trend-${dir}`} role="img" aria-label={label}>
       <Icon size={20} strokeWidth={2.2} aria-hidden="true" />
+      <span className="week-trend-pct" aria-hidden="true">{change}</span>
     </span>
   );
 }
@@ -186,14 +192,14 @@ export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpe
           <span className="week-label">本周交易</span>
           <span className="week-value week-value-trend">
             <span className="week-value-txt">{g.count} 笔</span>
-            <TrendArrow dir={trendDir(g.count, g.prevCount)} />
+            <TrendArrow dir={trendDir(g.count, g.prevCount)} pct={weekChangePct(g.count, g.prevCount)} />
           </span>
         </div>
         <div className="week-card">
           <span className="week-label">交易金额</span>
           <span className="week-value week-value-trend">
             <span className="week-value-txt">≈{moneyShort(g.usdM)}</span>
-            <TrendArrow dir={trendDir(g.usdM, g.prevUsdM)} />
+            <TrendArrow dir={trendDir(g.usdM, g.prevUsdM)} pct={weekChangePct(g.usdM, g.prevUsdM)} />
           </span>
         </div>
         {topTheme && (
@@ -411,7 +417,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
       <div className="thead">
         <span className="c-date">日期</span><span className="c-co">公司</span>
         <span className="c-mkt">市场</span><span className="c-round">轮次</span>
-        <span className="c-theme">方向</span><span className="c-amt">融资金额</span>
+        <span className="c-theme">题材</span><span className="c-amt">融资金额</span>
         <span className="c-val">本轮估值</span>
       </div>
       <div className="tbody">
@@ -430,7 +436,7 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
               <span className="c-theme ellipsis">{themeTxt}</span>
               <span className="c-amt num ellipsis" style={{ color: IVORY }}>{amtTxt}</span>
               <span className="c-val num ellipsis" style={{ color: v.estimated ? IVORY : GOLD }}>{valTxt}</span>
-              {/* 移动端 OKX 式两行行：公司+金额 / 轮次·方向·日期+估值 / 金额细金条（桌面隐藏） */}
+              {/* 移动端 OKX 式两行行：公司+金额 / 轮次·题材·日期+估值 / 金额细金条（桌面隐藏） */}
               <div className="trow-m">
                 <div className="trow-m-main">
                   <span className="trow-m-co ellipsis" style={{ color: IVORY }}>{d.co}</span>

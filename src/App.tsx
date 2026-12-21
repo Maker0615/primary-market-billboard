@@ -29,6 +29,13 @@ const NAV_SECTIONS = [
 type NavId = (typeof NAV_SECTIONS)[number]['id'];
 type ArticleCenterState = { view: 'list' } | { view: 'article'; id: string };
 
+function revealSourceCard() {
+  document.getElementById('source')?.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    block: 'start',
+  });
+}
+
 export default function App() {
   const [selDeal, setSelDeal] = useState<Deal | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
@@ -53,6 +60,7 @@ export default function App() {
   const headerRef = useRef<HTMLElement>(null);
   const navLockRef = useRef<NavId | null>(null);
   const sourceIntentRef = useRef(false);
+  const sourceRevealRef = useRef(false);
   // 数据源卡片默认折叠，点击标题行展开（2026-12-12 老板令）
   const [sourceOpen, setSourceOpen] = useState(false);
   // 星昼/星夜：初值取 boot 脚本写到 <html data-theme> 上的结果
@@ -129,6 +137,33 @@ export default function App() {
     setActiveSection(id);
     window.setTimeout(() => { if (navLockRef.current === id) navLockRef.current = null; }, 1100);
   };
+  // 数据源是折叠卡片：点顶栏数据库图标直接展开；点其他顶栏图标则收起。
+  // 鼠标移出数据源卡片（前往其他卡片）也收起，触屏指针抬起不触发，避免手机点标题后被误关。
+  const onNavClick = (id: NavId) => {
+    // 首次展开后再滚动一次：浏览器默认锚点只能量到折叠时的高度，展开的内容会留在屏外。
+    if (id === 'source') {
+      if (sourceOpen) revealSourceCard();
+      else sourceRevealRef.current = true;
+    }
+    setSourceOpen(id === 'source');
+    pinNav(id);
+  };
+  const onSourcePointerLeave = (e: ReactPointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'mouse') setSourceOpen(false);
+  };
+  useEffect(() => {
+    if (!sourceOpen) {
+      sourceRevealRef.current = false;
+      return;
+    }
+    if (!sourceRevealRef.current) return;
+    // 等 0fr→1fr 的展开过渡走完再滚动；过早调用会被折叠时尚短的页面高度截住。
+    const timer = window.setTimeout(() => {
+      sourceRevealRef.current = false;
+      revealSourceCard();
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [sourceOpen]);
 
   // 导航当前项（滚动联动）：桌面看「吸顶栏 + 24px」线，到页底算数据源；
   // 手机页尾很短：在「顶部 ≤ 视口 55%」的候选里取离吸顶栏最近者；展开数据源时以数据源为准
@@ -370,7 +405,7 @@ export default function App() {
                 <button
                   type="button"
                   className="brand-visitors"
-                  onClick={() => setVisOpen((v) => !v)}
+                  onClick={() => { setSourceOpen(false); setVisOpen((v) => !v); }}
                   aria-expanded={visOpen}
                   aria-label={`今日访问人数 ${visitors.today}，点按查看近 7 天`}
                 >
@@ -404,7 +439,13 @@ export default function App() {
                   className={`fnkey fnkey-icon${current ? ' fnkey-current' : ''}`}
                   aria-label={label}
                   aria-current={current ? 'true' : undefined}
-                  onClick={() => pinNav(id)}
+                  onClick={(e) => {
+                    // 数据源展开由上面的 effect 在高度到位后统一滚动，避免和默认锚点抢滚动目标。
+                    if (id === 'source') e.preventDefault();
+                    onNavClick(id);
+                  }}
+                  aria-expanded={id === 'source' ? sourceOpen : undefined}
+                  aria-controls={id === 'source' ? 'source-body' : undefined}
                 >
                   <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
                 </a>
@@ -412,7 +453,7 @@ export default function App() {
             })}
           </nav>
           <button
-            type="button" className="fnkey theme-btn" onClick={toggleTheme}
+            type="button" className="fnkey theme-btn" onClick={() => { setSourceOpen(false); toggleTheme(); }}
             aria-label={theme === 'dark' ? '切换到星昼' : '切换到星夜'}
           >
             {theme === 'dark'
@@ -455,7 +496,11 @@ export default function App() {
       </section>
 
       {/* ── 03 数据源（默认折叠） ── */}
-      <section className={`section section-collapsible ${sourceOpen ? 'source-open' : 'source-closed'}`} id="source">
+      <section
+        className={`section section-collapsible ${sourceOpen ? 'source-open' : 'source-closed'}`}
+        id="source"
+        onPointerLeave={onSourcePointerLeave}
+      >
         <button
           type="button"
           className="section-head section-toggle"
