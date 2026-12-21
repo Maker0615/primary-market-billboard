@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FocusEvent as ReactFocusEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { CalendarDays, ChartColumn, Database, Eye, Handshake, Moon, Share2, Sun } from 'lucide-react';
-import { DealsPanel, StatsPanel, DetailPanel, DataSourcePanel } from './components/panels';
+import { DealsPanel, StatsPanel, DetailPanel, DataSourcePanel, WeekGlanceCard } from './components/panels';
+import WeeklyReportDialog from './components/WeeklyReportDialog';
 import BgField from './components/BgField';
 import BrandMark from './components/BrandMark';
 import ShareDialog from './components/ShareDialog';
@@ -28,6 +29,9 @@ export default function App() {
   const [selDeal, setSelDeal] = useState<Deal | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [dealFilter, setDealFilter] = useState('全部');
+  // 在「一周速览」卡切换题材时重置交易表（换 key 重挂载，清空搜索 / 市场筛选与展开状态）
+  const [dealViewReset, setDealViewReset] = useState(0);
+  const [weekReportOpen, setWeekReportOpen] = useState(false);
   const [dealList, setDealList] = useState<Deal[]>([]);
   const [clock, setClock] = useState(new Date());
   const [visitors, setVisitors] = useState<VisitStats | null>(null);
@@ -224,6 +228,7 @@ export default function App() {
 
   const openDeal = (d: Deal) => {
     setShareOpen(false);
+    setWeekReportOpen(false);
     setSelDeal(d);
     if (!pushedRef.current) {
       window.history.pushState({ pmb: 'deal' }, '');
@@ -254,6 +259,23 @@ export default function App() {
       window.history.back();
     }
   };
+  // 一周速览的综述弹窗：同样入历史栈，手机手势返回 / 浏览器返回优先关闭周报
+  const openWeekReport = () => {
+    if (weekReportOpen) return;
+    setShareOpen(false);
+    setSelDeal(null);
+    window.history.pushState({ pmb: 'report' }, '');
+    setWeekReportOpen(true);
+  };
+  const closeWeekReport = (viaPop = false) => {
+    setWeekReportOpen(false);
+    if (!viaPop && (window.history.state as { pmb?: string } | null)?.pmb === 'report') window.history.back();
+  };
+  // 一周速览卡的「热门题材」与交易表共用题材筛选；再次点击取消
+  const selectWeekTheme = (t: string) => {
+    setDealFilter((cur) => (cur === t ? '全部' : t));
+    setDealViewReset((n) => n + 1);
+  };
   // 详情弹窗内左右切换（按当前列表顺序循环）
   const navDeal = (dir: 1 | -1) => {
     setShareOpen(false);
@@ -272,7 +294,15 @@ export default function App() {
       shareClosingRef.current = false;
       const layer = (window.history.state as { pmb?: string } | null)?.pmb;
       if (layer === 'share') { setShareOpen(true); return; }
+      if (layer === 'report') {
+        setShareOpen(false);
+        setSelDeal(null);
+        pushedRef.current = false;
+        setWeekReportOpen(true);
+        return;
+      }
       setShareOpen(false);
+      setWeekReportOpen(false);
       if (layer !== 'deal') {
         setSelDeal(null);
         pushedRef.current = false;
@@ -285,8 +315,13 @@ export default function App() {
   // Esc 先关闭分享、再关闭详情；← / → 切换上/下一笔（分享打开时不穿透）
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { if (shareOpen) closeShare(); else closeDeal(); return; }
-      if (shareOpen) return;
+      if (e.key === 'Escape') {
+        if (shareOpen) closeShare();
+        else if (weekReportOpen) closeWeekReport();
+        else closeDeal();
+        return;
+      }
+      if (shareOpen || weekReportOpen) return;
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
@@ -301,13 +336,13 @@ export default function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dealList, shareOpen]);
+  }, [dealList, shareOpen, weekReportOpen]);
 
   // 弹窗打开时锁定背景滚动
   useEffect(() => {
-    document.body.style.overflow = selDeal ? 'hidden' : '';
+    document.body.style.overflow = selDeal || weekReportOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
-  }, [selDeal]);
+  }, [selDeal, weekReportOpen]);
 
   return (
     <div className="term">
@@ -388,12 +423,27 @@ export default function App() {
         </nav>
       </header>
 
+      {/* ── 00 一周速览（独立卡片）── */}
+      <WeekGlanceCard
+        onSelect={openDeal}
+        filter={dealFilter}
+        onTheme={selectWeekTheme}
+        onReadReport={openWeekReport}
+      />
+
       {/* ── 01 一级市场交易 ── */}
       <section className="section" id="deals">
         <header className="section-head">
           <span className="section-title">DEAL FLOW</span>
         </header>
-        <DealsPanel selected={selDeal?.id ?? null} filter={dealFilter} setFilter={setDealFilter} onSelect={openDeal} onList={setDealList} />
+        <DealsPanel
+          key={dealViewReset}
+          selected={selDeal?.id ?? null}
+          filter={dealFilter}
+          setFilter={setDealFilter}
+          onSelect={openDeal}
+          onList={setDealList}
+        />
       </section>
 
       {/* ── 02 交易统计 ── */}
@@ -430,12 +480,28 @@ export default function App() {
       {/* ── 状态栏 ── */}
       <footer className="statusbar">
         <BrandMark variant="core" className="status-mark" />
-        <span className="status-lab">AstralSeek Lab</span>
+        <span className="status-credit">
+          <span className="status-by">by</span>
+          <a
+            className="status-lab"
+            href="https://astralseek.bio/brand"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="在新标签页打开 AstralSeek 品牌页"
+            aria-label="AstralSeek Lab（在新标签页打开 astralseek.bio/brand）"
+          >
+            <span className="status-lab-main">ASTRAL<em>SEEK</em></span>{' '}
+            <span className="status-lab-tail">Lab</span>
+          </a>
+        </span>
         <span className="status-version" title="AstralSeek Lab 网站版本">v{APP_VERSION}</span>
         <span className="status-right">
           <span className="status-time">{clock.toLocaleTimeString('zh-CN', { hour12: false })}</span>
         </span>
       </footer>
+
+      {/* ── 一周速览 · 本周融资综述 ── */}
+      {weekReportOpen && <WeeklyReportDialog onClose={() => closeWeekReport()} />}
 
       {/* ── 交易详情弹窗 ── */}
       {selDeal && (

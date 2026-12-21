@@ -10,10 +10,21 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { formatSearchResults, searchKeylessNews } from './news-search.mjs';
+import {
+  buildWeeklyFacts,
+  buildWeeklyReportMessages,
+  validateWeeklyReport,
+  normalizeWeeklyReport,
+  fallbackWeeklyReport,
+  mondayOf,
+  addDays,
+} from './weekly-report.mjs';
 
 // 数据层：每笔交易一个文件 src/lib/deals/d{id}.json + meta.json（asOf）
 const DATA_DIR = 'src/lib/deals';
 const INVESTOR_URLS_FILE = path.join(DATA_DIR, 'investor-urls.json');
+// 一周速览的媒体文风周报：与交易数据同目录，随现有 workflow 的 git add src/lib/deals/ 一起提交。
+const WEEKLY_REPORT_FILE = path.join(DATA_DIR, 'weekly-report.json');
 // 端点可通过仓库 Variables 覆盖：
 //   MOONSHOT_BASE_URL（默认开放平台 https://api.moonshot.cn/v1；
 //     若用 Kimi Code 订阅 key，设为 https://api.kimi.com/coding/v1，模型会被强制为 kimi-for-coding）
@@ -361,6 +372,74 @@ function validateDeal(d) {
   return true;
 }
 
+function readWeeklyReport() {
+  try {
+    return JSON.parse(readFileSync(WEEKLY_REPORT_FILE, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+function writeWeeklyReport(report) {
+  writeFileSync(WEEKLY_REPORT_FILE, JSON.stringify(report, null, 2) + '\n');
+}
+
+async function callWeeklyEditor(apiKey, messages) {
+  const resp = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+    body: JSON.stringify({ model: MODEL, messages }),
+  });
+  if (!resp.ok) throw new Error(`Kimi API ${resp.status}: ${await resp.text()}`);
+  const data = await resp.json();
+  const content = data.choices?.[0]?.message?.content;
+  if (!content) throw new Error('empty weekly report response');
+  return content;
+}
+
+// 每周更新完成后，用本周事实让模型写一篇媒体文风的综述；校验不过先重试，再退到数据模板。
+// 周报生成失败不阻断交易数据入库（界面会退回实时数据摘要与兜底短文），但会留下明确告警日志。
+async function generateWeeklyReport(apiKey, deals, asOf) {
+  const facts = buildWeeklyFacts(deals, asOf);
+  const messages = buildWeeklyReportMessages(facts);
+  let lastErrors = [];
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    let raw = '';
+    try {
+      raw = await callWeeklyEditor(apiKey, messages);
+      let obj;
+      try {
+        obj = extractJson(raw);
+      } catch (e) {
+        lastErrors = [`返回内容不是合法 JSON：${e.message}`];
+      }
+      if (obj) {
+        const errors = validateWeeklyReport(obj, facts);
+        if (!errors.length) {
+          const report = { ...normalizeWeeklyReport(obj, facts), method: 'kimi' };
+          writeWeeklyReport(report);
+          console.log(`✓ 一周速览周报已生成：${report.headline}`);
+          return report;
+        }
+        lastErrors = errors;
+      }
+      console.warn(`  ! 周报第 ${attempt} 次输出不合格：${lastErrors.join('；')}`);
+    } catch (e) {
+      lastErrors = [e.message];
+      console.warn(`  ! 周报第 ${attempt} 次生成失败：${e.message}`);
+    }
+    if (raw) messages.push({ role: 'assistant', content: raw });
+    messages.push({
+      role: 'user',
+      content: `上一次输出不合格：${lastErrors.join('；')}。请严格按系统要求只输出修正后的合法 JSON，不要输出其他文字。`,
+    });
+  }
+  console.warn('  ! 模型周报连续不合格，改用本周数据模板生成周报');
+  const fallback = fallbackWeeklyReport(facts);
+  writeWeeklyReport(fallback);
+  return fallback;
+}
+
 async function main() {
   const apiKey = process.env.MOONSHOT_API_KEY;
   if (!apiKey) {
@@ -423,12 +502,27 @@ async function main() {
     }
   }
 
-  if (added + progressed + corrected + linkedInvestors > 0) {
+  const changed = added + progressed + corrected + linkedInvestors > 0;
+  if (changed) {
     data.asOf = todayCN();
     writeMeta(data.asOf);
     console.log(`完成：新增 ${added}，进展 ${progressed}，修正 ${corrected}，机构官网 ${linkedInvestors}，asOf=${data.asOf}`);
   } else {
     console.log('无变更。');
+  }
+
+  // 一周速览周报：数据发生变化（或当前周还没有对应周报）时重新生成。
+  try {
+    const latestWeekStart = mondayOf(data.deals.reduce((a, d) => (d.date > a ? d.date : a), ''));
+    const savedReport = readWeeklyReport();
+    const reportStale = !savedReport
+      || savedReport.weekStart !== latestWeekStart
+      || savedReport.weekEnd !== addDays(latestWeekStart, 6);
+    if (changed || reportStale) {
+      await generateWeeklyReport(apiKey, data.deals, data.asOf);
+    }
+  } catch (e) {
+    console.warn(`! 一周速览周报生成异常（不阻断本次数据更新，界面将显示数据摘要兜底）：${e.message}`);
   }
 }
 

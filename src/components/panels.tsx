@@ -1,9 +1,10 @@
 // ── 面板组件：四维统计 / 一级市场交易 / 详情 / 数据源 ───────────────────────
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, Filter, Search } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, Filter, Megaphone, Search } from 'lucide-react';
 import { DEALS, DATA_ASOF, dealDateLabel, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
 import { quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance } from '../lib/stats';
+import { buildWeekSummary, moneyShort } from '../lib/weekly';
 import { QuarterlyChart, HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, IVORY, GRAY, DONUT_COLORS } from './charts';
 import { useIsMobile } from '../lib/useIsMobile';
 import { shieldNextClick } from '../lib/overlayDismiss';
@@ -92,11 +93,7 @@ export function StatsPanel() {
   );
 }
 
-// ═══ 本周速览（2026-12-20 OKX 参考 P0-1）：首屏 4 张周度摘要卡 ═══════════════
-function moneyShort(usdM: number): string {
-  return usdM >= 1000 ? `$${(usdM / 1000).toFixed(1)}B` : `$${Math.round(usdM)}M`;
-}
-
+// ═══ 一周速览（2026-12-21 起独立成卡）：首屏 4 项周度摘要 + 一行周更总结（点击读周报）═══
 type TrendDir = 'up' | 'down' | null;
 const trendDir = (cur: number, prev: number): TrendDir => (cur === prev ? null : cur > prev ? 'up' : 'down');
 
@@ -111,23 +108,39 @@ function TrendArrow({ dir }: { dir: TrendDir }) {
   );
 }
 
-function WeekGlanceBand({ onSelect, filter, onTheme }: {
+export function WeekGlanceCard({ onSelect, filter, onTheme, onReadReport }: {
   onSelect: (d: Deal) => void;
   filter: string;
   onTheme: (t: string) => void;
+  onReadReport: () => void;
 }) {
   const g = useMemo(() => weekGlance(), []);
   if (!g.count) return null;
   const { topTheme, topDeal } = g;
   const dmy = (iso: string) => iso.slice(5).replace('-', '/');
   const themeOn = !!topTheme && filter === topTheme.key;
+  const summary = buildWeekSummary(g);
   return (
-    <section className="week-band" aria-label="本周速览">
+    <section className="section week-band" aria-labelledby="week-title">
       <div className="week-head">
-        <span className="week-title">本周速览</span>
+        <h2 id="week-title" className="week-title">一周速览</h2>
         <span className="week-range">{dmy(g.weekStart)}–{dmy(g.weekEnd)}</span>
         <span className="week-asof">数据截至 {DATA_ASOF.slice(5)}</span>
       </div>
+      <button
+        type="button"
+        className="week-summary"
+        onClick={onReadReport}
+        aria-haspopup="dialog"
+        aria-label={`${summary} 打开本周综述`}
+        title="阅读本周融资综述"
+      >
+        <Megaphone className="week-summary-horn" size={16} strokeWidth={2} aria-hidden="true" />
+        <span className="week-summary-text">{summary}</span>
+        <span className="week-summary-cta" aria-hidden="true">
+          阅读全文<ChevronRight size={13} strokeWidth={2} />
+        </span>
+      </button>
       <div className="week-cards">
         <div className="week-card">
           <span className="week-label">本周交易</span>
@@ -323,16 +336,6 @@ export function DealsPanel({ onSelect, selected, filter, setFilter, onList }: {
   };
   return (
     <div className="panel" ref={panelRef}>
-      <WeekGlanceBand
-        onSelect={onSelect}
-        filter={filter}
-        onTheme={(t) => {
-          setQuery('');
-          setMkt('全部');
-          setMFilterOpen(false);
-          setFilter(filter === t ? '全部' : t);
-        }}
-      />
       <div className="search-box">
         <Search size={15} className="search-ico" aria-hidden="true" />
         <input
