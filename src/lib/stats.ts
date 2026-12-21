@@ -120,10 +120,12 @@ const ROUND_OVERRIDE: Record<number, string> = { 21: '成长/战略轮', 32: '�
 
 export function roundBucket(d: Deal): string {
   if (ROUND_OVERRIDE[d.id]) return ROUND_OVERRIDE[d.id];
-  const r = d.round;
+  // 英文 Series X 与中文 X轮是同一轮次；先去掉 Series 前缀，再按轮次首字母归桶。
+  // D 轮及以后包含 D/E/F…、D+/D1/D3、extension 等全部未上市后续轮次。
+  const r = d.round.replace(/^Series\s+/i, '');
   if (r.includes('IPO')) return 'IPO·Pre-IPO';
   if (r.includes('成长') || r.includes('战略')) return '成长/战略轮';
-  if (/^[DEF]/.test(r)) return 'D轮及以后';
+  if (/^[D-Z]/i.test(r)) return 'D轮及以后';
   if (r.startsWith('C')) return 'C轮';
   if (r.startsWith('B')) return 'B轮';
   if (r.includes('种子') || r.includes('天使')) return '种子/天使轮';

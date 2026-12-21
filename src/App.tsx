@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { CalendarDays, ChartColumn, Database, Eye, Handshake, Moon, Share2, Sun } from 'lucide-react';
+import { ChartColumn, Database, Eye, Handshake, Moon, Share2, Sun } from 'lucide-react';
 import { DealsPanel, StatsPanel, DetailPanel, DataSourcePanel, WeekGlanceCard } from './components/panels';
 import WeeklyArticleDialog from './components/WeeklyArticleDialog';
 import ArticlesArchiveDialog from './components/ArticlesArchiveDialog';
@@ -8,7 +8,7 @@ import BgField from './components/BgField';
 import BrandMark from './components/BrandMark';
 import PullToRefresh from './components/PullToRefresh';
 import ShareDialog from './components/ShareDialog';
-import { DATA_ASOF, DEALS, type Deal } from './lib/universe';
+import { DEALS, type Deal } from './lib/universe';
 import { weekGlance } from './lib/stats';
 import { weeklyArchiveArticles } from './lib/weekly';
 import { getTheme, setTheme, type Theme } from './lib/theme';
@@ -45,7 +45,6 @@ export default function App() {
   });
   const [articleShareOpen, setArticleShareOpen] = useState(false);
   const [dealList, setDealList] = useState<Deal[]>([]);
-  const [clock, setClock] = useState(new Date());
   const [visitors, setVisitors] = useState<VisitStats | null>(null);
   // 访客明细：眼睛图标 + 数字，点按展开近 7 天明细
   const [visOpen, setVisOpen] = useState(false);
@@ -86,11 +85,6 @@ export default function App() {
   const onBrandTitleDoubleClick = () => {
     if (window.matchMedia('(max-width: 900px)').matches) scrollPageTop();
   };
-
-  useEffect(() => {
-    const t = setInterval(() => setClock(new Date()), 1000);
-    return () => clearInterval(t);
-  }, []);
 
   // 近 7 天访客数（同一 IP 同一天仅计 1 次）：上报一次并取回统计，接口不可用时静默隐藏
   useEffect(() => {
@@ -371,9 +365,6 @@ export default function App() {
             onDoubleClick={onBrandTitleDoubleClick}
           >Primary Market Billboard</div>
           <div className="brand-sub">
-            <span className="brand-date" aria-label={`数据更新于 ${DATA_ASOF}`}>
-              <CalendarDays size={12} aria-hidden="true" /> {DATA_ASOF.slice(5)}
-            </span>
             {visitors && (
               <span className="brand-visitors-wrap">
                 <button
@@ -501,9 +492,6 @@ export default function App() {
           </a>
         </span>
         <span className="status-version">v{APP_VERSION}</span>
-        <span className="status-right">
-          <span className="status-time">{clock.toLocaleTimeString('zh-CN', { hour12: false })}</span>
-        </span>
       </footer>
 
       {/* ── 行业动态：往期列表 + 文章详情 + 分享 ── */}

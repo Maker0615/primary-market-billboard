@@ -152,7 +152,7 @@ const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天
   · 生物科技、大健康（非 AI 核心的医疗服务与器械）、脑机接口
   不收通用 C 端应用，不收港股（HK）市场，不收 2025 年之前的交易
 - AI4S 交易必须给出 dir 字段标明细分方向；AI制药已并入 AI4S，不再作为独立题材。robot-use-agent 是 Physical AI 的细分方向，输出 theme:"Physical AI"、dir:"${ROBOT_USE_AGENT_DIR}"；其余 Physical AI 不带 dir 或保持空
-- 轮次仅限：种子轮、天使轮、Pre-A、A 轮（含 A+/extension）、B 轮、C 轮、创立融资；**不收录** D 轮及以后、上市 IPO/定增、纯债权融资
+- 轮次：种子轮、天使轮、Pre-A、A 轮（含 A+/extension）、B 轮、C 轮、创立融资，以及 **D 轮及以后**（D/E/F/G…、D+/D1/D3、Series D+、extension、Pre-IPO 等未上市后期轮次）；**不收录** 上市 IPO/定增、纯债权融资。D 轮及以后与早期轮次适用同样的金额门槛、来源、历史融资与投资机构要求。
 - **历史融资（强制执行，老板 2026-12-20 令）**：每笔新增交易都必须同时检索并补齐本轮之前所有公开披露的融资轮次，写入 hist（时间从早到晚，每条含 date/round/amt/investors/url；本轮不写入自己的 hist，历史轮次不受上面新交易轮次限制）。只要查到历史融资就必须补齐，不能只录本轮；查证确无公开历史融资的写 hist: []。不得编造无来源的轮次。
 - **历史轮次估值（强制执行，老板 2026-12-20 令）**：有公开披露估值时写 val；该轮估值未披露但融资金额已披露时，必须同时把折算金额写入 amtUSDm（美元直接取百万，人民币按 /7.2 换算，模糊金额按库内既有口径取近似值），前端统一按 amtUSDm × 10 展示「≈」推算投后。该轮融资额本身未披露（或只有无法归属到单轮的累计金额）时，amt 写「未披露」并省略 amtUSDm，不得用累计融资额冒充单轮金额，也不得编造金额。
 - **活跃投资机构（每次同步，老板 2026-12-20 令）**：每笔新增交易必须把本轮公开披露的所有机构投资方逐名写入 inv（领投、跟投、参投均列出，只写机构规范名称，不写个人或描述；同一机构沿用统一名称，如 a16z、GV、General Catalyst）。确实未披露才可 inv: []，并在 investors 说明；不得漏填或只写领投。活跃机构榜由全部交易的 inv 实时聚合。对 newDeals 的 inv 中官网可核实的机构，在顶层 investorLinks 填 name（与 inv 完全一致）+ url（仅机构官网首页，不是新闻、数据库或社交链接）；查不到或没有官网就省略，系统会自行去重。
@@ -316,6 +316,15 @@ function normalizeRound(value) {
     return 'B轮';
   if (/^c(?:轮|\+轮|\+|\d+轮|-\d+轮)?(?:追加|系列)?$/i.test(base) || /^seriesc(?:-\d+)?$/i.test(base))
     return 'C轮';
+  // D 轮及以后：统一为中文「X轮 / X+轮 / D3轮」等，不再保留与之重复的 Series 英文。
+  const late = base.replace(/^series/i, '').match(/^([d-z])(?:轮|[-+]?(\d+)|(\+{1,3}))?(?:轮)?(?:追加|系列|扩展|extension)?$/i);
+  if (late) {
+    const letter = late[1].toUpperCase();
+    const num = late[2] ?? '';
+    const plus = late[3] ? '+'.repeat(Math.min(late[3].length, 3)) : '';
+    return `${letter}${num}${plus}轮`;
+  }
+  if (/^pre-?ipo(?:轮|递表)?$/i.test(base)) return /递表/.test(base) ? 'Pre-IPO递表' : 'Pre-IPO轮';
   return null;
 }
 

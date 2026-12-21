@@ -623,9 +623,15 @@ export function DataSourcePanel() {
         </div>
       </div>
       <div className="dsec">
+        <div className="dsec-label">收录范围</div>
+        <div className="dsec-body">
+          种子轮至 C轮，以及 <b style={{ color: GOLD }}>D轮及以后</b>（含 D/E/F/G…、D+/D1/D3、extension、Pre-IPO 等未上市后期轮次）；单笔公开披露口径 ≥ $1,000 万。不含上市 IPO/定增、纯债权融资。
+        </div>
+      </div>
+      <div className="dsec">
         <div className="dsec-label">来源口径</div>
         <div className="dsec-body">
-          公开融资披露、公司及投资方公告、公开媒体报道与微信公众号融资新闻（经搜狗微信检索）；每笔交易详情附具体报道/公告链接。估值缺失时按融资额÷10%股比稀释推算投后，仅供量级参考。
+          公开融资披露、公司及投资方公告、公开媒体报道与微信公众号融资新闻（经搜狗微信检索）；每笔交易详情附具体报道/公告链接。D轮及以后与早期轮次同一口径；估值缺失时按融资额÷10%股比稀释推算投后，仅供量级参考。
         </div>
       </div>
       <div className="dsec">
@@ -642,8 +648,9 @@ export function DataSourcePanel() {
         <div className="dsec-body">
           <span style={{ color: GOLD }}>▸ </span>Y Combinator（ycombinator.com · 各批次生物/医疗/AI4S项目）<br />
           <span style={{ color: GOLD }}>▸ </span>YZi Labs（yzilabs.com · AI/生物科技早期投资）<br />
-          <span style={{ color: GOLD }}>▸ </span>Fierce Biotech / BioBucks 融资追踪 / PR Newswire / Business Wire<br />
-          <span style={{ color: GOLD }}>▸ </span>36氪 / 亿欧 / 新浪财经 / 新华报业 等
+          <span style={{ color: GOLD }}>▸ </span>Fierce Biotech / Fierce Healthcare 融资追踪 / BioBucks / PR Newswire / Business Wire<br />
+          <span style={{ color: GOLD }}>▸ </span>TechCrunch / Crunchbase News / FinSMEs<br />
+          <span style={{ color: GOLD }}>▸ </span>36氪 / 投资界 / 亿欧 / 新浪财经 / 新华报业 等
         </div>
       </div>
     </div>

@@ -3,21 +3,21 @@
   "co": "剂泰医药",
   "mkt": "CN/US",
   "date": "2025-08-05",
-  "round": "C轮",
+  "round": "D轮",
   "theme": "AI4S",
   "dir": "AI制药",
-  "amt": "$1亿",
-  "amtUSDm": 100,
+  "amt": "¥4亿",
+  "amtUSDm": 55.6,
   "inv": [
-    "中金资本",
-    "太平香港保险科创基金"
+    "北京市医药健康产业投资基金",
+    "大兴区产业投资基金"
   ],
-  "investors": "中金资本旗下基金领投，太平香港保险科创基金跟投",
-  "progress": "AI+药物递送平台，小分子管线已推进至III期临床",
+  "investors": "北京市医药健康产业投资基金、大兴区产业投资基金联合领投",
+  "progress": "AI+药物递送平台，小分子管线已推进至III期临床；本轮D轮融资用于推进管线与平台建设。",
   "links": [
     {
-      "label": "36氪创投平台·项目信息",
-      "url": "https://pitchhub.36kr.com/project/1713112764688904"
+      "label": "智慧芽 2025-08-05",
+      "url": "https://www.zhihuiya.com/news/info_10315.html"
     }
   ],
   "site": "https://www.metispharma.com",
@@ -61,15 +61,7 @@
       "investors": "中金资本旗下基金领投，中国太平旗下太平香港保险科创基金跟投",
       "amtUSDm": 100,
       "url": "https://36kr.com/newsflashes/2833393052404233"
-    },
-    {
-      "date": "2025-08",
-      "round": "D轮",
-      "amt": "¥4亿",
-      "investors": "北京市医药健康产业投资基金、大兴区产业投资基金联合领投",
-      "amtUSDm": 55.6,
-      "val": "$10.49亿",
-      "url": "https://www.zhihuiya.com/news/info_10315.html"
     }
-  ]
+  ],
+  "val": "$10.49亿"
 }

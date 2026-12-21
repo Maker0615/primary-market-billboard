@@ -3,18 +3,34 @@
   "co": "Snorkel AI",
   "mkt": "US",
   "date": "2026-09-22",
-  "round": "未披露",
+  "round": "E轮",
   "theme": "AI4AI",
   "amt": "$3.5亿@投后$35亿",
   "amtUSDm": 350,
   "val": "投后约$35亿",
-  "inv": [],
-  "investors": "未披露",
+  "inv": [
+    "Insight Partners",
+    "S32",
+    "Addition",
+    "Greylock",
+    "Lightspeed Venture Partners",
+    "GV",
+    "Factory",
+    "Prosperity7 Ventures",
+    "Wells Fargo",
+    "March Capital",
+    "Blumberg Capital",
+    "Allegis Capital",
+    "Frontline",
+    "Standard",
+    "Third Point Ventures"
+  ],
+  "investors": "Insight Partners、S32联合领投，Addition、Greylock、Lightspeed、GV、Factory、Prosperity7、Wells Fargo、March Capital、Blumberg Capital、Allegis Capital、Frontline、Standard、Third Point Ventures等跟投",
   "progress": "Snorkel AI定位前沿AI数据实验室，提供训练数据自动化服务：从数据标注、程序化数据生成到强化学习数据，并为前沿模型构建专家数据集、评测榜单与定制AI系统。本轮融资3.5亿美元、投后估值35亿美元，披露收入同比增长17倍。",
   "links": [
     {
-      "label": "TechStartups 2026-09-22",
-      "url": "https://techstartups.com/2026/09/22"
+      "label": "Snorkel AI 官方公告 2026-09",
+      "url": "https://snorkel.ai/press/snorkel-ai-raises-350m-to-scale-the-data-factory-for-frontier-ai/"
     }
   ],
   "hist": [
@@ -57,14 +73,6 @@
       "investors": "Addition领投，Prosperity7 Ventures、Greylock、Lightspeed Venture Partners、BNY Mellon、QBE Ventures跟投",
       "amtUSDm": 100,
       "url": "https://snorkel.ai/blog/building-the-ai-data-development-platform-for-specialized-ai/"
-    },
-    {
-      "date": "2026-09",
-      "round": "E轮",
-      "amt": "$3.5亿",
-      "investors": "Insight Partners、S32联合领投，Addition、Greylock、Lightspeed、GV、Factory、Prosperity7、Wells Fargo、March Capital、Blumberg Capital、Allegis Capital、Frontline、Standard、Third Point Ventures等跟投",
-      "amtUSDm": 350,
-      "url": "https://snorkel.ai/press/snorkel-ai-raises-350m-to-scale-the-data-factory-for-frontier-ai/"
     }
   ],
   "site": "https://snorkel.ai"
