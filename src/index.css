@@ -354,6 +354,75 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
 .week-trend-down { color: var(--trend-down); }
 .week-sub { display: block; margin-top: 2px; color: var(--ink-50); font-family: var(--sans); font-size: 12.5px; line-height: 1.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+/* ── SUMMARY · 本期题材融资热力（2026-12-21）
+   一条横向融资带：有融资的大题材按金额占宽度；内部小题材同宽、按金额占高度。
+   面积/颜色均只编码本期融资额。颜色为单序热度，不表示涨跌；金额直接印在块内。 */
+.week-heat { margin-top: 7px; padding-top: 10px; border-top: 1px solid var(--hairline-soft); }
+.week-heat-head { display: flex; align-items: center; justify-content: space-between; min-height: 18px; margin-bottom: 6px; }
+.week-heat-title { color: var(--ink-50); font-family: var(--sans); font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.06em; }
+.week-heat-swipe { display: none; align-items: center; gap: 1px; color: var(--ink-50); font-family: var(--sans); font-size: 11.5px; line-height: 1.4; white-space: nowrap; }
+.week-heat-scroll {
+  overflow-x: auto; overflow-y: hidden; margin: 0 -2px; padding: 2px;
+  overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.week-heat-scroll::-webkit-scrollbar { display: none; }
+.week-heat-strip { display: flex; gap: 3px; width: 100%; min-width: 620px; height: 112px; }
+.heat-tile {
+  container-type: inline-size; position: relative; min-width: 22px; height: 100%; margin: 0;
+  display: flex; flex-direction: column; flex-shrink: 0; overflow: hidden;
+  border: 0; border-radius: 9px; padding: 0; background: var(--heat-bg);
+  color: var(--heat-ink); font-family: var(--sans); text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+button.heat-tile { appearance: none; cursor: pointer; }
+button.heat-tile:hover { filter: brightness(1.035) saturate(1.035); }
+button.heat-tile:focus-visible, .heat-tile.heat-selected { outline: 2px solid var(--ink); outline-offset: -3px; z-index: 2; }
+.heat-tile.has-rows { min-width: 78px; }
+.heat-tile-head {
+  display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: baseline; gap: 1px 6px;
+  min-height: 31px; padding: 8px 9px 5px;
+}
+.heat-tile-name { color: var(--heat-ink); font-size: 13px; font-weight: 700; line-height: 1.25; letter-spacing: 0.01em; }
+.heat-tile-total { margin-left: auto; color: var(--heat-ink); font-size: 12px; font-weight: 600; line-height: 1.3; white-space: nowrap; opacity: 0.86; }
+.heat-tile-rows { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow: hidden; }
+.heat-row { display: flex; flex: 1 1 0; align-items: center; min-height: 0; overflow: hidden; padding: 0 9px; background: var(--heat-bg); color: var(--heat-ink); }
+.heat-row + .heat-row { box-shadow: inset 0 1px 0 var(--heat-rule); }
+.heat-row-label { overflow: hidden; font-size: 12px; font-weight: 600; line-height: 1.25; letter-spacing: 0.01em; text-overflow: ellipsis; white-space: nowrap; }
+.heat-tile-empty { flex: 0 0 76px; background: var(--heat-zero); color: var(--ink-50); box-shadow: inset 0 0 0 1px var(--hairline-soft); }
+.heat-tile-empty .heat-tile-name { color: var(--ink-50); font-weight: 600; }
+.heat-tile-empty .heat-tile-total { color: var(--ink-50); opacity: 0.7; }
+.heat-tile-empty .heat-tile-head { padding-inline: 8px; }
+
+/* 单序热度：浅昼由浅草绿到深林绿，星夜由暗林到品牌亮绿；每个档位文字对比度 ≥ 4.5。 */
+.heat-tile[data-heat='1'], .heat-row[data-heat='1'] { --heat-bg: #edf4de; --heat-ink: #34451a; --heat-rule: rgba(20, 40, 0, 0.18); }
+.heat-tile[data-heat='2'], .heat-row[data-heat='2'] { --heat-bg: #d5e8ab; --heat-ink: #263b0d; --heat-rule: rgba(20, 40, 0, 0.18); }
+.heat-tile[data-heat='3'], .heat-row[data-heat='3'] { --heat-bg: #b8db6b; --heat-ink: #172605; --heat-rule: rgba(20, 40, 0, 0.18); }
+.heat-tile[data-heat='4'], .heat-row[data-heat='4'] { --heat-bg: #95c438; --heat-ink: #0b1400; --heat-rule: rgba(20, 40, 0, 0.2); }
+.heat-tile[data-heat='5'], .heat-row[data-heat='5'] { --heat-bg: #6c9c14; --heat-ink: #071000; --heat-rule: rgba(0, 0, 0, 0.24); }
+.heat-tile[data-heat='6'], .heat-row[data-heat='6'] { --heat-bg: #4e7900; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.25); }
+[data-theme='dark'] .heat-tile[data-heat='1'], [data-theme='dark'] .heat-row[data-heat='1'] { --heat-bg: #1b2716; --heat-ink: #e9f3db; --heat-rule: rgba(255, 255, 255, 0.15); }
+[data-theme='dark'] .heat-tile[data-heat='2'], [data-theme='dark'] .heat-row[data-heat='2'] { --heat-bg: #263d19; --heat-ink: #f2f8e9; --heat-rule: rgba(255, 255, 255, 0.15); }
+[data-theme='dark'] .heat-tile[data-heat='3'], [data-theme='dark'] .heat-row[data-heat='3'] { --heat-bg: #365513; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.17); }
+[data-theme='dark'] .heat-tile[data-heat='4'], [data-theme='dark'] .heat-row[data-heat='4'] { --heat-bg: #4f7910; --heat-ink: #ffffff; --heat-rule: rgba(0, 0, 0, 0.24); }
+[data-theme='dark'] .heat-tile[data-heat='5'], [data-theme='dark'] .heat-row[data-heat='5'] { --heat-bg: #70a513; --heat-ink: #071000; --heat-rule: rgba(0, 0, 0, 0.25); }
+[data-theme='dark'] .heat-tile[data-heat='6'], [data-theme='dark'] .heat-row[data-heat='6'] { --heat-bg: #bcff2f; --heat-ink: #081000; --heat-rule: rgba(0, 0, 0, 0.28); }
+:root { --heat-zero: rgba(0, 0, 0, 0.024); }
+[data-theme='dark'] { --heat-zero: rgba(255, 255, 255, 0.035); }
+
+/* 极窄且未拆分的大题材（如 Physical AI）用纵向排字保住完整名称和总额；不挤掉邻块。 */
+@container (max-width: 62px) {
+  .heat-tile:not(.has-rows) .heat-tile-head {
+    height: 100%; min-height: 0; padding: 7px 3px; flex-flow: row nowrap;
+    align-items: flex-start; gap: 3px; align-content: flex-start;
+  }
+  .heat-tile:not(.has-rows) .heat-tile-name,
+  .heat-tile:not(.has-rows) .heat-tile-total { margin-left: 0; font-size: 10.5px; line-height: 1.1; white-space: nowrap; writing-mode: vertical-rl; }
+}
+@container (max-width: 32px) {
+  .heat-tile:not(.has-rows) .heat-tile-head { flex-flow: column nowrap; gap: 2px; }
+}
+
 /* 历史融资时间轴（按时间从早到晚；日期在节点左侧右对齐，节点右侧是轮次/估值/投资方；垂直线串联节点） */
 .hist-list { position: relative; }
 .hist-item {
@@ -1156,6 +1225,10 @@ html.rhythm-fs-open .collapse-fab { display: none; }
   .week-trend { gap: 2px; }
   .week-trend-pct { font-size: 12px; }
   .week-sub { font-size: 12px; }
+  .week-heat { margin-top: 6px; padding-top: 9px; }
+  .week-heat-head { margin-bottom: 5px; }
+  .week-heat-scroll { margin: 0 -16px; padding: 2px 16px 4px; scroll-padding-inline: 16px; }
+  .week-heat-strip { min-width: 620px; height: 112px; }
 
   /* 统计：单列 */
   .stats-grid { grid-template-columns: 1fr; }
@@ -1357,6 +1430,11 @@ html.rhythm-fs-open .collapse-fab { display: none; }
     border-radius: 10px; background: var(--bg-raise); box-shadow: 0 2px 10px var(--card-shadow);
     color: var(--ink-50); font-size: calc(12px * var(--share-k, 1)); line-height: 1.5; text-align: center;
   }
+}
+
+/* 横向融资带仅在容器真的窄于 620px 时出现横向滚动（此处约对应视口 645px 以下）。 */
+@media (max-width: 645px) {
+  .week-heat-swipe { display: inline-flex; }
 }
 
 /* 窄屏给「较上周幅度」留出位置：仍保持数值、箭头、百分比同一行且不省略金额。 */

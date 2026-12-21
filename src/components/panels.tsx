@@ -3,7 +3,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, DollarSign, Filter, Landmark, Megaphone, Search } from 'lucide-react';
 import { DEALS, DATA_ASOF, dealDateLabel, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
-import { quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance } from '../lib/stats';
+import {
+  quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance,
+  weekThemeHeat, fundingHeatLevel, type ThemeHeat,
+} from '../lib/stats';
 import { moneyShort, weeklyTickerArticles } from '../lib/weekly';
 import { QuarterlyChart, HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, IVORY, GRAY, DONUT_COLORS } from './charts';
 import { useIsMobile } from '../lib/useIsMobile';
@@ -93,7 +96,7 @@ export function StatsPanel() {
   );
 }
 
-// ═══ 一周速览（2026-12-21 起独立成卡）：首屏 4 项周度摘要 + 一行周更总结（点击读周报）═══
+// ═══ SUMMARY（原“一周速览”）：4 项周度摘要 + 题材融资热力 + 一行周更总结（点击读周报）═══
 type TrendDir = 'up' | 'down' | null;
 const trendDir = (cur: number, prev: number): TrendDir => (cur === prev ? null : cur > prev ? 'up' : 'down');
 // 与周报文案同口径：整数百分比，以上周为基数；上周为 0 时没有可比的百分比。
@@ -116,6 +119,81 @@ function TrendArrow({ dir, pct }: { dir: TrendDir; pct: number | null }) {
 
 const WEEK_TICKER_ICONS = { trade: Megaphone, exchange: Landmark, funding: DollarSign };
 
+function heatAmount(usdM: number): string {
+  return usdM > 0 ? `≈${moneyShort(usdM)}` : '$0';
+}
+
+function ThemeHeatStrip({ themes, active, onSelect }: {
+  themes: ThemeHeat[];
+  active: string;
+  onSelect: (theme: string) => void;
+}) {
+  return (
+    <div className="week-heat">
+      <div className="week-heat-head">
+        <span className="week-heat-title">本期融资热力</span>
+        <span className="week-heat-swipe" aria-hidden="true">左右滑动查看<ChevronRight size={13} strokeWidth={1.8} /></span>
+      </div>
+      <div className="week-heat-scroll">
+        <div className="week-heat-strip" role="group" aria-label="本期题材融资额热力图">
+          {themes.map((theme) => {
+            const level = fundingHeatLevel(theme.usdM);
+            const children = theme.children;
+            const selected = active === theme.key;
+            const namedRows = children?.filter((row) => row.label) ?? [];
+            const label = theme.usdM > 0
+              ? `${theme.key}，本期融资额约 ${moneyShort(theme.usdM)}${namedRows.length ? `；${namedRows.map((row) => `${row.label} ${moneyShort(row.usdM)}`).join('、')}` : ''}。点击${selected ? '取消筛选' : '筛选'}交易`
+              : `${theme.key}，本期暂无融资`;
+            const content = (
+              <>
+                <span className="heat-tile-head">
+                  <span className="heat-tile-name">{theme.key}</span>
+                  <span className="heat-tile-total">{heatAmount(theme.usdM)}</span>
+                </span>
+                {children && (
+                  <span className="heat-tile-rows">
+                    {children.map((row) => (
+                      <span
+                        key={row.key}
+                        className={`heat-row${row.label ? '' : ' heat-row-unlabeled'}`}
+                        data-heat={fundingHeatLevel(row.usdM)}
+                        style={{ flexGrow: row.usdM, flexBasis: 0 }}
+                      >
+                        {row.label && <span className="heat-row-label">{row.label}</span>}
+                      </span>
+                    ))}
+                  </span>
+                )}
+              </>
+            );
+            if (!theme.usdM) {
+              return (
+                <div key={theme.key} className="heat-tile heat-tile-empty" data-heat="0" aria-label={label}>
+                  {content}
+                </div>
+              );
+            }
+            return (
+              <button
+                key={theme.key}
+                type="button"
+                className={`heat-tile${children ? ' has-rows' : ''}${selected ? ' heat-selected' : ''}`}
+                data-heat={level}
+                style={{ flexGrow: theme.usdM, flexBasis: 0 }}
+                onClick={() => onSelect(theme.key)}
+                aria-pressed={selected}
+                aria-label={label}
+              >
+                {content}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpenArticles }: {
   onSelect: (d: Deal) => void;
   filter: string;
@@ -124,6 +202,7 @@ export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpe
   onOpenArticles: () => void;
 }) {
   const g = useMemo(() => weekGlance(), []);
+  const heat = useMemo(() => weekThemeHeat(), []);
   const ticker = useMemo(() => weeklyTickerArticles(g), [g]);
   const tickerKey = ticker.map((a) => `${a.id}:${a.headline}`).join('|');
   const [tickIndex, setTickIndex] = useState(0);
@@ -156,7 +235,7 @@ export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpe
   return (
     <section className="section week-band" aria-labelledby="week-title">
       <div className="week-head">
-        <h2 id="week-title" className="week-title">一周速览</h2>
+        <h2 id="week-title" className="week-title">SUMMARY</h2>
         <span className="week-range">{dmy(g.weekStart)}–{dmy(g.weekEnd)}</span>
       </div>
       {active && (
@@ -230,6 +309,7 @@ export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpe
           </button>
         )}
       </div>
+      <ThemeHeatStrip themes={heat} active={filter} onSelect={onTheme} />
     </section>
   );
 }

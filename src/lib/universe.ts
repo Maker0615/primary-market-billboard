@@ -9,7 +9,8 @@ const dealGlob = import.meta.glob('./deals/d*.json', { eager: true }) as Record<
 
 export const DATA_ASOF: string = metaGlob['./deals/meta.json'].default.asOf;
 
-export type Theme = 'AI4S' | 'AI4AI' | '具身智能' | 'Physical AI' | '生物科技' | '大健康' | '脑机接口';
+export const THEME_KEYS = ['AI4S', 'AI4AI', '具身智能', 'Physical AI', '生物科技', '大健康', '脑机接口'] as const;
+export type Theme = typeof THEME_KEYS[number];
 
 // AI4S 细分方向（AI4S 为一级类别，AI制药并入其中）
 export type ScienceDir = 'AI制药' | '虚拟细胞' | '泛科学智能';
