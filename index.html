@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Primary Market Billboard</title>
     <!-- 图标无论明暗主题都保持荧光亮绿，透明底、圆形星星钱币铺满画布；link 须在 boot 脚本之前，脚本首帧前纠正 href -->
-    <link id="favicon" rel="icon" type="image/svg+xml" href="./favicon-light.svg?v=0.0.10" />
+    <link id="favicon" rel="icon" type="image/svg+xml" href="./favicon-light.svg?v=0.0.11" />
     <!-- 首帧前钉主题（星昼/星夜），防白闪/防跳变；?theme=light|dark 可临时预览不持久化。
          色值与 src/lib/theme.ts 的 THEME_PINS 单源同值，不得漂移。 -->
-    <script>(function(){try{var q=new URLSearchParams(location.search).get('theme');var s=localStorage.getItem('astralseek.theme');var t=(q==='dark'||q==='light')?q:(s==='dark'?'dark':'light');var de=document.documentElement;de.setAttribute('data-theme',t);var bg=t==='dark'?'#000000':'#ffffff';de.style.setProperty('background-color',bg);de.style.setProperty('color-scheme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#000000':'#FFFFFF');var f=document.getElementById('favicon');if(f)f.setAttribute('href',t==='dark'?'./favicon.svg?v=0.0.10':'./favicon-light.svg?v=0.0.10');}catch(e){}})();</script>
+    <script>(function(){try{var q=new URLSearchParams(location.search).get('theme');var s=localStorage.getItem('astralseek.theme');var t=(q==='dark'||q==='light')?q:(s==='dark'?'dark':'light');var de=document.documentElement;de.setAttribute('data-theme',t);var bg=t==='dark'?'#000000':'#ffffff';de.style.setProperty('background-color',bg);de.style.setProperty('color-scheme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#000000':'#FFFFFF');var f=document.getElementById('favicon');if(f)f.setAttribute('href',t==='dark'?'./favicon.svg?v=0.0.11':'./favicon-light.svg?v=0.0.11');}catch(e){}})();</script>
     <meta name="theme-color" content="#FFFFFF" />
     <meta name="color-scheme" content="light dark" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

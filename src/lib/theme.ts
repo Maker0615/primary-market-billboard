@@ -28,7 +28,7 @@ export function applyTheme(t: Theme): void {
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', pin.themeColor);
   const fav = document.getElementById('favicon');
-  if (fav) fav.setAttribute('href', t === 'dark' ? './favicon.svg?v=0.0.10' : './favicon-light.svg?v=0.0.10');
+  if (fav) fav.setAttribute('href', t === 'dark' ? './favicon.svg?v=0.0.11' : './favicon-light.svg?v=0.0.11');
 }
 
 /** 持久化 + 应用（切换按钮入口） */

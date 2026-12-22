@@ -399,32 +399,34 @@ button.heat-tile:focus-visible::after {
 .heat-row .heat-change { font-size: 11.5px; }
 
 /* 涨绿跌红：与 SUMMARY 卡片的涨跌语义一致。浅昼和星夜各用一组独立明度阶；
-   固定 ±10 / 30 / 60 / 100 / 200% 档，颜色越深代表波动越大，文字对比度均 ≥ 4.5。 */
-.heat-tile[data-trend='up'][data-heat='1'], .heat-row[data-trend='up'][data-heat='1'] { --heat-bg: #edf4de; --heat-ink: #34451a; --heat-rule: rgba(20, 40, 0, 0.18); }
-.heat-tile[data-trend='up'][data-heat='2'], .heat-row[data-trend='up'][data-heat='2'] { --heat-bg: #d5e8ab; --heat-ink: #263b0d; --heat-rule: rgba(20, 40, 0, 0.18); }
-.heat-tile[data-trend='up'][data-heat='3'], .heat-row[data-trend='up'][data-heat='3'] { --heat-bg: #b8db6b; --heat-ink: #172605; --heat-rule: rgba(20, 40, 0, 0.18); }
-.heat-tile[data-trend='up'][data-heat='4'], .heat-row[data-trend='up'][data-heat='4'] { --heat-bg: #95c438; --heat-ink: #0b1400; --heat-rule: rgba(20, 40, 0, 0.2); }
-.heat-tile[data-trend='up'][data-heat='5'], .heat-row[data-trend='up'][data-heat='5'] { --heat-bg: #6c9c14; --heat-ink: #071000; --heat-rule: rgba(0, 0, 0, 0.24); }
+   固定 ±10 / 30 / 60 / 100 / 200% 档，底色越深代表波动越大。
+   2026-12-22：块内文字（板块名/环比数字）统一染成涨跌同色系——夜间亮粉/亮绿压深底、
+   昼间深红/深绿压浅底，夜间跌档底色从近黑提升为可辨识的绛红；逐档对比度均 ≥ 4.5。 */
+.heat-tile[data-trend='up'][data-heat='1'], .heat-row[data-trend='up'][data-heat='1'] { --heat-bg: #edf4de; --heat-ink: #3f6212; --heat-rule: rgba(20, 40, 0, 0.18); }
+.heat-tile[data-trend='up'][data-heat='2'], .heat-row[data-trend='up'][data-heat='2'] { --heat-bg: #d5e8ab; --heat-ink: #33530b; --heat-rule: rgba(20, 40, 0, 0.18); }
+.heat-tile[data-trend='up'][data-heat='3'], .heat-row[data-trend='up'][data-heat='3'] { --heat-bg: #b8db6b; --heat-ink: #274505; --heat-rule: rgba(20, 40, 0, 0.18); }
+.heat-tile[data-trend='up'][data-heat='4'], .heat-row[data-trend='up'][data-heat='4'] { --heat-bg: #95c438; --heat-ink: #1b3301; --heat-rule: rgba(20, 40, 0, 0.2); }
+.heat-tile[data-trend='up'][data-heat='5'], .heat-row[data-trend='up'][data-heat='5'] { --heat-bg: #6c9c14; --heat-ink: #182801; --heat-rule: rgba(0, 0, 0, 0.24); }
 .heat-tile[data-trend='up'][data-heat='6'], .heat-row[data-trend='up'][data-heat='6'] { --heat-bg: #4e7900; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.25); }
-.heat-tile[data-trend='down'][data-heat='1'], .heat-row[data-trend='down'][data-heat='1'] { --heat-bg: #fbe5e7; --heat-ink: #6b1a25; --heat-rule: rgba(80, 10, 20, 0.18); }
-.heat-tile[data-trend='down'][data-heat='2'], .heat-row[data-trend='down'][data-heat='2'] { --heat-bg: #f6c8ce; --heat-ink: #5d1420; --heat-rule: rgba(80, 10, 20, 0.18); }
-.heat-tile[data-trend='down'][data-heat='3'], .heat-row[data-trend='down'][data-heat='3'] { --heat-bg: #ec9eaa; --heat-ink: #4a0c16; --heat-rule: rgba(80, 10, 20, 0.2); }
-.heat-tile[data-trend='down'][data-heat='4'], .heat-row[data-trend='down'][data-heat='4'] { --heat-bg: #dd6b7e; --heat-ink: #29050b; --heat-rule: rgba(60, 0, 10, 0.24); }
+.heat-tile[data-trend='down'][data-heat='1'], .heat-row[data-trend='down'][data-heat='1'] { --heat-bg: #fbe5e7; --heat-ink: #b3123a; --heat-rule: rgba(80, 10, 20, 0.18); }
+.heat-tile[data-trend='down'][data-heat='2'], .heat-row[data-trend='down'][data-heat='2'] { --heat-bg: #f6c8ce; --heat-ink: #a50e33; --heat-rule: rgba(80, 10, 20, 0.18); }
+.heat-tile[data-trend='down'][data-heat='3'], .heat-row[data-trend='down'][data-heat='3'] { --heat-bg: #ec9eaa; --heat-ink: #850a28; --heat-rule: rgba(80, 10, 20, 0.2); }
+.heat-tile[data-trend='down'][data-heat='4'], .heat-row[data-trend='down'][data-heat='4'] { --heat-bg: #dd6b7e; --heat-ink: #520613; --heat-rule: rgba(60, 0, 10, 0.24); }
 .heat-tile[data-trend='down'][data-heat='5'], .heat-row[data-trend='down'][data-heat='5'] { --heat-bg: #bd344c; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.24); }
 .heat-tile[data-trend='down'][data-heat='6'], .heat-row[data-trend='down'][data-heat='6'] { --heat-bg: #8f1d33; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.25); }
 .heat-tile[data-trend='flat'], .heat-row[data-trend='flat'] { --heat-bg: #e9ece5; --heat-ink: #22261d; --heat-rule: rgba(20, 30, 10, 0.18); }
-[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='1'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='1'] { --heat-bg: #1b2716; --heat-ink: #e9f3db; --heat-rule: rgba(255, 255, 255, 0.15); }
-[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='2'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='2'] { --heat-bg: #263d19; --heat-ink: #f2f8e9; --heat-rule: rgba(255, 255, 255, 0.15); }
-[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='3'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='3'] { --heat-bg: #365513; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.17); }
-[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='4'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='4'] { --heat-bg: #4f7910; --heat-ink: #ffffff; --heat-rule: rgba(0, 0, 0, 0.24); }
-[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='5'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='5'] { --heat-bg: #70a513; --heat-ink: #071000; --heat-rule: rgba(0, 0, 0, 0.25); }
-[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='6'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='6'] { --heat-bg: #bcff2f; --heat-ink: #081000; --heat-rule: rgba(0, 0, 0, 0.28); }
-[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='1'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='1'] { --heat-bg: #2a171b; --heat-ink: #ffe1e5; --heat-rule: rgba(255, 255, 255, 0.15); }
-[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='2'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='2'] { --heat-bg: #431c25; --heat-ink: #ffedf0; --heat-rule: rgba(255, 255, 255, 0.15); }
-[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='3'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='3'] { --heat-bg: #61202e; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.17); }
-[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='4'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='4'] { --heat-bg: #85263a; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.18); }
-[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='5'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='5'] { --heat-bg: #b0354b; --heat-ink: #ffffff; --heat-rule: rgba(255, 255, 255, 0.2); }
-[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='6'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='6'] { --heat-bg: #e4566e; --heat-ink: #170408; --heat-rule: rgba(0, 0, 0, 0.28); }
+[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='1'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='1'] { --heat-bg: #1b2716; --heat-ink: #b8e34d; --heat-rule: rgba(255, 255, 255, 0.15); }
+[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='2'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='2'] { --heat-bg: #263d19; --heat-ink: #bfe65c; --heat-rule: rgba(255, 255, 255, 0.15); }
+[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='3'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='3'] { --heat-bg: #365513; --heat-ink: #cdf070; --heat-rule: rgba(255, 255, 255, 0.17); }
+[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='4'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='4'] { --heat-bg: #4f7910; --heat-ink: #e3fb9d; --heat-rule: rgba(0, 0, 0, 0.24); }
+[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='5'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='5'] { --heat-bg: #70a513; --heat-ink: #1d2f03; --heat-rule: rgba(0, 0, 0, 0.25); }
+[data-theme='dark'] .heat-tile[data-trend='up'][data-heat='6'], [data-theme='dark'] .heat-row[data-trend='up'][data-heat='6'] { --heat-bg: #bcff2f; --heat-ink: #162503; --heat-rule: rgba(0, 0, 0, 0.28); }
+[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='1'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='1'] { --heat-bg: #3c2129; --heat-ink: #ff8ba6; --heat-rule: rgba(255, 255, 255, 0.15); }
+[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='2'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='2'] { --heat-bg: #512835; --heat-ink: #ff85a1; --heat-rule: rgba(255, 255, 255, 0.15); }
+[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='3'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='3'] { --heat-bg: #6a2f42; --heat-ink: #ff9fb4; --heat-rule: rgba(255, 255, 255, 0.17); }
+[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='4'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='4'] { --heat-bg: #8b3850; --heat-ink: #ffc2d0; --heat-rule: rgba(255, 255, 255, 0.18); }
+[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='5'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='5'] { --heat-bg: #b04460; --heat-ink: #ffe3ea; --heat-rule: rgba(255, 255, 255, 0.2); }
+[data-theme='dark'] .heat-tile[data-trend='down'][data-heat='6'], [data-theme='dark'] .heat-row[data-trend='down'][data-heat='6'] { --heat-bg: #e4566e; --heat-ink: #2b0710; --heat-rule: rgba(0, 0, 0, 0.28); }
 [data-theme='dark'] .heat-tile[data-trend='flat'], [data-theme='dark'] .heat-row[data-trend='flat'] { --heat-bg: #252924; --heat-ink: #f1f3ed; --heat-rule: rgba(255, 255, 255, 0.16); }
 
 /* 选中热门板块后，用提亮选中块、压暗其他块的亮度差代替边框：夜间/日间各自保留
