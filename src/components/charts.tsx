@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import { createPortal } from 'react-dom';
 import { ChevronDown, Maximize2, Minimize2, X } from 'lucide-react';
 import { monthly, weekly, quarterly, RHYTHM_TRACKS, type Bucket, type QuarterPoint, type RhythmPoint } from '../lib/stats';
+import type { Deal } from '../lib/universe';
 import { useIsMobile } from '../lib/useIsMobile';
 import { shieldNextClick } from '../lib/overlayDismiss';
 import { InfoTip } from './InfoTip';
@@ -41,9 +42,17 @@ type MobileMenu = 'range' | 'track';
 type LockableOrientation = { lock?: (orientation: string) => Promise<void>; unlock?: () => void };
 const orientationApi = () => screen.orientation as unknown as LockableOrientation | undefined;
 
-export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoint[]; onUnitChange?: (unit: string) => void; note?: ReactNode }) {
-  const [rangeKey, setRangeKey] = useState<string>('all');
-  const [track, setTrack] = useState<string>('全部赛道');
+export function QuarterlyChart({ data, deals, onUnitChange, note, track: controlledTrack, onTrackChange }: {
+  data: QuarterPoint[];
+  deals?: Deal[];
+  onUnitChange?: (unit: string) => void;
+  note?: ReactNode;
+  track?: string;
+  onTrackChange?: (track: string) => void;
+}) {
+  const [rangeKey, setRangeKey] = useState<string>('3m');
+  const [localTrack, setLocalTrack] = useState<string>('全部赛道');
+  const track = controlledTrack ?? localTrack;
   const [mktFilter, setMktFilter] = useState<'CN' | 'US' | null>(null);
   // 移动端的赛道与时间范围共用同一套浮窗状态、定位和样式；浮窗挂 body（fixed），
   // 不被后一张玻璃卡片盖住，也不占用图表排版。
@@ -73,14 +82,14 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
   const swipeRef = useRef<{ x: number; y: number; t: number } | null>(null);
   const range = RANGES.find((r) => r.key === rangeKey) ?? RANGES[RANGES.length - 1];
   const quarterData = useMemo(
-    () => (track === '全部赛道' ? data : quarterly(track)),
-    [data, track],
+    () => (track === '全部赛道' ? data : quarterly(track, deals)),
+    [data, track, deals],
   );
   const view: RhythmPoint[] = useMemo(() => {
-    if (range.unit === '周度') return weekly(range.n, track);
-    if (range.unit === '月度') return monthly(range.n, track);
+    if (range.unit === '周度') return weekly(range.n, track, deals);
+    if (range.unit === '月度') return monthly(range.n, track, deals);
     return range.n > 0 ? quarterData.slice(-range.n) : quarterData;
-  }, [range, track, quarterData]);
+  }, [range, track, quarterData, deals]);
   // 移动端选择浮窗：点空白 / 滚动 / Esc 收起；下方空间不足时向上展开。
   // 两个触发器互相点击时直接切换，不吞掉这一下点击。
   useEffect(() => {
@@ -116,7 +125,8 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
     setMenu(null);
   };
   const selectTrack = (next: string) => {
-    setTrack(next);
+    setLocalTrack(next);
+    onTrackChange?.(next);
     setMenu(null);
   };
   const toggleMenu = (kind: MobileMenu) => {
@@ -412,7 +422,7 @@ export function QuarterlyChart({ data, onUnitChange, note }: { data: QuarterPoin
             className="q-range-select q-theme-select"
             aria-label="选择赛道，筛选交易节奏"
             value={track}
-            onChange={(e) => setTrack(e.target.value)}
+            onChange={(e) => selectTrack(e.target.value)}
           >
             {RHYTHM_TRACKS.map((t) => (
               <option key={t} value={t}>{t}</option>
@@ -584,14 +594,15 @@ export function HBars({ data, labelW = 132, showUSD = true }: { data: Array<Buck
 }
 
 // ═══ 轮次 × 题材 堆叠条形（分段宽度=题材占比，与环形图联动高亮） ═══════════
-export function RoundStackedBars({ data, colorOf, active, onActive, labelW = 132 }: {
-  data: Array<Bucket & { segs: Array<{ theme: string; count: number }> }>;
+export function RoundStackedBars({ data, metric = 'count', colorOf, active, onActive, labelW = 132 }: {
+  data: Array<Bucket & { segs: Array<{ theme: string; count: number; usdM?: number }> }>;
+  metric?: 'count' | 'amount';
   colorOf: (theme: string) => string;
   active?: string | null;
   onActive?: (t: string | null) => void;
   labelW?: number;
 }) {
-  const max = Math.max(1, ...data.map((d) => d.count));
+  const max = Math.max(1, ...data.map((d) => metric === 'amount' ? d.usdM : d.count));
   return (
     <div className="hbars">
       <div className="hbar-row hbar-head" aria-hidden="true">
@@ -610,7 +621,7 @@ export function RoundStackedBars({ data, colorOf, active, onActive, labelW = 132
                 <span
                   key={s.theme}
                   className="hbar-seg"
-                  style={{ width: `${(s.count / max) * 100}%`, background: colorOf(s.theme), opacity: dim ? 0.15 : 1 }}
+                  style={{ width: `${((metric === 'amount' ? s.usdM ?? 0 : s.count) / max) * 100}%`, background: colorOf(s.theme), opacity: dim ? 0.15 : 1 }}
                   onMouseEnter={() => onActive?.(s.theme)}
                   onMouseLeave={() => onActive?.(null)}
                   onClick={(e) => {
@@ -621,8 +632,8 @@ export function RoundStackedBars({ data, colorOf, active, onActive, labelW = 132
               );
             })}
           </span>
-          <span className="hbar-val">{d.count}</span>
-          <span className="hbar-usd">{fmtUSDm(d.usdM)}</span>
+          <span className="hbar-val">{metric === 'amount' ? fmtUSDm(d.usdM) : d.count}</span>
+          <span className="hbar-usd">{metric === 'amount' ? `${d.count}笔` : fmtUSDm(d.usdM)}</span>
         </div>
       ))}
     </div>

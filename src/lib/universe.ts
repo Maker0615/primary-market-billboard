@@ -137,6 +137,9 @@ export function dealValuation(d: Deal): { text: string; short: string; estimated
     const m = formatted.match(/[¥$][\d,\.]+[亿BM]?/);
     return { text: formatted, short: m ? m[0] : formatted, estimated: false };
   }
+  if (d.amt.trim().startsWith('未披露')) {
+    return { text: '本轮融资额与估值均未披露', short: '未披露', estimated: false };
+  }
   const postUSDm = d.amtUSDm * 10;
   const usd = postUSDm >= 1000 ? `$${(postUSDm / 1000).toFixed(1)}B` : `$${postUSDm.toFixed(0)}M`;
   const cny = `¥${(postUSDm * CNY_PER_USD * 0.01).toFixed(0)}亿`;

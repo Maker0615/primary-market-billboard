@@ -6,7 +6,9 @@ import { DEALS, DATA_ASOF, dealDateLabel, dealValuation, histValuation, priorHis
 import {
   quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance,
   weekThemeHeat, changeHeatLevel, type ThemeHeat, type HeatTrend,
+  amountStatus, countedAmount, statisticDeals,
 } from '../lib/stats';
+import { DEFAULT_RESEARCH_FILTERS, type ResearchFilters } from '../lib/research';
 import { moneyShort, weeklyTickerArticles } from '../lib/weekly';
 import { QuarterlyChart, HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, IVORY, GRAY, DONUT_COLORS } from './charts';
 import { useIsMobile } from '../lib/useIsMobile';
@@ -14,16 +16,31 @@ import { shieldNextClick } from '../lib/overlayDismiss';
 import { InfoTip } from './InfoTip';
 
 // ═══ 四维统计 ═══════════════════════════════════════════════════════════════
-export function StatsPanel() {
-  const q = useMemo(quarterly, []);
-  const [rhythmUnit, setRhythmUnit] = useState('季度');
-  const themes = useMemo(byTheme, []);
-  const dirs = useMemo(byScienceDir, []);
+export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, setFilters }: {
+  rows?: Deal[];
+  filters?: ResearchFilters;
+  setFilters?: (filters: ResearchFilters) => void;
+}) {
+  const statsRows = useMemo(() => statisticDeals(rows), [rows]);
+  const q = useMemo(() => quarterly('全部赛道', statsRows), [statsRows]);
+  const [rhythmUnit, setRhythmUnit] = useState('周度');
+  const themes = useMemo(() => byTheme(statsRows), [statsRows]);
+  const dirs = useMemo(() => byScienceDir(statsRows), [statsRows]);
   const themeOrder = useMemo(() => themes.map((t) => t.key), [themes]);
   const colorOf = useMemo(() => {
     return (t: string) => DONUT_COLORS[Math.max(0, themeOrder.indexOf(t)) % DONUT_COLORS.length];
   }, [themeOrder]);
-  const roundMix = useMemo(() => roundThemeMix(themeOrder), [themeOrder]);
+  const [roundRange, setRoundRange] = useState<'6m' | '1y' | 'all'>('1y');
+  const [roundMetric, setRoundMetric] = useState<'count' | 'amount'>('count');
+  const roundRows = useMemo(() => {
+    if (roundRange === 'all') return statsRows;
+    const end = DEALS.reduce((latest, deal) => deal.date > latest ? deal.date : latest, '');
+    const date = new Date(`${end}T00:00:00Z`);
+    date.setUTCMonth(date.getUTCMonth() - (roundRange === '1y' ? 12 : 6));
+    const start = date.toISOString().slice(0, 10);
+    return statsRows.filter((deal) => deal.date >= start && deal.date <= end);
+  }, [statsRows, roundRange]);
+  const roundMix = useMemo(() => roundThemeMix(themeOrder, roundRows), [themeOrder, roundRows]);
   const [invAll, setInvAll] = useState(false);
   // 移动端：四张图收成标题行，点哪张展开哪张（同一时间只展开一张）
   const isMobile = useIsMobile();
@@ -32,7 +49,7 @@ export function StatsPanel() {
   const toggleChart = (no: string) => setOpenChart((cur) => (cur === no ? null : no));
   // 轮次 × 题材 联动：悬停任一侧的分段/扇区，另一侧同步高亮
   const [activeTheme, setActiveTheme] = useState<string | null>(null);
-  const investors = useMemo(() => topInvestors(invAll ? 200 : 10), [invAll]);
+  const investors = useMemo(() => topInvestors(invAll ? 200 : 10, statsRows), [invAll, statsRows]);
   const invCardRef = useRef<HTMLElement>(null);
   // 展开全部机构后「更多」按钮会落到长榜底部：给一个始终可见的收起入口，收回时回到机构榜顶部。
   const collapseInvestors = () => {
@@ -41,8 +58,16 @@ export function StatsPanel() {
       invCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   };
-  const total = totalUSDm();
-  const rhythmNote = `样本 ${DEALS.length} 笔 · 融资金额合计 ≈ $${(total / 1000).toFixed(1)}B · 未披露按样本估计`;
+  const total = totalUSDm(statsRows);
+  const knownAmounts = statsRows.map(countedAmount).filter((value) => value > 0).sort((a, b) => a - b);
+  const median = knownAmounts.length
+    ? knownAmounts.length % 2
+      ? knownAmounts[(knownAmounts.length - 1) / 2]
+      : (knownAmounts[knownAmounts.length / 2 - 1] + knownAmounts[knownAmounts.length / 2]) / 2
+    : 0;
+  const maxAmount = knownAmounts.at(-1) ?? 0;
+  const rhythmNote = `${statsRows.length} 笔 · ${knownAmounts.length} 笔有金额 · 截至 ${DATA_ASOF}`;
+  const roundNote = `${roundRows.length} 笔 · ${roundRange === '1y' ? '近1年' : roundRange === '6m' ? '近6个月' : '全部'} · ${DATA_ASOF}`;
   return (
     <>
     <div className="stats-grid">
@@ -51,10 +76,28 @@ export function StatsPanel() {
         onToggle={isMobile ? () => toggleChart('01') : undefined}
         note={rhythmNote}
       >
-        <QuarterlyChart data={q} onUnitChange={setRhythmUnit} />
+        <QuarterlyChart
+          data={q} deals={statsRows} onUnitChange={setRhythmUnit}
+          track={filters.track === '全部' ? '全部赛道' : filters.track}
+          onTrackChange={(track) => setFilters?.({ ...filters, track: track === '全部赛道' ? '全部' : track })}
+        />
       </ChartCard>
-      <ChartCard no="02" title="轮次分布" open={chartOpen('02')} onToggle={isMobile ? () => toggleChart('02') : undefined}>
-        <RoundStackedBars data={roundMix} colorOf={colorOf} active={activeTheme} onActive={setActiveTheme} />
+      <ChartCard no="02" title="轮次分布" sub={roundNote} open={chartOpen('02')} onToggle={isMobile ? () => toggleChart('02') : undefined}>
+        <div className="round-chart-tools">
+          <div className="round-metric" aria-label="轮次分布指标">
+            <button type="button" className={roundMetric === 'count' ? 'round-metric-on' : ''} onClick={() => setRoundMetric('count')}>笔数</button>
+            <button type="button" className={roundMetric === 'amount' ? 'round-metric-on' : ''} onClick={() => setRoundMetric('amount')}>金额</button>
+          </div>
+          <select className="q-range-select" aria-label="轮次分布时间范围" value={roundRange} onChange={(event) => setRoundRange(event.target.value as typeof roundRange)}>
+            <option value="1y">近1年</option><option value="6m">近6个月</option><option value="all">全部</option>
+          </select>
+        </div>
+        <RoundStackedBars data={roundMix} metric={roundMetric} colorOf={colorOf} active={activeTheme} onActive={setActiveTheme} />
+        <div className="amount-overview">
+          <span>中位数 <b>{moneyShort(median)}</b></span>
+          <span>最大单笔 <b>{total ? Math.round((maxAmount / total) * 100) : 0}%</b></span>
+          <span>剔除最大单笔 <b>{moneyShort(Math.max(0, total - maxAmount))}</b></span>
+        </div>
       </ChartCard>
       <ChartCard
         no="03" title="题材分布" open={chartOpen('03')}
@@ -134,12 +177,16 @@ function HeatChange({ trend, pct }: { trend: HeatTrend; pct: number | null }) {
   );
 }
 
-function ThemeHeatStrip({ themes, active, onSelect }: {
+function ThemeHeatStrip({ themes, active, counts, onSelect }: {
   themes: ThemeHeat[];
   active: string;
   onSelect: (theme: string) => void;
+  counts?: Record<string, number>;
 }) {
+  const [tip, setTip] = useState<{ theme: ThemeHeat; x: number; y: number } | null>(null);
+  const showTip = (theme: ThemeHeat, x: number, y: number) => setTip({ theme, x, y });
   return (
+    <>
     <div className="week-heat">
       <div className="week-heat-head">
         <span className="week-label week-heat-title">热门板块</span>
@@ -169,6 +216,18 @@ function ThemeHeatStrip({ themes, active, onSelect }: {
                 data-heat={level}
                 style={{ flexGrow: theme.usdM, flexBasis: 0 }}
                 onClick={() => onSelect(theme.key)}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === 'mouse') showTip(theme, event.clientX + 12, event.clientY + 12);
+                }}
+                onPointerMove={(event) => {
+                  if (event.pointerType === 'mouse') showTip(theme, event.clientX + 12, event.clientY + 12);
+                }}
+                onPointerLeave={() => setTip(null)}
+                onFocus={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  showTip(theme, rect.left + 8, rect.bottom + 8);
+                }}
+                onBlur={() => setTip(null)}
                 aria-pressed={selected}
                 aria-label={label}
               >
@@ -198,18 +257,39 @@ function ThemeHeatStrip({ themes, active, onSelect }: {
         </div>
       </div>
     </div>
+    {tip && createPortal(
+      <div className="heat-tooltip" role="status" style={{ left: Math.max(8, Math.min(tip.x, window.innerWidth - 250)), top: Math.min(tip.y, window.innerHeight - 150) }}>
+        <div className="heat-tooltip-head"><b>{tip.theme.key}</b><span>{counts?.[tip.theme.key] ?? 0} 笔</span></div>
+        <div><span>本周</span><b>{moneyShort(tip.theme.usdM)}</b></div>
+        <div><span>上周</span><b>{moneyShort(tip.theme.prevUsdM)}</b></div>
+        <div><span>环比</span><b>{tip.theme.changePct === null ? '新增' : `${tip.theme.changePct > 0 ? '+' : ''}${tip.theme.changePct}%`}</b></div>
+        {tip.theme.prevUsdM > 0 && tip.theme.prevUsdM < 10 && <span className="heat-low-base">低基数，幅度仅供参考</span>}
+      </div>, document.body,
+    )}
+    </>
   );
 }
 
-export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpenArticles }: {
+export function WeekGlanceCard({ onSelect, filter, rows = DEALS, onTheme, onOpenArticle, onOpenArticles }: {
   onSelect: (d: Deal) => void;
   filter: string;
+  rows?: Deal[];
   onTheme: (t: string) => void;
   onOpenArticle: (id: string) => void;
   onOpenArticles: () => void;
 }) {
-  const g = useMemo(() => weekGlance(), []);
+  const g = useMemo(() => weekGlance(rows), [rows]);
   const heat = useMemo(() => weekThemeHeat(), []);
+  const heatCounts = useMemo(() => {
+    const market = weekGlance();
+    const counts: Record<string, number> = {};
+    for (const deal of statisticDeals()) {
+      if (deal.date < market.weekStart || deal.date > market.weekEnd) continue;
+      const theme = dealTheme(deal);
+      counts[theme] = (counts[theme] ?? 0) + 1;
+    }
+    return counts;
+  }, []);
   const ticker = useMemo(() => weeklyTickerArticles(g), [g]);
   const tickerKey = ticker.map((a) => `${a.id}:${a.headline}`).join('|');
   const [tickIndex, setTickIndex] = useState(0);
@@ -233,10 +313,8 @@ export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpe
     return () => window.clearInterval(timer);
   }, [ticker.length, tickerKey, tickerPaused, reducedMotion]);
 
-  if (!g.count) return null;
-  const { topTheme, topDeal } = g;
+  const { topDeal } = g;
   const dmy = (iso: string) => iso.slice(5).replace('-', '/');
-  const themeOn = !!topTheme && filter === topTheme.key;
   const active = ticker[Math.min(tickIndex, Math.max(0, ticker.length - 1))];
   const ActiveIcon = active ? (WEEK_TICKER_ICONS[active.kind] ?? Megaphone) : Megaphone;
   return (
@@ -280,28 +358,21 @@ export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpe
             <span className="week-value-txt">{g.count} 笔</span>
             <TrendArrow dir={trendDir(g.count, g.prevCount)} pct={weekChangePct(g.count, g.prevCount)} />
           </span>
+          <span className="week-sub">截至 {DATA_ASOF.slice(5).replace('-', '/')}</span>
         </div>
         <div className="week-card">
-          <span className="week-label">交易金额</span>
+          <span className="week-label">交易金额 <span className="amount-badge amount-estimated">含估算</span></span>
           <span className="week-value week-value-trend">
             <span className="week-value-txt">≈{moneyShort(g.usdM)}</span>
             <TrendArrow dir={trendDir(g.usdM, g.prevUsdM)} pct={weekChangePct(g.usdM, g.prevUsdM)} />
           </span>
+          <span className="week-sub">中位数 {moneyShort(g.medianUsdM)} · {g.amountKnownCount}/{g.count} 有金额</span>
         </div>
-        {topTheme && (
-          <button
-            type="button"
-            className="week-card week-card-btn"
-            onClick={() => onTheme(topTheme.key)}
-            aria-pressed={themeOn}
-          >
-            <span className="week-label">
-              热门板块<ChevronRight size={12} strokeWidth={1.8} className="week-arrow" aria-hidden="true" />
-            </span>
-            <span className="week-value">{topTheme.key}</span>
-            <span className="week-sub">{topTheme.count} 笔 · 占 {Math.round((topTheme.count / g.count) * 100)}%</span>
-          </button>
-        )}
+        <div className="week-card">
+          <span className="week-label">剔除最大单笔</span>
+          <span className="week-value">≈{moneyShort(g.exMaxUsdM)}</span>
+          <span className="week-sub">Top1 {Math.round(g.top1Share * 100)}% · Top5 {Math.round(g.top5Share * 100)}%</span>
+        </div>
         {topDeal && (
           <button
             type="button"
@@ -311,12 +382,13 @@ export function WeekGlanceCard({ onSelect, filter, onTheme, onOpenArticle, onOpe
             <span className="week-label">
               最大单笔<ChevronRight size={12} strokeWidth={1.8} className="week-arrow" aria-hidden="true" />
             </span>
-            <span className="week-value">{moneyShort(topDeal.amtUSDm)}</span>
+            <span className="week-value">{moneyShort(countedAmount(topDeal))}</span>
             <span className="week-sub">{topDeal.co} · {topDeal.round}</span>
           </button>
         )}
+        {!topDeal && <div className="week-card"><span className="week-label">最大单笔</span><span className="week-value">—</span></div>}
       </div>
-      <ThemeHeatStrip themes={heat} active={filter} onSelect={onTheme} />
+      <ThemeHeatStrip themes={heat} active={filter} counts={heatCounts} onSelect={onTheme} />
     </section>
   );
 }
@@ -589,7 +661,8 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
   const v = dealValuation(deal);
   const amtFmt = formatMoney(deal.amt);
   const amtParts = splitTrailingNote(amtFmt);
-  const plainUsd = `$${deal.amtUSDm}M`;
+  const status = amountStatus(deal);
+  const plainUsd = `$${countedAmount(deal)}M`;
   const amtSub = `≈${plainUsd}`;
   // 与下方 ≈$xxxM 重复的币种换算注释不重复挂图标；其余口径一律收进 ⓘ 气泡
   const amtNote = amtParts.main === plainUsd ? amtParts.note : undefined;
@@ -607,12 +680,12 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
       </div>
       <div className="detail-figures">
         <div className="dfig">
-          <div className="dfig-label">融资金额</div>
+          <div className="dfig-label">融资金额 <span className={`amount-badge amount-${status}`}>{status === 'disclosed' ? '公开披露' : status === 'estimated' ? '估算' : '未披露'}</span></div>
           <div className="dfig-val">
             {amtParts.main}
             {amtNote && <InfoTip small label="融资金额口径">{amtNote}</InfoTip>}
           </div>
-          {amtParts.main !== plainUsd && <div className="dfig-sub">{amtSub}</div>}
+          {status !== 'undisclosed' && amtParts.main !== plainUsd && <div className="dfig-sub">{amtSub}</div>}
         </div>
         <div className="dfig">
           <div className="dfig-label">本轮估值</div>
@@ -628,7 +701,7 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
       </div>
       <div className="dsec">
         <div className="dsec-label">项目发展情况</div>
-        <div className="dsec-body">{deal.progress}</div>
+        <div className="dsec-body project-progress-full">{deal.progress}</div>
         {deal.site && (
           <div className="dsec-body" style={{ marginTop: 6 }}>
             <span style={{ color: GOLD }}>▸ </span>
@@ -706,24 +779,31 @@ function HistorySection({ deal }: { deal: Deal }) {
 
 // ═══ 数据源说明 ══════════════════════════════════════════════════════════════
 export function DataSourcePanel() {
+  const included = statisticDeals().length;
   return (
     <div className="panel detail">
       <div className="dsec">
         <div className="dsec-label">数据集</div>
         <div className="dsec-body">
-          样本 <b style={{ color: GOLD }}>{DEALS.length}</b> 笔 · 覆盖 美国 / 中国
+          保留 <b style={{ color: GOLD }}>{DEALS.length}</b> 条原始记录 · {included} 条计入统计 · 统计覆盖中国 / 美国
         </div>
       </div>
       <div className="dsec">
         <div className="dsec-label">更新机制</div>
         <div className="dsec-body">
-          数据截止 <b style={{ color: GOLD }}>{DATA_ASOF}</b> · 每周六 08:30 全网检索汇总刷新：捕捉新披露融资交易并复核既有样本进展，仅收录有可验证公开报道链接的交易。
+          数据截止 <b style={{ color: GOLD }}>{DATA_ASOF}</b> · 每周六 09:00 更新：捕捉新披露融资交易并复核既有样本进展，仅收录有可验证公开报道链接的交易。
         </div>
       </div>
       <div className="dsec">
         <div className="dsec-label">收录范围</div>
         <div className="dsec-body">
           种子轮至 C轮，以及 <b style={{ color: GOLD }}>D轮及以后</b>（含 D/E/F/G…、D+/D1/D3、extension、Pre-IPO 等未上市后期轮次）；单笔公开披露口径 ≥ $1,000 万。不含上市 IPO/定增、纯债权融资。
+        </div>
+      </div>
+      <div className="dsec">
+        <div className="dsec-label">统计口径</div>
+        <div className="dsec-body">
+          低于 $1,000 万、其他市场及上市 IPO 保留原始记录但不计入统计。未披露金额保留交易笔数、不计入金额；估算金额默认纳入并固定标记，可切换只看公开披露。合并轮次保留公告原称，无法确认的轮次标为待确认。
         </div>
       </div>
       <div className="dsec">

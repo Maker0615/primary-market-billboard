@@ -8,6 +8,37 @@ import {
 const investorUrlGlob = import.meta.glob('./deals/investor-urls.json', { eager: true }) as Record<string, { default: Record<string, string> }>;
 const INVESTOR_URL_ADDITIONS = investorUrlGlob['./deals/investor-urls.json']?.default ?? {};
 
+export type AmountStatus = 'disclosed' | 'estimated' | 'undisclosed';
+
+/** 原始披露文案决定金额是否可计入；未披露记录即使保留了推算值也不贡献金额。 */
+export function amountStatus(d: Pick<Deal, 'amt'>): AmountStatus {
+  const amt = d.amt.trim();
+  if (!amt || amt.startsWith('未披露')) return 'undisclosed';
+  if (/约|近|超|数|亿级|千万级|估算|数据库口径|数据库|库记|测算|推算|预计|左右|上下|以上|以下|逾|≈|~|～/.test(amt)) {
+    return 'estimated';
+  }
+  return 'disclosed';
+}
+
+export function countedAmount(d: Pick<Deal, 'amt' | 'amtUSDm'>): number {
+  return amountStatus(d) === 'undisclosed' || d.amtUSDm <= 0 ? 0 : d.amtUSDm;
+}
+
+function isActualIPO(round: string): boolean {
+  return /IPO/i.test(round) && !/Pre[-\s]?IPO/i.test(round);
+}
+
+/** 统计主样本不改变 DEAL FLOW 原始数据，只过滤统计口径外的记录。 */
+export function isStatisticDeal(d: Pick<Deal, 'mkt' | 'round' | 'amtUSDm'>): boolean {
+  return (d.mkt === 'CN' || d.mkt === 'US' || d.mkt === 'CN/US')
+    && !isActualIPO(d.round)
+    && d.amtUSDm >= 10;
+}
+
+export function statisticDeals(deals: readonly Deal[] = DEALS): Deal[] {
+  return deals.filter(isStatisticDeal);
+}
+
 export interface Bucket { key: string; count: number; usdM: number }
 export interface MarketStat { count: number; usdM: number }
 export interface RhythmPoint { label: string; fullLabel: string; cn: MarketStat; us: MarketStat }
@@ -21,11 +52,15 @@ function accumulate(target: MarketStat, usdM: number) {
 
 function pushDeal(p: RhythmPoint, d: Deal) {
   // CN/US 跨境项目沿用列表筛选口径，中美两侧同时计入；欧洲等其他市场不计入中美曲线
-  if (d.mkt === 'CN' || d.mkt === 'CN/US') accumulate(p.cn, d.amtUSDm);
-  if (d.mkt === 'US' || d.mkt === 'CN/US') accumulate(p.us, d.amtUSDm);
+  const usdM = countedAmount(d);
+  if (d.mkt === 'CN' || d.mkt === 'CN/US') accumulate(p.cn, usdM);
+  if (d.mkt === 'US' || d.mkt === 'CN/US') accumulate(p.us, usdM);
 }
 
-const maxDealDate = () => DEALS.reduce((a, d) => (d.date > a ? d.date : a), '');
+const maxDealDate = (deals: readonly Deal[]) => deals.reduce((a, d) => (d.date > a ? d.date : a), '');
+
+// 所有筛选视图共享全库最新数据周/月；筛选结果自己的最近日期不会把“本周”带回历史。
+const dateAnchor = () => maxDealDate(statisticDeals());
 
 // 交易节奏的赛道筛选只列一级题材；RUA 保留为 Physical AI 下的方向细分，不单独作为赛道标签。
 export const RHYTHM_TRACKS = [
@@ -43,9 +78,9 @@ function quarterOf(date: string): string {
 }
 
 // ① 季度交易事件数量 + 融资金额（$M）
-export function quarterly(track = '全部赛道'): QuarterPoint[] {
+export function quarterly(track = '全部赛道', deals: readonly Deal[] = DEALS): QuarterPoint[] {
   const map = new Map<string, QuarterPoint>();
-  for (const d of DEALS) {
+  for (const d of statisticDeals(deals)) {
     if (!inRhythmTrack(d, track)) continue;
     const q = quarterOf(d.date);
     const p = map.get(q) ?? { label: q, fullLabel: q, cn: emptyMarket(), us: emptyMarket() };
@@ -67,8 +102,9 @@ export function quarterly(track = '全部赛道'): QuarterPoint[] {
 }
 
 // ①b 月度节奏：最近 n 个自然月（含最新数据月）
-export function monthly(n: number, track = '全部赛道'): RhythmPoint[] {
-  const endYm = maxDealDate().slice(0, 7);
+export function monthly(n: number, track = '全部赛道', deals: readonly Deal[] = DEALS): RhythmPoint[] {
+  const sample = statisticDeals(deals);
+  const endYm = dateAnchor().slice(0, 7);
   let [y, m] = endYm.split('-').map(Number);
   const keys: string[] = [];
   for (let i = 0; i < n; i++) {
@@ -76,7 +112,7 @@ export function monthly(n: number, track = '全部赛道'): RhythmPoint[] {
     m--; if (m < 1) { m = 12; y--; }
   }
   const map = new Map<string, RhythmPoint>();
-  for (const d of DEALS) {
+  for (const d of sample) {
     if (!inRhythmTrack(d, track)) continue;
     const ym = d.date.slice(0, 7);
     if (ym < keys[0] || ym > endYm) continue;
@@ -95,8 +131,9 @@ function mondayOf(date: string): string {
 }
 
 // ①c 周度节奏：最近 n 个自然周（周一至周日，以最新数据周为末尾）
-export function weekly(n: number, track = '全部赛道'): RhythmPoint[] {
-  const endMonday = mondayOf(maxDealDate());
+export function weekly(n: number, track = '全部赛道', deals: readonly Deal[] = DEALS): RhythmPoint[] {
+  const sample = statisticDeals(deals);
+  const endMonday = mondayOf(dateAnchor());
   const startDt = new Date(`${endMonday}T00:00:00Z`);
   startDt.setUTCDate(startDt.getUTCDate() - 7 * (n - 1));
   const startMonday = startDt.toISOString().slice(0, 10);
@@ -108,7 +145,7 @@ export function weekly(n: number, track = '全部赛道'): RhythmPoint[] {
     const mmdd = `${Number(key.slice(5, 7))}/${Number(key.slice(8, 10))}`;
     buckets.push({ key, label: mmdd, fullLabel: `${key} 当周`, cn: emptyMarket(), us: emptyMarket() });
   }
-  for (const d of DEALS) {
+  for (const d of sample) {
     if (!inRhythmTrack(d, track)) continue;
     const wk = mondayOf(d.date);
     const b = buckets.find((x) => x.key === wk);
@@ -117,56 +154,84 @@ export function weekly(n: number, track = '全部赛道'): RhythmPoint[] {
   return buckets;
 }
 
-// 轮次归一化：种子·天使 / A / B / C / D+ / 成长·战略 / IPO·Pre-IPO
-const ROUND_ORDER = ['种子/天使轮', 'A轮', 'B轮', 'C轮', 'D轮及以后', '成长/战略轮', 'IPO·Pre-IPO'];
-const ROUND_OVERRIDE: Record<number, string> = { 21: '成长/战略轮', 32: '种子/天使轮', 46: '成长/战略轮', 60: '成长/战略轮', 62: '成长/战略轮', 70: '种子/天使轮', 75: '成长/战略轮' };
+// 实际 IPO 保留独立标签供 DEAL FLOW 使用，但不进入统计主样本，故不在统计桶顺序中。
+export const ROUND_ORDER = ['种子/天使轮', 'A轮', 'B轮', 'C轮', 'D轮及以后', '成长/战略轮', '合并轮次', '待确认'] as const;
+export type RoundBucket = typeof ROUND_ORDER[number] | 'IPO';
+export const ROUND_FILTERS = {
+  seed: '种子/天使轮', a: 'A轮', b: 'B轮', c: 'C轮', d: 'D轮及以后',
+  growth: '成长/战略轮', combined: '合并轮次', unknown: '待确认', ipo: 'IPO',
+} as const satisfies Record<string, RoundBucket>;
 
-export function roundBucket(d: Deal): string {
-  if (ROUND_OVERRIDE[d.id]) return ROUND_OVERRIDE[d.id];
-  // 英文 Series X 与中文 X轮是同一轮次；先去掉 Series 前缀，再按轮次首字母归桶。
-  // D 轮及以后包含 D/E/F…、D+/D1/D3、extension 等全部未上市后续轮次。
-  const r = d.round.replace(/^Series\s+/i, '');
-  if (r.includes('IPO')) return 'IPO·Pre-IPO';
-  if (r.includes('成长') || r.includes('战略')) return '成长/战略轮';
-  if (/^[D-Z]/i.test(r)) return 'D轮及以后';
-  if (r.startsWith('C')) return 'C轮';
-  if (r.startsWith('B')) return 'B轮';
-  if (r.includes('种子') || r.includes('天使')) return '种子/天使轮';
-  return 'A轮';
+function isCombinedRound(round: string): boolean {
+  if (/合并|合计|多轮|两轮连续|连续两轮|同步完成|轮.*累计|累计.*轮/.test(round)) return true;
+  if (/系列[（(][^）)]*[/／+]/.test(round)) return true;
+  // 括号中的 Series X / 媒体别名通常是同轮注释，不作为另一轮；括号外的多个轮次才归合并轮次。
+  const primary = round.replace(/[（(][^）)]*[）)]/g, '');
+  const labels = primary.match(/Series\s+[A-Z]|Pre-?[A-Z](?:\d*\+*)?(?=轮|\/|$)|[A-Z](?:\d*\+*)(?=轮|\/|及|\+|$)|种子|天使|\bSeed\b/g);
+  return (labels?.length ?? 0) > 1;
+}
+
+function letterRound(letter: string): RoundBucket {
+  const normalized = letter.toUpperCase();
+  if (normalized === 'A') return 'A轮';
+  if (normalized === 'B') return 'B轮';
+  if (normalized === 'C') return 'C轮';
+  return 'D轮及以后';
+}
+
+export function roundBucket(d: Pick<Deal, 'round'>): RoundBucket {
+  const r = d.round.trim();
+  if (/Pre[-\s]?IPO/i.test(r)) return 'D轮及以后';
+  if (isActualIPO(r)) return 'IPO';
+  if (isCombinedRound(r)) return '合并轮次';
+  if (/成长|战略|后期|Growth/i.test(r)) return '成长/战略轮';
+  // 必须先识别英文 Seed，避免按字母 S 错归为 D 轮及以后。
+  if (/种子|天使|Pre[-\s]?Seed|(?:^|\b)Seed\b/i.test(r)) return '种子/天使轮';
+
+  // Series X、中文 X 轮及 Pre-X 都按实际字母归桶；D/E/F…归 D 轮及以后。
+  const pre = r.match(/^Pre-?([A-Z])/i);
+  if (pre) return letterRound(pre[1]);
+  const direct = r.match(/^(?:Series\s+([A-Z])|([A-Z])(?=\d|\+|-|轮|系列|及|\/|$))/i);
+  if (direct) return letterRound(direct[1] ?? direct[2]);
+  const embedded = r.match(/[（(]\s*(?:Series\s+)?([A-Z])(?:\d*\+*)\s*轮/i);
+  if (embedded) return letterRound(embedded[1]);
+
+  // 未披露、泛称“新一轮”和创立融资不猜测具体轮次，保留原称并进入待确认。
+  return '待确认';
 }
 
 // ② 轮次数量统计
-export function byRound(): Bucket[] {
+export function byRound(deals: readonly Deal[] = DEALS): Bucket[] {
   const m = new Map<string, Bucket>();
-  for (const d of DEALS) {
+  for (const d of statisticDeals(deals)) {
     const k = roundBucket(d);
     const b = m.get(k) ?? { key: k, count: 0, usdM: 0 };
-    b.count++; b.usdM += d.amtUSDm; m.set(k, b);
+    b.count++; b.usdM += countedAmount(d); m.set(k, b);
   }
   // 保留全部档位（含 0 笔），让早期轮次结构可见
   return ROUND_ORDER.map((k) => m.get(k) ?? { key: k, count: 0, usdM: 0 });
 }
 
 // ③ 题材数量统计（AI4S 为合并口径，AI制药已并入）
-export function byTheme(): Bucket[] {
+export function byTheme(deals: readonly Deal[] = DEALS): Bucket[] {
   const m = new Map<string, Bucket>();
-  for (const d of DEALS) {
+  for (const d of statisticDeals(deals)) {
     const t = dealTheme(d);
     const b = m.get(t) ?? { key: t, count: 0, usdM: 0 };
-    b.count++; b.usdM += d.amtUSDm; m.set(t, b);
+    b.count++; b.usdM += countedAmount(d); m.set(t, b);
   }
   return [...m.values()].sort((a, b) => b.count - a.count || b.usdM - a.usdM);
 }
 
 // ③b AI4S 细分方向统计（AI制药 / 虚拟细胞 / 泛科学智能）
-export function byScienceDir(): Bucket[] {
+export function byScienceDir(deals: readonly Deal[] = DEALS): Bucket[] {
   const m = new Map<string, Bucket>();
-  for (const d of DEALS) {
+  for (const d of statisticDeals(deals)) {
     if (dealTheme(d) !== 'AI4S') continue;
     const dir = dealDir(d);
     if (!dir) continue;
     const b = m.get(dir) ?? { key: dir, count: 0, usdM: 0 };
-    b.count++; b.usdM += d.amtUSDm; m.set(dir, b);
+    b.count++; b.usdM += countedAmount(d); m.set(dir, b);
   }
   return SCIENCE_DIRS.map((k) => m.get(k) ?? { key: k, count: 0, usdM: 0 });
 }
@@ -457,12 +522,12 @@ const INVESTOR_URLS: Record<string, string> = {
 
 export interface InvestorBucket extends Bucket { url?: string }
 
-export function topInvestors(n = 10): InvestorBucket[] {
+export function topInvestors(n = 10, deals: readonly Deal[] = DEALS): InvestorBucket[] {
   const m = new Map<string, InvestorBucket>();
-  for (const d of DEALS) {
+  for (const d of statisticDeals(deals)) {
     for (const name of d.inv) {
       const b = m.get(name) ?? { key: name, count: 0, usdM: 0 };
-      b.count++; b.usdM += d.amtUSDm; m.set(name, b);
+      b.count++; b.usdM += countedAmount(d); m.set(name, b);
     }
   }
   return [...m.values()]
@@ -472,30 +537,34 @@ export function topInvestors(n = 10): InvestorBucket[] {
 }
 
 // ⑤ 轮次 × 题材矩阵（轮次条按题材占比分段着色）
-export interface RoundMix extends Bucket { segs: Array<{ theme: string; count: number }> }
+export interface RoundMix extends Bucket { segs: Array<{ theme: string; count: number; usdM: number }> }
 
-export function roundThemeMix(themeOrder: string[]): RoundMix[] {
-  return byRound().map((r) => {
-    const m = new Map<string, number>();
-    for (const d of DEALS) {
+export function roundThemeMix(themeOrder: string[], deals: readonly Deal[] = DEALS): RoundMix[] {
+  const sample = statisticDeals(deals);
+  return byRound(sample).map((r) => {
+    const m = new Map<string, { count: number; usdM: number }>();
+    for (const d of sample) {
       if (roundBucket(d) === r.key) {
         const t = dealTheme(d);
-        m.set(t, (m.get(t) ?? 0) + 1);
+        const current = m.get(t) ?? { count: 0, usdM: 0 };
+        current.count += 1;
+        current.usdM += countedAmount(d);
+        m.set(t, current);
       }
     }
     const segs = themeOrder
       .filter((t) => m.has(t))
-      .map((t) => ({ theme: t, count: m.get(t)! }));
+      .map((t) => ({ theme: t, ...m.get(t)! }));
     return { ...r, segs };
   });
 }
 
-export function totalUSDm(): number {
-  return DEALS.reduce((s, d) => s + d.amtUSDm, 0);
+export function totalUSDm(deals: readonly Deal[] = DEALS): number {
+  return statisticDeals(deals).reduce((s, d) => s + countedAmount(d), 0);
 }
 
 // ⑥ 本周速览：以最新一笔交易所在的自然周（周一至周日）为「本周」，对比上一周。
-// 口径与交易列表一致：DEALS 全样本，金额用折算美元 amtUSDm，题材按合并后的 dealTheme。
+// 笔数使用统计主样本；金额仅累计 countedAmount，题材按合并后的 dealTheme。
 export interface WeekGlance {
   weekStart: string;
   weekEnd: string;
@@ -505,6 +574,12 @@ export interface WeekGlance {
   prevUsdM: number;
   topTheme: { key: string; count: number } | null;
   topDeal: Deal | null;
+  medianUsdM: number;
+  exMaxUsdM: number;
+  prevExMaxUsdM: number;
+  top1Share: number;
+  top5Share: number;
+  amountKnownCount: number;
 }
 
 function addDays(date: string, days: number): string {
@@ -513,20 +588,42 @@ function addDays(date: string, days: number): string {
   return dt.toISOString().slice(0, 10);
 }
 
-export function weekGlance(): WeekGlance {
-  const weekStart = mondayOf(maxDealDate());
+function summarizeWeekAmounts(deals: readonly Deal[]) {
+  const amounts = deals.map(countedAmount).filter((amount) => amount > 0).sort((a, b) => b - a);
+  const usdM = amounts.reduce((sum, amount) => sum + amount, 0);
+  const middle = Math.floor(amounts.length / 2);
+  const medianUsdM = amounts.length === 0 ? 0 : amounts.length % 2 === 1
+    ? amounts[middle]
+    : (amounts[middle - 1] + amounts[middle]) / 2;
+  const top1 = amounts[0] ?? 0;
+  const top5 = amounts.slice(0, 5).reduce((sum, amount) => sum + amount, 0);
+  return {
+    usdM,
+    medianUsdM,
+    exMaxUsdM: usdM - top1,
+    top1Share: usdM > 0 ? top1 / usdM : 0,
+    top5Share: usdM > 0 ? top5 / usdM : 0,
+    amountKnownCount: amounts.length,
+  };
+}
+
+export function weekGlance(deals: readonly Deal[] = DEALS): WeekGlance {
+  const sample = statisticDeals(deals);
+  const weekStart = mondayOf(dateAnchor());
   const weekEnd = addDays(weekStart, 6);
   const prevStart = addDays(weekStart, -7);
-  const cur = DEALS.filter((d) => d.date >= weekStart && d.date <= weekEnd);
-  const prev = DEALS.filter((d) => d.date >= prevStart && d.date < weekStart);
+  const cur = sample.filter((d) => d.date >= weekStart && d.date <= weekEnd);
+  const prev = sample.filter((d) => d.date >= prevStart && d.date < weekStart);
+  const curAmounts = summarizeWeekAmounts(cur);
+  const prevAmounts = summarizeWeekAmounts(prev);
   const themeCount = new Map<string, number>();
   for (const d of cur) {
     const t = dealTheme(d);
     themeCount.set(t, (themeCount.get(t) ?? 0) + 1);
   }
   const topTheme = [...themeCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
-  const topDeal = cur.reduce<Deal | null>(
-    (best, d) => (best === null || d.amtUSDm > best.amtUSDm ? d : best),
+  const topDeal = cur.filter((d) => countedAmount(d) > 0).reduce<Deal | null>(
+    (best, d) => (best === null || countedAmount(d) > countedAmount(best) ? d : best),
     null,
   );
   return {
@@ -534,10 +631,16 @@ export function weekGlance(): WeekGlance {
     weekEnd,
     count: cur.length,
     prevCount: prev.length,
-    usdM: cur.reduce((s, d) => s + d.amtUSDm, 0),
-    prevUsdM: prev.reduce((s, d) => s + d.amtUSDm, 0),
+    usdM: curAmounts.usdM,
+    prevUsdM: prevAmounts.usdM,
     topTheme: topTheme ? { key: topTheme[0], count: topTheme[1] } : null,
     topDeal,
+    medianUsdM: curAmounts.medianUsdM,
+    exMaxUsdM: curAmounts.exMaxUsdM,
+    prevExMaxUsdM: prevAmounts.exMaxUsdM,
+    top1Share: curAmounts.top1Share,
+    top5Share: curAmounts.top5Share,
+    amountKnownCount: curAmounts.amountKnownCount,
   };
 }
 
@@ -589,7 +692,7 @@ function heatPart(theme: Theme, d: Pick<Deal, 'theme' | 'dir'>): string {
 }
 
 export function themeHeatForWeek(
-  deals: ReadonlyArray<Pick<Deal, 'date' | 'theme' | 'dir' | 'amtUSDm'>>,
+  deals: ReadonlyArray<Pick<Deal, 'date' | 'theme' | 'dir' | 'amtUSDm'> & Partial<Pick<Deal, 'amt'>>>,
   weekStart: string,
   weekEnd: string,
 ): ThemeHeat[] {
@@ -598,11 +701,14 @@ export function themeHeatForWeek(
     const parts = new Map<Theme, Map<string, number>>();
     for (const d of deals) {
       if (d.date < start || d.date > end) continue;
+      // 兼容旧调用方仅传 amtUSDm 的签名；完整 Deal 一律按 countedAmount 口径处理。
+      const usdM = d.amt === undefined ? Math.max(0, d.amtUSDm) : countedAmount({ amt: d.amt, amtUSDm: d.amtUSDm });
+      if (usdM <= 0) continue;
       const theme = dealTheme(d);
-      totals.set(theme, (totals.get(theme) ?? 0) + d.amtUSDm);
+      totals.set(theme, (totals.get(theme) ?? 0) + usdM);
       const part = heatPart(theme, d);
       const byPart = parts.get(theme) ?? new Map<string, number>();
-      byPart.set(part, (byPart.get(part) ?? 0) + d.amtUSDm);
+      byPart.set(part, (byPart.get(part) ?? 0) + usdM);
       parts.set(theme, byPart);
     }
     return { totals, parts };
@@ -642,7 +748,8 @@ export function themeHeatForWeek(
   return blocks.sort((a, b) => b.usdM - a.usdM);
 }
 
-export function weekThemeHeat(): ThemeHeat[] {
-  const weekStart = mondayOf(maxDealDate());
-  return themeHeatForWeek(DEALS, weekStart, addDays(weekStart, 6));
+export function weekThemeHeat(deals: readonly Deal[] = DEALS): ThemeHeat[] {
+  const sample = statisticDeals(deals);
+  const weekStart = mondayOf(dateAnchor());
+  return themeHeatForWeek(sample, weekStart, addDays(weekStart, 6));
 }

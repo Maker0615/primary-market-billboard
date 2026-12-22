@@ -1,0 +1,318 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { ArrowDown, Check, ChevronDown, ChevronUp, Download, Filter, Link2, Search, X } from 'lucide-react';
+import {
+  DEALS, DATA_ASOF, dealDateLabel, dealValuation, formatMoney, themeLabel,
+  type Deal,
+} from '../lib/universe';
+import { amountStatus, countedAmount, statisticDeals } from '../lib/stats';
+import {
+  DEFAULT_RESEARCH_FILTERS, filterDeals, hasResearchFilters, researchSearch,
+  type ResearchFilters,
+} from '../lib/research';
+import { GRAY, IVORY, GOLD } from './charts';
+
+const DEFAULT_COUNT = 20;
+const TRACKS = ['全部', 'AI4S', 'Physical AI', '大健康', '生物科技', '脑机接口', 'AI4AI', '具身智能'] as const;
+const MARKETS = [
+  ['全部', '全部市场'], ['CN', '中国'], ['US', '美国'],
+] as const;
+const PERIODS = [
+  ['all', '全部时间'], ['1m', '近1个月'], ['3m', '近3个月'], ['6m', '近6个月'], ['1y', '近1年'],
+] as const;
+const ROUNDS = [
+  ['all', '全部轮次'], ['seed', '种子/天使轮'], ['a', 'A轮'], ['b', 'B轮'], ['c', 'C轮'],
+  ['d', 'D轮及以后'], ['growth', '成长/战略轮'], ['combined', '合并轮次'], ['unknown', '待确认'],
+] as const;
+const AMOUNTS = [
+  ['all', '全部金额'], ['10-15', '$10–15M'], ['15-100', '$15–100M'], ['100+', '$100M+'],
+] as const;
+const DISCLOSURES = [
+  ['all', '含估算'], ['disclosed', '仅公开披露'], ['estimated', '仅估算'],
+] as const;
+const SORTS = [
+  ['date-desc', '日期 ↓'], ['date-asc', '日期 ↑'], ['amount-desc', '金额 ↓'], ['amount-asc', '金额 ↑'],
+] as const;
+
+function optionLabel(options: ReadonlyArray<readonly [string, string]>, value: string) {
+  return options.find(([key]) => key === value)?.[1] ?? value;
+}
+
+function AmountBadge({ deal }: { deal: Deal }) {
+  const status = amountStatus(deal);
+  const label = status === 'disclosed' ? '披露' : status === 'estimated' ? '估算' : '未披露';
+  return <span className={`amount-badge amount-${status}`}>{label}</span>;
+}
+
+function FilterSelect({ label, value, options, onChange }: {
+  label: string;
+  value: string;
+  options: ReadonlyArray<readonly [string, string]>;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <label className="deal-filter-select">
+      <span className="sr-only">{label}</span>
+      <select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)}>
+        {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
+      </select>
+      <ChevronDown size={12} aria-hidden="true" />
+    </label>
+  );
+}
+
+export default function DealsPanel({ onSelect, selected, filters, setFilters, onList, onExport }: {
+  onSelect: (deal: Deal) => void;
+  selected: number | null;
+  filters: ResearchFilters;
+  setFilters: (filters: ResearchFilters) => void;
+  onList?: (rows: Deal[]) => void;
+  onExport: () => void;
+}) {
+  const [showAll, setShowAll] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [draft, setDraft] = useState(filters);
+  const [notice, setNotice] = useState('');
+  const panelRef = useRef<HTMLDivElement>(null);
+  const mobileCloseRef = useRef<HTMLButtonElement>(null);
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+
+  const all = useMemo(() => filterDeals(DEALS, filters), [filters]);
+  const statRows = useMemo(() => statisticDeals(all), [all]);
+  const totalUSDm = statRows.reduce((sum, deal) => sum + countedAmount(deal), 0);
+  const rows = showAll ? all : all.slice(0, DEFAULT_COUNT);
+  const maxRowUSDm = Math.max(1, ...rows.map(countedAmount));
+  const hiddenCount = all.length - rows.length;
+  const draftRows = useMemo(() => filterDeals(DEALS, draft), [draft]);
+  const activeCount = [
+    filters.track !== '全部', filters.mkt !== '全部', filters.period !== 'all', filters.round !== 'all',
+    filters.amount !== 'all', filters.disclosure !== 'all', filters.sort !== 'date-desc', !!filters.query.trim(),
+  ].filter(Boolean).length;
+
+  useEffect(() => { onList?.(all); }, [all, onList]);
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(''), 2200);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previous = document.body.style.overflow;
+    const trigger = mobileTriggerRef.current;
+    document.body.style.overflow = 'hidden';
+    mobileCloseRef.current?.focus({ preventScroll: true });
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener('keydown', onKey);
+      trigger?.focus({ preventScroll: true });
+    };
+  }, [mobileOpen]);
+
+  const update = <K extends keyof ResearchFilters>(key: K, value: ResearchFilters[K]) => {
+    setFilters({ ...filters, [key]: value });
+  };
+  const updateDraft = <K extends keyof ResearchFilters>(key: K, value: ResearchFilters[K]) => {
+    setDraft((current) => ({ ...current, [key]: value }));
+  };
+  const collapse = () => {
+    setShowAll(false);
+    window.requestAnimationFrame(() => panelRef.current?.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+  const copyLink = async () => {
+    const url = new URL(window.location.href);
+    url.search = researchSearch(filters);
+    url.searchParams.delete('deal');
+    url.searchParams.delete('article');
+    url.hash = 'deals';
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      setNotice('链接已复制');
+    } catch {
+      setNotice('复制失败，请使用浏览器地址栏');
+    }
+  };
+  const chips: Array<{ key: keyof ResearchFilters; label: string }> = [];
+  if (filters.track !== '全部') chips.push({ key: 'track', label: filters.track });
+  if (filters.mkt !== '全部') chips.push({ key: 'mkt', label: optionLabel(MARKETS, filters.mkt) });
+  if (filters.period !== 'all') chips.push({ key: 'period', label: optionLabel(PERIODS, filters.period) });
+  if (filters.round !== 'all') chips.push({ key: 'round', label: optionLabel(ROUNDS, filters.round) });
+  if (filters.amount !== 'all') chips.push({ key: 'amount', label: optionLabel(AMOUNTS, filters.amount) });
+  if (filters.disclosure !== 'all') chips.push({ key: 'disclosure', label: optionLabel(DISCLOSURES, filters.disclosure) });
+  if (filters.query.trim()) chips.push({ key: 'query', label: filters.query.trim() });
+
+  const filterGroups = (target: ResearchFilters, change: <K extends keyof ResearchFilters>(key: K, value: ResearchFilters[K]) => void) => (
+    <>
+      <div className="m-filter-group">
+        <span className="m-filter-group-label">题材板块</span>
+        <div className="m-filter-opts">
+          {TRACKS.map((track) => (
+            <button key={track} type="button" className={`m-filter-opt${target.track === track ? ' m-filter-opt-on' : ''}`}
+              aria-pressed={target.track === track} onClick={() => change('track', track)}>{track}</button>
+          ))}
+        </div>
+      </div>
+      <div className="m-filter-group">
+        <span className="m-filter-group-label">市场与轮次</span>
+        <div className="m-filter-opts">
+          {MARKETS.filter(([key]) => key !== '全部').map(([key, text]) => (
+            <button key={key} type="button" className={`m-filter-opt${target.mkt === key ? ' m-filter-opt-on' : ''}`}
+              aria-pressed={target.mkt === key} onClick={() => change('mkt', target.mkt === key ? '全部' : key)}>{text}</button>
+          ))}
+          {ROUNDS.filter(([key]) => key !== 'all').map(([key, text]) => (
+            <button key={key} type="button" className={`m-filter-opt${target.round === key ? ' m-filter-opt-on' : ''}`}
+              aria-pressed={target.round === key} onClick={() => change('round', target.round === key ? 'all' : key)}>{text}</button>
+          ))}
+        </div>
+      </div>
+      <div className="m-filter-group m-filter-selects">
+        <FilterSelect label="时间范围" value={target.period} options={PERIODS} onChange={(value) => change('period', value as ResearchFilters['period'])} />
+        <FilterSelect label="金额范围" value={target.amount} options={AMOUNTS} onChange={(value) => change('amount', value as ResearchFilters['amount'])} />
+        <FilterSelect label="金额口径" value={target.disclosure} options={DISCLOSURES} onChange={(value) => change('disclosure', value as ResearchFilters['disclosure'])} />
+      </div>
+      <div className="m-filter-group">
+        <span className="m-filter-group-label">排序</span>
+        <div className="m-filter-opts">
+          {SORTS.map(([key, text]) => (
+            <button key={key} type="button" className={`m-filter-opt${target.sort === key ? ' m-filter-opt-on' : ''}`}
+              aria-pressed={target.sort === key} onClick={() => change('sort', key)}>{text}</button>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+
+  return (
+    <div className="panel" ref={panelRef}>
+      <div className="deal-search-row">
+        <div className="search-box">
+          <Search size={15} className="search-ico" aria-hidden="true" />
+          <input className="deal-search" placeholder="搜索公司、机构或题材" aria-label="搜索公司、机构或题材"
+            value={filters.query} onChange={(event) => update('query', event.target.value)} spellCheck={false} />
+        </div>
+        <button type="button" className="deal-icon-action" onClick={copyLink} aria-label="复制当前筛选链接"><Link2 size={16} /></button>
+        <button type="button" className="deal-export-action" onClick={onExport} aria-label={`导出当前 ${all.length} 条结果`}>
+          <Download size={15} /><span>导出</span>
+        </button>
+      </div>
+
+      <div className="deal-desktop-filters">
+        <FilterSelect label="题材板块" value={filters.track} options={TRACKS.map((track) => [track, track] as const)} onChange={(value) => update('track', value)} />
+        <FilterSelect label="市场" value={filters.mkt} options={MARKETS} onChange={(value) => update('mkt', value as ResearchFilters['mkt'])} />
+        <FilterSelect label="时间范围" value={filters.period} options={PERIODS} onChange={(value) => update('period', value as ResearchFilters['period'])} />
+        <FilterSelect label="轮次" value={filters.round} options={ROUNDS} onChange={(value) => update('round', value as ResearchFilters['round'])} />
+        <FilterSelect label="金额范围" value={filters.amount} options={AMOUNTS} onChange={(value) => update('amount', value as ResearchFilters['amount'])} />
+        <FilterSelect label="金额口径" value={filters.disclosure} options={DISCLOSURES} onChange={(value) => update('disclosure', value as ResearchFilters['disclosure'])} />
+        <FilterSelect label="排序" value={filters.sort} options={SORTS} onChange={(value) => update('sort', value as ResearchFilters['sort'])} />
+        <span className="deal-result-count">{all.length} 条</span>
+      </div>
+
+      <div className="deal-mobile-actions">
+        <button ref={mobileTriggerRef} type="button" className="m-filter-btn" aria-expanded={mobileOpen} aria-controls="m-filter-sheet"
+          onClick={() => { setDraft(filters); setMobileOpen(true); }}>
+          <Filter size={14} /><span>筛选{activeCount ? ` · ${activeCount}` : ''}</span>
+        </button>
+        <button type="button" className="deal-mobile-sort" onClick={() => update('sort', filters.sort === 'date-desc' ? 'amount-desc' : 'date-desc')}>
+          {filters.sort === 'date-desc' ? '日期 ↓' : filters.sort === 'amount-desc' ? '金额 ↓' : optionLabel(SORTS, filters.sort)}
+        </button>
+        <span className="deal-result-count">{all.length} 条</span>
+      </div>
+
+      {(chips.length > 0 || hasResearchFilters(filters)) && (
+        <div className="deal-filter-chips" aria-label="当前筛选条件">
+          {chips.map((chip) => (
+            <button key={chip.key} type="button" className="deal-filter-chip" onClick={() => update(chip.key, DEFAULT_RESEARCH_FILTERS[chip.key])}
+              aria-label={`移除筛选 ${chip.label}`}>
+              {chip.label}<X size={11} />
+            </button>
+          ))}
+          <button type="button" className="deal-filter-clear" onClick={() => setFilters(DEFAULT_RESEARCH_FILTERS)}><X size={12} />清空</button>
+        </div>
+      )}
+
+      <div className="deal-list-meta">
+        <span>{statRows.length} 条计入统计</span>
+        <span>≈ ${(totalUSDm / 1000).toFixed(1)}B · 截至 {DATA_ASOF}</span>
+      </div>
+      <div className="thead">
+        <span className="c-date">日期</span><span className="c-co">公司</span>
+        <span className="c-mkt">市场</span><span className="c-round">轮次</span>
+        <span className="c-theme">题材板块</span><span className="c-amt">融资金额</span><span className="c-val">本轮估值</span>
+      </div>
+      <div className="tbody">
+        {rows.length === 0 && <div className="deal-empty">没有符合当前条件的记录</div>}
+        {rows.map((deal) => {
+          const valuation = dealValuation(deal);
+          const valueText = `${valuation.short}${valuation.estimated ? '*' : ''}`;
+          const amountText = formatMoney(deal.amt);
+          const barWidth = Math.max(1.5, (countedAmount(deal) / maxRowUSDm) * 100);
+          return (
+            <div key={deal.id} className={`trow${selected === deal.id ? ' trow-on' : ''}`} data-theme-filter-keep
+              role="button" tabIndex={0} aria-label={`查看 ${deal.co} ${deal.round} 交易详情`}
+              onClick={() => onSelect(deal)} onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect(deal); }
+              }}>
+              <span className="c-date" style={{ color: GRAY }}>{dealDateLabel(deal)}</span>
+              <span className="c-co ellipsis" style={{ color: IVORY }}>{deal.co}</span>
+              <span className="c-mkt" style={{ color: GRAY }}>{deal.mkt}</span>
+              <span className="c-round ellipsis" style={{ color: IVORY }}>{deal.round}</span>
+              <span className="c-theme ellipsis">{themeLabel(deal)}</span>
+              <span className="c-amt num ellipsis" style={{ color: IVORY }}>{amountText}<AmountBadge deal={deal} /></span>
+              <span className="c-val num ellipsis" style={{ color: valuation.estimated ? IVORY : GOLD }}>{valueText}</span>
+              <div className="trow-m">
+                <div className="trow-m-main">
+                  <span className="trow-m-co ellipsis" style={{ color: IVORY }}>{deal.co}</span>
+                  <span className="trow-m-amt" style={{ color: IVORY }}>{amountText}<AmountBadge deal={deal} /></span>
+                </div>
+                <div className="trow-m-meta">
+                  <span className="trow-m-round">{deal.round}</span><span className="trow-m-sep">·</span>
+                  <span className="trow-m-theme ellipsis">{themeLabel(deal)}</span><span className="trow-m-sep">·</span>
+                  <span className="trow-m-date">{dealDateLabel(deal).slice(5)}</span>
+                  <span className={`trow-m-val${valuation.estimated ? ' trow-m-val-est' : ''}`}>估值 {valueText}</span>
+                </div>
+                <span className="trow-amtbar" aria-hidden="true"><i style={{ width: `${barWidth}%` }} /></span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="panel-foot deal-panel-foot">
+        <span>{all.length} 条记录 · {statRows.length} 条计入统计</span>
+        {(hiddenCount > 0 || showAll) && (
+          <button type="button" className="more-btn" onClick={() => (showAll ? collapse() : setShowAll(true))} aria-expanded={showAll}
+            aria-label={showAll ? '收起交易列表' : '展开全部交易'}>
+            {showAll ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          </button>
+        )}
+      </div>
+      {showAll && all.length > DEFAULT_COUNT && createPortal(
+        <button type="button" className="collapse-fab deals-collapse-fab" onClick={collapse} aria-label="收起交易列表并回到顶部">
+          <ChevronUp size={15} />收起交易列表
+        </button>, document.body,
+      )}
+      {notice && <div className="deal-toast" role="status"><Check size={14} />{notice}</div>}
+
+      {mobileOpen && createPortal(
+        <div className="m-filter-sheet-mask" role="presentation" onClick={() => setMobileOpen(false)}>
+          <div id="m-filter-sheet" className="m-filter-sheet" role="dialog" aria-modal="true" aria-label="筛选交易"
+            onClick={(event) => event.stopPropagation()}>
+            <div className="m-filter-sheet-head">
+              <span><Filter size={16} />筛选</span>
+              <button ref={mobileCloseRef} type="button" className="modal-close" onClick={() => setMobileOpen(false)} aria-label="关闭筛选"><X size={18} /></button>
+            </div>
+            <div className="m-filter-sheet-body">{filterGroups(draft, updateDraft)}</div>
+            <div className="m-filter-sheet-actions">
+              <button type="button" className="export-secondary" onClick={() => setDraft(DEFAULT_RESEARCH_FILTERS)}><X size={14} />清空</button>
+              <button type="button" className="export-primary" onClick={() => { setFilters(draft); setMobileOpen(false); }}>
+                查看 {draftRows.length} 条<ArrowDown size={14} />
+              </button>
+            </div>
+          </div>
+        </div>, document.body,
+      )}
+    </div>
+  );
+}

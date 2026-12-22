@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { ChartColumn, Database, Eye, Handshake, Moon, Share2, Sun } from 'lucide-react';
-import { DealsPanel, StatsPanel, DetailPanel, DataSourcePanel, WeekGlanceCard } from './components/panels';
+import { StatsPanel, DetailPanel, DataSourcePanel, WeekGlanceCard } from './components/panels';
+import DealsPanel from './components/DealsPanel';
+import ExportDialog from './components/ExportDialog';
 import WeeklyArticleDialog from './components/WeeklyArticleDialog';
 import ArticlesArchiveDialog from './components/ArticlesArchiveDialog';
 import ArticleShareDialog from './components/ArticleShareDialog';
@@ -12,6 +14,7 @@ import { DEALS, type Deal } from './lib/universe';
 import { weekGlance } from './lib/stats';
 import { weeklyArchiveArticles } from './lib/weekly';
 import { getTheme, setTheme, type Theme } from './lib/theme';
+import { parseResearchFilters, researchSearch, type ResearchFilters } from './lib/research';
 import { shieldNextClick } from './lib/overlayDismiss';
 import pkg from '../package.json';
 
@@ -39,7 +42,9 @@ function revealSourceCard() {
 export default function App() {
   const [selDeal, setSelDeal] = useState<Deal | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
-  const [dealFilter, setDealFilter] = useState('全部');
+  const [exportOpen, setExportOpen] = useState(false);
+  const [researchFilters, setResearchFilters] = useState<ResearchFilters>(() => parseResearchFilters(window.location.search));
+  const dealFilter = researchFilters.track;
   // 在「一周速览」卡切换题材时重置交易表（换 key 重挂载，清空搜索 / 市场筛选与展开状态）
   const [dealViewReset, setDealViewReset] = useState(0);
   // 只记录从周卡/热门板块点进去的筛选；DEAL FLOW 页签自己设的筛选不被空白点击误清。
@@ -53,13 +58,14 @@ export default function App() {
     return id && weeklyArchiveList.some((article) => article.id === id) ? { view: 'article', id } : null;
   });
   const [articleShareOpen, setArticleShareOpen] = useState(false);
-  const [dealList, setDealList] = useState<Deal[]>([]);
+  const [dealList, setDealList] = useState<Deal[]>(DEALS);
   const [visitors, setVisitors] = useState<VisitStats | null>(null);
   // 访客明细：眼睛图标 + 数字，点按展开近 7 天明细
   const [visOpen, setVisOpen] = useState(false);
   // 顶栏图标导航当前区块（随滚动联动）
   const [activeSection, setActiveSection] = useState<NavId>('deals');
   const headerRef = useRef<HTMLElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
   const navLockRef = useRef<NavId | null>(null);
   const sourceIntentRef = useRef(false);
   const sourceRevealRef = useRef(false);
@@ -304,13 +310,19 @@ export default function App() {
   const selectWeekTheme = (t: string) => {
     const next = dealFilter === t ? '全部' : t;
     weekThemePickedRef.current = next !== '全部';
-    setDealFilter(next);
+    setResearchFilters((current) => ({ ...current, track: next }));
     setDealViewReset((n) => n + 1);
   };
-  const setDealFilterFromPanel = (f: string) => {
-    weekThemePickedRef.current = false;
-    setDealFilter(f);
-  };
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const search = researchSearch(researchFilters);
+    const deal = url.searchParams.get('deal');
+    const article = url.searchParams.get('article');
+    url.search = search;
+    if (deal) url.searchParams.set('deal', deal);
+    if (article) url.searchParams.set('article', article);
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+  }, [researchFilters]);
   useEffect(() => {
     if (dealFilter === '全部' || !weekThemePickedRef.current) return;
     const onBlankClick = (e: MouseEvent) => {
@@ -321,7 +333,7 @@ export default function App() {
       if (target.closest('button, a, input, textarea, select, label, summary, [role="button"], [role="tab"], [contenteditable="true"], [data-theme-filter-keep]')) return;
       if (document.querySelector('[role="dialog"], [role="alertdialog"], dialog[open]')) return;
       weekThemePickedRef.current = false;
-      setDealFilter('全部');
+      setResearchFilters((current) => ({ ...current, track: '全部' }));
       setDealViewReset((n) => n + 1);
     };
     document.addEventListener('click', onBlankClick, true);
@@ -342,6 +354,7 @@ export default function App() {
   // 系统返回（含 iOS 边缘滑动手势）按历史层逐级关闭：分享 → 文章/列表 → 交易详情 → 主页
   useEffect(() => {
     const onPop = () => {
+      setResearchFilters(parseResearchFilters(window.location.search));
       shareClosingRef.current = false;
       const historyState = window.history.state as { pmb?: string; view?: 'list' | 'article'; id?: string } | null;
       const layer = historyState?.pmb;
@@ -409,6 +422,29 @@ export default function App() {
     document.body.style.overflow = selDeal || articleCenter ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [selDeal, articleCenter]);
+
+  // 交易详情：打开后聚焦关闭按钮，Tab 不离开弹窗，关闭后回到触发交易行。
+  const detailOpen = selDeal !== null;
+  useEffect(() => {
+    if (!detailOpen) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const timer = window.setTimeout(() => modalRef.current?.querySelector<HTMLElement>('.modal-close')?.focus({ preventScroll: true }), 0);
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || !modalRef.current) return;
+      const focusable = Array.from(modalRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', trapFocus, true);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('keydown', trapFocus, true);
+      if (previous?.isConnected) previous.focus({ preventScroll: true });
+    };
+  }, [detailOpen]);
 
   return (
     <div className="term">
@@ -491,6 +527,7 @@ export default function App() {
       <WeekGlanceCard
         onSelect={openDeal}
         filter={dealFilter}
+        rows={dealList}
         onTheme={selectWeekTheme}
         onOpenArticle={openArticle}
         onOpenArticles={openArticleList}
@@ -504,10 +541,11 @@ export default function App() {
         <DealsPanel
           key={dealViewReset}
           selected={selDeal?.id ?? null}
-          filter={dealFilter}
-          setFilter={setDealFilterFromPanel}
+          filters={researchFilters}
+          setFilters={setResearchFilters}
           onSelect={openDeal}
           onList={setDealList}
+          onExport={() => setExportOpen(true)}
         />
       </section>
 
@@ -516,7 +554,7 @@ export default function App() {
         <header className="section-head">
           <span className="section-title">ANALYTICS</span>
         </header>
-        <StatsPanel />
+        <StatsPanel rows={dealList} filters={researchFilters} setFilters={setResearchFilters} />
       </section>
 
       {/* ── 03 数据源（默认折叠） ── */}
@@ -600,6 +638,7 @@ export default function App() {
               onClick={(e) => { e.stopPropagation(); navDeal(-1); }}>‹</button>
           )}
           <div
+            ref={modalRef}
             className="modal"
             onClick={(e) => e.stopPropagation()}
             onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
@@ -633,6 +672,7 @@ export default function App() {
 
       {/* ── 交易卡片分享弹窗 ── */}
       {selDeal && shareOpen && <ShareDialog deal={selDeal} onClose={closeShare} />}
+      {exportOpen && <ExportDialog rows={dealList} filters={researchFilters} onClose={() => setExportOpen(false)} />}
     </div>
   );
 }
