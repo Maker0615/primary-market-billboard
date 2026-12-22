@@ -81,6 +81,7 @@ assert.ok(state.rhythmOptions.includes('全部板块'));
 assert.ok(!state.rhythmOptions.includes('全部赛道'));
 assert.ok(state.radii.length > 0 && state.radii.every((radius) => radius === '9px'));
 assert.equal(state.countMetaInline, true);
+assert.equal(await evaluate(`[...document.querySelectorAll('.c-amt')].filter((el)=>el.textContent.includes('（')||el.textContent.includes('(')).length`), 0);
 pass('文案删减、全部板块与胶囊圆角统一');
 
 await evaluate(`document.querySelector('.heat-row').scrollIntoView({block:'center',behavior:'instant'})`);

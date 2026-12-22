@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, Check, ChevronDown, ChevronUp, Download, Filter, Link2, Search, X } from 'lucide-react';
 import {
-  DEALS, DATA_ASOF, dealDateLabel, dealValuation, formatMoney, themeLabel,
+  DEALS, DATA_ASOF, dealDateLabel, dealValuation, formatMoney, splitTrailingNote, themeLabel,
   type Deal,
 } from '../lib/universe';
 import { amountStatus, countedAmount, statisticDeals } from '../lib/stats';
@@ -240,7 +240,8 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
         {rows.map((deal) => {
           const valuation = dealValuation(deal);
           const valueText = `${valuation.short}${valuation.estimated ? '*' : ''}`;
-          const amountText = formatMoney(deal.amt);
+          // 表格只显示金额主值；括号内的口径注释（老股转让、多轮合计等）仅详情保留
+          const amountText = splitTrailingNote(formatMoney(deal.amt)).main;
           const barWidth = Math.max(1.5, (countedAmount(deal) / maxRowUSDm) * 100);
           return (
             <div key={deal.id} className={`trow${selected === deal.id ? ' trow-on' : ''}`} data-theme-filter-keep
