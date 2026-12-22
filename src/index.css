@@ -410,18 +410,20 @@ button.heat-tile:focus-visible::after {
 [data-theme='dark'] .heat-tile[data-trend='down'], [data-theme='dark'] .heat-row[data-trend='down'] { --heat-bg: #36202e; --heat-ink: #ee5f9d; --heat-rule: rgba(255, 255, 255, 0.15); }
 [data-theme='dark'] .heat-tile[data-trend='flat'], [data-theme='dark'] .heat-row[data-trend='flat'] { --heat-bg: #252924; --heat-ink: #f1f3ed; --heat-rule: rgba(255, 255, 255, 0.16); }
 
-/* 选中热门板块后：明暗统一「提亮选中块 + 其他块压暗」（2026-12-22 老板令），
-   选中块不画描边。压暗只压底色，文字保持涨跌同色（暗色也不用灰白字）。对比度 ≥ 4.5。 */
-.heat-tile[data-trend='up'], .heat-row[data-trend='up'] { --heat-bg-dim: #c9d4b2; --heat-ink-dim: #1c2f05; }
-.heat-tile[data-trend='down'], .heat-row[data-trend='down'] { --heat-bg-dim: #e3bcc7; --heat-ink-dim: #3d0a1e; }
-.heat-tile[data-trend='flat'], .heat-row[data-trend='flat'] { --heat-bg-dim: #878985; --heat-ink-dim: #000000; }
+/* 选中热门板块后：星昼（2026-12-22 老板令）只把选中块往荧光色方向提亮，其他块完全不动
+   （dim 变量=平色同值）；星夜保留「提亮选中块 + 其他块压暗」，且压暗只压底色、
+   文字保持涨跌同色（暗色也不用灰白字）。对比度 ≥ 4.5。 */
+.heat-tile[data-trend='up'], .heat-row[data-trend='up'] { --heat-bg-dim: #eaf2da; --heat-ink-dim: #4e7518; }
+.heat-tile[data-trend='down'], .heat-row[data-trend='down'] { --heat-bg-dim: #fbe3e8; --heat-ink-dim: #b33266; }
+.heat-tile[data-trend='flat'], .heat-row[data-trend='flat'] { --heat-bg-dim: #e9ece5; --heat-ink-dim: #22261d; }
 [data-theme='dark'] .heat-tile[data-trend='up'], [data-theme='dark'] .heat-row[data-trend='up'] { --heat-bg-dim: #10150a; --heat-ink-dim: #c7f74e; }
 [data-theme='dark'] .heat-tile[data-trend='down'], [data-theme='dark'] .heat-row[data-trend='down'] { --heat-bg-dim: #170d15; --heat-ink-dim: #ee5f9d; }
 [data-theme='dark'] .heat-tile[data-trend='flat'], [data-theme='dark'] .heat-row[data-trend='flat'] { --heat-bg-dim: #0c0d0c; --heat-ink-dim: #f1f3ed; }
 
-/* 选中块提亮：比旁边任何压暗块都鲜亮，不画描边；文字对比度 ≥ 4.5。 */
-.heat-tile[data-trend='up'], .heat-row[data-trend='up'] { --heat-bg-lit: #d3e9ae; --heat-ink-lit: #233803; }
-.heat-tile[data-trend='down'], .heat-row[data-trend='down'] { --heat-bg-lit: #ffd0de; --heat-ink-lit: #5a0e2b; }
+/* 选中块提亮：星昼往荧光色方向提亮（涨→荧光黄绿、跌→鲜粉），星夜比旁边压暗块鲜亮；
+   不画描边；文字对比度 ≥ 4.5。 */
+.heat-tile[data-trend='up'], .heat-row[data-trend='up'] { --heat-bg-lit: #c4ef62; --heat-ink-lit: #233803; }
+.heat-tile[data-trend='down'], .heat-row[data-trend='down'] { --heat-bg-lit: #ffb9c9; --heat-ink-lit: #5a0e2b; }
 .heat-tile[data-trend='flat'], .heat-row[data-trend='flat'] { --heat-bg-lit: #e9ece5; --heat-ink-lit: #000000; }
 [data-theme='dark'] .heat-tile[data-trend='up'], [data-theme='dark'] .heat-row[data-trend='up'] { --heat-bg-lit: #8fb62e; --heat-ink-lit: #162503; }
 [data-theme='dark'] .heat-tile[data-trend='down'], [data-theme='dark'] .heat-row[data-trend='down'] { --heat-bg-lit: #b2627f; --heat-ink-lit: #20040b; }
@@ -431,7 +433,7 @@ button.heat-tile:focus-visible::after {
 .week-heat-strip[data-has-selection='true'] .heat-tile.heat-selected .heat-row { --heat-ink: var(--heat-ink-lit); background-color: var(--heat-bg-lit); }
 .week-heat-strip[data-has-selection='true'] .heat-tile:not(.heat-selected) { --heat-ink: var(--heat-ink-dim); background-color: var(--heat-bg-dim); }
 .week-heat-strip[data-has-selection='true'] .heat-tile:not(.heat-selected) .heat-row { --heat-ink: var(--heat-ink-dim); background-color: var(--heat-bg-dim); }
-.week-heat-strip[data-has-selection='true'] .heat-tile:not(.heat-selected) .heat-row + .heat-row { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+[data-theme='dark'] .week-heat-strip[data-has-selection='true'] .heat-tile:not(.heat-selected) .heat-row + .heat-row { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); }
 
 /* 极窄且未拆分的大题材（如 Physical AI）用纵向排字保住完整名称和环比；不挤掉邻块。 */
 @container (max-width: 70px) {
