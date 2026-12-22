@@ -71,6 +71,7 @@ let state = await evaluate(`({
   exMaxLabels: [...document.querySelectorAll('.week-label,.amount-overview > span')].filter((el)=>el.textContent.includes('剔除最大单笔')).map((el)=>el.textContent.trim()),
   rhythmOptions: [...document.querySelectorAll('.q-theme-select option')].map((el)=>el.textContent),
   radii: [...document.querySelectorAll('.fnkey,.more-btn,.info-btn,.q-range-select,.status-version')].map((el)=>getComputedStyle(el).borderTopLeftRadius),
+  countMetaInline: (() => { const count=document.querySelector('.deal-desktop-filters .deal-result-count'); const meta=document.querySelector('.deal-list-meta-desktop'); if (!count || !meta) return false; const c=count.getBoundingClientRect(); const m=meta.getBoundingClientRect(); return m.left >= c.right && Math.abs(m.top-c.top) < 2; })(),
 })`);
 assert.doesNotMatch(state.deals, /743 条计入统计|787 条记录/);
 assert.doesNotMatch(state.summary, /截至 12\/21|18\/18 有金额/);
@@ -79,6 +80,7 @@ assert.ok(state.exMaxLabels.every((text) => text.includes('剔除最大单笔后
 assert.ok(state.rhythmOptions.includes('全部板块'));
 assert.ok(!state.rhythmOptions.includes('全部赛道'));
 assert.ok(state.radii.length > 0 && state.radii.every((radius) => radius === '9px'));
+assert.equal(state.countMetaInline, true);
 pass('文案删减、全部板块与胶囊圆角统一');
 
 await evaluate(`document.querySelector('.heat-row').scrollIntoView({block:'center',behavior:'instant'})`);

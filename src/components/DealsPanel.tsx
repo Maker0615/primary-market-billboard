@@ -201,6 +201,7 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
         <FilterSelect label="金额口径" value={filters.disclosure} options={DISCLOSURES} onChange={(value) => update('disclosure', value as ResearchFilters['disclosure'])} />
         <FilterSelect label="排序" value={filters.sort} options={SORTS} onChange={(value) => update('sort', value as ResearchFilters['sort'])} />
         <span className="deal-result-count">{all.length} 条</span>
+        <span className="deal-list-meta deal-list-meta-desktop">≈ ${(totalUSDm / 1000).toFixed(1)}B · 截至 {DATA_ASOF}</span>
       </div>
 
       <div className="deal-mobile-actions">
@@ -226,7 +227,7 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
         </div>
       )}
 
-      <div className="deal-list-meta">
+      <div className="deal-list-meta deal-list-meta-mobile">
         <span>≈ ${(totalUSDm / 1000).toFixed(1)}B · 截至 {DATA_ASOF}</span>
       </div>
       <div className="thead">
