@@ -4,7 +4,8 @@ import path from 'node:path';
 
 const endpoint = process.env.CDP_ENDPOINT ?? 'http://127.0.0.1:9223';
 const base = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4174';
-const out = path.resolve('..', 'research', 'dealroom-2026-12-22', 'ui-refinements-preview');
+const artifactDir = base.includes('astralseek.ai') ? 'ui-refinements-production' : 'ui-refinements-preview';
+const out = path.resolve('..', 'research', 'dealroom-2026-12-22', artifactDir);
 fs.mkdirSync(out, { recursive: true });
 const targets = await (await fetch(`${endpoint}/json/list`)).json();
 const target = targets.find((item) => item.url.startsWith(base));
@@ -41,7 +42,15 @@ async function evaluate(expression) {
 async function navigate(search = '', width = 1440, height = 1000, mobile = false) {
   await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
   await call('Page.navigate', { url: `${base}/${search}` });
-  await wait(850);
+  await wait(500);
+  let ready = false;
+  for (let attempt = 0; attempt < 32; attempt++) {
+    ready = await evaluate(`!!document.querySelector('.week-band .week-card') && !!document.querySelector('.trow')`);
+    if (ready) break;
+    await wait(250);
+  }
+  assert.ok(ready, `Preview did not finish loading: ${base}`);
+  await wait(250);
 }
 async function screenshot(name) {
   const result = await call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
@@ -52,6 +61,8 @@ function pass(name) { results.push(name); console.log(`PASS ${name}`); }
 
 await call('Page.enable');
 await call('Runtime.enable');
+await call('Network.enable');
+await call('Network.setCacheDisabled', { cacheDisabled: true });
 
 await navigate();
 let state = await evaluate(`({
