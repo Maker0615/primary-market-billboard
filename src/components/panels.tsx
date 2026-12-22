@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, DollarSign, Filter, Landmark, Megaphone, Search } from 'lucide-react';
-import { DEALS, DATA_ASOF, dealDateLabel, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
+import { DEALS, DATA_ASOF, dealDateLabel, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, dealDir, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
 import {
   quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance,
   weekThemeHeat, changeHeatLevel, type ThemeHeat, type HeatTrend,
@@ -14,6 +14,7 @@ import { QuarterlyChart, HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, I
 import { useIsMobile } from '../lib/useIsMobile';
 import { shieldNextClick } from '../lib/overlayDismiss';
 import { InfoTip } from './InfoTip';
+import ResponsiveSelect from './ResponsiveSelect';
 
 // ═══ 四维统计 ═══════════════════════════════════════════════════════════════
 export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, setFilters }: {
@@ -22,7 +23,7 @@ export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, s
   setFilters?: (filters: ResearchFilters) => void;
 }) {
   const statsRows = useMemo(() => statisticDeals(rows), [rows]);
-  const q = useMemo(() => quarterly('全部赛道', statsRows), [statsRows]);
+  const q = useMemo(() => quarterly('全部板块', statsRows), [statsRows]);
   const [rhythmUnit, setRhythmUnit] = useState('周度');
   const themes = useMemo(() => byTheme(statsRows), [statsRows]);
   const dirs = useMemo(() => byScienceDir(statsRows), [statsRows]);
@@ -78,8 +79,8 @@ export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, s
       >
         <QuarterlyChart
           data={q} deals={statsRows} onUnitChange={setRhythmUnit}
-          track={filters.track === '全部' ? '全部赛道' : filters.track}
-          onTrackChange={(track) => setFilters?.({ ...filters, track: track === '全部赛道' ? '全部' : track })}
+          track={filters.track === '全部' ? '全部板块' : filters.track}
+          onTrackChange={(track) => setFilters?.({ ...filters, track: track === '全部板块' ? '全部' : track })}
         />
       </ChartCard>
       <ChartCard no="02" title="轮次分布" sub={roundNote} open={chartOpen('02')} onToggle={isMobile ? () => toggleChart('02') : undefined}>
@@ -88,15 +89,19 @@ export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, s
             <button type="button" className={roundMetric === 'count' ? 'round-metric-on' : ''} onClick={() => setRoundMetric('count')}>笔数</button>
             <button type="button" className={roundMetric === 'amount' ? 'round-metric-on' : ''} onClick={() => setRoundMetric('amount')}>金额</button>
           </div>
-          <select className="q-range-select" aria-label="轮次分布时间范围" value={roundRange} onChange={(event) => setRoundRange(event.target.value as typeof roundRange)}>
-            <option value="1y">近1年</option><option value="6m">近6个月</option><option value="all">全部</option>
-          </select>
+          <ResponsiveSelect
+            label="轮次分布时间范围"
+            value={roundRange}
+            options={[['1y', '近1年'], ['6m', '近6个月'], ['all', '全部']] as const}
+            desktopVariant="range"
+            onChange={(value) => setRoundRange(value as typeof roundRange)}
+          />
         </div>
         <RoundStackedBars data={roundMix} metric={roundMetric} colorOf={colorOf} active={activeTheme} onActive={setActiveTheme} />
         <div className="amount-overview">
           <span>中位数 <b>{moneyShort(median)}</b></span>
           <span>最大单笔 <b>{total ? Math.round((maxAmount / total) * 100) : 0}%</b></span>
-          <span>剔除最大单笔 <b>{moneyShort(Math.max(0, total - maxAmount))}</b></span>
+          <span>剔除最大单笔后金额 <b>{moneyShort(Math.max(0, total - maxAmount))}</b></span>
         </div>
       </ChartCard>
       <ChartCard
@@ -183,8 +188,12 @@ function ThemeHeatStrip({ themes, active, counts, onSelect }: {
   onSelect: (theme: string) => void;
   counts?: Record<string, number>;
 }) {
-  const [tip, setTip] = useState<{ theme: ThemeHeat; x: number; y: number } | null>(null);
-  const showTip = (theme: ThemeHeat, x: number, y: number) => setTip({ theme, x, y });
+  const [tip, setTip] = useState<{ item: ThemeHeat | NonNullable<ThemeHeat['children']>[number]; label: string; countKey: string; x: number; y: number } | null>(null);
+  const showTip = (theme: ThemeHeat, x: number, y: number) => setTip({ item: theme, label: theme.key, countKey: theme.key, x, y });
+  const showChildTip = (theme: ThemeHeat, row: NonNullable<ThemeHeat['children']>[number], x: number, y: number) => {
+    const label = row.label ?? '其他';
+    setTip({ item: row, label: `${theme.key} · ${label}`, countKey: `${theme.key}:${row.key}`, x, y });
+  };
   return (
     <>
     <div className="week-heat">
@@ -220,6 +229,7 @@ function ThemeHeatStrip({ themes, active, counts, onSelect }: {
                   if (event.pointerType === 'mouse') showTip(theme, event.clientX + 12, event.clientY + 12);
                 }}
                 onPointerMove={(event) => {
+                  if (event.target instanceof Element && event.target.closest('.heat-row')) return;
                   if (event.pointerType === 'mouse') showTip(theme, event.clientX + 12, event.clientY + 12);
                 }}
                 onPointerLeave={() => setTip(null)}
@@ -244,6 +254,12 @@ function ThemeHeatStrip({ themes, active, counts, onSelect }: {
                         data-trend={row.trend}
                         data-heat={changeHeatLevel(row.changePct)}
                         style={{ flexGrow: row.usdM, flexBasis: 0 }}
+                        onPointerEnter={(event) => {
+                          if (event.pointerType === 'mouse') showChildTip(theme, row, event.clientX + 12, event.clientY + 12);
+                        }}
+                        onPointerMove={(event) => {
+                          if (event.pointerType === 'mouse') showChildTip(theme, row, event.clientX + 12, event.clientY + 12);
+                        }}
                       >
                         {row.label && <span className="heat-row-label">{row.label}</span>}
                         <HeatChange trend={row.trend} pct={row.changePct} />
@@ -259,11 +275,11 @@ function ThemeHeatStrip({ themes, active, counts, onSelect }: {
     </div>
     {tip && createPortal(
       <div className="heat-tooltip" role="status" style={{ left: Math.max(8, Math.min(tip.x, window.innerWidth - 250)), top: Math.min(tip.y, window.innerHeight - 150) }}>
-        <div className="heat-tooltip-head"><b>{tip.theme.key}</b><span>{counts?.[tip.theme.key] ?? 0} 笔</span></div>
-        <div><span>本周</span><b>{moneyShort(tip.theme.usdM)}</b></div>
-        <div><span>上周</span><b>{moneyShort(tip.theme.prevUsdM)}</b></div>
-        <div><span>环比</span><b>{tip.theme.changePct === null ? '新增' : `${tip.theme.changePct > 0 ? '+' : ''}${tip.theme.changePct}%`}</b></div>
-        {tip.theme.prevUsdM > 0 && tip.theme.prevUsdM < 10 && <span className="heat-low-base">低基数，幅度仅供参考</span>}
+        <div className="heat-tooltip-head"><b>{tip.label}</b><span>{counts?.[tip.countKey] ?? 0} 笔</span></div>
+        <div><span>本周</span><b>{moneyShort(tip.item.usdM)}</b></div>
+        <div><span>上周</span><b>{moneyShort(tip.item.prevUsdM)}</b></div>
+        <div><span>环比</span><b>{tip.item.changePct === null ? '新增' : `${tip.item.changePct > 0 ? '+' : ''}${tip.item.changePct}%`}</b></div>
+        {tip.item.prevUsdM > 0 && tip.item.prevUsdM < 10 && <span className="heat-low-base">低基数，幅度仅供参考</span>}
       </div>, document.body,
     )}
     </>
@@ -287,9 +303,16 @@ export function WeekGlanceCard({ onSelect, filter, rows = DEALS, onTheme, onOpen
       if (deal.date < market.weekStart || deal.date > market.weekEnd) continue;
       const theme = dealTheme(deal);
       counts[theme] = (counts[theme] ?? 0) + 1;
+      const block = heat.find((item) => item.key === theme);
+      const dir = dealDir(deal);
+      const child = block?.children?.find((row) => row.key === dir) ?? block?.children?.find((row) => row.key === 'other');
+      if (block && child) {
+        const key = `${block.key}:${child.key}`;
+        counts[key] = (counts[key] ?? 0) + 1;
+      }
     }
     return counts;
-  }, []);
+  }, [heat]);
   const ticker = useMemo(() => weeklyTickerArticles(g), [g]);
   const tickerKey = ticker.map((a) => `${a.id}:${a.headline}`).join('|');
   const [tickIndex, setTickIndex] = useState(0);
@@ -358,7 +381,6 @@ export function WeekGlanceCard({ onSelect, filter, rows = DEALS, onTheme, onOpen
             <span className="week-value-txt">{g.count} 笔</span>
             <TrendArrow dir={trendDir(g.count, g.prevCount)} pct={weekChangePct(g.count, g.prevCount)} />
           </span>
-          <span className="week-sub">截至 {DATA_ASOF.slice(5).replace('-', '/')}</span>
         </div>
         <div className="week-card">
           <span className="week-label">交易金额 <span className="amount-badge amount-estimated">含估算</span></span>
@@ -366,10 +388,10 @@ export function WeekGlanceCard({ onSelect, filter, rows = DEALS, onTheme, onOpen
             <span className="week-value-txt">≈{moneyShort(g.usdM)}</span>
             <TrendArrow dir={trendDir(g.usdM, g.prevUsdM)} pct={weekChangePct(g.usdM, g.prevUsdM)} />
           </span>
-          <span className="week-sub">中位数 {moneyShort(g.medianUsdM)} · {g.amountKnownCount}/{g.count} 有金额</span>
+          <span className="week-sub">中位数 {moneyShort(g.medianUsdM)}</span>
         </div>
         <div className="week-card">
-          <span className="week-label">剔除最大单笔</span>
+          <span className="week-label">剔除最大单笔后金额</span>
           <span className="week-value">≈{moneyShort(g.exMaxUsdM)}</span>
           <span className="week-sub">Top1 {Math.round(g.top1Share * 100)}% · Top5 {Math.round(g.top5Share * 100)}%</span>
         </div>

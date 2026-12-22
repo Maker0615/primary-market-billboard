@@ -51,7 +51,7 @@ export function QuarterlyChart({ data, deals, onUnitChange, note, track: control
   onTrackChange?: (track: string) => void;
 }) {
   const [rangeKey, setRangeKey] = useState<string>('3m');
-  const [localTrack, setLocalTrack] = useState<string>('全部赛道');
+  const [localTrack, setLocalTrack] = useState<string>('全部板块');
   const track = controlledTrack ?? localTrack;
   const [mktFilter, setMktFilter] = useState<'CN' | 'US' | null>(null);
   // 移动端的赛道与时间范围共用同一套浮窗状态、定位和样式；浮窗挂 body（fixed），
@@ -82,7 +82,7 @@ export function QuarterlyChart({ data, deals, onUnitChange, note, track: control
   const swipeRef = useRef<{ x: number; y: number; t: number } | null>(null);
   const range = RANGES.find((r) => r.key === rangeKey) ?? RANGES[RANGES.length - 1];
   const quarterData = useMemo(
-    () => (track === '全部赛道' ? data : quarterly(track, deals)),
+    () => (track === '全部板块' ? data : quarterly(track, deals)),
     [data, track, deals],
   );
   const view: RhythmPoint[] = useMemo(() => {
@@ -407,7 +407,7 @@ export function QuarterlyChart({ data, deals, onUnitChange, note, track: control
             <button
               type="button"
               className="q-range-trigger q-track-trigger"
-              aria-label={`选择交易赛道，当前 ${track}`}
+              aria-label={`选择交易板块，当前 ${track}`}
               aria-expanded={trackOpen}
               aria-controls="q-track-drawer"
               aria-haspopup="dialog"
@@ -420,7 +420,7 @@ export function QuarterlyChart({ data, deals, onUnitChange, note, track: control
         ) : (
           <select
             className="q-range-select q-theme-select"
-            aria-label="选择赛道，筛选交易节奏"
+            aria-label="选择板块，筛选交易节奏"
             value={track}
             onChange={(e) => selectTrack(e.target.value)}
           >
@@ -476,11 +476,11 @@ export function QuarterlyChart({ data, deals, onUnitChange, note, track: control
           ref={menuPopRef}
           id={menu.kind === 'track' ? 'q-track-drawer' : 'q-range-drawer'}
           className={`q-range-pop${menu.kind === 'track' ? ' q-track-pop' : ''}${menu.up ? ' q-range-pop-up' : ''}${full ? ' q-range-pop-fs' : ''}`}
-          role="dialog" aria-label={menu.kind === 'track' ? '选择交易赛道' : '选择时间范围'}
+          role="dialog" aria-label={menu.kind === 'track' ? '选择交易板块' : '选择时间范围'}
           style={{ position: 'fixed', left: 'auto', right: menu.right, top: menu.top, bottom: menu.bottom, maxHeight: menu.maxHeight }}
         >
           <div className="q-range-pop-head">
-            <span className="q-range-pop-title">{menu.kind === 'track' ? '交易赛道' : '时间范围'}</span>
+            <span className="q-range-pop-title">{menu.kind === 'track' ? '交易板块' : '时间范围'}</span>
           </div>
           {menu.kind === 'range' ? (
             <div className="q-range-list">

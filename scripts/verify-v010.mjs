@@ -67,10 +67,10 @@ assert.equal(state.range, '3m');
 assert.equal(state.roundRange, '1y');
 assert.equal(state.rows, 20);
 assert.equal(state.overflow, false);
-assert.match(state.text, /743 条计入统计/);
+assert.doesNotMatch(await evaluate(`document.querySelector('#deals')?.textContent ?? ''`), /743 条计入统计|787 条记录/);
 assert.match(state.text, /18 笔/);
 await screenshot('desktop-final.png');
-pass('桌面默认视图、版本、743条主样本、交易节奏3个月与轮次近1年');
+pass('桌面默认视图、版本、精简统计文案、交易节奏3个月与轮次近1年');
 
 await evaluate(`document.querySelector('#stats').scrollIntoView()`);
 await wait(150);

@@ -11,6 +11,7 @@ import {
   type ResearchFilters,
 } from '../lib/research';
 import { GRAY, IVORY, GOLD } from './charts';
+import ResponsiveSelect from './ResponsiveSelect';
 
 const DEFAULT_COUNT = 20;
 const TRACKS = ['全部', 'AI4S', 'Physical AI', '大健康', '生物科技', '脑机接口', 'AI4AI', '具身智能'] as const;
@@ -50,15 +51,7 @@ function FilterSelect({ label, value, options, onChange }: {
   options: ReadonlyArray<readonly [string, string]>;
   onChange: (value: string) => void;
 }) {
-  return (
-    <label className="deal-filter-select">
-      <span className="sr-only">{label}</span>
-      <select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)}>
-        {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
-      </select>
-      <ChevronDown size={12} aria-hidden="true" />
-    </label>
-  );
+  return <ResponsiveSelect label={label} value={value} options={options} onChange={onChange} />;
 }
 
 export default function DealsPanel({ onSelect, selected, filters, setFilters, onList, onExport }: {
@@ -234,7 +227,6 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
       )}
 
       <div className="deal-list-meta">
-        <span>{statRows.length} 条计入统计</span>
         <span>≈ ${(totalUSDm / 1000).toFixed(1)}B · 截至 {DATA_ASOF}</span>
       </div>
       <div className="thead">
@@ -280,7 +272,6 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
         })}
       </div>
       <div className="panel-foot deal-panel-foot">
-        <span>{all.length} 条记录 · {statRows.length} 条计入统计</span>
         {(hiddenCount > 0 || showAll) && (
           <button type="button" className="more-btn" onClick={() => (showAll ? collapse() : setShowAll(true))} aria-expanded={showAll}
             aria-label={showAll ? '收起交易列表' : '展开全部交易'}>

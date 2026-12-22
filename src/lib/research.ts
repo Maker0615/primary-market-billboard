@@ -97,7 +97,7 @@ function choice<T extends string>(value: string | null, choices: readonly T[], f
 
 function isAllTrack(track: string): boolean {
   const normalized = track.trim();
-  return normalized === '' || normalized === 'all' || normalized === '全部' || normalized === '全部赛道';
+  return normalized === '' || normalized === 'all' || normalized === '全部' || normalized === '全部板块' || normalized === '全部赛道';
 }
 
 /** 解析地址栏查询参数；非法枚举值与空值回退到默认筛选。 */

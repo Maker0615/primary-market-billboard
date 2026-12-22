@@ -62,13 +62,13 @@ const maxDealDate = (deals: readonly Deal[]) => deals.reduce((a, d) => (d.date >
 // 所有筛选视图共享全库最新数据周/月；筛选结果自己的最近日期不会把“本周”带回历史。
 const dateAnchor = () => maxDealDate(statisticDeals());
 
-// 交易节奏的赛道筛选只列一级题材；RUA 保留为 Physical AI 下的方向细分，不单独作为赛道标签。
+// 交易节奏的板块筛选只列一级题材；RUA 保留为 Physical AI 下的方向细分，不单独作为板块标签。
 export const RHYTHM_TRACKS = [
-  '全部赛道', 'AI4S', 'Physical AI', '大健康', '生物科技', '脑机接口', 'AI4AI', '具身智能',
+  '全部板块', 'AI4S', 'Physical AI', '大健康', '生物科技', '脑机接口', 'AI4AI', '具身智能',
 ] as const;
 
 export function inRhythmTrack(d: Deal, track: string): boolean {
-  if (!track || track === '全部赛道') return true;
+  if (!track || track === '全部板块' || track === '全部赛道') return true;
   return dealTheme(d) === track;
 }
 
@@ -78,7 +78,7 @@ function quarterOf(date: string): string {
 }
 
 // ① 季度交易事件数量 + 融资金额（$M）
-export function quarterly(track = '全部赛道', deals: readonly Deal[] = DEALS): QuarterPoint[] {
+export function quarterly(track = '全部板块', deals: readonly Deal[] = DEALS): QuarterPoint[] {
   const map = new Map<string, QuarterPoint>();
   for (const d of statisticDeals(deals)) {
     if (!inRhythmTrack(d, track)) continue;
@@ -102,7 +102,7 @@ export function quarterly(track = '全部赛道', deals: readonly Deal[] = DEALS
 }
 
 // ①b 月度节奏：最近 n 个自然月（含最新数据月）
-export function monthly(n: number, track = '全部赛道', deals: readonly Deal[] = DEALS): RhythmPoint[] {
+export function monthly(n: number, track = '全部板块', deals: readonly Deal[] = DEALS): RhythmPoint[] {
   const sample = statisticDeals(deals);
   const endYm = dateAnchor().slice(0, 7);
   let [y, m] = endYm.split('-').map(Number);
@@ -131,7 +131,7 @@ function mondayOf(date: string): string {
 }
 
 // ①c 周度节奏：最近 n 个自然周（周一至周日，以最新数据周为末尾）
-export function weekly(n: number, track = '全部赛道', deals: readonly Deal[] = DEALS): RhythmPoint[] {
+export function weekly(n: number, track = '全部板块', deals: readonly Deal[] = DEALS): RhythmPoint[] {
   const sample = statisticDeals(deals);
   const endMonday = mondayOf(dateAnchor());
   const startDt = new Date(`${endMonday}T00:00:00Z`);
