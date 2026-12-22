@@ -16,6 +16,7 @@ import { weeklyArchiveArticles } from './lib/weekly';
 import { getTheme, setTheme, type Theme } from './lib/theme';
 import { parseResearchFilters, researchSearch, type ResearchFilters } from './lib/research';
 import { shieldNextClick } from './lib/overlayDismiss';
+import { useIsMobile } from './lib/useIsMobile';
 import pkg from '../package.json';
 
 type VisitStats = { today: number; week: number; days: { day: string; visitors: number }[] };
@@ -40,6 +41,7 @@ function revealSourceCard() {
 }
 
 export default function App() {
+  const isMobile = useIsMobile();
   const [selDeal, setSelDeal] = useState<Deal | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
@@ -462,16 +464,23 @@ export default function App() {
           <div className="brand-sub">
             {visitors && (
               <span className="brand-visitors-wrap">
-                <button
-                  type="button"
-                  className="brand-visitors"
-                  onClick={() => { setSourceOpen(false); setVisOpen((v) => !v); }}
-                  aria-expanded={visOpen}
-                  aria-label={`今日访问人数 ${visitors.today}，点按查看近 7 天`}
-                >
-                  <Eye size={12} aria-hidden="true" /> {visitors.today}
-                </button>
-                {visOpen && (
+                {/* 移动端取消点击👁：只保留今日人数纯展示，不弹近 7 天明细（2026-12-22 老板令） */}
+                {isMobile ? (
+                  <span className="brand-visitors brand-visitors-static" aria-label={`今日访问人数 ${visitors.today}`}>
+                    <Eye size={12} aria-hidden="true" /> {visitors.today}
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    className="brand-visitors"
+                    onClick={() => { setSourceOpen(false); setVisOpen((v) => !v); }}
+                    aria-expanded={visOpen}
+                    aria-label={`今日访问人数 ${visitors.today}，点按查看近 7 天`}
+                  >
+                    <Eye size={12} aria-hidden="true" /> {visitors.today}
+                  </button>
+                )}
+                {!isMobile && visOpen && (
                   <span className="vis-pop" role="note">
                     <span className="vis-pop-head">近 7 天访问 <b>{visitors.week}</b></span>
                     <span className="vis-pop-list">

@@ -117,7 +117,12 @@ for (const label of ['时间范围', '金额范围', '金额口径']) {
   assert.equal(await evaluate(`document.querySelectorAll('.responsive-select-pop .q-range-opt-on').length`), 1);
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.responsive-select-pop .q-range-opt-on')).backgroundColor`), 'rgb(188, 255, 47)');
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.responsive-select-pop')).zIndex`), '360');
-  if (label === '金额口径') await screenshot('mobile-filter-dropdown.png');
+  if (label === '金额口径') {
+    await screenshot('mobile-filter-dropdown.png');
+    // Chrome 截图会触发 resize 事件收起浮层（环境行为，非站点缺陷）：截完重新点开再选
+    await evaluate(`(() => { const trigger=[...document.querySelectorAll('#m-filter-sheet .responsive-select-trigger')].find((el)=>el.getAttribute('aria-label').startsWith('${label}，')); trigger.click(); })()`);
+    await wait(100);
+  }
   await evaluate(`(() => { const options=[...document.querySelectorAll('.responsive-select-pop .q-range-opt')]; options[Math.min(1,options.length-1)].click(); })()`);
   await wait(100);
 }

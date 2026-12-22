@@ -69,6 +69,8 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
   const panelRef = useRef<HTMLDivElement>(null);
   const mobileCloseRef = useRef<HTMLButtonElement>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+  // 移动筛选抽屉入栈历史：手势返回/系统返回键只关抽屉回主页，不退出站点（2026-12-22 老板令）
+  const mobilePushedRef = useRef(false);
 
   const all = useMemo(() => filterDeals(DEALS, filters), [filters]);
   const statRows = useMemo(() => statisticDeals(all), [all]);
@@ -82,7 +84,43 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
     filters.amount !== 'all', filters.disclosure !== 'all', filters.sort !== 'date-desc', !!filters.query.trim(),
   ].filter(Boolean).length;
 
+  const openMobile = () => {
+    setDraft(filters);
+    mobilePushedRef.current = true;
+    window.history.pushState({ pmb: 'mfilter' }, '');
+    setMobileOpen(true);
+  };
+  const closeMobile = (viaPop = false) => {
+    setMobileOpen(false);
+    if (mobilePushedRef.current) {
+      mobilePushedRef.current = false;
+      if (!viaPop) window.history.back();
+    }
+  };
+  // 「查看 N 条」应用筛选：抽屉层被新筛选 URL 取代（replaceState 覆盖），不再 history.back——
+  // 否则 back 会退回打开抽屉前的旧 URL，App 的 popstate 把刚应用的筛选冲掉；同时清掉 pmb 标记防误认层。
+  const applyMobile = () => {
+    setFilters(draft);
+    mobilePushedRef.current = false;
+    const url = new URL(window.location.href);
+    url.search = researchSearch(draft);
+    url.searchParams.delete('deal');
+    url.searchParams.delete('article');
+    window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    setMobileOpen(false);
+  };
+
   useEffect(() => { onList?.(all); }, [all, onList]);
+  useEffect(() => {
+    const onPop = () => {
+      const layer = (window.history.state as { pmb?: string } | null)?.pmb;
+      if (layer === 'mfilter') return;
+      mobilePushedRef.current = false;
+      setMobileOpen(false);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
   useEffect(() => {
     if (!notice) return;
     const timer = window.setTimeout(() => setNotice(''), 2200);
@@ -95,7 +133,7 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
     document.body.style.overflow = 'hidden';
     mobileCloseRef.current?.focus({ preventScroll: true });
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileOpen(false);
+      if (event.key === 'Escape') closeMobile();
     };
     document.addEventListener('keydown', onKey);
     return () => {
@@ -111,6 +149,17 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
   const updateDraft = <K extends keyof ResearchFilters>(key: K, value: ResearchFilters[K]) => {
     setDraft((current) => ({ ...current, [key]: value }));
   };
+  // 系统返回（含 iOS 边缘滑动/安卓返回手势）逐级关层：当前层是抽屉则保持，否则收起抽屉
+  useEffect(() => {
+    const onPop = () => {
+      const layer = (window.history.state as { pmb?: string } | null)?.pmb;
+      if (layer === 'mfilter') return;
+      mobilePushedRef.current = false;
+      setMobileOpen(false);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
   const collapse = () => {
     setShowAll(false);
     window.requestAnimationFrame(() => panelRef.current?.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
@@ -206,7 +255,7 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
 
       <div className="deal-mobile-actions">
         <button ref={mobileTriggerRef} type="button" className="m-filter-btn" aria-expanded={mobileOpen} aria-controls="m-filter-sheet"
-          onClick={() => { setDraft(filters); setMobileOpen(true); }}>
+          onClick={openMobile}>
           <Filter size={14} /><span>筛选{activeCount ? ` · ${activeCount}` : ''}</span>
         </button>
         <button type="button" className="deal-mobile-sort" onClick={() => update('sort', filters.sort === 'date-desc' ? 'amount-desc' : 'date-desc')}>
@@ -289,17 +338,17 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
       {notice && <div className="deal-toast" role="status"><Check size={14} />{notice}</div>}
 
       {mobileOpen && createPortal(
-        <div className="m-filter-sheet-mask" role="presentation" onClick={() => setMobileOpen(false)}>
+        <div className="m-filter-sheet-mask" role="presentation" onClick={() => closeMobile()}>
           <div id="m-filter-sheet" className="m-filter-sheet" role="dialog" aria-modal="true" aria-label="筛选交易"
             onClick={(event) => event.stopPropagation()}>
             <div className="m-filter-sheet-head">
               <span><Filter size={16} />筛选</span>
-              <button ref={mobileCloseRef} type="button" className="modal-close" onClick={() => setMobileOpen(false)} aria-label="关闭筛选"><X size={18} /></button>
+              <button ref={mobileCloseRef} type="button" className="modal-close" onClick={() => closeMobile()} aria-label="关闭筛选"><X size={18} /></button>
             </div>
             <div className="m-filter-sheet-body">{filterGroups(draft, updateDraft)}</div>
             <div className="m-filter-sheet-actions">
               <button type="button" className="export-secondary" onClick={() => setDraft(DEFAULT_RESEARCH_FILTERS)}><X size={14} />清空</button>
-              <button type="button" className="export-primary" onClick={() => { setFilters(draft); setMobileOpen(false); }}>
+              <button type="button" className="export-primary" onClick={applyMobile}>
                 查看 {draftRows.length} 条<ArrowDown size={14} />
               </button>
             </div>

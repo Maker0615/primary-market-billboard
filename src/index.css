@@ -502,6 +502,8 @@ button.heat-tile:focus-visible::after {
   border: none; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+/* 移动端👁纯展示：无点击态（2026-12-22 老板令） */
+.brand-visitors-static { cursor: default; }
 .vis-pop {
   position: absolute; left: -10px; top: calc(100% + 10px); z-index: 30;
   display: block; min-width: 172px; text-align: left;
