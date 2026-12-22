@@ -411,13 +411,13 @@ button.heat-tile:focus-visible::after {
 [data-theme='dark'] .heat-tile[data-trend='flat'], [data-theme='dark'] .heat-row[data-trend='flat'] { --heat-bg: #252924; --heat-ink: #f1f3ed; --heat-rule: rgba(255, 255, 255, 0.16); }
 
 /* 选中热门板块后：明暗统一「提亮选中块 + 其他块压暗」（2026-12-22 老板令），
-   选中块不画描边。文字对比度均 ≥ 4.5。 */
+   选中块不画描边。压暗只压底色，文字保持涨跌同色（暗色也不用灰白字）。对比度 ≥ 4.5。 */
 .heat-tile[data-trend='up'], .heat-row[data-trend='up'] { --heat-bg-dim: #c9d4b2; --heat-ink-dim: #1c2f05; }
 .heat-tile[data-trend='down'], .heat-row[data-trend='down'] { --heat-bg-dim: #e3bcc7; --heat-ink-dim: #3d0a1e; }
 .heat-tile[data-trend='flat'], .heat-row[data-trend='flat'] { --heat-bg-dim: #878985; --heat-ink-dim: #000000; }
-[data-theme='dark'] .heat-tile[data-trend='up'], [data-theme='dark'] .heat-row[data-trend='up'] { --heat-bg-dim: #10150a; --heat-ink-dim: #cccccc; }
-[data-theme='dark'] .heat-tile[data-trend='down'], [data-theme='dark'] .heat-row[data-trend='down'] { --heat-bg-dim: #170d15; --heat-ink-dim: #cccccc; }
-[data-theme='dark'] .heat-tile[data-trend='flat'], [data-theme='dark'] .heat-row[data-trend='flat'] { --heat-bg-dim: #0c0d0c; --heat-ink-dim: #cccccc; }
+[data-theme='dark'] .heat-tile[data-trend='up'], [data-theme='dark'] .heat-row[data-trend='up'] { --heat-bg-dim: #10150a; --heat-ink-dim: #c7f74e; }
+[data-theme='dark'] .heat-tile[data-trend='down'], [data-theme='dark'] .heat-row[data-trend='down'] { --heat-bg-dim: #170d15; --heat-ink-dim: #ee5f9d; }
+[data-theme='dark'] .heat-tile[data-trend='flat'], [data-theme='dark'] .heat-row[data-trend='flat'] { --heat-bg-dim: #0c0d0c; --heat-ink-dim: #f1f3ed; }
 
 /* 选中块提亮：比旁边任何压暗块都鲜亮，不画描边；文字对比度 ≥ 4.5。 */
 .heat-tile[data-trend='up'], .heat-row[data-trend='up'] { --heat-bg-lit: #d3e9ae; --heat-ink-lit: #233803; }
