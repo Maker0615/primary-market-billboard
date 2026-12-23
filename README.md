@@ -45,3 +45,9 @@ npm run build
 ```
 
 鏁版嵁涓哄叕寮€鎶湶鏁寸悊锛岄潪鎶曡祫寤鸿銆?
+
+## 自动更新频率（2026-12-23 起）
+
+- 均为北京时间：周一至周六 08:31 只更新 DEAL FLOW；周日 08:31 同时更新 DEAL FLOW 与 SUMMARY（含交易观察、监管动态、资金流向三篇文章）。
+- GitHub Actions cron 分别为 `31 0 * * 1-6` 和 `31 0 * * 0`（UTC）。周一至周六设置 `UPDATE_SUMMARY=false`，交易数据与 `asOf` 照常更新，但不调用撰稿模型，`weekly-editions.json` 保持不变。
+- 周日及手动 `workflow_dispatch` 默认 `UPDATE_SUMMARY=true`；本地 `ops.ps1 update` 未显式关闭时也沿用完整更新。SUMMARY 四卡与热门板块仍按最新交易数据实时计算，其他收录、构建、提交和部署规则不变。

@@ -1,7 +1,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// 每周全量更新脚本（由 .github/workflows/daily-update.yml 每周六 09:00 北京时间触发）
+// 交易数据更新脚本（周一至周六 08:31 北京时间触发；SUMMARY 仅周日更新）
 // 流程：调用 Kimi API + 检索工具全网检索 → 严格 JSON 校验 → 规范轮次/公司名去重
 //       → 更新 asOf → 写回 src/lib/deals/（构建在 CI 中把关，失败不提交）
+// 环境变量：UPDATE_SUMMARY=false 时只更新交易数据，weekly-editions.json 逐字节保持不变；
+//          未设置时为 true，维持周日及手动触发更新 SUMMARY 的既有行为。
 // Secrets：MOONSHOT_API_KEY（必需；可填开放平台 key 或 Kimi Code key）
 //          TAVILY_API_KEY（可选，配置后优先走 Tavily；未配置自动降级到免密新闻 RSS）
 // Variables：MOONSHOT_BASE_URL / MOONSHOT_MODEL（可选覆盖，见下）
@@ -31,6 +33,9 @@ const DATA_DIR = 'src/lib/deals';
 const INVESTOR_URLS_FILE = path.join(DATA_DIR, 'investor-urls.json');
 // 一周三篇（交易观察/监管动态/资金流向）的往期归档：与交易数据同目录，随现有 workflow 的 git add src/lib/deals/ 一起提交。
 const WEEKLY_EDITIONS_FILE = path.join(DATA_DIR, 'weekly-editions.json');
+const UPDATE_SUMMARY = !['0', 'false', 'no'].includes(
+  String(process.env.UPDATE_SUMMARY ?? 'true').trim().toLowerCase()
+);
 // 端点可通过仓库 Variables 覆盖：
 //   MOONSHOT_BASE_URL（默认开放平台 https://api.moonshot.cn/v1；
 //     若用 Kimi Code 订阅 key，设为 https://api.kimi.com/coding/v1，模型会被强制为 kimi-for-coding）
@@ -602,22 +607,26 @@ async function main() {
     console.log('无变更。');
   }
 
-  // 一周速览三篇文章：数据发生变化（或当前周缺任意一篇）时重新生成并 upsert 进往期归档。
-  try {
-    const latestWeekStart = mondayOf(data.deals.reduce((a, d) => (d.date > a ? d.date : a), ''));
-    const latestWeekEnd = addDays(latestWeekStart, 6);
-    const archive = readWeeklyArchive();
-    const savedEdition = archive.editions.find((e) => e
-      && e.weekStart === latestWeekStart
-      && e.weekEnd === latestWeekEnd);
-    const reportStale = !savedEdition
-      || WEEKLY_ARTICLE_KINDS.some((kind) => !Array.isArray(savedEdition.articles)
-        || !savedEdition.articles.some((a) => a && a.kind === kind));
-    if (changed || reportStale) {
-      await generateWeeklyEdition(apiKey, data.deals, data.asOf);
+  if (UPDATE_SUMMARY) {
+    // 周日：数据发生变化（或当前周缺任意一篇）时重新生成并 upsert 进往期归档。
+    try {
+      const latestWeekStart = mondayOf(data.deals.reduce((a, d) => (d.date > a ? d.date : a), ''));
+      const latestWeekEnd = addDays(latestWeekStart, 6);
+      const archive = readWeeklyArchive();
+      const savedEdition = archive.editions.find((e) => e
+        && e.weekStart === latestWeekStart
+        && e.weekEnd === latestWeekEnd);
+      const reportStale = !savedEdition
+        || WEEKLY_ARTICLE_KINDS.some((kind) => !Array.isArray(savedEdition.articles)
+          || !savedEdition.articles.some((a) => a && a.kind === kind));
+      if (changed || reportStale) {
+        await generateWeeklyEdition(apiKey, data.deals, data.asOf);
+      }
+    } catch (e) {
+      console.warn(`! 一周速览行业动态生成异常（不阻断本次数据更新，界面将显示三篇兜底稿）：${e.message}`);
     }
-  } catch (e) {
-    console.warn(`! 一周速览行业动态生成异常（不阻断本次数据更新，界面将显示三篇兜底稿）：${e.message}`);
+  } else {
+    console.log('本次仅更新 DEAL FLOW；SUMMARY 与行业动态归档保持不变。');
   }
 }
 

@@ -1,12 +1,11 @@
-# 将此文件内容复制为 .github/workflows/daily-update.yml 即可启用每周自动更新
-# （当前推送凭证无 workflow 写权限，需经 GitHub 网页端 Add file 或本地 git push 添加一次）
-
 name: daily-update
 
 on:
   schedule:
-    # 每周六 09:00 北京时间 = 01:00 UTC
-    - cron: '0 1 * * 6'
+    # 周一至周六 08:31 北京时间 = 00:31 UTC：只更新 DEAL FLOW
+    - cron: '31 0 * * 1-6'
+    # 周日 08:31 北京时间 = 00:31 UTC：同时更新 DEAL FLOW 与 SUMMARY（含文章）
+    - cron: '31 0 * * 0'
   workflow_dispatch: {}
 
 permissions:
@@ -15,6 +14,9 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      # 手动触发沿用原行为，默认同时更新 SUMMARY。
+      UPDATE_SUMMARY: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '31 0 * * 0' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -43,7 +45,12 @@ jobs:
           if git diff --cached --quiet; then
             echo "no changes"
           else
-            git commit -m "data: weekly update $(date +%F)"
+            if [ "$UPDATE_SUMMARY" = "true" ]; then
+              message="data: deal flow + summary update $(date +%F)"
+            else
+              message="data: deal flow update $(date +%F)"
+            fi
+            git commit -m "$message"
             git push
           fi
 
