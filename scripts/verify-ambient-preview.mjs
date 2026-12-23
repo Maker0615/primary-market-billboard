@@ -150,8 +150,23 @@ await call('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints
 await navigate();
 assert.equal(await evaluate(`document.documentElement.scrollWidth`), 390);
 assert.equal(await evaluate(`document.querySelector('.ambientField').dataset.static`), 'true');
+assert.equal(await evaluate(`document.querySelector('.ambientField').dataset.auto`), 'true');
+const mobileTransformA = await evaluate(`document.querySelector('.ambientField-orb').style.transform`);
+await wait(500);
+const mobileTransformB = await evaluate(`document.querySelector('.ambientField-orb').style.transform`);
+assert.notEqual(mobileTransformA, mobileTransformB);
+assert.match(mobileTransformB, /scale\((0\.[9-9]|1\.0)/);
 await screenshot('astralseek-local-ambient-mobile.png');
-console.log('PASS 手机端静态降级且无横向溢出');
+console.log('PASS 手机端全屏呼吸慢漂、transform 合成且无横向溢出');
+
+await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+await wait();
+assert.equal(await evaluate(`document.querySelector('.ambientField').dataset.auto`), 'false');
+const mobileStaticTransform = await evaluate(`document.querySelector('.ambientField-orb').style.transform`);
+await wait(400);
+assert.equal(await evaluate(`document.querySelector('.ambientField-orb').style.transform`), mobileStaticTransform);
+await call('Emulation.setEmulatedMedia', { features: [] });
+console.log('PASS 手机端减少动态效果时停止自动漂移');
 
 ws.close();
 console.log(`Artifacts: ${out}`);
