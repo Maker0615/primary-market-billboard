@@ -2,14 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ═══ PRIMARY MARKET · OKX 黑白灰底 + 荧光绿 × 彩色噪声场（2026-12-20） ═══
+/* ═══ PRIMARY MARKET · OKX 黑白灰底 + 荧光绿 × 环境光（2026-12-23 本地预览） ═══
    色值来源：okx.com 首页样式 --okd-color-*（2026-12-20 抓取）。
    OKX = 黑白灰底 + 荧光绿 #BCFF2F；暗色 #000/#121212/#1D1D1D，浅色 #FFF/#FAFAFA。
    用色角色（参考 insilico.com）：标题/正文走 --ink 黑白；荧光绿只给交互态与数据表达
    （选中、hover/focus、链接、趋势箭头、图表、金额条、小号眉标）。
-   背景保留门户同源的彩色 WebGL 噪声场：星夜是克莱因蓝→紫→洋红→暖红，星昼是奶白
-   蓝雾+暖金微光；前景的荧光绿只做「行动色」，与场色分工。卡片改用更通透的有色玻璃，
-   让场色也能透上来（--glass-bg）；图表沿用 OKX data-viz 多色谱，与场色同属一条色彩谱系。
+   本地预览以纯 CSS 环境光替换 WebGL 噪声场：蓝紫主光与少量暖金位于所有玻璃卡片背后；
+   前景的荧光绿只做「行动色」，与场色分工。图表沿用 OKX data-viz 多色谱。
    变量名沿用 --gold*（历史命名），现统一指向 OKX 荧光绿。 */
 :root {
   --brand-lime: #bcff2f;
@@ -156,19 +155,52 @@ body {
 .term {
   min-height: 100vh;
   display: flex; flex-direction: column;
-  /* 只留顶部渐晕，绝不能叠不透明底色：.term 是文档流块，其背景绘制在 z-index:-1 的
-     背景层（今 .bgField）之上——2026-12-05 全量排查确认「看不到噪声」根因就是这里的 var(--bg)
-     把噪声层整层盖死（底色由 body 提供，会传播到画布、位于噪声层之下，正确） */
-  background:
-    radial-gradient(1100px 420px at 50% -8%, var(--glow), transparent 62%);
+  /* 底色由 html 提供，环境光位于 z-index:-1；本层保持透明，不遮挡光晕。 */
+  background: transparent;
 }
 
-/* 背景双层（2026-12-05 老板令「①和②都和 astralseek.bio 统一」；2026-12-20 恢复彩色场）：
-   ② 动态噪声场 = WebGL2 画布 .bgField（组件 components/BgField.tsx 逐字移植自门户
-     bg-field.tsx：simplex+fbm+域扭曲+缓速旋涡，星夜黑金场/星昼奶白金点蓝雾双档，
-     五条性能纪律随件带走）；挂法与门户相同——html 持底色 + body 透明 + fixed z-index:-1；
-   ① 静态颗粒 = body::after 覆层（下），配方与门户 globals.css L76-84 逐字一致 */
-.bgField { position: fixed; inset: 0; z-index: -1; pointer-events: none; width: 100%; height: 100%; }
+/* 全站环境光：fixed 脱离文档流，卡片和内容的布局尺寸完全不变。
+   静态双色雾提供空间底色，指针光晕只通过 transform 合成；没有第二个 canvas/WebGL。 */
+.ambientField {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden;
+  width: 100%; height: 100%; pointer-events: none;
+  background:
+    radial-gradient(900px 680px at 5% 0%, rgba(52, 64, 180, 0.18), transparent 68%),
+    radial-gradient(820px 640px at 96% 88%, rgba(166, 92, 48, 0.10), transparent 70%);
+  opacity: 1; transition: opacity 0.24s ease;
+}
+.ambientField-orb {
+  position: absolute; left: 0; top: 0;
+  width: clamp(420px, 44vw, 620px); aspect-ratio: 1;
+  border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(circle at 36% 36%, rgba(74, 91, 255, 0.68), transparent 55%),
+    radial-gradient(circle at 62% 60%, rgba(139, 81, 190, 0.44), transparent 62%),
+    radial-gradient(circle at 72% 74%, rgba(255, 190, 112, 0.24), transparent 68%);
+  filter: blur(22px);
+  opacity: 0.56; will-change: transform;
+  transition: opacity 0.3s ease;
+}
+.ambientField[data-active='true'] .ambientField-orb { opacity: 0.82; }
+.ambientField[data-static='true'] .ambientField-orb { opacity: 0.46; }
+[data-theme='light'] .ambientField {
+  background:
+    radial-gradient(900px 680px at 5% 0%, rgba(74, 137, 213, 0.18), transparent 68%),
+    radial-gradient(820px 640px at 96% 88%, rgba(70, 174, 168, 0.18), transparent 70%);
+}
+[data-theme='light'] .ambientField-orb {
+  background:
+    radial-gradient(circle at 36% 36%, rgba(84, 151, 222, 0.68), transparent 55%),
+    radial-gradient(circle at 62% 60%, rgba(76, 190, 192, 0.45), transparent 62%),
+    radial-gradient(circle at 72% 74%, rgba(139, 215, 207, 0.50), transparent 68%);
+  filter: blur(26px); opacity: 0.42;
+}
+[data-theme='light'] .ambientField[data-active='true'] .ambientField-orb { opacity: 0.82; }
+[data-theme='light'] .ambientField[data-static='true'] .ambientField-orb { opacity: 0.34; }
+.ambientField[data-disabled='true'],
+body:has([role='dialog'], [role='alertdialog'], dialog[open], .responsive-select-pop, .m-filter-sheet) .ambientField {
+  opacity: 0;
+}
 
 /* 移动端下拉刷新：从吸顶栏下沿滑出的胶囊提示，只有触屏下拉时可见 */
 .pull-refresh { display: none; }
@@ -186,17 +218,6 @@ body {
   .pull-refresh.is-refreshing svg { animation: pullRefreshSpin 0.8s linear infinite; }
 }
 @keyframes pullRefreshSpin { to { transform: rotate(360deg); } }
-
-/* ① 静态颗粒覆层：与门户 body::after 逐字统一（160px 瓦片/0.9 频率/原始彩噪/0.032/z90） */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
 /* ── 品牌栏 ── */
 .brandbar {
@@ -1633,6 +1654,8 @@ html.rhythm-fs-open .collapse-fab { display: none; }
   .m-filter-pop,
   .q-range-pop,
   .week-ticker-copy { animation: none; }
+  .ambientField,
+  .ambientField-orb { transition: none; }
 }
 
 @media (max-width: 900px) {

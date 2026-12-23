@@ -6,7 +6,7 @@ import ExportDialog from './components/ExportDialog';
 import WeeklyArticleDialog from './components/WeeklyArticleDialog';
 import ArticlesArchiveDialog from './components/ArticlesArchiveDialog';
 import ArticleShareDialog from './components/ArticleShareDialog';
-import BgField from './components/BgField';
+import AmbientField from './components/AmbientField';
 import BrandMark from './components/BrandMark';
 import PullToRefresh from './components/PullToRefresh';
 import ShareDialog from './components/ShareDialog';
@@ -75,6 +75,11 @@ export default function App() {
   const [sourceOpen, setSourceOpen] = useState(false);
   // 星昼/星夜：初值取 boot 脚本写到 <html data-theme> 上的结果
   const [theme, setThemeState] = useState<Theme>(() => getTheme());
+  // 本地视觉预览可用 ?glow=off 对照；不增加或移动任何页面控件。
+  const ambientPreviewEnabled = useMemo(() => {
+    const value = new URLSearchParams(window.location.search).get('glow');
+    return value !== 'off' && value !== '0' && value !== 'false';
+  }, []);
   const toggleTheme = () => {
     const next: Theme = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
@@ -320,9 +325,11 @@ export default function App() {
     const search = researchSearch(researchFilters);
     const deal = url.searchParams.get('deal');
     const article = url.searchParams.get('article');
+    const glow = url.searchParams.get('glow');
     url.search = search;
     if (deal) url.searchParams.set('deal', deal);
     if (article) url.searchParams.set('article', article);
+    if (glow) url.searchParams.set('glow', glow);
     window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
   }, [researchFilters]);
   useEffect(() => {
@@ -450,7 +457,7 @@ export default function App() {
 
   return (
     <div className="term">
-      <BgField />
+      <AmbientField disabled={!ambientPreviewEnabled || Boolean(selDeal || articleCenter || exportOpen || shareOpen || articleShareOpen)} />
       <PullToRefresh />
       {/* ── 品牌栏 ── */}
       <header ref={headerRef} className="brandbar">
