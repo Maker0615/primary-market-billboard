@@ -813,7 +813,7 @@ export function DataSourcePanel() {
       <div className="dsec">
         <div className="dsec-label">更新机制</div>
         <div className="dsec-body">
-          数据截止 <b style={{ color: GOLD }}>{DATA_ASOF}</b> · 每周六 09:00 更新：捕捉新披露融资交易并复核既有样本进展，仅收录有可验证公开报道链接的交易。
+          数据截止 <b style={{ color: GOLD }}>{DATA_ASOF}</b> · 每天 08:31 更新 DEAL FLOW，周日同步 SUMMARY：捕捉新披露融资交易并复核既有样本进展，仅收录有可验证公开报道链接的交易。
         </div>
       </div>
       <div className="dsec">

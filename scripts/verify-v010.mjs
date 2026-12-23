@@ -81,10 +81,10 @@ pass('分析区交易节奏与轮次笔数/金额控件');
 
 await evaluate(`document.querySelector('a[href="#source"]').click()`);
 await wait(500);
-assert.match(await evaluate(`document.querySelector('#source')?.textContent ?? ''`), /每周六 09:00/);
+assert.match(await evaluate(`document.querySelector('#source')?.textContent ?? ''`), /每天 08:31 更新 DEAL FLOW，周日同步 SUMMARY/);
 assert.match(await evaluate(`document.querySelector('#source')?.textContent ?? ''`), /787.*743/s);
 await screenshot('source-final.png');
-pass('数据来源展示787条保留记录、743条主样本与周六09:00更新');
+pass('数据来源展示787条保留记录、743条主样本与每日08:31/周日SUMMARY更新');
 
 state = await evaluate(`(() => { const el=document.querySelector('.heat-tile'); el.focus(); return true; })()`);
 await wait(100);
