@@ -119,11 +119,12 @@ for (const label of ['时间范围', '金额范围', '金额口径']) {
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.responsive-select-pop')).zIndex`), '360');
   if (label === '金额口径') {
     await screenshot('mobile-filter-dropdown.png');
-    // Chrome 截图会触发 resize 事件收起浮层（环境行为，非站点缺陷）：截完重新点开再选
-    await evaluate(`(() => { const trigger=[...document.querySelectorAll('#m-filter-sheet .responsive-select-trigger')].find((el)=>el.getAttribute('aria-label').startsWith('${label}，')); trigger.click(); })()`);
+    // Chrome 截图会触发 resize 事件收起浮层（环境行为，非站点缺陷）：等 resize 结束后按实际状态重开，避免重复点击反而收起。
+    await wait(350);
+    await evaluate(`(() => { if (!document.querySelector('.responsive-select-pop')) { const trigger=[...document.querySelectorAll('#m-filter-sheet .responsive-select-trigger')].find((el)=>el.getAttribute('aria-label').startsWith('${label}，')); trigger.click(); } })()`);
     await wait(100);
   }
-  await evaluate(`(() => { const options=[...document.querySelectorAll('.responsive-select-pop .q-range-opt')]; options[Math.min(1,options.length-1)].click(); })()`);
+  await evaluate(`(() => { const options=[...document.querySelectorAll('.responsive-select-pop .q-range-opt')]; if (!options.length) throw new Error('下拉选项未打开: ${label}'); options[Math.min(1,options.length-1)].click(); })()`);
   await wait(100);
 }
 await evaluate(`document.querySelector('.m-filter-sheet-actions .export-primary').click()`);
