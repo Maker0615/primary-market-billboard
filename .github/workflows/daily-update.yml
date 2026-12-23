@@ -6,7 +6,13 @@ on:
     - cron: '31 0 * * 1-6'
     # 周日 08:31 北京时间 = 00:31 UTC：同时更新 DEAL FLOW 与 SUMMARY（含文章）
     - cron: '31 0 * * 0'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      update_summary:
+        description: '同时更新 SUMMARY 与三篇文章'
+        required: true
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -15,8 +21,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     env:
-      # 手动触发沿用原行为，默认同时更新 SUMMARY。
-      UPDATE_SUMMARY: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '31 0 * * 0' }}
+      # 手动触发默认同时更新 SUMMARY，也可显式选择只更新 DEAL FLOW。
+      UPDATE_SUMMARY: ${{ (github.event_name == 'workflow_dispatch' && inputs.update_summary) || github.event.schedule == '31 0 * * 0' }}
     steps:
       - uses: actions/checkout@v4
 
