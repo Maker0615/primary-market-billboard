@@ -33,6 +33,11 @@ jobs:
       - name: Install deps
         run: npm install
 
+      - name: 数据查重与回归测试
+        run: |
+          npm run test:data
+          npm run check:deals
+
       - name: Capture new deals (Kimi + web search)
         env:
           MOONSHOT_API_KEY: ${{ secrets.MOONSHOT_API_KEY }}

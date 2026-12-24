@@ -126,6 +126,14 @@ async function externalSearch(query, maxResults) {
 
 const todayCN = () =>
   new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
+// 默认只收录过去 7 天的新披露；补跑时可用 CAPTURE_FROM / CAPTURE_TO 指定明确窗口。
+// 硬校验窗口可避免模型检索到旧闻后把库中缺失的旧交易当作“今日新增”。
+const CAPTURE_TO = process.env.CAPTURE_TO || todayCN();
+const CAPTURE_FROM = process.env.CAPTURE_FROM || addDays(CAPTURE_TO, -6);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(CAPTURE_FROM) || !/^\d{4}-\d{2}-\d{2}$/.test(CAPTURE_TO)
+  || CAPTURE_FROM > CAPTURE_TO || CAPTURE_TO > todayCN()) {
+  throw new Error(`非法检索窗口: ${CAPTURE_FROM} 至 ${CAPTURE_TO}`);
+}
 
 function readData() {
   const files = readdirSync(DATA_DIR).filter((f) => /^d\d+\.json$/.test(f));
@@ -144,9 +152,12 @@ function writeMeta(asOf) {
 
 const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天是 ${todayCN()}。
 
-任务：全网检索过去 7 天美国、中国新披露的融资交易，并复核既有样本的重大进展（新轮次、IPO、并购、临床里程碑）。
+任务：全网检索 ${CAPTURE_FROM} 至 ${CAPTURE_TO}（含首尾）美国、中国新披露的融资交易，并复核既有样本的重大进展（新轮次、IPO、并购、临床里程碑）。
+newDeals 的 date 必须落在上述窗口内；窗口外的旧闻即使库中缺失，也不得混入本次新增。
 
 检索方式（硬性要求）：必须调用 web_search 工具发起检索，按细分主题分多次检索（如「AI4S 融资 2026年11月」「AI制药 融资 本周」「脑机接口 融资 2026」「生物科技 融资 公告」等），不得凭记忆或训练数据编造交易。每条交易必须来自检索结果里的真实链接。
+- **逐日覆盖（硬性要求）**：对窗口内每一天分别发起至少一次带明确日期的中文或英文检索（例如「2026年12月22日 融资 AI 生物医药 机器人」「December 22 2026 funding Series biotech AI robotics」），不能只用“本周/近日”等模糊查询。每个工作日还要检索当日的「创投日报」「科创板日报/财联社创投通」并对账其中符合七赛道的交易。周末或节假日没有合格交易可以留空，但必须完成检索确认。
+- **收尾覆盖自查**：输出前逐日核对检索结果中的合格交易，确认没有因只抓周报旧闻而漏掉窗口内最近几天；再删除窗口外、金额不达标、赛道不符、未正式完成（仅在洽谈）或无法核验的项目。最终 JSON 只保留规定字段，不输出这份自查清单。
 
 收录范围（全部条件必须满足）：
 - 题材仅限（七个一级赛道）：
@@ -163,7 +174,7 @@ const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天
 - **活跃投资机构（每次同步，老板 2026-12-20 令）**：每笔新增交易必须把本轮公开披露的所有机构投资方逐名写入 inv（领投、跟投、参投均列出，只写机构规范名称，不写个人或描述；同一机构沿用统一名称，如 a16z、GV、General Catalyst）。确实未披露才可 inv: []，并在 investors 说明；不得漏填或只写领投。活跃机构榜由全部交易的 inv 实时聚合。对 newDeals 的 inv 中官网可核实的机构，在顶层 investorLinks 填 name（与 inv 完全一致）+ url（仅机构官网首页，不是新闻、数据库或社交链接）；查不到或没有官网就省略，系统会自行去重。
 - 金额门槛：单笔 ≥ $1,000 万美元（≈ ¥7,000 万）
 - 每笔必须有可验证的公开报道/公告链接（中文交易优先 36氪/腾讯/新浪/网易/亿欧/微信公众号原文 mp.weixin.qq.com；海外交易用英文原始源；财新标注付费墙）
-- 信源渠道：网页公开报道、微信公众号（elsewhere别处发生、DeepTech深科技、BioTender 观测日志、清科研究、36氪/投中/动脉网/医药魔方等，经搜狗微信检索）、Y Combinator 各批次名录、YZi Labs、Fierce Biotech 融资追踪、BioBucks、PR Newswire、Business Wire、公司官方博客、SEC Form D、FinSMEs、PitchBook 档案、WSGR AI医疗交易周报
+- 信源渠道：网页公开报道、微信公众号（elsewhere别处发生、DeepTech深科技、BioTender 观测日志、清科研究、36氪/投中/动脉网/医药魔方等，经搜狗微信检索）、IT桔子创投日报、科创板日报/财联社创投通、中国基金报、证券时报、Y Combinator 各批次名录、YZi Labs、Fierce Biotech 融资追踪、BioBucks、PR Newswire、Business Wire、公司官方博客、SEC Form D、FinSMEs、PitchBook 档案、WSGR AI医疗交易周报
 - **周报对账（每次收尾前必做）**：至少检索一次「清科研究 PEDATA 周报 国内一级市场 投资」或当周等效标题，读取公开正文的融资金额 TOP 企业，逐家与本站已有公司及本轮 newDeals 对账。仅补符合现有七赛道、市场、日期与金额门槛而库中缺失的交易，并回到公司/投资方公告或权威媒体核验；轮次“未披露”不得凭冲突标签猜测。并购、IPO、定增、纯债权、七赛道之外项目不得混入。交易日期按实际事件/公告日填写。
 - 宁缺毋滥：找不到可靠链接的交易一律不收
 
@@ -192,7 +203,7 @@ async function callKimi(apiKey) {
     { role: 'system', content: SYSTEM_PROMPT },
     { role: 'user', content: '开始检索并输出 JSON。' },
   ];
-  const MAX_TURNS = 24;
+  const MAX_TURNS = 36;
   const FORCE_FINAL_TURN = MAX_TURNS - 2; // 倒数第 2 轮起关闭工具，强制基于已有检索结果输出 JSON
   for (let i = 0; i < MAX_TURNS; i++) {
     const forceFinal = i >= FORCE_FINAL_TURN;
@@ -347,18 +358,146 @@ function companyKeys(value) {
 }
 
 const DUPLICATE_WINDOW_MS = 45 * 24 * 60 * 60 * 1000;
+const CROSS_ROUND_CORROBORATED_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+
+function canonicalSourceUrls(deal) {
+  return new Set((deal.links ?? [])
+    .map((link) => {
+      if (!validUrl(link?.url)) return '';
+      try {
+        const url = new URL(link.url);
+        url.hash = '';
+        url.search = '';
+        return url.toString().replace(/\/$/, '').toLowerCase();
+      } catch {
+        return '';
+      }
+    })
+    .filter(Boolean));
+}
+
+function investorKeys(deal) {
+  return new Set((deal.inv ?? [])
+    .map((name) => String(name).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''))
+    .filter(Boolean));
+}
+
+function hasIntersection(left, right) {
+  return [...left].some((value) => right.has(value));
+}
+
+// 将 $20.6B、$206亿、¥48亿等估值统一成百万美元，避免仅靠字符串比较漏掉同值变体。
+function valuationUSDm(value) {
+  if (typeof value !== 'string') return null;
+  const text = value.normalize('NFKC').toUpperCase().replace(/[，,\s]/g, '');
+  const match = text.match(/(\d+(?:\.\d+)?)/);
+  if (!match) return null;
+  const number = Number(match[1]);
+  if (!(number > 0)) return null;
+  let multiplier = 1;
+  if (text.includes('亿')) multiplier = 100;
+  else if (text.includes('万')) multiplier = 0.01;
+  else if (/B(?![A-Z])/.test(text)) multiplier = 1000;
+  else if (/K(?![A-Z])/.test(text)) multiplier = 0.001;
+  const isCNY = /[¥￥]|RMB|CNY/.test(text);
+  const isUSD = /\$|USD/.test(text);
+  if (!isCNY && !isUSD) return null;
+  return number * multiplier / (isCNY ? 7.2 : 1);
+}
+
+function amountsMatch(left, right) {
+  if (!(left?.amtUSDm > 0) || !(right?.amtUSDm > 0)) return false;
+  const scale = Math.max(left.amtUSDm, right.amtUSDm);
+  return Math.abs(left.amtUSDm - right.amtUSDm) / scale <= 0.02;
+}
+
+function valuationsMatch(left, right) {
+  const a = valuationUSDm(left?.val);
+  const b = valuationUSDm(right?.val);
+  if (!(a > 0) || !(b > 0)) return false;
+  return Math.abs(a - b) / Math.max(a, b) <= 0.02;
+}
+
+// 历史数据里仍有“战略融资”等旧标签；新增校验仍只接受标准轮次，
+// 但全库查重必须能检查这些旧标签，不能直接跳过。
+function duplicateRoundKey(value) {
+  return normalizeRound(value)
+    || String(value ?? '').normalize('NFKC').toLowerCase()
+      .replace(/\+/g, 'plus')
+      .replace(/[^\p{L}\p{N}]/gu, '');
+}
+
+function roundEventKeys(value) {
+  const text = String(value ?? '').normalize('NFKC').toLowerCase().replace(/series/g, '');
+  return new Set([...text.matchAll(/(?:pre-)?[a-z](?:\d+)?\+{0,3}/gi)].map((m) => m[0]));
+}
+
+function sameRoundEvent(left, right) {
+  const a = roundEventKeys(left);
+  const b = roundEventKeys(right);
+  return a.size > 0 && a.size === b.size && [...a].every((key) => b.has(key));
+}
+
+function findDuplicateDeal(existingDeals, candidate) {
+  const candidateRound = duplicateRoundKey(candidate.round);
+  const candidateKeys = new Set(companyKeys(candidate.co));
+  const candidateDay = Date.parse(`${candidate.date}T00:00:00Z`);
+  if (!candidateRound || !candidateKeys.size || !Number.isFinite(candidateDay)) return null;
+
+  for (const existing of existingDeals) {
+    if (!companyKeys(existing.co).some((key) => candidateKeys.has(key))) continue;
+    const existingDay = Date.parse(`${existing.date}T00:00:00Z`);
+    if (!Number.isFinite(existingDay)) continue;
+    const dayDistance = Math.abs(existingDay - candidateDay);
+    const sameDay = existingDay === candidateDay;
+    const sameRound = duplicateRoundKey(existing.round) === candidateRound;
+
+    if (sameRound && dayDistance <= DUPLICATE_WINDOW_MS) {
+      return { existing, reason: '同公司、同轮次近 45 天' };
+    }
+
+    const sameAmount = amountsMatch(existing, candidate);
+    if (!sameAmount) continue;
+    const sharedSource = hasIntersection(canonicalSourceUrls(existing), canonicalSourceUrls(candidate));
+    const sameValuation = valuationsMatch(existing, candidate);
+    const sharedInvestor = hasIntersection(investorKeys(existing), investorKeys(candidate));
+    const hasCorroboration = sharedSource || sameValuation || sharedInvestor;
+
+    // 同月同日 + 同金额 + 同轮次组合，并有独立证据时，不受 45 天限制；
+    // 专门拦截转载把同一旧闻错置到另一年而绕过时间窗口的情况。
+    if (existing.date.slice(5) === candidate.date.slice(5)
+      && (sameRound || sameRoundEvent(existing.round, candidate.round)) && hasCorroboration) {
+      return { existing, reason: '同公司、同月同日、同金额、同轮次组合，并有来源/估值/投资方证据（日期年份可能错置）' };
+    }
+
+    // 同一天 + 同金额还需一个独立证据，防止把同日发生的不同轮次误合并。
+    if (sameDay && hasCorroboration) {
+      const evidence = [sharedSource && '相同来源', sameValuation && '相同估值', sharedInvestor && '共同投资方']
+        .filter(Boolean).join('、');
+      return { existing, reason: `同公司、同日、同金额，且${evidence}（轮次标签可能冲突）` };
+    }
+    if (!sameRound && dayDistance <= DUPLICATE_WINDOW_MS && sharedSource) {
+      return { existing, reason: '同公司、同金额、相同来源（轮次标签冲突）' };
+    }
+    if (!sameRound && dayDistance <= CROSS_ROUND_CORROBORATED_WINDOW_MS && sameValuation && sharedInvestor) {
+      return { existing, reason: '同公司、同金额、同估值、共同投资方且披露日期相近（轮次标签冲突）' };
+    }
+  }
+  return null;
+}
 
 function isDuplicateDeal(existingDeals, candidate) {
-  const round = normalizeRound(candidate.round);
-  const candidateKeys = new Set(companyKeys(candidate.co));
-  const day = Date.parse(`${candidate.date}T00:00:00Z`);
-  if (!round || !candidateKeys.size || !Number.isFinite(day)) return false;
-  return existingDeals.some((existing) => {
-    if (normalizeRound(existing.round) !== round) return false;
-    if (!companyKeys(existing.co).some((key) => candidateKeys.has(key))) return false;
-    const existingDay = Date.parse(`${existing.date}T00:00:00Z`);
-    return Number.isFinite(existingDay) && Math.abs(existingDay - day) <= DUPLICATE_WINDOW_MS;
-  });
+  return findDuplicateDeal(existingDeals, candidate) !== null;
+}
+
+function collectDuplicateDeals(deals) {
+  const ordered = [...deals].sort((a, b) => a.id - b.id);
+  const duplicates = [];
+  for (let i = 0; i < ordered.length; i++) {
+    const hit = findDuplicateDeal(ordered.slice(0, i), ordered[i]);
+    if (hit) duplicates.push({ ...hit, later: ordered[i] });
+  }
+  return duplicates;
 }
 
 function validateDeal(d) {
@@ -373,7 +512,7 @@ function validateDeal(d) {
     return false;
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return false;
-  if (d.date < '2025-01-01' || d.date > todayCN()) return false;
+  if (d.date < CAPTURE_FROM || d.date > CAPTURE_TO) return false;
   if (typeof d.amt !== 'string' || !d.amt) return false;
   if (typeof d.amtUSDm !== 'number' || !(d.amtUSDm > 0)) return false;
   if (!Array.isArray(d.inv) || !d.inv.every((x) => typeof x === 'string' && x.trim())) return false;
@@ -542,7 +681,14 @@ async function main() {
     throw new Error('MOONSHOT_API_KEY 未配置，中止本次更新');
   }
   console.log(`endpoint: ${BASE_URL} · model: ${MODEL}`);
+  console.log(`检索窗口: ${CAPTURE_FROM} 至 ${CAPTURE_TO}`);
   const data = readData();
+  const initialDuplicates = collectDuplicateDeals(data.deals);
+  if (initialDuplicates.length) {
+    const details = initialDuplicates.map((hit) =>
+      `d${hit.existing.id} ↔ d${hit.later.id}（${hit.reason}）`).join('；');
+    throw new Error(`历史数据存在 ${initialDuplicates.length} 对重复交易，请先清理：${details}`);
+  }
   const raw = await callKimi(apiKey);
   const result = extractJson(raw);
 
@@ -554,7 +700,11 @@ async function main() {
 
   for (const d of result.newDeals ?? []) {
     if (!validateDeal(d)) { console.log('× 校验失败，跳过:', d?.co); continue; }
-    if (isDuplicateDeal(data.deals, d)) { console.log('× 重复（同公司、同轮次近 45 天），跳过:', d.co); continue; }
+    const duplicate = findDuplicateDeal(data.deals, d);
+    if (duplicate) {
+      console.log(`× 重复（${duplicate.reason}；已有 d${duplicate.existing.id}），跳过:`, d.co);
+      continue;
+    }
     const deal = { id: nextId++, ...d };
     data.deals.push(deal);
     writeDeal(deal);
@@ -598,13 +748,23 @@ async function main() {
     }
   }
 
+  const finalDuplicates = collectDuplicateDeals(data.deals);
+  if (finalDuplicates.length) {
+    const details = finalDuplicates.map((hit) =>
+      `d${hit.existing.id} ↔ d${hit.later.id}（${hit.reason}）`).join('；');
+    throw new Error(`本次更新产生 ${finalDuplicates.length} 对重复交易，已中止发布：${details}`);
+  }
+
   const changed = added + progressed + corrected + linkedInvestors > 0;
-  if (changed) {
-    data.asOf = todayCN();
+  const previousAsOf = data.asOf;
+  data.asOf = todayCN();
+  if (changed || previousAsOf !== data.asOf) {
     writeMeta(data.asOf);
+  }
+  if (changed) {
     console.log(`完成：新增 ${added}，进展 ${progressed}，修正 ${corrected}，机构官网 ${linkedInvestors}，asOf=${data.asOf}`);
   } else {
-    console.log('无变更。');
+    console.log(`无交易内容变更；本次检索已完成，asOf=${data.asOf}`);
   }
 
   if (UPDATE_SUMMARY) {
@@ -630,7 +790,16 @@ async function main() {
   }
 }
 
-export { normalizeRound, companyKeys, isDuplicateDeal, validateDeal, cleanInvestorLinks };
+export {
+  normalizeRound,
+  companyKeys,
+  valuationUSDm,
+  findDuplicateDeal,
+  isDuplicateDeal,
+  collectDuplicateDeals,
+  validateDeal,
+  cleanInvestorLinks,
+};
 
 const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : '';
 if (invokedPath === fileURLToPath(import.meta.url)) {
