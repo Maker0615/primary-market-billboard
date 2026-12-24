@@ -10,6 +10,9 @@ import {
   defaultCaptureFrom,
   nextDataAsOf,
   assertDailyMarketCoverage,
+  isSundayInShanghai,
+  shouldWriteWeeklyArticles,
+  validateWeeklyResearch,
 } from './daily-update.mjs';
 
 const base = {
@@ -151,4 +154,37 @@ test('任何一天缺中国或美国检索都会中止更新', () => {
     'US December 23 2026 funding biotech',
     '中国 2026年12月24日 融资 生物医药',
   ], '2026-12-23', '2026-12-24'), /2026-12-24 缺美国检索/);
+});
+
+test('行业动态只允许北京时间周日撰写，手动开启也不能绕过', () => {
+  const sunday = new Date('2026-12-20T00:31:00Z');
+  const monday = new Date('2026-12-21T00:31:00Z');
+  const saturday = new Date('2026-12-19T00:31:00Z');
+  assert.equal(isSundayInShanghai(sunday), true);
+  assert.equal(isSundayInShanghai(monday), false);
+  assert.equal(isSundayInShanghai(saturday), false);
+  assert.equal(shouldWriteWeeklyArticles(true, sunday), true);
+  assert.equal(shouldWriteWeeklyArticles(true, monday), false);
+  assert.equal(shouldWriteWeeklyArticles(true, saturday), false);
+  assert.equal(shouldWriteWeeklyArticles(false, sunday), false);
+});
+
+test('UTC 周六而北京时间已入周日时按北京时间正确放行', () => {
+  const utcSaturday = new Date('2026-12-19T16:31:00Z');
+  assert.equal(utcSaturday.getUTCDay(), 6);
+  assert.equal(isSundayInShanghai(utcSaturday), true);
+  assert.equal(shouldWriteWeeklyArticles(true, utcSaturday), true);
+});
+
+test('撰稿程序核验实际检索次数，直接返回 JSON 不能绕过检索', () => {
+  assert.ok(validateWeeklyResearch('trade', []).some((error) => error.includes('至少需要 2 次')));
+  assert.deepEqual(validateWeeklyResearch('trade', ['一级市场 投资人 观点', 'AI 融资 估值']), []);
+  assert.ok(validateWeeklyResearch('funding', ['中国 母基金', '中国 LP 出资', '美国 PE 募资']).some((error) => error.includes('至少需要 4 次')));
+});
+
+test('监管与资金撰稿必须实际检索各自覆盖的市场', () => {
+  assert.ok(validateWeeklyResearch('exchange', ['中国 证监会', '美国 SEC', '中国 上交所']).some((error) => error.includes('HK')));
+  assert.deepEqual(validateWeeklyResearch('exchange', ['中国 证监会', '美国 SEC', '香港 港交所']), []);
+  assert.ok(validateWeeklyResearch('funding', ['中国 母基金', '中国 国资', '中国 LP', '中国 子基金']).some((error) => error.includes('US')));
+  assert.deepEqual(validateWeeklyResearch('funding', ['中国 母基金', '中国 子基金', '美国 PE 募资', '美国 LP 观点']), []);
 });

@@ -3,7 +3,7 @@
 // 流程：调用 Kimi API + 检索工具全网检索 → 严格 JSON 校验 → 规范轮次/公司名去重
 //       → 更新 asOf → 写回 src/lib/deals/ → 重算并审计 ANALYTICS（CI 再验收，失败不提交）
 // 环境变量：UPDATE_SUMMARY=false 时只更新交易数据，weekly-editions.json 逐字节保持不变；
-//          未设置时为 true，维持周日及手动触发更新 SUMMARY 的既有行为。
+//          即使设为 true，也只有北京时间周日实际运行时才允许撰稿，手动触发不能绕过。
 // Secrets：MOONSHOT_API_KEY（必需；可填开放平台 key 或 Kimi Code key）
 //          TAVILY_API_KEY（可选，配置后优先走 Tavily；未配置自动降级到免密新闻 RSS）
 // Variables：MOONSHOT_BASE_URL / MOONSHOT_MODEL（可选覆盖，见下）
@@ -20,7 +20,6 @@ import {
   buildFundingArticleMessages,
   validateWeeklyArticle,
   normalizeWeeklyArticle,
-  fallbackWeeklyArticle,
   composeWeeklyEdition,
   validateWeeklyEdition,
   upsertWeeklyEdition,
@@ -127,6 +126,16 @@ async function externalSearch(query, maxResults) {
 
 const todayCN = () =>
   new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
+
+function isSundayInShanghai(now = new Date()) {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Shanghai', weekday: 'short',
+  }).format(now) === 'Sun';
+}
+
+function shouldWriteWeeklyArticles(requested, now = new Date()) {
+  return Boolean(requested) && isSundayInShanghai(now);
+}
 function readLastAsOf() {
   try {
     const value = JSON.parse(readFileSync(path.join(DATA_DIR, 'meta.json'), 'utf8')).asOf;
@@ -618,12 +627,38 @@ function writeWeeklyArchive(archive) {
   writeFileSync(WEEKLY_EDITIONS_FILE, JSON.stringify(archive, null, 2) + '\n');
 }
 
-async function callWeeklyEditor(apiKey, messages) {
+const WEEKLY_MIN_SEARCHES = { trade: 2, exchange: 3, funding: 4 };
+const WEEKLY_QUERY_MARKETS = {
+  exchange: {
+    CN: /A股|中国|证监会|沪深|北交所|CSRC/i,
+    US: /美股|美国|SEC|Nasdaq|NYSE|Federal Register/i,
+    HK: /港股|香港|港交所|联交所|HKEX/i,
+  },
+  funding: {
+    CN: /中国|人民币|境内|母基金|国资|工行|农行/i,
+    US: /美国|美元|\bUS\b|U\.S\.|PE|VC|PitchBook|Preqin/i,
+  },
+};
+
+function validateWeeklyResearch(kind, queries) {
+  const errors = [];
+  const normalized = (Array.isArray(queries) ? queries : []).map((q) => String(q ?? '').trim()).filter(Boolean);
+  const minimum = WEEKLY_MIN_SEARCHES[kind] ?? 0;
+  if (normalized.length < minimum) errors.push(`${WEEKLY_NAMES[kind]}实际检索 ${normalized.length} 次，至少需要 ${minimum} 次`);
+  for (const [market, pattern] of Object.entries(WEEKLY_QUERY_MARKETS[kind] ?? {})) {
+    if (!normalized.some((query) => pattern.test(query))) errors.push(`${WEEKLY_NAMES[kind]}缺少 ${market} 市场的实际检索`);
+  }
+  return errors;
+}
+
+async function callWeeklyEditor(apiKey, messages, kind) {
   // 周报撰稿前先让模型联网检索本周的投资人观点与行业冷暖；工作副本避免重试时重复拼接消息。
   const conversation = messages.map((m) => ({ ...m }));
-  const MAX_TURNS = 8;
+  // 多轮检索可能穿插试答；留足 6 次实际检索及收尾轮次，不能在达到硬性检索数前强行交稿。
+  const MAX_TURNS = 14;
   const FORCE_FINAL = MAX_TURNS - 2;
   let searchRounds = 0;
+  const queries = [];
   for (let i = 0; i < MAX_TURNS; i++) {
     const forceFinal = i >= FORCE_FINAL;
     if (i === FORCE_FINAL) {
@@ -650,25 +685,36 @@ async function callWeeklyEditor(apiKey, messages) {
     if (!calls.length) {
       const content = msg.content ?? '';
       if (!content) throw new Error('empty weekly report content');
-      return content;
+      const researchErrors = validateWeeklyResearch(kind, queries);
+      if (researchErrors.length && !forceFinal) {
+        conversation.push({ role: 'user', content: `检索覆盖尚未达标：${researchErrors.join('；')}。请继续调用 web_search 补足，不要提前输出 JSON。` });
+        continue;
+      }
+      if (researchErrors.length) throw new Error(researchErrors.join('；'));
+      return { content, queries };
     }
     if (forceFinal) throw new Error('模型在周报强制收尾阶段仍请求工具调用，中止本轮');
     for (const c of calls) {
       const name = c.function?.name ?? '';
       let content;
+      let args = {};
+      try { args = JSON.parse(c.function?.arguments || '{}'); } catch { args = {}; }
       if (name === 'web_search') {
-        let args = {};
-        try { args = JSON.parse(c.function.arguments || '{}'); } catch { args = {}; }
         searchRounds++;
         if (searchRounds > 6) {
           content = '本轮检索次数已达上限，请基于已获得的资料完成 JSON，不要继续检索。';
         } else {
+          if (String(args.query ?? '').trim()) queries.push(String(args.query).trim());
           console.log(`  ↳ 周报检索: ${args.query ?? '(空查询)'}`);
           content = await externalSearch(args.query, Math.min(Math.max(Number(args.max_results) || 5, 1), 8));
         }
       } else {
         // builtin $web_search 由平台执行，回显 arguments 即可（与 callKimi 同构）
-        if (name === '$web_search') console.log('  ↳ 周报内置检索');
+        if (name === '$web_search') {
+          searchRounds++;
+          if (String(args.query ?? '').trim()) queries.push(String(args.query).trim());
+          console.log(`  ↳ 周报内置检索: ${args.query ?? '(无查询词)'}`);
+        }
         content = c.function?.arguments || '{}';
       }
       conversation.push({ role: 'tool', tool_call_id: c.id, name, content });
@@ -685,7 +731,7 @@ const WEEKLY_MESSAGE_BUILDERS = {
 const WEEKLY_NAMES = { trade: '交易观察', exchange: '监管动态', funding: '资金流向' };
 
 // 每一类分别让模型「先联网检索本周事实 → 输出一篇文章 → 严格校验 → 不合格纠正重试」。
-// 某一类连续失败时只给这一类退兜底稿，不影响另外两类；三类都已验证/占位后写回整周归档。
+// 三类必须全部通过同一正式版式校验后才写回；任何一篇失败都保留旧归档，不产出占位稿。
 async function generateWeeklyArticle(apiKey, facts, kind) {
   const label = WEEKLY_NAMES[kind];
   const messages = WEEKLY_MESSAGE_BUILDERS[kind](facts);
@@ -693,7 +739,8 @@ async function generateWeeklyArticle(apiKey, facts, kind) {
   for (let attempt = 1; attempt <= 2; attempt++) {
     let raw = '';
     try {
-      raw = await callWeeklyEditor(apiKey, messages);
+      const researched = await callWeeklyEditor(apiKey, messages, kind);
+      raw = researched.content;
       let obj;
       try {
         obj = extractJson(raw);
@@ -701,7 +748,7 @@ async function generateWeeklyArticle(apiKey, facts, kind) {
         lastErrors = [`返回内容不是合法 JSON：${e.message}`];
       }
       if (obj) {
-        const errors = validateWeeklyArticle(obj, facts, kind);
+        const errors = [...validateWeeklyArticle(obj, facts, kind), ...validateWeeklyResearch(kind, researched.queries)];
         if (!errors.length) {
           const article = { ...normalizeWeeklyArticle(obj, facts, kind), method: 'kimi' };
           console.log(`✓ 行业动态「${label}」已生成：${article.headline}`);
@@ -720,27 +767,18 @@ async function generateWeeklyArticle(apiKey, facts, kind) {
       content: `上一次输出不合格：${lastErrors.join('；')}。请严格按系统要求只输出修正后的合法 JSON，不要输出其他文字。`,
     });
   }
-  console.warn(`  ! 行业动态「${label}」连续不合格，改用本周占位稿`);
-  return { ...fallbackWeeklyArticle(facts, kind), method: 'fallback' };
+  throw new Error(`行业动态「${label}」连续两次不合格，已保留上一期并中止本周文章发布：${lastErrors.join('；')}`);
 }
 
 async function generateWeeklyEdition(apiKey, deals, asOf) {
   const facts = buildWeeklyFacts(deals, asOf);
   const articles = [];
   for (const kind of WEEKLY_ARTICLE_KINDS) {
-    try {
-      articles.push(await generateWeeklyArticle(apiKey, facts, kind));
-    } catch (e) {
-      console.warn(`  ! 行业动态「${WEEKLY_NAMES[kind]}」生成异常，改用本周占位稿：${e.message}`);
-      articles.push({ ...fallbackWeeklyArticle(facts, kind), method: 'fallback' });
-    }
+    articles.push(await generateWeeklyArticle(apiKey, facts, kind));
   }
-  const allEditorial = articles.every((a) => a.method === 'kimi');
-  const edition = composeWeeklyEdition(facts, articles, allEditorial ? 'kimi' : 'mixed');
-  if (allEditorial) {
-    const errors = validateWeeklyEdition(edition, facts);
-    if (errors.length) console.warn(`  ! 整周行业动态复核发现 ${errors.length} 项提示：${errors.join('；')}`);
-  }
+  const edition = composeWeeklyEdition(facts, articles, 'kimi');
+  const errors = validateWeeklyEdition(edition, facts);
+  if (errors.length) throw new Error(`整周行业动态复核失败，归档保持不变：${errors.join('；')}`);
   const archive = readWeeklyArchive();
   const next = upsertWeeklyEdition(archive, edition);
   writeWeeklyArchive(next);
@@ -748,7 +786,7 @@ async function generateWeeklyEdition(apiKey, deals, asOf) {
   return edition;
 }
 
-async function main() {
+async function main(now = new Date()) {
   const apiKey = process.env.MOONSHOT_API_KEY;
   if (!apiKey) {
     throw new Error('MOONSHOT_API_KEY 未配置，中止本次更新');
@@ -843,7 +881,7 @@ async function main() {
     console.log(`无交易内容变更；本次检索已完成，asOf=${data.asOf}`);
   }
 
-  if (UPDATE_SUMMARY) {
+  if (shouldWriteWeeklyArticles(UPDATE_SUMMARY, now)) {
     // 周日：数据发生变化（或当前周缺任意一篇）时重新生成并 upsert 进往期归档。
     try {
       const latestWeekStart = mondayOf(data.deals.reduce((a, d) => (d.date > a ? d.date : a), ''));
@@ -852,17 +890,22 @@ async function main() {
       const savedEdition = archive.editions.find((e) => e
         && e.weekStart === latestWeekStart
         && e.weekEnd === latestWeekEnd);
+      const latestFacts = buildWeeklyFacts(data.deals, data.asOf);
       const reportStale = !savedEdition
-        || WEEKLY_ARTICLE_KINDS.some((kind) => !Array.isArray(savedEdition.articles)
-          || !savedEdition.articles.some((a) => a && a.kind === kind));
+        || savedEdition.method === 'fallback'
+        || savedEdition.method === 'mixed'
+        || savedEdition.articles?.some((article) => article?.method === 'fallback')
+        || validateWeeklyEdition(savedEdition, latestFacts).length > 0;
       if (changed || reportStale) {
         await generateWeeklyEdition(apiKey, data.deals, data.asOf);
       }
     } catch (e) {
-      console.warn(`! 一周速览行业动态生成异常（不阻断本次数据更新，界面将显示三篇兜底稿）：${e.message}`);
+      throw new Error(`周日行业动态生成失败，已保留上一期并停止本次发布：${e.message}`, { cause: e });
     }
   } else {
-    console.log('本次已同步 DEAL FLOW 与 ANALYTICS；SUMMARY 撰稿与行业动态归档保持不变。');
+    console.log(UPDATE_SUMMARY
+      ? '本次不是北京时间周日：即使 UPDATE_SUMMARY=true 也不撰稿，SUMMARY 归档保持不变。'
+      : '本次已同步 DEAL FLOW 与 ANALYTICS；SUMMARY 撰稿与行业动态归档保持不变。');
   }
 }
 
@@ -878,6 +921,10 @@ export {
   defaultCaptureFrom,
   nextDataAsOf,
   assertDailyMarketCoverage,
+  isSundayInShanghai,
+  shouldWriteWeeklyArticles,
+  validateWeeklyResearch,
+  main,
 };
 
 const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : '';

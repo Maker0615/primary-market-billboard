@@ -9,10 +9,10 @@ on:
   workflow_dispatch:
     inputs:
       update_summary:
-        description: '同时更新 SUMMARY 与三篇文章'
+        description: '请求更新 SUMMARY（仅北京时间周日实际执行）'
         required: true
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: write
@@ -21,7 +21,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     env:
-      # 手动触发默认同时更新 SUMMARY，也可显式关闭撰稿；DEAL FLOW + ANALYTICS 每次都更新。
+      # 手动默认不撰稿；即使显式开启，脚本仍会按北京时间周日二次把关。
       UPDATE_SUMMARY: ${{ (github.event_name == 'workflow_dispatch' && inputs.update_summary) || github.event.schedule == '31 0 * * 0' }}
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +33,9 @@ jobs:
       - name: Install deps
         run: npm install
 
+      - name: 记录行业动态归档哈希
+        run: echo "WEEKLY_BEFORE=$(sha256sum src/lib/deals/weekly-editions.json | cut -d ' ' -f 1)" >> "$GITHUB_ENV"
+
       - name: 数据查重与回归测试
         run: npm run check:data
 
@@ -43,9 +46,21 @@ jobs:
           MOONSHOT_MODEL: ${{ vars.MOONSHOT_MODEL }}
         run: node scripts/daily-update.mjs
 
+      - name: 非周日行业动态逐字节冻结
+        run: |
+          if [ "$(TZ=Asia/Shanghai date +%u)" -ne 7 ]; then
+            after="$(sha256sum src/lib/deals/weekly-editions.json | cut -d ' ' -f 1)"
+            if [ "$WEEKLY_BEFORE" != "$after" ]; then
+              echo "非周日 weekly-editions.json 发生变化，禁止发布"
+              exit 1
+            fi
+            echo "非周日归档哈希一致：$after"
+          fi
+
       - name: Build gate（数据变更必须能通过构建）
         run: |
           npm run check:analytics
+          npm run check:weekly
           npm run build
 
       - name: Commit data update

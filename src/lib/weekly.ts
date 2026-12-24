@@ -2,7 +2,6 @@
 // 所有往期文章存放在 src/lib/deals/weekly-editions.json（每周更新追加一条 edition），随自动更新一并入库。
 import rawArchive from './deals/weekly-editions.json';
 import type { WeekGlance } from './stats';
-import { DATA_ASOF } from './universe';
 
 export type WeeklyArticleKind = 'trade' | 'exchange' | 'funding';
 export type WeeklyMarket = 'CN' | 'US' | 'HK';
@@ -80,14 +79,20 @@ function isUsableArticle(value: unknown): value is WeeklyArticle {
   const a = value as Partial<WeeklyArticle>;
   return typeof a.id === 'string' && isKind(a.kind) && typeof a.headline === 'string'
     && typeof a.dek === 'string' && Array.isArray(a.body) && a.body.length > 0
-    && Array.isArray(a.voices) && Array.isArray(a.sources);
+    && Array.isArray(a.voices) && Array.isArray(a.sources)
+    && a.method !== 'fallback'
+    && !/待更新|尚未完成汇整|占位提示/.test(`${a.headline}\n${a.dek}`);
 }
 
 function usableEditions(): WeeklyEdition[] {
   return (Array.isArray(archive.editions) ? archive.editions : [])
     .filter((e) => e && typeof e.weekStart === 'string' && typeof e.weekEnd === 'string'
-      && Array.isArray(e.articles) && e.articles.some(isUsableArticle))
-    .map((e) => ({ ...e, articles: e.articles.filter(isUsableArticle) }))
+      && Array.isArray(e.articles)
+      && WEEKLY_KINDS.every((kind) => e.articles.some((a) => a.kind === kind && isUsableArticle(a))))
+    .map((e) => ({
+      ...e,
+      articles: WEEKLY_KINDS.map((kind) => e.articles.find((a) => a.kind === kind && isUsableArticle(a))!),
+    }))
     .sort((a, b) => b.weekEnd.localeCompare(a.weekEnd) || b.weekStart.localeCompare(a.weekStart));
 }
 
@@ -116,35 +121,21 @@ export function weeklyEditionFor(g: Pick<WeekGlance, 'weekStart' | 'weekEnd'>): 
   return usableEditions().find((e) => e.weekStart === g.weekStart && e.weekEnd === g.weekEnd && e.summary?.trim()) ?? null;
 }
 
-// 当前周的归档缺失或某类文章尚未生成时，补齐可点击的兜底文章，保证一周始终有三篇可读。
-function editionForDisplay(g: WeekGlance): WeeklyEdition {
-  const saved = weeklyEditionFor(g);
-  if (saved && WEEKLY_KINDS.every((kind) => saved.articles.some((a) => a.kind === kind))) return saved;
-  const fallback = buildFallbackWeeklyEdition(g);
-  if (!saved) return fallback;
-  const byKind = new Map(saved.articles.map((a) => [a.kind, a]));
-  return {
-    ...saved,
-    articles: WEEKLY_KINDS.map((kind) => byKind.get(kind) ?? fallback.articles.find((a) => a.kind === kind)!),
-  };
-}
-
 export function weeklyTickerArticles(g: WeekGlance): WeeklyArticleEntry[] {
-  const edition = editionForDisplay(g);
+  // 行业动态只展示已经正式归档的完整一期。新周尚未到周日撰稿时，继续展示上一期，
+  // 绝不按进行中的交易数据即时拼出“待更新”文章。
+  const edition = weeklyEditionFor(g) ?? weeklyEditions()[0];
+  if (!edition) return [];
   return WEEKLY_KINDS
     .map((kind) => edition.articles.find((a) => a.kind === kind))
     .filter((a): a is WeeklyArticle => !!a)
     .map((a) => asEntry(edition, a));
 }
 
-// 行业动态列表：包含当前周（必要时为兜底版）和所有已归档的历史周。
+// 行业动态列表只来自正式归档；进行中的自然周不会生成客户端占位文章。
 export function weeklyEditionsFor(g: WeekGlance): WeeklyEdition[] {
-  const stored = weeklyEditions();
-  if (weeklyEditionFor(g)) {
-    const complete = editionForDisplay(g);
-    return stored.map((edition) => (edition.weekStart === g.weekStart && edition.weekEnd === g.weekEnd ? complete : edition));
-  }
-  return g.count ? [editionForDisplay(g), ...stored] : stored;
+  void g;
+  return weeklyEditions();
 }
 
 export function weeklyArchiveArticles(g: WeekGlance): WeeklyArticleEntry[] {
@@ -174,83 +165,4 @@ export function buildWeekSummary(g: WeekGlance): string {
   const trade = edition?.articles.find((a) => a.kind === 'trade');
   if (trade?.summary?.trim()) return trade.summary.trim();
   return fallbackSummary(g);
-}
-
-function fallbackArticle(
-  g: WeekGlance,
-  kind: WeeklyArticleKind,
-  headline: string,
-  dek: string,
-  body: string[],
-): WeeklyArticle {
-  return {
-    id: `${g.weekStart}-${kind}`,
-    kind,
-    label: WEEKLY_KIND_META[kind].label,
-    headline,
-    dek,
-    body,
-    voicesTitle: WEEKLY_KIND_META[kind].voicesTitle,
-    voices: [],
-    sources: [],
-    method: 'fallback',
-  };
-}
-
-// 生成失败或尚未随数据更新时的三篇兜底文章：交易观察仍按本周项目库事实生成；另两篇明确标注“待更新”。
-export function buildFallbackWeeklyEdition(g: WeekGlance): WeeklyEdition {
-  const total = moneyShort(g.usdM);
-  const prev = moneyShort(g.prevUsdM);
-  const amountPct = g.prevUsdM > 0 ? Math.round((g.usdM / g.prevUsdM - 1) * 100) : null;
-  const countPct = g.prevCount > 0 ? Math.round((g.count / g.prevCount - 1) * 100) : null;
-  const trend = amountPct === null
-    ? ''
-    : `，金额较上周的 ${prev} ${amountPct >= 0 ? '增长' : '下降'}约 ${Math.abs(amountPct)}%`;
-  const countTrend = countPct === null
-    ? ''
-    : `，笔数较上周的 ${g.prevCount} 笔${countPct >= 0 ? '增加' : '减少'} ${Math.abs(countPct)}%`;
-  const topTheme = g.topTheme ? `${g.topTheme.key}以 ${g.topTheme.count} 笔成为本周最活跃赛道` : '本周没有可统计的题材';
-  const topDeal = g.topDeal
-    ? `最大单笔为 ${g.topDeal.co} 的${g.topDeal.round}，金额约 ${moneyShort(g.topDeal.amtUSDm)}`
-    : '本周暂无单笔交易';
-  const summary = fallbackSummary(g);
-  const trade = fallbackArticle(
-    g,
-    'trade',
-    `${g.count} 笔融资合计约 ${total}：${g.topTheme?.key ?? '本周'}最活跃`,
-    `本周共收录 ${g.count} 笔融资${trend}${countTrend}；${topTheme}。`,
-    [
-      `据 Primary Market Billboard 样本统计，${g.weekStart} 至 ${g.weekEnd} 共收录 ${g.count} 笔一级市场融资，金额合计约 ${total}，上一周为 ${g.prevCount} 笔、${prev}。`,
-      `${topTheme}；${topDeal}。周度统计会随公开披露持续更新，单笔金额与估值口径以项目库记录为准。`,
-    ],
-  );
-  trade.summary = summary;
-  const exchange = fallbackArticle(
-    g,
-    'exchange',
-    '交易所动态待更新：本周的监管与市场线索仍在整理',
-    '本期「监管动态」尚未完成汇整。可以先阅读交易观察与资金流向，了解本周一级市场样本中的热度、估值与资金变化。',
-    [
-      `按当前项目库口径，${g.weekStart} 至 ${g.weekEnd} 共收录 ${g.count} 笔交易。交易所公告、监管表态与跨境规则变化将在下一次更新时补入本篇。`,
-      '本文为自动更新尚未完成时的占位提示，不构成投资建议；具体规则以各地监管机构和交易所原文为准。',
-    ],
-  );
-  const funding = fallbackArticle(
-    g,
-    'funding',
-    '资金流向待更新：本周 LP 与募资线索仍在整理',
-    '本期「资金流向」尚未完成汇整。可以先阅读交易观察与监管动态，了解本周一级市场交易与规则变化。',
-    [
-      `本期中国与美国市场的新增募资、LP 出资与基金关账线索仍在整理。当前仅能确认本周样本中的交易金额约 ${total}、笔数 ${g.count} 笔，不能替代对资金面的独立观察。`,
-      '本文为自动更新尚未完成时的占位提示，不构成投资建议；后续将以公开报道补齐。',
-    ],
-  );
-  return {
-    weekStart: g.weekStart,
-    weekEnd: g.weekEnd,
-    asOf: DATA_ASOF,
-    summary,
-    articles: [trade, exchange, funding],
-    method: 'fallback',
-  };
 }

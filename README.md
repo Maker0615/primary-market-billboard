@@ -50,8 +50,15 @@ npm run build
 
 - 均为北京时间：周一至周六 08:31 更新 DEAL FLOW 并同步 ANALYTICS；周日 08:31 同时更新 DEAL FLOW、ANALYTICS 与 SUMMARY（含交易观察、监管动态、资金流向三篇文章）。
 - GitHub Actions cron 分别为 `31 0 * * 1-6` 和 `31 0 * * 0`（UTC）。周一至周六设置 `UPDATE_SUMMARY=false`，交易数据与 `asOf` 照常更新，但不调用撰稿模型，`weekly-editions.json` 保持不变。
-- 周日及手动 `workflow_dispatch` 默认 `UPDATE_SUMMARY=true`；手动入口可用 `update_summary=false` 关闭撰稿，但 DEAL FLOW + ANALYTICS 仍更新。本地 `ops.ps1 update` 未显式关闭时也沿用完整更新。SUMMARY 四卡与热门板块仍按最新交易数据实时计算，其他收录、构建、提交和部署规则不变。
+- 手动 `workflow_dispatch` 的 `update_summary` 默认 `false`；即使手动或本地设置 `UPDATE_SUMMARY=true`，脚本仍按 Asia/Shanghai 实际运行日硬门控，只有周日允许撰稿，周一至周六均不能绕过。SUMMARY 四卡与热门板块仍按最新交易数据实时计算，其他收录、构建、提交和部署规则不变。
 - 默认检索窗口为上次 `meta.asOf + 1 天` 至当天；同日补跑仍重扫当天，显式补扫旧窗口不倒退 asOf。窗口内每天必须分别执行带明确日期的中国和美国检索，程序缺任一天或任一市场即失败，不允许只用全球泛查代替。
+
+## SUMMARY 行业动态发布契约（2026-12-24 校正）
+
+- 内容与格式严格以 2026-12-14—12-20 样刊为基准：固定交易观察、监管动态、资金流向三篇；每篇恰好 5 段正文、5 条关键声音；来源分别恰好 5、7、8 条。交易观察实际检索至少 2 次，监管动态至少 3 次且实际覆盖 A股/美股/港股，资金流向至少 4 次且实际覆盖中国/美国；程序直接检查工具调用，不接受无检索 JSON。
+- 三篇全部通过字段、结构、当周日期、市场来源、URL 和事实校验后才一次性写入归档。任一篇两次仍不合格即停止本次发布并保留上一期，不再生成或展示“待更新”、数据模板或 `fallback/mixed` 占位文章。
+- 当前交易周尚未到周日撰稿时，ticker 与行业动态列表继续展示最近一期完整正式归档，不在浏览器按进行中数据合成新文章。CI 另对非周日 `weekly-editions.json` 做更新前后 SHA-256 冻结检查。
+- `npm run check:weekly` 校验真实归档及前端展示逻辑，已纳入 `npm run check:data`；`scripts/weekly-report.test.mjs` 固定样刊结构并做退稿回归。
 
 ## 收录禁界（2026-12-24 起）
 
@@ -63,4 +70,4 @@ npm run build
 - 任何交易新增、删除或金额/日期/轮次/题材/机构修正，都必须同批更新 ANALYTICS 的交易节奏、轮次分布、题材分布和活跃投资机构；`UPDATE_SUMMARY=false` 只关闭撰稿，不关闭 ANALYTICS。
 - 四图与 DEAL FLOW 共用当前 `DEALS`，统一经 `src/lib/stats.ts` 实时聚合，不另存静态统计数字。`daily-update.mjs` 每次写回后执行 `auditAnalytics()`；CI 构建前及 `ops.ps1 build/publish` 均执行 `npm run check:analytics`，失败不发布。
 - `npm run check:analytics` 校验四图笔数/金额守恒、最新周/月/季节奏，以及删除交易和修正金额的传导。发布后通过 `CDP_ENDPOINT` 指向无头浏览器并运行 `npm run verify:analytics`，逐字段比对线上全库与 AI4S 筛选结果。
-- 当前数据：792 笔原始交易、748 笔统计主样本、asOf 2026-12-24；这些数字仅作本次状态记录，程序与验收不得写死。
+- 当前数据：793 笔原始交易、749 笔统计主样本、asOf 2026-12-24；这些数字仅作本次状态记录，程序与验收不得写死。

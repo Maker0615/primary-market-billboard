@@ -40,10 +40,17 @@ try {
     return JSON.parse(JSON.stringify({ ...analyticsSnapshot(deals), rhythm: undefined }));
   };
   async function verify(search, deals, label) {
+    const expected = probe(deals);
     await call('Page.navigate', { url: `${base}/${search}` });
     let ready = false;
     for (let attempt = 0; attempt < 60; attempt++) {
-      ready = await evaluate(`!!document.querySelector('.stats-grid[data-analytics]') && document.querySelectorAll('.trow').length > 0`);
+      // Page.navigate 返回时上一页探针可能仍在；必须等筛选后的预期样本数就绪。
+      ready = await evaluate(`(() => {
+        const probe = document.querySelector('.stats-grid[data-analytics]');
+        if (!probe || document.querySelectorAll('.trow').length === 0) return false;
+        const actual = JSON.parse(probe.getAttribute('data-analytics'));
+        return actual.sourceCount === ${expected.sourceCount} && actual.statisticCount === ${expected.statisticCount};
+      })()`);
       if (ready) break;
       await wait(250);
     }
