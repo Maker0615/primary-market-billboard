@@ -7,6 +7,9 @@ import {
   findDuplicateDeal,
   isDuplicateDeal,
   valuationUSDm,
+  defaultCaptureFrom,
+  nextDataAsOf,
+  assertDailyMarketCoverage,
 } from './daily-update.mjs';
 
 const base = {
@@ -119,4 +122,33 @@ test('同轮融资被错置到另一年也能凭月日、金额、轮次组合�
   const hit = findDuplicateDeal([existing], candidate);
   assert.ok(hit);
   assert.match(hit.reason, /年份可能错置/);
+});
+
+test('日常检索从上次 asOf 的次日续扫，同日补跑仍覆盖当天', () => {
+  assert.equal(defaultCaptureFrom('2026-12-20', '2026-12-24'), '2026-12-21');
+  assert.equal(defaultCaptureFrom('2026-12-24', '2026-12-24'), '2026-12-24');
+  assert.equal(defaultCaptureFrom('', '2026-12-24'), '2026-12-18');
+});
+
+test('补扫旧窗口不倒退 asOf，正常续扫推进到窗口结束日', () => {
+  assert.equal(nextDataAsOf('2026-12-23', '2026-12-24'), '2026-12-24');
+  assert.equal(nextDataAsOf('2026-12-24', '2026-12-22'), '2026-12-24');
+});
+
+test('窗口内每天的中国和美国检索可分别识别', () => {
+  const coverage = assertDailyMarketCoverage([
+    '中国 2026年12月23日 融资 生物医药 机器人',
+    'US December 23 2026 funding biotech robotics',
+    '中国 2026年12月24日 创投日报 科创板日报',
+    'United States Dec 24 2026 funding AI Series A',
+  ], '2026-12-23', '2026-12-24');
+  assert.deepEqual(coverage, { days: 2, queries: 4 });
+});
+
+test('任何一天缺中国或美国检索都会中止更新', () => {
+  assert.throws(() => assertDailyMarketCoverage([
+    '中国 2026年12月23日 融资 生物医药',
+    'US December 23 2026 funding biotech',
+    '中国 2026年12月24日 融资 生物医药',
+  ], '2026-12-23', '2026-12-24'), /2026-12-24 缺美国检索/);
 });

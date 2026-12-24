@@ -48,11 +48,19 @@ npm run build
 
 ## 自动更新频率（2026-12-23 起）
 
-- 均为北京时间：周一至周六 08:31 只更新 DEAL FLOW；周日 08:31 同时更新 DEAL FLOW 与 SUMMARY（含交易观察、监管动态、资金流向三篇文章）。
+- 均为北京时间：周一至周六 08:31 更新 DEAL FLOW 并同步 ANALYTICS；周日 08:31 同时更新 DEAL FLOW、ANALYTICS 与 SUMMARY（含交易观察、监管动态、资金流向三篇文章）。
 - GitHub Actions cron 分别为 `31 0 * * 1-6` 和 `31 0 * * 0`（UTC）。周一至周六设置 `UPDATE_SUMMARY=false`，交易数据与 `asOf` 照常更新，但不调用撰稿模型，`weekly-editions.json` 保持不变。
-- 周日及手动 `workflow_dispatch` 默认 `UPDATE_SUMMARY=true`；手动入口可用 `update_summary=false` 补跑 DEAL FLOW-only。本地 `ops.ps1 update` 未显式关闭时也沿用完整更新。SUMMARY 四卡与热门板块仍按最新交易数据实时计算，其他收录、构建、提交和部署规则不变。
+- 周日及手动 `workflow_dispatch` 默认 `UPDATE_SUMMARY=true`；手动入口可用 `update_summary=false` 关闭撰稿，但 DEAL FLOW + ANALYTICS 仍更新。本地 `ops.ps1 update` 未显式关闭时也沿用完整更新。SUMMARY 四卡与热门板块仍按最新交易数据实时计算，其他收录、构建、提交和部署规则不变。
+- 默认检索窗口为上次 `meta.asOf + 1 天` 至当天；同日补跑仍重扫当天，显式补扫旧窗口不倒退 asOf。窗口内每天必须分别执行带明确日期的中国和美国检索，程序缺任一天或任一市场即失败，不允许只用全球泛查代替。
 
 ## 收录禁界（2026-12-24 起）
 
 - 电子、半导体、芯片/封装/光互连、存储硬件、能源/储能相关企业一律不收，且不得归入 AI4AI；即使产品服务 AI、HPC、智算中心或数据中心也不例外。
 - 医疗器械按产品本质归大健康，不因含芯片或算法而按半导体企业排除。
+
+## ANALYTICS 每次同步（2026-12-24 起）
+
+- 任何交易新增、删除或金额/日期/轮次/题材/机构修正，都必须同批更新 ANALYTICS 的交易节奏、轮次分布、题材分布和活跃投资机构；`UPDATE_SUMMARY=false` 只关闭撰稿，不关闭 ANALYTICS。
+- 四图与 DEAL FLOW 共用当前 `DEALS`，统一经 `src/lib/stats.ts` 实时聚合，不另存静态统计数字。`daily-update.mjs` 每次写回后执行 `auditAnalytics()`；CI 构建前及 `ops.ps1 build/publish` 均执行 `npm run check:analytics`，失败不发布。
+- `npm run check:analytics` 校验四图笔数/金额守恒、最新周/月/季节奏，以及删除交易和修正金额的传导。发布后通过 `CDP_ENDPOINT` 指向无头浏览器并运行 `npm run verify:analytics`，逐字段比对线上全库与 AI4S 筛选结果。
+- 当前数据：792 笔原始交易、748 笔统计主样本、asOf 2026-12-24；这些数字仅作本次状态记录，程序与验收不得写死。

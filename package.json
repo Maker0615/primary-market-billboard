@@ -9,6 +9,9 @@
     "lint": "eslint .",
     "test:data": "node --test scripts/daily-update.test.mjs",
     "check:deals": "node scripts/check-deal-duplicates.mjs",
+    "check:analytics": "node scripts/check-analytics.mjs",
+    "check:data": "npm run test:data && npm run check:deals && npm run check:analytics",
+    "verify:analytics": "node scripts/verify-analytics.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

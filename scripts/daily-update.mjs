@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// 交易数据更新脚本（每天 08:31 北京时间触发；SUMMARY 仅周日更新）
+// 交易数据更新脚本（每天 08:31 北京时间触发；DEAL FLOW 与 ANALYTICS 每次同步，SUMMARY 仅周日更新）
 // 流程：调用 Kimi API + 检索工具全网检索 → 严格 JSON 校验 → 规范轮次/公司名去重
-//       → 更新 asOf → 写回 src/lib/deals/（构建在 CI 中把关，失败不提交）
+//       → 更新 asOf → 写回 src/lib/deals/ → 重算并审计 ANALYTICS（CI 再验收，失败不提交）
 // 环境变量：UPDATE_SUMMARY=false 时只更新交易数据，weekly-editions.json 逐字节保持不变；
 //          未设置时为 true，维持周日及手动触发更新 SUMMARY 的既有行为。
 // Secrets：MOONSHOT_API_KEY（必需；可填开放平台 key 或 Kimi Code key）
@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { formatSearchResults, searchKeylessNews } from './news-search.mjs';
+import { auditAnalytics } from './check-analytics.mjs';
 import {
   buildWeeklyFacts,
   buildWeeklyReportMessages,
@@ -126,13 +127,75 @@ async function externalSearch(query, maxResults) {
 
 const todayCN = () =>
   new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
-// 默认只收录过去 7 天的新披露；补跑时可用 CAPTURE_FROM / CAPTURE_TO 指定明确窗口。
-// 硬校验窗口可避免模型检索到旧闻后把库中缺失的旧交易当作“今日新增”。
+function readLastAsOf() {
+  try {
+    const value = JSON.parse(readFileSync(path.join(DATA_DIR, 'meta.json'), 'utf8')).asOf;
+    return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '';
+  } catch {
+    return '';
+  }
+}
+
+// 正常每日任务从上次 asOf+1 天续扫，避免固定 7 天窗口在长期停更后留下缺口。
+// 同一天补跑时仍重扫当天，不产生 from>to；显式 CAPTURE_FROM/TO 用于人工补扫。
+function defaultCaptureFrom(asOf, captureTo) {
+  if (!asOf) return addDays(captureTo, -6);
+  const next = addDays(asOf, 1);
+  return next > captureTo ? captureTo : next;
+}
+
+function nextDataAsOf(previousAsOf, captureTo) {
+  return captureTo > previousAsOf ? captureTo : previousAsOf;
+}
+
 const CAPTURE_TO = process.env.CAPTURE_TO || todayCN();
-const CAPTURE_FROM = process.env.CAPTURE_FROM || addDays(CAPTURE_TO, -6);
+const LAST_ASOF = readLastAsOf();
+const CAPTURE_FROM = process.env.CAPTURE_FROM || defaultCaptureFrom(LAST_ASOF, CAPTURE_TO);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(CAPTURE_FROM) || !/^\d{4}-\d{2}-\d{2}$/.test(CAPTURE_TO)
   || CAPTURE_FROM > CAPTURE_TO || CAPTURE_TO > todayCN()) {
   throw new Error(`非法检索窗口: ${CAPTURE_FROM} 至 ${CAPTURE_TO}`);
+}
+
+function datesBetween(from, to) {
+  const dates = [];
+  for (let date = from; date <= to; date = addDays(date, 1)) dates.push(date);
+  return dates;
+}
+
+function queryMentionsDate(query, date) {
+  const text = String(query).normalize('NFKC').toLowerCase().replace(/,/g, ' ');
+  const [year, month, day] = date.split('-');
+  const m = String(Number(month));
+  const d = String(Number(day));
+  if (text.includes(`${year}-${month}-${day}`) || text.includes(`${year}/${month}/${day}`)
+    || text.includes(`${year}年${m}月${d}日`)) return true;
+  const monthName = new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }).toLowerCase();
+  const shortMonth = monthName.slice(0, 3);
+  return [monthName, shortMonth].some((name) =>
+    new RegExp(`\\b${name}\\s+${d}\\s+${year}\\b`).test(text)
+    || new RegExp(`\\b${d}\\s+${name}\\s+${year}\\b`).test(text));
+}
+
+function queryMarket(query) {
+  const text = String(query).normalize('NFKC').toLowerCase();
+  return {
+    cn: /中国|国内|境内|人民币|创投|科创板|china|chinese|\bcn\b/i.test(text),
+    us: /美国|美股|united states|american|\bu\.s\.a\.?\b|\bu\.s\.?\b|\busa?\b/i.test(text),
+  };
+}
+
+/** 模型收尾前必须有逐日、分中美、带明确日期的真实工具调用，不能用“本周”笼统代替。 */
+function assertDailyMarketCoverage(queries, from = CAPTURE_FROM, to = CAPTURE_TO) {
+  const dates = datesBetween(from, to);
+  const missing = [];
+  for (const date of dates) {
+    const daily = queries.filter((query) => queryMentionsDate(query, date));
+    const cn = daily.some((query) => queryMarket(query).cn);
+    const us = daily.some((query) => queryMarket(query).us);
+    if (!cn || !us) missing.push(`${date} 缺${!cn && !us ? '中国与美国' : !cn ? '中国' : '美国'}检索`);
+  }
+  if (missing.length) throw new Error(`逐日中美检索覆盖不完整：${missing.join('；')}`);
+  return { days: dates.length, queries: queries.length };
 }
 
 function readData() {
@@ -156,8 +219,8 @@ const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天
 newDeals 的 date 必须落在上述窗口内；窗口外的旧闻即使库中缺失，也不得混入本次新增。
 
 检索方式（硬性要求）：必须调用 web_search 工具发起检索，按细分主题分多次检索（如「AI4S 融资 2026年11月」「AI制药 融资 本周」「脑机接口 融资 2026」「生物科技 融资 公告」等），不得凭记忆或训练数据编造交易。每条交易必须来自检索结果里的真实链接。
-- **逐日覆盖（硬性要求）**：对窗口内每一天分别发起至少一次带明确日期的中文或英文检索（例如「2026年12月22日 融资 AI 生物医药 机器人」「December 22 2026 funding Series biotech AI robotics」），不能只用“本周/近日”等模糊查询。每个工作日还要检索当日的「创投日报」「科创板日报/财联社创投通」并对账其中符合七赛道的交易。周末或节假日没有合格交易可以留空，但必须完成检索确认。
-- **收尾覆盖自查**：输出前逐日核对检索结果中的合格交易，确认没有因只抓周报旧闻而漏掉窗口内最近几天；再删除窗口外、金额不达标、赛道不符、未正式完成（仅在洽谈）或无法核验的项目。最终 JSON 只保留规定字段，不输出这份自查清单。
+- **逐日中美双覆盖（硬性要求）**：窗口内每一天都必须分别发起至少一次中国检索和一次美国检索，即每天至少 2 次独立 web_search。中国查询用中文并以「中国」开头、带「YYYY年M月D日」（如「中国 2026年12月22日 融资 AI 生物医药 机器人」），同时覆盖当日「创投日报」「科创板日报/财联社创投通」；美国查询用英文并明确包含「US」或「United States」与完整英文日期（如「US December 22 2026 funding Series biotech AI robotics」），覆盖公司/投资方公告与英文媒体。不得用一条全球查询、本周/近日等模糊日期或只搜单一国家来冒充双市场覆盖。周末或节假日没有合格交易可以留空，但必须完成两地检索确认。
+- **收尾覆盖自查**：输出前按「每一天 × 中国/美国」逐格核对实际检索调用和结果中的合格交易；程序会检查工具查询中的明确日期与市场词，缺任一格即中止。再删除窗口外、金额不达标、赛道不符、未正式完成（仅在洽谈）或无法核验的项目。最终 JSON 只保留规定字段，不输出这份自查清单。
 
 收录范围（全部条件必须满足）：
 - 题材仅限（七个一级赛道）：
@@ -204,7 +267,9 @@ async function callKimi(apiKey) {
     { role: 'system', content: SYSTEM_PROMPT },
     { role: 'user', content: '开始检索并输出 JSON。' },
   ];
-  const MAX_TURNS = 36;
+  const searchQueries = [];
+  const minimumSearches = datesBetween(CAPTURE_FROM, CAPTURE_TO).length * 2;
+  const MAX_TURNS = Math.max(36, minimumSearches + 20);
   const FORCE_FINAL_TURN = MAX_TURNS - 2; // 倒数第 2 轮起关闭工具，强制基于已有检索结果输出 JSON
   for (let i = 0; i < MAX_TURNS; i++) {
     const forceFinal = i >= FORCE_FINAL_TURN;
@@ -236,6 +301,8 @@ async function callKimi(apiKey) {
         const toolName = USE_BUILTIN_SEARCH ? '$web_search' : 'web_search';
         throw new Error(`模型未发起联网检索（${toolName}），中止本次更新`);
       }
+      const coverage = assertDailyMarketCoverage(searchQueries);
+      console.log(`✓ 逐日中美检索覆盖：${coverage.days} 天 × 中国/美国，共 ${coverage.queries} 次带日期查询`);
       return content;
     }
     if (forceFinal) {
@@ -245,6 +312,11 @@ async function callKimi(apiKey) {
     // function 形式的 web_search 由本脚本调外部检索，把结果作为 tool 消息回灌。
     for (const c of calls) {
       const name = c.function?.name ?? '';
+      try {
+        const args = JSON.parse(c.function?.arguments || '{}');
+        const values = Array.isArray(args.queries) ? args.queries : [args.query];
+        for (const value of values) if (typeof value === 'string' && value.trim()) searchQueries.push(value.trim());
+      } catch { /* 非 JSON 参数不能作为覆盖证明 */ }
       let content;
       if (name === 'web_search') {
         let args = {};
@@ -758,10 +830,13 @@ async function main() {
 
   const changed = added + progressed + corrected + linkedInvestors > 0;
   const previousAsOf = data.asOf;
-  data.asOf = todayCN();
+  data.asOf = nextDataAsOf(data.asOf, CAPTURE_TO);
   if (changed || previousAsOf !== data.asOf) {
     writeMeta(data.asOf);
   }
+  // ANALYTICS 不是周更选项：无论是否生成 SUMMARY，每次采集后都必须按最终交易库重算并验收。
+  const analytics = await auditAnalytics();
+  console.log(`✓ ANALYTICS 已同步复核：原始 ${analytics.sourceCount} 笔，统计 ${analytics.statisticCount} 笔，四图聚合与增删/金额修正检查通过`);
   if (changed) {
     console.log(`完成：新增 ${added}，进展 ${progressed}，修正 ${corrected}，机构官网 ${linkedInvestors}，asOf=${data.asOf}`);
   } else {
@@ -787,7 +862,7 @@ async function main() {
       console.warn(`! 一周速览行业动态生成异常（不阻断本次数据更新，界面将显示三篇兜底稿）：${e.message}`);
     }
   } else {
-    console.log('本次仅更新 DEAL FLOW；SUMMARY 与行业动态归档保持不变。');
+    console.log('本次已同步 DEAL FLOW 与 ANALYTICS；SUMMARY 撰稿与行业动态归档保持不变。');
   }
 }
 
@@ -800,6 +875,9 @@ export {
   collectDuplicateDeals,
   validateDeal,
   cleanInvestorLinks,
+  defaultCaptureFrom,
+  nextDataAsOf,
+  assertDailyMarketCoverage,
 };
 
 const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : '';

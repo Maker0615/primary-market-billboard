@@ -6,7 +6,7 @@ import { DEALS, DATA_ASOF, dealDateLabel, dealValuation, histValuation, priorHis
 import {
   quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance,
   weekThemeHeat, changeHeatLevel, type ThemeHeat, type HeatTrend,
-  amountStatus, countedAmount, statisticDeals,
+  amountStatus, countedAmount, statisticDeals, analyticsSnapshot,
 } from '../lib/stats';
 import { DEFAULT_RESEARCH_FILTERS, type ResearchFilters } from '../lib/research';
 import { moneyShort, weeklyTickerArticles } from '../lib/weekly';
@@ -51,6 +51,10 @@ export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, s
   // 轮次 × 题材 联动：悬停任一侧的分段/扇区，另一侧同步高亮
   const [activeTheme, setActiveTheme] = useState<string | null>(null);
   const investors = useMemo(() => topInvestors(invAll ? 200 : 10, statsRows), [invAll, statsRows]);
+  // 发布验收探针：值与四张图使用同一批 rows 和同一套聚合函数；不包含 rhythm 的完整点列，避免重复挂载大对象。
+  const analyticsProbe = useMemo(() => {
+    return JSON.stringify({ ...analyticsSnapshot(rows), rhythm: undefined });
+  }, [rows]);
   const invCardRef = useRef<HTMLElement>(null);
   // 展开全部机构后「更多」按钮会落到长榜底部：给一个始终可见的收起入口，收回时回到机构榜顶部。
   const collapseInvestors = () => {
@@ -71,7 +75,7 @@ export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, s
   const roundNote = `${roundRows.length} 笔 · ${roundRange === '1y' ? '近1年' : roundRange === '6m' ? '近6个月' : '全部'} · ${DATA_ASOF}`;
   return (
     <>
-    <div className="stats-grid">
+    <div className="stats-grid" data-analytics={analyticsProbe}>
       <ChartCard
         no="01" title="交易节奏" sub={rhythmUnit} open={chartOpen('01')}
         onToggle={isMobile ? () => toggleChart('01') : undefined}
@@ -813,7 +817,7 @@ export function DataSourcePanel() {
       <div className="dsec">
         <div className="dsec-label">更新机制</div>
         <div className="dsec-body">
-          数据截止 <b style={{ color: GOLD }}>{DATA_ASOF}</b> · 每天 08:31 更新 DEAL FLOW，周日同步 SUMMARY：捕捉新披露融资交易并复核既有样本进展，仅收录有可验证公开报道链接的交易。
+          数据截止 <b style={{ color: GOLD }}>{DATA_ASOF}</b> · 每次更新同步 DEAL FLOW 与 ANALYTICS，周日同步 SUMMARY：捕捉新披露融资交易并复核既有样本进展，仅收录有可验证公开报道链接的交易。
         </div>
       </div>
       <div className="dsec">

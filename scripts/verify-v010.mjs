@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadAnalyticsContext } from './check-analytics.mjs';
+
+const analyticsContext = await loadAnalyticsContext();
+const { DEALS, DATA_ASOF } = analyticsContext.universe;
+const { statisticDeals, weekGlance } = analyticsContext.stats;
+const { DEFAULT_RESEARCH_FILTERS, filterDeals } = analyticsContext.research;
+const rawCount = DEALS.length;
+const statisticCount = statisticDeals().length;
+const currentWeek = weekGlance();
 
 const endpoint = process.env.CDP_ENDPOINT ?? 'http://127.0.0.1:9223';
 const base = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4174';
@@ -68,7 +77,7 @@ assert.equal(state.roundRange, '1y');
 assert.equal(state.rows, 20);
 assert.equal(state.overflow, false);
 assert.doesNotMatch(await evaluate(`document.querySelector('#deals')?.textContent ?? ''`), /743 条计入统计|787 条记录/);
-assert.match(state.text, /18 笔/);
+assert.match(state.text, new RegExp(`${currentWeek.count} 笔`));
 await screenshot('desktop-final.png');
 pass('桌面默认视图、版本、精简统计文案、交易节奏3个月与轮次近1年');
 
@@ -81,16 +90,20 @@ pass('分析区交易节奏与轮次笔数/金额控件');
 
 await evaluate(`document.querySelector('a[href="#source"]').click()`);
 await wait(500);
-assert.match(await evaluate(`document.querySelector('#source')?.textContent ?? ''`), /每天 08:31 更新 DEAL FLOW，周日同步 SUMMARY/);
-assert.match(await evaluate(`document.querySelector('#source')?.textContent ?? ''`), /787.*743/s);
+assert.match(await evaluate(`document.querySelector('#source')?.textContent ?? ''`), /每次更新同步 DEAL FLOW 与 ANALYTICS，周日同步 SUMMARY/);
+assert.match(await evaluate(`document.querySelector('#source')?.textContent ?? ''`), new RegExp(`${rawCount}.*${statisticCount}`, 's'));
 await screenshot('source-final.png');
-pass('数据来源展示787条保留记录、743条主样本与每日08:31/周日SUMMARY更新');
+pass(`数据来源展示${rawCount}条保留记录、${statisticCount}条主样本与DEAL FLOW/ANALYTICS同步`);
 
 state = await evaluate(`(() => { const el=document.querySelector('.heat-tile'); el.focus(); return true; })()`);
 await wait(100);
 assert.match(await evaluate(`document.querySelector('.heat-tooltip')?.textContent ?? ''`), /本周.*上周/s);
 pass('热门板块金额对照提示');
 
+const combinedFilterCount = filterDeals(DEALS, {
+  ...DEFAULT_RESEARCH_FILTERS,
+  track: 'AI4S', mkt: 'CN', period: '1y', amount: '15-100',
+}).length;
 await navigate('?track=AI4S&mkt=CN&period=1y&amount=15-100#deals');
 state = await evaluate(`({
   range: document.querySelector('.week-range')?.textContent,
@@ -100,9 +113,9 @@ state = await evaluate(`({
   market: document.querySelector('[aria-label="市场"]')?.value,
   amount: document.querySelector('[aria-label="金额范围"]')?.value,
 })`);
-assert.match(state.range, /12\/14.*12\/20/);
-assert.equal(state.rows, 7);
-assert.match(state.count, /7 条/);
+assert.equal(state.range, `${currentWeek.weekStart.slice(5).replace('-', '/')}–${currentWeek.weekEnd.slice(5).replace('-', '/')}`);
+assert.equal(state.rows, Math.min(20, combinedFilterCount));
+assert.match(state.count, new RegExp(`${combinedFilterCount} 条`));
 assert.equal(state.track, 'AI4S');
 assert.equal(state.market, 'CN');
 assert.equal(state.amount, '15-100');
@@ -129,7 +142,7 @@ pass('搜索与题材、市场条件执行AND');
 await navigate();
 await evaluate(`document.querySelector('.deal-export-action').click()`);
 await wait(150);
-assert.equal(await evaluate(`document.querySelector('.export-summary-count strong')?.textContent`), '787');
+assert.equal(await evaluate(`document.querySelector('.export-summary-count strong')?.textContent`), String(rawCount));
 await screenshot('export-final.png');
 await call('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: out });
 await evaluate(`(() => {
@@ -139,15 +152,15 @@ await evaluate(`(() => {
 await wait(100);
 await evaluate(`document.querySelector('.export-actions .export-primary').click()`);
 await wait(700);
-const exported = JSON.parse(fs.readFileSync(path.join(out, 'astralseek-2026-12-21.json'), 'utf8'));
-assert.equal(exported.count, 787);
-assert.equal(exported.deals.length, 787);
+const exported = JSON.parse(fs.readFileSync(path.join(out, `astralseek-${DATA_ASOF}.json`), 'utf8'));
+assert.equal(exported.count, rawCount);
+assert.equal(exported.deals.length, rawCount);
 assert.equal(exported.deals.find((deal) => deal.id === 14).amountUSDm, null);
 assert.equal(exported.deals.find((deal) => deal.id === 14).amountStatus, 'undisclosed');
 assert.equal(exported.deals.find((deal) => deal.id === 805).amountUSDm, 86.67);
 assert.equal(exported.deals.find((deal) => deal.id === 805).amountStatus, 'estimated');
 await evaluate(`document.querySelector('.export-close').click()`);
-pass('完整787条JSON导出、未披露空值与数据库估算金额');
+pass(`完整${rawCount}条JSON导出、未披露空值与数据库估算金额`);
 
 await evaluate(`(() => { const row=document.querySelector('.trow'); row.focus(); row.click(); })()`);
 await wait(150);
@@ -159,9 +172,7 @@ state = await evaluate(`({
 })`);
 assert.equal(state.modal, true);
 assert.ok(state.progress.length > 10);
-const rawDeals = fs.readdirSync(path.resolve('src/lib/deals')).filter((name) => /^d\d+\.json$/.test(name))
-  .map((name) => JSON.parse(fs.readFileSync(path.resolve('src/lib/deals', name), 'utf8')));
-assert.ok(rawDeals.some((deal) => deal.co === state.company && deal.progress === state.progress));
+assert.ok(DEALS.some((deal) => deal.co === state.company && deal.progress === state.progress));
 assert.ok(state.clamp === 'unset' || state.clamp === 'none');
 await screenshot('detail-final.png');
 await evaluate(`document.querySelector('.modal-close').click()`);
@@ -216,3 +227,4 @@ pass('明暗主题切换');
 fs.writeFileSync(path.join(out, 'verification.json'), JSON.stringify({ passed: results, checkedAt: new Date().toISOString() }, null, 2));
 console.log(`\n${results.length} checks passed. Artifacts: ${out}`);
 ws.close();
+await analyticsContext.close();

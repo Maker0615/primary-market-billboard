@@ -1,6 +1,6 @@
 // ── 一级市场交易四维统计聚合 ────────────────────────────────────────────────
 import {
-  DEALS, THEME_KEYS, type Deal, type Theme, dealTheme, dealDir, SCIENCE_DIRS,
+  DEALS, DATA_ASOF, THEME_KEYS, type Deal, type Theme, dealTheme, dealDir, SCIENCE_DIRS,
   ROBOT_USE_AGENT_DIR, RUA_LABEL,
 } from './universe';
 
@@ -561,6 +561,54 @@ export function roundThemeMix(themeOrder: string[], deals: readonly Deal[] = DEA
 
 export function totalUSDm(deals: readonly Deal[] = DEALS): number {
   return statisticDeals(deals).reduce((s, d) => s + countedAmount(d), 0);
+}
+
+export interface AnalyticsSnapshot {
+  asOf: string;
+  sourceCount: number;
+  statisticCount: number;
+  totalUSDm: number;
+  themes: Bucket[];
+  scienceDirs: Bucket[];
+  rounds: Bucket[];
+  investors: InvestorBucket[];
+  rhythm: {
+    weekly: RhythmPoint[];
+    monthly: RhythmPoint[];
+    quarterly: QuarterPoint[];
+  };
+}
+
+const stableAmount = (value: number) => Number(value.toFixed(4));
+const stableBucket = <T extends Bucket>(bucket: T): T => ({ ...bucket, usdM: stableAmount(bucket.usdM) });
+const stableMarket = (market: MarketStat): MarketStat => ({ ...market, usdM: stableAmount(market.usdM) });
+const stableRhythm = <T extends RhythmPoint>(point: T): T => ({
+  ...point,
+  cn: stableMarket(point.cn),
+  us: stableMarket(point.us),
+});
+
+/**
+ * ANALYTICS 的唯一统计快照：始终从传入的当前 DEALS 重新聚合，不读静态统计文件。
+ * 每日更新、构建闸门和线上验收共用此函数，防止只更新交易列表而漏更新四张图。
+ */
+export function analyticsSnapshot(deals: readonly Deal[] = DEALS): AnalyticsSnapshot {
+  const sample = statisticDeals(deals);
+  return {
+    asOf: DATA_ASOF,
+    sourceCount: deals.length,
+    statisticCount: sample.length,
+    totalUSDm: stableAmount(totalUSDm(sample)),
+    themes: byTheme(sample).map(stableBucket),
+    scienceDirs: byScienceDir(sample).map(stableBucket),
+    rounds: byRound(sample).map(stableBucket),
+    investors: topInvestors(10, sample).map(stableBucket),
+    rhythm: {
+      weekly: weekly(13, '全部板块', sample).map(stableRhythm),
+      monthly: monthly(12, '全部板块', sample).map(stableRhythm),
+      quarterly: quarterly('全部板块', sample).map(stableRhythm),
+    },
+  };
 }
 
 // ⑥ 本周速览：以最新一笔交易所在的自然周（周一至周日）为「本周」，对比上一周。
