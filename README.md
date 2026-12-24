@@ -51,3 +51,8 @@ npm run build
 - 均为北京时间：周一至周六 08:31 只更新 DEAL FLOW；周日 08:31 同时更新 DEAL FLOW 与 SUMMARY（含交易观察、监管动态、资金流向三篇文章）。
 - GitHub Actions cron 分别为 `31 0 * * 1-6` 和 `31 0 * * 0`（UTC）。周一至周六设置 `UPDATE_SUMMARY=false`，交易数据与 `asOf` 照常更新，但不调用撰稿模型，`weekly-editions.json` 保持不变。
 - 周日及手动 `workflow_dispatch` 默认 `UPDATE_SUMMARY=true`；手动入口可用 `update_summary=false` 补跑 DEAL FLOW-only。本地 `ops.ps1 update` 未显式关闭时也沿用完整更新。SUMMARY 四卡与热门板块仍按最新交易数据实时计算，其他收录、构建、提交和部署规则不变。
+
+## 收录禁界（2026-12-24 起）
+
+- 电子、半导体、芯片/封装/光互连、存储硬件、能源/储能相关企业一律不收，且不得归入 AI4AI；即使产品服务 AI、HPC、智算中心或数据中心也不例外。
+- 医疗器械按产品本质归大健康，不因含芯片或算法而按半导体企业排除。
