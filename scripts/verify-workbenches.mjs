@@ -59,8 +59,10 @@ try {
   await call('Runtime.enable');
   await call('Network.enable');
   await call('Network.setCacheDisabled', { cacheDisabled: true });
-  await evaluate(`localStorage.setItem('astralseek.theme','dark')`);
 
+  // /json/new 会在页面真正提交导航前返回；先建立源站上下文，再写主题并 reload，避免 about:blank 的 localStorage 安全异常。
+  await navigate();
+  await evaluate(`localStorage.setItem('astralseek.theme','dark')`);
   await navigate();
   assert.equal(await evaluate(`document.querySelectorAll('.week-band .workbench-tab').length`), 4);
   assert.equal(await evaluate(`document.querySelectorAll('.analytics-type-switch .workbench-tab').length`), 3);
