@@ -332,3 +332,25 @@ test('三类交易节奏均支持中美筛选，跨境项目双侧计入且全�
     assert.equal(count('US'), 2, `${view} 美国包含 CN/US 跨境项目`);
   }
 });
+
+test('三类交易节奏均支持一级板块筛选，并与市场条件按 AND 组合', () => {
+  for (const view of ['financing', 'ipo', 'ma']) {
+    const source = view === 'financing' ? financing : view === 'ipo' ? listedIpo : companyMa;
+    const rows = [
+      { ...source, id: 921000, mkt: 'CN', theme: 'AI4S', dir: '泛科学智能' },
+      { ...source, id: 921001, mkt: 'US', theme: 'AI4S', dir: 'AI制药' },
+      { ...source, id: 921002, mkt: 'CN/US', theme: 'Physical AI', dir: 'robot-use-agent' },
+      { ...source, id: 921003, mkt: 'US', theme: '大健康' },
+    ];
+    const count = (market, sector) => makeTimeline(rows, view, 'all', 'month', market, sector)
+      .buckets.reduce((sum, bucket) => sum + bucket.count, 0);
+    assert.equal(count('全部', 'AI4S'), 2, `${view} AI4S 应包含不同细分方向`);
+    assert.equal(count('CN', 'AI4S'), 1, `${view} 板块与市场必须同时满足`);
+    assert.equal(count('US', 'AI4S'), 1, `${view} 美国 AI4S 只保留对应记录`);
+    assert.equal(count('CN', 'Physical AI'), 1, `${view} RUA 归入 Physical AI，不单独列板块`);
+    assert.equal(count('US', 'Physical AI'), 1, `${view} 跨境 Physical AI 同时计入美国`);
+    assert.equal(count('全部', 'Physical AI'), 1, `${view} 全部市场的跨境项目不得重复`);
+    assert.equal(count('全部', '脑机接口'), 0, `${view} 空板块保留零值结果`);
+    assert.equal(count('全部', '全部板块'), 4, `${view} 全部板块不过滤事件`);
+  }
+});

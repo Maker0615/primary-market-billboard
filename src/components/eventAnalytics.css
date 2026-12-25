@@ -3,7 +3,7 @@
   max-width: 100%;
 }
 
-/* 超宽时间轴只在自身容器滚动；统计区不得把 SVG 的笔数文字计成页面溢出。 */
+/* 统计区不得把 SVG 的笔数文字计成页面溢出。 */
 #stats.section {
   overflow-x: clip;
 }
@@ -68,18 +68,21 @@
   height: 36px;
 }
 
-.event-period-control {
+.event-rhythm-scope {
   display: flex;
   align-items: center;
   flex: 0 0 auto;
   gap: 8px;
   min-width: 0;
-  color: var(--ink-50);
-  font-size: 11px;
 }
 
-.event-period-control .event-period-select {
+.event-rhythm-scope .event-period-select {
   min-width: 102px;
+  max-width: 100%;
+}
+
+.event-rhythm-scope .event-sector-select {
+  width: 126px;
   max-width: 100%;
 }
 
@@ -197,10 +200,10 @@
 
 .event-rhythm-svg {
   display: block;
-  width: var(--event-rhythm-width);
+  width: 100%;
   height: auto;
   min-width: 0;
-  max-width: none;
+  max-width: 100%;
 }
 
 .event-rhythm-grid {
@@ -293,7 +296,7 @@
   border: 0;
 }
 
-/* 三类交易共用全屏：浮层内保留日期、市场、粒度控件，绘图区按可用空间增高。 */
+/* 三类交易共用全屏：浮层内保留日期、板块、市场、粒度控件，绘图区按可用空间增高。 */
 .rhythm-fs-body > .event-rhythm {
   height: 100%;
   min-height: 0;
@@ -463,17 +466,20 @@
     justify-content: flex-start;
   }
 
-  .event-period-control {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .event-period-control .responsive-select,
-  .event-period-control .responsive-select-trigger {
+  .event-rhythm-scope {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
   }
 
-  .event-period-control .responsive-select-trigger {
+  .event-rhythm-scope .responsive-select,
+  .event-rhythm-scope .responsive-select-trigger,
+  .event-rhythm-scope .q-range-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .event-rhythm-scope .responsive-select-trigger {
     justify-content: space-between;
   }
 
@@ -515,12 +521,8 @@
 }
 
 @media (max-width: 420px) {
-  .event-period-control {
+  .event-rhythm-scope {
     gap: 7px;
-  }
-
-  .event-period-control > span {
-    flex: 0 0 auto;
   }
 
   .event-rhythm-granularity {

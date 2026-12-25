@@ -68,8 +68,8 @@ npm run build
 ## ANALYTICS 每次同步（2026-12-24 起）
 
 - 任何交易新增、删除或金额/日期/轮次/题材/机构修正，都必须同批更新 ANALYTICS 的交易节奏、轮次分布、题材分布和活跃投资机构；`UPDATE_SUMMARY=false` 只关闭撰稿，不关闭 ANALYTICS。
-- 四图与 DEAL FLOW 共用当前 `DEALS`，统一经 `src/lib/stats.ts` 实时聚合，不另存静态统计数字。`daily-update.mjs` 每次写回后执行 `auditAnalytics()`；CI 构建前及 `ops.ps1 build/publish` 均执行 `npm run check:analytics`，失败不发布。
-- `npm run check:analytics` 校验四图笔数/金额守恒、最新周/月/季节奏，以及删除交易和修正金额的传导。发布后通过 `CDP_ENDPOINT` 指向无头浏览器并运行 `npm run verify:analytics`，逐字段比对线上全库与 AI4S 筛选结果。
+- 四象限与 DEAL FLOW 共用当前 `DEALS`，统一经 `src/lib/stats.ts` 与 `src/lib/eventRhythm.ts` 实时聚合，不另存静态统计数字。`daily-update.mjs` 每次写回后执行 `auditAnalytics()`；CI 构建前及 `ops.ps1 build/publish` 均执行 `npm run check:analytics`，失败不发布。
+- `npm run check:analytics` 校验四象限笔数/金额守恒、删除交易和修正金额的传导，并逐类校验周/月/季、全部/中国/美国及七个一级板块的笔数与分型金额。发布后通过 `CDP_ENDPOINT` 指向无头浏览器并运行 `npm run verify:analytics`，逐字段比对线上全库与 AI4S 筛选结果。
 - 当前数据：793 笔原始交易、749 笔统计主样本、asOf 2026-12-24；这些数字仅作本次状态记录，程序与验收不得写死。
 
 ## v0.1.1 统一事件看板（2026-12-25）
@@ -78,12 +78,13 @@ npm run build
 - 不再有独立 Transaction Universe。交易类型按钮内嵌 SUMMARY，并与 DEAL FLOW 的“交易类型”共用 `researchFilters.eventType`；类型、搜索、市场、时间、金额等筛选同步驱动 SUMMARY、列表、ANALYTICS、DATA SOURCE 当前视图、分享与导出。旧 `?view=` 链接首次加载后迁移到 `?eventType=`。
 - IPO“进程中”点击直接打开当前过滤集合的第一笔详情；左右浏览仅在该集合内，左上返回同构列表。IPO/MA 详情与融资详情统一字体、字阶、颜色与历史融资时间轴；字段标签能图标化就图标化，MA 次要条款收进说明气泡。
 - IPO 详情只保留发行募资/价格、交易所代码、进程、二级市场、项目进展、历史融资与来源；不展示“上市市值/上市市场/全球发售”。已上市项目给二级市场行情链接。MA 的进展统一是被收购方/标的方业务，不是交易条款。
-- IPO/MA ANALYTICS 提供与 DEAL FLOW 同步的日期区间和交易节奏图（周/月/季；IPO 金额只算正式发行募资，MA 公司对价与资产/BD 确定付款分线）。IPO KPI/分布用“覆盖交易所/交易所分布”。
+- 三类 ANALYTICS 提供与 DEAL FLOW 同步的日期区间和交易节奏图，均可选全部/中国/美国、全部板块/七个一级板块及周/月/季；图内选择不改写全局筛选。IPO 金额只算正式发行募资，MA 公司对价与资产/BD 确定付款分线。IPO KPI/分布用“覆盖交易所/交易所分布”。
 - 全部 279 个 IPO/MA 均有显式 `hist`：235 个项目共 1046 条交易前公开股权融资，44 个逐项检索后暂未发现公开股权融资；全库 hist 3169 条。台账在 `research/history-backfill/`，写回脚本 `scripts/apply-history-backfill.mjs` 统一校验后原子提交。
 - 每日新增三类事件均强制 `hist`，MA `progress` 写标的方业务；三类周报新稿均覆盖本周 IPO/MA 核心信息并使用独立覆盖校验，历史归档不重写。详细契约见 `docs/transaction-workbenches.md`，角色规则见 `../CFO.md` 7.4H 与 `../RESEARCHER.md` 第六节。
 
 ### v0.1.1 同构统计与热门板块修订（2026-12-25，版本不变）
 
 - ANALYTICS 可直接切换股权融资 / IPO / 收并购；三类统一使用 `.stats-grid + ChartCard` 的 01–04 卡片，移动端逐卡展开，切换与全页 `eventType` 同步。
+- 桌面四象限尺寸在三类间完全一致；节奏图按容器宽度自适应，普通绘图区固定 300px 高。周/月视图不再按时间桶撑成超宽图，密集时自动减少横轴标签、逐桶计数与金额点；全屏保留全部控件。
 - 热门板块覆盖全部三类交易并始终保留在 SUMMARY；面积与周环比使用事件笔数，未披露金额、进程中 IPO/MA 不消失，提示中的金额按融资、IPO、公司对价、资产/BD 分线。点击板块不再强制跳回融资。
 - 已上市 IPO 及已定价美股提供二级市场查询：A/H 股东方财富证券行情页、美股 Coinglass 中文站；更早进程不生成行情链接。IPO/MA 事件条款全部逐行单列。

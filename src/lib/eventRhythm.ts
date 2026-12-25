@@ -1,5 +1,5 @@
 import { DATA_ASOF, type Deal } from './universe';
-import { certainPaymentUSDm, eventAmountUSDm } from './stats';
+import { certainPaymentUSDm, eventAmountUSDm, inRhythmTrack } from './stats';
 import type { ResearchPeriod } from './research';
 
 export type EventRhythmView = 'financing' | 'ipo' | 'ma';
@@ -82,6 +82,7 @@ export function makeTimeline(
   period: ResearchPeriod,
   granularity: RhythmGranularity,
   market: RhythmMarket = '全部',
+  sector = '全部板块',
 ) {
   const end = utcDate(DATA_ASOF);
   const months = period === '1m' ? 1 : period === '3m' ? 3 : period === '6m' ? 6 : 12;
@@ -110,6 +111,8 @@ export function makeTimeline(
 
   for (const deal of eventRows) {
     if (!inEventRhythmMarket(deal, market)) continue;
+    // 三类事件共用一级题材口径；RUA 仍是 Physical AI 的细分，不另列板块。
+    if (!inRhythmTrack(deal, sector)) continue;
     const key = isoDate(bucketStart(utcDate(deal.date), granularity));
     const bucket = byKey.get(key);
     if (!bucket) continue;

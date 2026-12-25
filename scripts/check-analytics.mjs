@@ -31,8 +31,11 @@ export async function auditAnalytics() {
   try {
     const { DEALS } = context.universe;
     const {
-      analyticsSnapshot, statisticDeals, countedAmount, roundBucket, topInvestors,
+      analyticsSnapshot, statisticDeals, ipoDeals, maDeals, countedAmount, certainPaymentUSDm,
+      eventAmountUSDm, roundBucket, topInvestors, RHYTHM_TRACKS,
     } = context.stats;
+    const { dealTheme } = context.universe;
+    const { makeTimeline } = context.rhythm;
     const snapshot = analyticsSnapshot(DEALS);
     const sample = statisticDeals(DEALS);
 
@@ -51,6 +54,39 @@ export async function auditAnalytics() {
     assert.ok(snapshot.rhythm.weekly.at(-1)?.fullLabel.includes(latest.slice(0, 4)), '周度节奏未更新到最新年份');
     assert.equal(snapshot.rhythm.monthly.at(-1)?.fullLabel, latest.slice(0, 7), '月度节奏未更新到最新交易月');
     assert.ok(snapshot.rhythm.quarterly.at(-1)?.label.startsWith(latest.slice(0, 4)), '季度节奏未更新到最新交易季度');
+
+    // 每日写回后，三类节奏都要按真实交易验证周/月/季、市场和一级板块；UI 不得另存快照。
+    const eventSets = { financing: sample, ipo: ipoDeals(DEALS), ma: maDeals(DEALS) };
+    const rhythmAmount = (view, rows) => Number(rows.reduce((total, deal) => {
+      if (view === 'financing') return total + eventAmountUSDm(deal);
+      if (view === 'ipo') {
+        return total + (deal.status === 'priced' || deal.status === 'listed' ? eventAmountUSDm(deal) : 0);
+      }
+      return total + (deal.status === 'terminated' ? 0 : certainPaymentUSDm(deal));
+    }, 0).toFixed(4));
+    for (const [view, rows] of Object.entries(eventSets)) {
+      for (const granularity of ['week', 'month', 'quarter']) {
+        const timeline = makeTimeline(rows, view, 'all', granularity);
+        assert.ok(timeline.buckets.length > 0, `${view} ${granularity} 时间桶不得为空`);
+        assert.equal(sum(timeline.buckets, 'count'), rows.length, `${view} ${granularity} 总笔数未同步`);
+        const amountKeys = view === 'ma' ? ['companyAmount', 'assetAmount'] : [view === 'ipo' ? 'ipoAmount' : 'financingAmount'];
+        const actualAmount = Number(amountKeys.reduce((total, key) => total + sum(timeline.buckets, key), 0).toFixed(4));
+        assert.equal(actualAmount, rhythmAmount(view, rows), `${view} ${granularity} 分型金额未同步`);
+      }
+      for (const market of ['CN', 'US']) {
+        const expected = rows.filter((deal) => deal.mkt === market || deal.mkt === 'CN/US');
+        const timeline = makeTimeline(rows, view, 'all', 'quarter', market);
+        assert.equal(sum(timeline.buckets, 'count'), expected.length, `${view} ${market} 笔数未同步`);
+      }
+      for (const sector of RHYTHM_TRACKS.slice(1)) {
+        const expected = rows.filter((deal) => dealTheme(deal) === sector);
+        const timeline = makeTimeline(rows, view, 'all', 'quarter', '全部', sector);
+        assert.equal(sum(timeline.buckets, 'count'), expected.length, `${view} ${sector} 板块笔数未同步`);
+        const amountKeys = view === 'ma' ? ['companyAmount', 'assetAmount'] : [view === 'ipo' ? 'ipoAmount' : 'financingAmount'];
+        const actualAmount = Number(amountKeys.reduce((total, key) => total + sum(timeline.buckets, key), 0).toFixed(4));
+        assert.equal(actualAmount, rhythmAmount(view, expected), `${view} ${sector} 板块金额未同步`);
+      }
+    }
 
     // 删除一笔真实统计交易后，四张图必须同步变化；随后恢复并确认结果逐字段还原。
     const removed = [...sample].reverse().find((deal) => countedAmount(deal) > 0);
@@ -99,6 +135,7 @@ export async function auditAnalytics() {
     console.log(`题材: ${snapshot.themes.map((bucket) => `${bucket.key} ${bucket.count}`).join(' / ')}`);
     console.log(`轮次: ${snapshot.rounds.map((bucket) => `${bucket.key} ${bucket.count}`).join(' / ')}`);
     console.log(`机构 TOP3: ${snapshot.investors.slice(0, 3).map((bucket) => `${bucket.key} ${bucket.count}`).join(' / ')}`);
+    console.log('三类交易节奏：周/月/季、全部/中国/美国及七个一级板块的真实数据守恒检查通过');
     return snapshot;
   } finally {
     await context.close();

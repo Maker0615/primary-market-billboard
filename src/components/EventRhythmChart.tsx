@@ -1,8 +1,8 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Maximize2, X } from 'lucide-react';
 import { DATA_ASOF, type Deal } from '../lib/universe';
-import { ipoDeals, maDeals, statisticDeals } from '../lib/stats';
+import { ipoDeals, maDeals, RHYTHM_TRACKS, statisticDeals } from '../lib/stats';
 import type { ResearchPeriod } from '../lib/research';
 import { makeTimeline, type EventRhythmView, type RhythmGranularity, type RhythmMarket } from '../lib/eventRhythm';
 import { formatUSDmCompact } from '../lib/eventDisplay';
@@ -35,6 +35,7 @@ const PERIOD_OPTIONS: ReadonlyArray<readonly [ResearchPeriod, string]> = [
   ['6m', '近6月'],
   ['1y', '近1年'],
 ];
+const SECTOR_OPTIONS = RHYTHM_TRACKS.map((sector) => [sector, sector] as const);
 
 function isResearchPeriod(value: string): value is ResearchPeriod {
   return PERIOD_OPTIONS.some(([period]) => period === value);
@@ -60,8 +61,9 @@ function amountUpperBound(value: number): number {
 function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhythmChartProps) {
   const [granularity, setGranularity] = useState<RhythmGranularity>(() => defaultGranularity(period));
   const [market, setMarket] = useState<RhythmMarket>('全部');
+  const [sector, setSector] = useState('全部板块');
   const [full, setFull] = useState(false);
-  const [fullSize, setFullSize] = useState<{ width: number; height: number } | null>(null);
+  const [viewportSize, setViewportSize] = useState<{ width: number; height: number } | null>(null);
   const titleId = useId();
   const descriptionId = useId();
   const isMobile = useIsMobile();
@@ -74,19 +76,18 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
     return view === 'ipo' ? ipoDeals(rows) : maDeals(rows);
   }, [rows, view]);
   const { buckets, rangeStart } = useMemo(
-    () => makeTimeline(eventRows, view, period, granularity, market),
-    [eventRows, granularity, market, period, view],
+    () => makeTimeline(eventRows, view, period, granularity, market, sector),
+    [eventRows, granularity, market, period, sector, view],
   );
 
   useLayoutEffect(() => {
-    if (!full) return;
     const element = scrollRef.current;
     if (!element) return;
     const measure = () => {
       const width = element.clientWidth;
       const height = element.clientHeight;
       if (width <= 0 || height <= 0) return;
-      setFullSize((current) => current?.width === width && current.height === height ? current : { width, height });
+      setViewportSize((current) => current?.width === width && current.height === height ? current : { width, height });
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -111,7 +112,10 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
     if (scrollGap > 0) document.body.style.paddingRight = `${scrollGap}px`;
     const timer = window.setTimeout(() => closeRef.current?.focus({ preventScroll: true }), 40);
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setFull(false);
+      if (event.key === 'Escape') {
+        setViewportSize(null);
+        setFull(false);
+      }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => {
@@ -124,9 +128,9 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
     };
   }, [full]);
 
-  const naturalWidth = Math.max(640, buckets.length * 52 + 126);
-  const width = full && fullSize ? Math.max(fullSize.width, buckets.length * 52 + 126) : naturalWidth;
-  const height = full && fullSize ? Math.max(300, fullSize.height) : 300;
+  // 普通卡片与全屏都按实测容器重绘；时间桶数量只改变柱宽和标签密度，不再撑宽卡片。
+  const width = Math.max(1, Math.floor(viewportSize?.width ?? 640));
+  const height = full && viewportSize ? Math.max(300, viewportSize.height) : 300;
   const left = 52;
   const right = 72;
   const top = 34;
@@ -143,9 +147,11 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
   })));
   const yCount = (count: number) => plotBottom - (count / countMax) * plotHeight;
   const yAmount = (amount: number) => plotBottom - (amount / amountMax) * plotHeight;
-  const barWidth = Math.min(24, step * 0.42);
-  const labelEvery = buckets.length > 24 ? Math.ceil(buckets.length / 18) : buckets.length > 12 ? 2 : 1;
-  const svgStyle = { '--event-rhythm-width': `${width}px` } as CSSProperties;
+  const barWidth = Math.max(1, Math.min(24, step * 0.42));
+  const maxLabels = Math.max(2, Math.floor(plotWidth / (granularity === 'quarter' ? 84 : 64)));
+  const labelEvery = Math.max(1, Math.ceil(buckets.length / maxLabels));
+  const showCounts = step >= 18;
+  const showAmountPoints = step >= 12;
   const amountSeries = view === 'financing'
     ? [{ key: 'financingAmount' as const, label: '融资金额', className: 'event-rhythm-line-primary' }]
     : view === 'ipo'
@@ -165,12 +171,11 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
       : '笔数含全部收并购事件；两类确定金额分列，已终止不计金额。';
 
   const chart = (
-    <section className="event-rhythm" aria-labelledby={titleId} data-event-view={view} data-market={market}>
+    <section className="event-rhythm" aria-labelledby={titleId} data-event-view={view} data-market={market} data-sector={sector}>
       <h3 id={titleId} className="event-rhythm-sr-only">{viewLabel}交易节奏</h3>
       <p id={descriptionId} className="event-rhythm-sr-only">{description}</p>
       <div className="event-rhythm-head">
-        <div className="event-period-control">
-          <span>日期区间</span>
+        <div className="event-rhythm-scope">
           <ResponsiveSelect
             label="统计日期区间"
             value={period}
@@ -178,6 +183,14 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
             onChange={(value) => { if (isResearchPeriod(value)) onPeriodChange(value); }}
             desktopVariant="range"
             className="event-period-select"
+          />
+          <ResponsiveSelect
+            label="交易板块"
+            value={sector}
+            options={SECTOR_OPTIONS}
+            onChange={setSector}
+            desktopVariant="range"
+            className="event-sector-select"
           />
         </div>
         <div className="event-rhythm-head-actions">
@@ -214,7 +227,7 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
             aria-label="全屏查看交易节奏"
             onClick={() => {
               savedScrollRef.current = window.scrollY;
-              setFullSize(null);
+              setViewportSize(null);
               setFull(true);
             }}
           >
@@ -233,14 +246,13 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
             </span>
           ))}
         </div>
-        <span className="event-rhythm-units">{marketLabel} · {granularityLabel} · 左轴：笔 · 右轴：美元（M / B）</span>
+        <span className="event-rhythm-units">{marketLabel} · {sector} · {granularityLabel} · 左轴：笔 · 右轴：美元（M / B）</span>
       </div>
 
-      <div ref={scrollRef} className="event-rhythm-scroll" role="region" aria-label={`${marketLabel}${granularityLabel}交易节奏图，可横向滚动`} tabIndex={0}>
+      <div ref={scrollRef} className="event-rhythm-scroll" role="region" aria-label={`${marketLabel}${sector}${granularityLabel}交易节奏图`} tabIndex={0}>
         <svg
           className="event-rhythm-svg"
           viewBox={`0 0 ${width} ${height}`}
-          style={svgStyle}
           role="img"
           aria-labelledby={`${titleId} ${descriptionId}`}
         >
@@ -277,7 +289,7 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
                 >
                   <title>{`${bucket.fullLabel}：${bucket.count} 笔`}</title>
                 </rect>
-                {bucket.count > 0 && (
+                {showCounts && bucket.count > 0 && (
                   <text className="event-rhythm-count" x={x(index)} y={Math.max(top + 12, y - 6)} textAnchor="middle">
                     {bucket.count}
                   </text>
@@ -298,7 +310,7 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
             return (
               <g key={series.key} className={series.className}>
                 <path className="event-rhythm-amount-line" d={path} />
-                {buckets.map((bucket, index) => bucket[series.key] > 0 && (
+                {showAmountPoints && buckets.map((bucket, index) => bucket[series.key] > 0 && (
                   <circle
                     key={bucket.key}
                     className="event-rhythm-amount-point"
@@ -316,12 +328,11 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
       </div>
       <div className="event-rhythm-foot">
         <span>{rangeStart} — {DATA_ASOF} · 时间桶以 DATA_ASOF 为终点，空白周期计为 0</span>
-        <span className="event-rhythm-mobile-hint">左右滑动查看完整时间轴</span>
       </div>
 
       <table className="event-rhythm-sr-only">
         <caption>
-          {viewLabel}{marketLabel}{granularityLabel}交易节奏数据，{rangeStart} 至 {DATA_ASOF}；金额单位为美元。
+          {viewLabel}{marketLabel}{sector}{granularityLabel}交易节奏数据，{rangeStart} 至 {DATA_ASOF}；金额单位为美元。
         </caption>
         <thead>
           <tr>
@@ -350,8 +361,8 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
         <div className="rhythm-fs-head">
           <span className="chart-no">01</span>
           <span className="chart-title">交易节奏</span>
-          <span className="chart-sub">{viewLabel} · {marketLabel} · {granularityLabel}</span>
-          <button ref={closeRef} type="button" className="rhythm-fs-close" onClick={() => setFull(false)} aria-label="退出全屏">
+          <span className="chart-sub">{viewLabel} · {marketLabel} · {sector} · {granularityLabel}</span>
+          <button ref={closeRef} type="button" className="rhythm-fs-close" onClick={() => { setViewportSize(null); setFull(false); }} aria-label="退出全屏">
             <X size={19} aria-hidden="true" />
           </button>
         </div>
@@ -363,6 +374,6 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
 }
 
 export default function EventRhythmChart(props: EventRhythmChartProps) {
-  // 日期区间变化时重建本地粒度状态；市场与全屏操作始终保留在当前组件内。
+  // 日期区间变化时重建本地粒度状态；市场、板块与全屏操作始终保留在当前组件内。
   return <EventRhythmChartView key={props.period} {...props} />;
 }

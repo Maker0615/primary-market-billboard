@@ -53,6 +53,30 @@ async function screenshot(name) {
 }
 const passed = [];
 const pass = (name) => { passed.push(name); console.log(`PASS ${name}`); };
+let quadrantBaseline = null;
+async function assertQuadrantGeometry(view, compareBaseline = true) {
+  const geometry = await evaluate(`[...document.querySelectorAll('#stats .chart-card')].map((card) => {
+    const rect = card.getBoundingClientRect();
+    const body = card.querySelector('.chart-body');
+    return { width: rect.width, height: rect.height, bodyClient: body.clientHeight, bodyScroll: body.scrollHeight };
+  })`);
+  assert.equal(geometry.length, 4, `${view} 必须有四个象限`);
+  assert.ok(Math.abs(geometry[0].width - geometry[1].width) < 1, `${view} 上行卡片必须等宽`);
+  assert.ok(Math.abs(geometry[2].width - geometry[3].width) < 1, `${view} 下行卡片必须等宽`);
+  assert.ok(Math.abs(geometry[0].height - geometry[1].height) < 1, `${view} 上行卡片必须同高`);
+  assert.ok(Math.abs(geometry[2].height - geometry[3].height) < 1, `${view} 下行卡片必须同高`);
+  const expectedRows = await evaluate(`window.innerWidth <= 1280 ? [590, 480] : [500, 425]`);
+  assert.ok(Math.abs(geometry[0].height - expectedRows[0]) < 1, `${view} 上行必须使用统一行高`);
+  assert.ok(Math.abs(geometry[2].height - expectedRows[1]) < 1, `${view} 下行必须使用统一行高`);
+  for (const [index, card] of geometry.entries()) {
+    assert.ok(card.bodyScroll <= card.bodyClient + 1, `${view} 第 ${index + 1} 象限内容不得溢出固定卡片`);
+  }
+  const signature = geometry.map(({ width, height }) => ({ width, height }));
+  if (compareBaseline) {
+    if (!quadrantBaseline) quadrantBaseline = signature;
+    else assert.deepEqual(signature, quadrantBaseline, `${view} 四象限尺寸必须与股权融资一致`);
+  }
+}
 async function assertRhythmGeometry(view, granularity, full = false) {
   const geometry = await evaluate(`(() => {
     const svg = document.querySelector('${full ? '.rhythm-fs ' : ''}.event-rhythm-svg');
@@ -63,7 +87,25 @@ async function assertRhythmGeometry(view, granularity, full = false) {
   if (full) assert.ok(geometry.height >= 300, `${view} ${granularity}全屏图高度不得小于 300px`);
   else assert.ok(Math.abs(geometry.height - 300) < 1, `${view} ${granularity}图高度必须保持 300px，实际 ${geometry.height}`);
   assert.ok(Math.abs(geometry.width - geometry.viewBoxWidth) < 1, `${view} ${granularity}图不得按卡片宽度整体缩小`);
-  assert.ok(geometry.scrollWidth >= geometry.clientWidth, `${view} ${granularity}时间轴滚动容器尺寸异常`);
+  assert.ok(Math.abs(geometry.width - geometry.clientWidth) < 1, `${view} ${granularity}图宽必须等于可用容器，实际 ${geometry.width}/${geometry.clientWidth}`);
+  assert.ok(geometry.scrollWidth <= geometry.clientWidth + 1, `${view} ${granularity}不得再生成超宽时间轴`);
+}
+async function assertRhythmSectors(view) {
+  const globalTrack = await evaluate(`new URL(location.href).searchParams.get('track')`);
+  const count = () => evaluate(`[...document.querySelectorAll('.event-rhythm-sr-only tbody tr')].reduce((sum, row) => sum + Number(row.children[1].textContent), 0)`);
+  assert.equal(await evaluate(`document.querySelectorAll('select[aria-label="交易板块"] option').length`), 8, `${view} 应提供全部板块与七个一级板块`);
+  const all = await count();
+  await evaluate(`document.querySelector('select[aria-label="交易板块"]').value = 'AI4S'`);
+  await evaluate(`document.querySelector('select[aria-label="交易板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+  await wait();
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-sector')`), 'AI4S');
+  const selected = await count();
+  assert.ok(selected > 0 && selected < all, `${view} AI4S 必须筛选出真实子集`);
+  assert.equal(await evaluate(`new URL(location.href).searchParams.get('track')`), globalTrack, `${view} 图内板块不得改写 DEAL FLOW 全局筛选`);
+  await evaluate(`document.querySelector('select[aria-label="交易板块"]').value = '全部板块'`);
+  await evaluate(`document.querySelector('select[aria-label="交易板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+  await wait();
+  assert.equal(await count(), all, `${view} 恢复全部板块后笔数必须还原`);
 }
 async function assertRhythmMarkets(view) {
   const globalMarket = await evaluate(`new URL(location.href).searchParams.get('mkt')`);
@@ -88,12 +130,22 @@ async function assertRhythmFullscreen(view, filename, exitWithEscape = false) {
   assert.equal(await evaluate(`Boolean(document.querySelector('.rhythm-fs[role="dialog"] .event-rhythm'))`), true);
   assert.equal(await evaluate(`document.querySelectorAll('.rhythm-fs [aria-label="交易市场范围"] button').length`), 3);
   assert.equal(await evaluate(`document.querySelectorAll('.rhythm-fs [aria-label="交易节奏时间粒度"] button').length`), 3);
+  assert.equal(await evaluate(`document.querySelectorAll('.rhythm-fs select[aria-label="交易板块"], .rhythm-fs button[aria-label^="交易板块"]').length`), 1);
   assert.equal(await evaluate(`document.body.style.overflow`), 'hidden');
   await evaluate(`[...document.querySelectorAll('.rhythm-fs [aria-label="交易市场范围"] button')].find((button) => button.textContent === '中国').click()`);
   await wait();
   assert.equal(await evaluate(`document.querySelector('.rhythm-fs .event-rhythm').getAttribute('data-market')`), 'CN');
   await evaluate(`[...document.querySelectorAll('.rhythm-fs [aria-label="交易市场范围"] button')].find((button) => button.textContent === '全部').click()`);
   await wait();
+  if (await evaluate(`Boolean(document.querySelector('.rhythm-fs select[aria-label="交易板块"]'))`)) {
+    await evaluate(`document.querySelector('.rhythm-fs select[aria-label="交易板块"]').value = 'AI4S'`);
+    await evaluate(`document.querySelector('.rhythm-fs select[aria-label="交易板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+    await wait();
+    assert.equal(await evaluate(`document.querySelector('.rhythm-fs .event-rhythm').getAttribute('data-sector')`), 'AI4S');
+    await evaluate(`document.querySelector('.rhythm-fs select[aria-label="交易板块"]').value = '全部板块'`);
+    await evaluate(`document.querySelector('.rhythm-fs select[aria-label="交易板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+    await wait();
+  }
   await evaluate(`[...document.querySelectorAll('.rhythm-fs [aria-label="交易节奏时间粒度"] button')].find((button) => button.textContent === '周度').click()`);
   await wait();
   await assertRhythmGeometry(view, '全屏周度', true);
@@ -137,10 +189,17 @@ try {
 
   assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm').length`), 1);
   assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-market button').length`), 3);
+  await assertQuadrantGeometry('股权融资');
+  await assertRhythmSectors('股权融资');
   for (const granularity of ['周度', '月度', '季度']) {
     await evaluate(`[...document.querySelectorAll('.event-rhythm-granularity:not(.event-rhythm-market) button')].find((button) => button.textContent === '${granularity}').click()`);
     await wait();
     await assertRhythmGeometry('股权融资', granularity);
+    if (granularity !== '季度') {
+      await evaluate(`document.querySelector('.event-rhythm').scrollIntoView({ block: 'center' })`);
+      await wait(500);
+      await screenshot(`rhythm-financing-${granularity === '周度' ? 'week' : 'month'}-desktop-dark.png`);
+    }
   }
   await assertRhythmMarkets('股权融资');
   await assertRhythmFullscreen('股权融资', 'rhythm-financing-fullscreen-dark.png');
@@ -154,6 +213,8 @@ try {
   assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm').length`), 1);
   assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-granularity:not(.event-rhythm-market) button').length`), 3);
   assert.equal(await evaluate(`document.querySelector('select[aria-label="统计日期区间"]').value`), 'all');
+  await assertQuadrantGeometry('IPO');
+  await assertRhythmSectors('IPO');
   await assertRhythmMarkets('IPO');
   await assertRhythmFullscreen('IPO', 'rhythm-ipo-fullscreen-dark.png', true);
   assert.match(await evaluate(`document.querySelector('.event-analytics').textContent`), /覆盖交易所/);
@@ -190,6 +251,8 @@ try {
   await wait();
   assert.equal(await evaluate(`new URL(location.href).searchParams.get('eventType')`), 'ma');
   assert.equal(await evaluate(`document.querySelectorAll('.event-analytics-ma .chart-card').length`), 4);
+  await assertQuadrantGeometry('收并购');
+  await assertRhythmSectors('收并购');
   await assertRhythmMarkets('收并购');
   await assertRhythmFullscreen('收并购', 'rhythm-ma-fullscreen-dark.png');
   for (const granularity of ['周度', '月度', '季度']) {
@@ -306,6 +369,14 @@ try {
   await screenshot('ma-dark.png');
   pass('Deal Flow 切换收并购后 Summary、统计与条款详情同步');
 
+  for (const width of [1024, 1280]) {
+    for (const view of ['financing', 'ipo', 'ma']) {
+      await navigate(`?eventType=${view}`, width, 1000, false);
+      await assertQuadrantGeometry(`${view} ${width}px`, false);
+    }
+  }
+  pass('1024/1280px 三类四象限尺寸统一且内容不溢出');
+
   await navigate('?eventType=ma', 390, 900, true);
   assert.equal(await evaluate(`document.documentElement.scrollWidth`), 390);
   assert.equal(await evaluate(`document.querySelector('.event-analytics > .analytics-type-switch').getBoundingClientRect().top < document.querySelector('.event-analytics > .stats-grid').getBoundingClientRect().top`), true);
@@ -322,6 +393,16 @@ try {
   await wait();
   await assertRhythmGeometry('移动端收并购', '周度');
   assert.equal(await evaluate(`document.documentElement.scrollWidth`), 390, '交易节奏内部横向滚动不得撑宽页面');
+  await evaluate(`document.querySelector('button[aria-label^="交易板块"]').click()`);
+  await wait();
+  await evaluate(`[...document.querySelectorAll('.q-range-pop[aria-label="交易板块"] button')].find((button) => button.textContent === 'AI4S').click()`);
+  await wait();
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-sector')`), 'AI4S');
+  await evaluate(`document.querySelector('button[aria-label^="交易板块"]').click()`);
+  await wait();
+  await evaluate(`[...document.querySelectorAll('.q-range-pop[aria-label="交易板块"] button')].find((button) => button.textContent === '全部板块').click()`);
+  await wait();
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-sector')`), '全部板块');
   await assertRhythmFullscreen('移动端收并购', 'rhythm-ma-mobile-fullscreen-dark.png');
   assert.equal(await evaluate(`document.documentElement.scrollWidth`), 390, '退出全屏后页面不得横向溢出');
   await evaluate(`document.querySelectorAll('.event-analytics .chart-toggle')[1].click()`);

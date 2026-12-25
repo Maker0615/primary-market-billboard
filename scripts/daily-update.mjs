@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // 交易数据更新脚本（每天 08:31 北京时间触发；DEAL FLOW 与 ANALYTICS 每次同步，SUMMARY 仅周日更新）
 // 流程：调用 Kimi API + 检索工具全网检索 → 严格 JSON 校验 → 规范轮次/公司名去重
-//       → 更新 asOf → 写回 src/lib/deals/ → 重算并审计 ANALYTICS（CI 再验收，失败不提交）
+//       → 更新 asOf → 写回 src/lib/deals/ → 重算并审计四象限及三类型市场/板块节奏（CI 再验收，失败不提交）
 // 环境变量：UPDATE_SUMMARY=false 时只更新交易数据，weekly-editions.json 逐字节保持不变；
 //          即使设为 true，也只有北京时间周日实际运行时才允许撰稿，手动触发不能绕过。
 // Secrets：MOONSHOT_API_KEY（必需；可填开放平台 key 或 Kimi Code key）
@@ -1081,7 +1081,7 @@ async function main(now = new Date()) {
     });
     return snapshot;
   })();
-  console.log(`✓ ANALYTICS 已同步复核：原始 ${analytics.sourceCount} 笔，统计 ${analytics.statisticCount} 笔，四图聚合与增删/金额修正检查通过`);
+  console.log(`✓ ANALYTICS 已同步复核：原始 ${analytics.sourceCount} 笔，统计 ${analytics.statisticCount} 笔；四象限、增删/金额修正及三类型市场/板块节奏检查通过`);
   if (changed) {
     console.log(`完成：新增 ${added}，进展 ${progressed}，修正 ${corrected}，机构官网 ${linkedInvestors}，asOf=${data.asOf}`);
   } else {
