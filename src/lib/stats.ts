@@ -1116,3 +1116,215 @@ export function weekThemeHeat(deals: readonly Deal[] = DEALS): ThemeHeat[] {
   const weekStart = mondayOf(dateAnchor());
   return themeHeatForWeek(sample, weekStart, addDays(weekStart, 6));
 }
+
+// ⑧ SUMMARY 跨事件热门板块：面积与周环比统一使用事件笔数，金额只作分类型元数据。
+// 与 transactionWeekGlance 一致：融资采用统计主样本；IPO / MA 的全部进程均计入笔数，
+// IPO 金额仅含 priced/listed，MA 金额不含 terminated，且公司对价与资产/BD 确定付款分列。
+export interface TransactionHeatFinancingMetric {
+  count: number;
+  prevCount: number;
+  usdM: number;
+  prevUsdM: number;
+}
+
+export type TransactionHeatIpoMetric = TransactionHeatFinancingMetric;
+
+export interface TransactionHeatMaMetric {
+  count: number;
+  prevCount: number;
+  companyUsdM: number;
+  prevCompanyUsdM: number;
+  assetUsdM: number;
+  prevAssetUsdM: number;
+}
+
+export interface TransactionHeatByType {
+  financing: TransactionHeatFinancingMetric;
+  ipo: TransactionHeatIpoMetric;
+  ma: TransactionHeatMaMetric;
+}
+
+export interface TransactionThemeHeatChild {
+  key: string;
+  label: string | null;
+  /** 热力面积权重；始终等于本周事件笔数 count，不是金额。 */
+  weight: number;
+  count: number;
+  prevCount: number;
+  changePct: number | null;
+  trend: HeatTrend;
+  /** 金额不可跨键相加；ma 内的 company/asset 也只能分线展示。 */
+  byType: TransactionHeatByType;
+}
+
+export interface TransactionThemeHeat extends Omit<TransactionThemeHeatChild, 'label'> {
+  children: TransactionThemeHeatChild[] | null;
+}
+
+interface TransactionHeatTotals {
+  total: TransactionHeatByType;
+  parts: Map<string, TransactionHeatByType>;
+}
+
+function emptyTransactionHeatByType(): TransactionHeatByType {
+  return {
+    financing: { count: 0, prevCount: 0, usdM: 0, prevUsdM: 0 },
+    ipo: { count: 0, prevCount: 0, usdM: 0, prevUsdM: 0 },
+    ma: {
+      count: 0,
+      prevCount: 0,
+      companyUsdM: 0,
+      prevCompanyUsdM: 0,
+      assetUsdM: 0,
+      prevAssetUsdM: 0,
+    },
+  };
+}
+
+function accumulateTransactionHeat(target: TransactionHeatByType, deal: Deal): void {
+  const eventType = dealEventType(deal);
+  if (eventType === 'financing') {
+    target.financing.count++;
+    target.financing.usdM += countedAmount(deal);
+    return;
+  }
+  if (eventType === 'ipo') {
+    target.ipo.count++;
+    if (isIPOStatisticDeal(deal)) target.ipo.usdM += eventAmountUSDm(deal);
+    return;
+  }
+  target.ma.count++;
+  if (deal.status === 'terminated') return;
+  const company = dealEventSubtype(deal) === 'company_acquisition' || dealEventSubtype(deal) === 'merger';
+  if (company) target.ma.companyUsdM += eventAmountUSDm(deal);
+  else target.ma.assetUsdM += eventAmountUSDm(deal);
+}
+
+function mergeTransactionHeatByType(
+  current: TransactionHeatByType | undefined,
+  previous: TransactionHeatByType | undefined,
+): TransactionHeatByType {
+  const cur = current ?? emptyTransactionHeatByType();
+  const prev = previous ?? emptyTransactionHeatByType();
+  return {
+    financing: {
+      count: cur.financing.count,
+      prevCount: prev.financing.count,
+      usdM: stableAmount(cur.financing.usdM),
+      prevUsdM: stableAmount(prev.financing.usdM),
+    },
+    ipo: {
+      count: cur.ipo.count,
+      prevCount: prev.ipo.count,
+      usdM: stableAmount(cur.ipo.usdM),
+      prevUsdM: stableAmount(prev.ipo.usdM),
+    },
+    ma: {
+      count: cur.ma.count,
+      prevCount: prev.ma.count,
+      companyUsdM: stableAmount(cur.ma.companyUsdM),
+      prevCompanyUsdM: stableAmount(prev.ma.companyUsdM),
+      assetUsdM: stableAmount(cur.ma.assetUsdM),
+      prevAssetUsdM: stableAmount(prev.ma.assetUsdM),
+    },
+  };
+}
+
+function transactionHeatCount(
+  byType: TransactionHeatByType,
+  eventType: SummaryEventType,
+  previous = false,
+): number {
+  const key = previous ? 'prevCount' : 'count';
+  if (eventType !== 'all') return byType[eventType][key];
+  return byType.financing[key] + byType.ipo[key] + byType.ma[key];
+}
+
+/**
+ * 跨融资 / IPO / 收并购的周度热门板块。weekStart 与 transactionWeekGlance 完全同源；
+ * eventType 同时限定笔数和 byType 元数据，未选中的类型保持全 0。
+ */
+export function transactionThemeHeat(
+  deals: readonly Deal[] = DEALS,
+  eventType: SummaryEventType = 'all',
+): TransactionThemeHeat[] {
+  const weekStart = mondayOf(dateAnchor());
+  const weekEnd = addDays(weekStart, 6);
+  const sample = deals.filter((deal) => {
+    const type = dealEventType(deal);
+    if (eventType !== 'all' && type !== eventType) return false;
+    return type !== 'financing' || isStatisticDeal(deal);
+  });
+  const collect = (start: string, end: string) => {
+    const themes = new Map<Theme, TransactionHeatTotals>();
+    for (const deal of sample) {
+      if (deal.date < start || deal.date > end) continue;
+      const theme = dealTheme(deal);
+      const totals = themes.get(theme) ?? { total: emptyTransactionHeatByType(), parts: new Map<string, TransactionHeatByType>() };
+      accumulateTransactionHeat(totals.total, deal);
+      const part = heatPart(theme, deal);
+      const byPart = totals.parts.get(part) ?? emptyTransactionHeatByType();
+      accumulateTransactionHeat(byPart, deal);
+      totals.parts.set(part, byPart);
+      themes.set(theme, totals);
+    }
+    return themes;
+  };
+  const cur = collect(weekStart, weekEnd);
+  const prev = collect(addDays(weekStart, -7), addDays(weekStart, -1));
+
+  const blocks = THEME_KEYS.flatMap((key): TransactionThemeHeat[] => {
+    const current = cur.get(key);
+    if (!current) return [];
+    const previous = prev.get(key);
+    const byType = mergeTransactionHeatByType(current.total, previous?.total);
+    const count = transactionHeatCount(byType, eventType);
+    if (count <= 0) return [];
+    const prevCount = transactionHeatCount(byType, eventType, true);
+    const change = heatChange(count, prevCount);
+    const partRow = (partKey: string, label: string | null, part: string): TransactionThemeHeatChild | null => {
+      const partByType = mergeTransactionHeatByType(current.parts.get(part), previous?.parts.get(part));
+      const partCount = transactionHeatCount(partByType, eventType);
+      if (partCount <= 0) return null;
+      const partPrevCount = transactionHeatCount(partByType, eventType, true);
+      const partChange = heatChange(partCount, partPrevCount);
+      return {
+        key: partKey,
+        label,
+        weight: partCount,
+        count: partCount,
+        prevCount: partPrevCount,
+        changePct: partChange.changePct,
+        trend: partChange.trend,
+        byType: partByType,
+      };
+    };
+    let children: TransactionThemeHeatChild[] | null = null;
+    if (key === 'AI4S') {
+      const rows = [
+        ...SCIENCE_DIRS.map((dir) => partRow(dir, dir, dir)),
+        partRow('other', null, '__other'),
+      ].filter((row): row is TransactionThemeHeatChild => row !== null);
+      if (rows.some((row) => row.label)) children = rows;
+    } else if (key === 'Physical AI') {
+      const rows = [
+        partRow(ROBOT_USE_AGENT_DIR, RUA_LABEL, ROBOT_USE_AGENT_DIR),
+        partRow('other', null, '__other'),
+      ].filter((row): row is TransactionThemeHeatChild => row !== null);
+      if (rows.some((row) => row.label)) children = rows;
+    }
+    return [{
+      key,
+      weight: count,
+      count,
+      prevCount,
+      changePct: change.changePct,
+      trend: change.trend,
+      byType,
+      children,
+    }];
+  });
+
+  // 等笔数时保持 THEME_KEYS 的既定顺序，避免金额或区域设置影响热力图稳定性。
+  return blocks.sort((a, b) => b.weight - a.weight || THEME_KEYS.indexOf(a.key as Theme) - THEME_KEYS.indexOf(b.key as Theme));
+}

@@ -2,10 +2,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Activity, ArrowDown, ArrowUp, Building2, ChartLine, ChevronDown, ChevronRight, ChevronUp, DollarSign, Filter, Globe2, Handshake, Landmark, Link2, Megaphone, Package, Search } from 'lucide-react';
-import { DEALS, DATA_ASOF, dealDateLabel, dealEventType, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, dealDir, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
+import { DEALS, DATA_ASOF, dealDateLabel, dealEventType, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
 import {
-  quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance,
-  weekThemeHeat, changeHeatLevel, type ThemeHeat, type HeatTrend,
+  quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix,
+  transactionThemeHeat, changeHeatLevel,
+  type TransactionThemeHeat, type TransactionThemeHeatChild, type HeatTrend,
   amountStatus, countedAmount, statisticDeals, analyticsSnapshot, eventAmountUSDm, transactionWeekGlance,
 } from '../lib/stats';
 import { DEFAULT_RESEARCH_FILTERS, type ResearchFilters } from '../lib/research';
@@ -18,12 +19,14 @@ import ResponsiveSelect from './ResponsiveSelect';
 import { eventStatusLabel, maSubtypeLabel, secondaryMarketUrl, WORKBENCH_LABELS, type WorkbenchView } from '../lib/workbench';
 import { eventAmountDisplay } from '../lib/eventDisplay';
 import { WorkbenchNav } from './WorkbenchNav';
+import AnalyticsTypeSwitch from './AnalyticsTypeSwitch';
 
 // ═══ 四维统计 ═══════════════════════════════════════════════════════════════
-export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, setFilters }: {
+export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, setFilters, onViewChange }: {
   rows?: Deal[];
   filters?: ResearchFilters;
   setFilters?: (filters: ResearchFilters) => void;
+  onViewChange?: (view: 'financing' | 'ipo' | 'ma') => void;
 }) {
   const statsRows = useMemo(() => statisticDeals(rows), [rows]);
   const q = useMemo(() => quarterly('全部板块', statsRows), [statsRows]);
@@ -78,6 +81,7 @@ export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, s
   const roundNote = `${roundRows.length} 笔 · ${roundRange === '1y' ? '近1年' : roundRange === '6m' ? '近6个月' : '全部'} · ${DATA_ASOF}`;
   return (
     <>
+    {onViewChange && <AnalyticsTypeSwitch view="financing" onChange={onViewChange} />}
     <div className="stats-grid" data-analytics={analyticsProbe}>
       <ChartCard
         no="01" title="交易节奏" sub={rhythmUnit} open={chartOpen('01')}
@@ -189,17 +193,51 @@ function HeatChange({ trend, pct }: { trend: HeatTrend; pct: number | null }) {
   );
 }
 
-function ThemeHeatStrip({ themes, active, counts, onSelect }: {
-  themes: ThemeHeat[];
+type TransactionHeatItem = TransactionThemeHeat | TransactionThemeHeatChild;
+
+function HeatTypeBreakdown({ item, view }: { item: TransactionHeatItem; view: WorkbenchView }) {
+  const { financing, ipo, ma } = item.byType;
+  return (
+    <>
+      {(view === 'overview' || view === 'financing') && (
+        <div><span>股权融资 · {financing.count} 笔</span><b>{moneyShort(financing.usdM)}</b></div>
+      )}
+      {(view === 'overview' || view === 'ipo') && (
+        <div><span>IPO · {ipo.count} 笔</span><b>发行募资 {moneyShort(ipo.usdM)}</b></div>
+      )}
+      {(view === 'overview' || view === 'ma') && (
+        <>
+          <div><span>收并购</span><b>{ma.count} 笔</b></div>
+          <div className="heat-tooltip-sub"><span>公司并购公告对价</span><b>{moneyShort(ma.companyUsdM)}</b></div>
+          <div className="heat-tooltip-sub"><span>资产 / BD 确定付款</span><b>{moneyShort(ma.assetUsdM)}</b></div>
+        </>
+      )}
+    </>
+  );
+}
+
+function heatTypeAria(item: TransactionHeatItem, view: WorkbenchView): string {
+  const { financing, ipo, ma } = item.byType;
+  const parts: string[] = [];
+  if (view === 'overview' || view === 'financing') parts.push(`股权融资 ${financing.count} 笔，融资额 ${moneyShort(financing.usdM)}`);
+  if (view === 'overview' || view === 'ipo') parts.push(`IPO ${ipo.count} 笔，发行募资 ${moneyShort(ipo.usdM)}`);
+  if (view === 'overview' || view === 'ma') {
+    parts.push(`收并购 ${ma.count} 笔，公司并购公告对价 ${moneyShort(ma.companyUsdM)}，资产/BD 确定付款 ${moneyShort(ma.assetUsdM)}`);
+  }
+  return parts.join('；');
+}
+
+function ThemeHeatStrip({ themes, active, view, onSelect }: {
+  themes: TransactionThemeHeat[];
   active: string;
+  view: WorkbenchView;
   onSelect: (theme: string) => void;
-  counts?: Record<string, number>;
 }) {
-  const [tip, setTip] = useState<{ item: ThemeHeat | NonNullable<ThemeHeat['children']>[number]; label: string; countKey: string; x: number; y: number } | null>(null);
-  const showTip = (theme: ThemeHeat, x: number, y: number) => setTip({ item: theme, label: theme.key, countKey: theme.key, x, y });
-  const showChildTip = (theme: ThemeHeat, row: NonNullable<ThemeHeat['children']>[number], x: number, y: number) => {
+  const [tip, setTip] = useState<{ item: TransactionHeatItem; label: string; x: number; y: number } | null>(null);
+  const showTip = (theme: TransactionThemeHeat, x: number, y: number) => setTip({ item: theme, label: theme.key, x, y });
+  const showChildTip = (theme: TransactionThemeHeat, row: TransactionThemeHeatChild, x: number, y: number) => {
     const label = row.label ?? '其他';
-    setTip({ item: row, label: `${theme.key} · ${label}`, countKey: `${theme.key}:${row.key}`, x, y });
+    setTip({ item: row, label: `${theme.key} · ${label}`, x, y });
   };
   return (
     <>
@@ -209,20 +247,22 @@ function ThemeHeatStrip({ themes, active, counts, onSelect }: {
         <span className="week-heat-swipe" aria-hidden="true">左右滑动查看<ChevronRight size={13} strokeWidth={1.8} /></span>
       </div>
       <div className="week-heat-scroll">
+        {themes.length === 0 && <div className="week-heat-empty">当前筛选本周暂无交易</div>}
+        {themes.length > 0 && (
         <div
           className="week-heat-strip"
           data-has-selection={themes.some((theme) => theme.key === active) ? 'true' : undefined}
           role="group"
-          aria-label="本期题材板块融资周环比热力图，面积表示本周融资额，绿涨红跌"
+          aria-label="本期题材板块交易周环比热力图，面积表示本周交易笔数，绿涨红跌"
         >
           {themes.map((theme) => {
             const level = changeHeatLevel(theme.changePct);
             const children = theme.children;
             const selected = active === theme.key;
             const childNotes = children?.map((row) => (
-              `${row.label ?? '其余'} ${moneyShort(row.usdM)}，${heatChangeLabel(row.trend, row.changePct)}`
+              `${row.label ?? '其余'} ${row.count} 笔，${heatChangeLabel(row.trend, row.changePct)}`
             )).join('、');
-            const label = `${theme.key}，本期融资额约 ${moneyShort(theme.usdM)}，${heatChangeLabel(theme.trend, theme.changePct)}${childNotes ? `；${childNotes}` : ''}。点击${selected ? '取消筛选' : '筛选'}交易`;
+            const label = `${theme.key}，本周交易 ${theme.count} 笔，上周 ${theme.prevCount} 笔，${heatChangeLabel(theme.trend, theme.changePct)}；${heatTypeAria(theme, view)}${childNotes ? `；${childNotes}` : ''}。点击${selected ? '取消筛选' : '筛选'}交易`;
             return (
               <button
                 key={theme.key}
@@ -230,7 +270,7 @@ function ThemeHeatStrip({ themes, active, counts, onSelect }: {
                 className={`heat-tile${children ? ' has-rows' : ''}${selected ? ' heat-selected' : ''}`}
                 data-trend={theme.trend}
                 data-heat={level}
-                style={{ flexGrow: theme.usdM, flexBasis: 0 }}
+                style={{ flexGrow: theme.weight, flexBasis: 0 }}
                 onClick={() => onSelect(theme.key)}
                 onPointerEnter={(event) => {
                   if (event.pointerType === 'mouse') showTip(theme, event.clientX + 12, event.clientY + 12);
@@ -260,7 +300,7 @@ function ThemeHeatStrip({ themes, active, counts, onSelect }: {
                         className={`heat-row${row.label ? '' : ' heat-row-unlabeled'}`}
                         data-trend={row.trend}
                         data-heat={changeHeatLevel(row.changePct)}
-                        style={{ flexGrow: row.usdM, flexBasis: 0 }}
+                        style={{ flexGrow: row.weight, flexBasis: 0 }}
                         onPointerEnter={(event) => {
                           if (event.pointerType === 'mouse') showChildTip(theme, row, event.clientX + 12, event.clientY + 12);
                         }}
@@ -278,15 +318,17 @@ function ThemeHeatStrip({ themes, active, counts, onSelect }: {
             );
           })}
         </div>
+        )}
       </div>
     </div>
     {tip && createPortal(
-      <div className="heat-tooltip" role="status" style={{ left: Math.max(8, Math.min(tip.x, window.innerWidth - 250)), top: Math.min(tip.y, window.innerHeight - 150) }}>
-        <div className="heat-tooltip-head"><b>{tip.label}</b><span>{counts?.[tip.countKey] ?? 0} 笔</span></div>
-        <div><span>本周</span><b>{moneyShort(tip.item.usdM)}</b></div>
-        <div><span>上周</span><b>{moneyShort(tip.item.prevUsdM)}</b></div>
+      <div className="heat-tooltip" role="status" style={{ left: Math.max(8, Math.min(tip.x, window.innerWidth - 250)), top: Math.max(8, Math.min(tip.y, window.innerHeight - 300)) }}>
+        <div className="heat-tooltip-head"><b>{tip.label}</b><span>{tip.item.count} 笔</span></div>
+        <div><span>本周交易</span><b>{tip.item.count} 笔</b></div>
+        <div><span>上周交易</span><b>{tip.item.prevCount} 笔</b></div>
         <div><span>环比</span><b>{tip.item.changePct === null ? '新增' : `${tip.item.changePct > 0 ? '+' : ''}${tip.item.changePct}%`}</b></div>
-        {tip.item.prevUsdM > 0 && tip.item.prevUsdM < 10 && <span className="heat-low-base">低基数，幅度仅供参考</span>}
+        <HeatTypeBreakdown item={tip.item} view={view} />
+        {tip.item.prevCount > 0 && tip.item.prevCount < 3 && <span className="heat-low-base">低基数，幅度仅供参考</span>}
       </div>, document.body,
     )}
     </>
@@ -305,24 +347,7 @@ export function WeekGlanceCard({ onSelect, filter, rows = DEALS, view, onViewCha
   onOpenArticles: () => void;
 }) {
   const g = useMemo(() => transactionWeekGlance(rows, view === 'overview' ? 'all' : view), [rows, view]);
-  const heat = useMemo(() => weekThemeHeat(), []);
-  const heatCounts = useMemo(() => {
-    const market = weekGlance();
-    const counts: Record<string, number> = {};
-    for (const deal of statisticDeals()) {
-      if (deal.date < market.weekStart || deal.date > market.weekEnd) continue;
-      const theme = dealTheme(deal);
-      counts[theme] = (counts[theme] ?? 0) + 1;
-      const block = heat.find((item) => item.key === theme);
-      const dir = dealDir(deal);
-      const child = block?.children?.find((row) => row.key === dir) ?? block?.children?.find((row) => row.key === 'other');
-      if (block && child) {
-        const key = `${block.key}:${child.key}`;
-        counts[key] = (counts[key] ?? 0) + 1;
-      }
-    }
-    return counts;
-  }, [heat]);
+  const heat = useMemo(() => transactionThemeHeat(rows, view === 'overview' ? 'all' : view), [rows, view]);
   const ticker = useMemo(() => weeklyTickerArticles(g), [g]);
   const tickerKey = ticker.map((a) => `${a.id}:${a.headline}`).join('|');
   const [tickIndex, setTickIndex] = useState(0);
@@ -503,7 +528,7 @@ export function WeekGlanceCard({ onSelect, filter, rows = DEALS, view, onViewCha
         )}
         {view !== 'overview' && !topDeal && <div className="week-card"><span className="week-label">最大单笔</span><span className="week-value">—</span></div>}
       </div>
-      {(view === 'overview' || view === 'financing') && <ThemeHeatStrip themes={heat} active={filter} counts={heatCounts} onSelect={onTheme} />}
+      <ThemeHeatStrip themes={heat} active={filter} view={view} onSelect={onTheme} />
     </section>
   );
 }
@@ -847,7 +872,7 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
           {eventTerms.map(({ label, value, Icon }) => <div className="event-term" key={label}><span className="event-term-label" aria-label={label}><Icon size={15} strokeWidth={1.8} /><span className="sr-only">{label}</span></span><strong>{value}</strong></div>)}
           {eventType === 'ipo' && (
             <div className="event-term"><span className="event-term-label" aria-label="二级市场"><ChartLine size={15} strokeWidth={1.8} /><span className="sr-only">二级市场</span></span>{secondaryUrl
-              ? <a className="newslink" href={secondaryUrl} target="_blank" rel="noopener noreferrer">查看二级市场交易 ↗</a>
+              ? <a className="newslink" href={secondaryUrl} target="_blank" rel="noopener noreferrer" aria-label={`在东方财富查询 ${deal.ticker} 的二级市场行情与市值（新窗口打开）`}>东方财富查询 {deal.ticker} ↗</a>
               : <strong>{deal.status === 'listed' ? '行情链接未披露' : '尚未上市，暂无二级市场交易'}</strong>}</div>
           )}
         </div>

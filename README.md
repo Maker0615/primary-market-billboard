@@ -81,3 +81,9 @@ npm run build
 - IPO/MA ANALYTICS 提供与 DEAL FLOW 同步的日期区间和交易节奏图（周/月/季；IPO 金额只算正式发行募资，MA 公司对价与资产/BD 确定付款分线）。IPO KPI/分布用“覆盖交易所/交易所分布”。
 - 全部 279 个 IPO/MA 均有显式 `hist`：235 个项目共 1046 条交易前公开股权融资，44 个逐项检索后暂未发现公开股权融资；全库 hist 3169 条。台账在 `research/history-backfill/`，写回脚本 `scripts/apply-history-backfill.mjs` 统一校验后原子提交。
 - 每日新增三类事件均强制 `hist`，MA `progress` 写标的方业务；三类周报新稿均覆盖本周 IPO/MA 核心信息并使用独立覆盖校验，历史归档不重写。详细契约见 `docs/transaction-workbenches.md`，角色规则见 `../CFO.md` 7.4H 与 `../RESEARCHER.md` 第六节。
+
+### v0.1.1 同构统计与热门板块修订（2026-12-25，版本不变）
+
+- ANALYTICS 可直接切换股权融资 / IPO / 收并购；三类统一使用 `.stats-grid + ChartCard` 的 01–04 卡片，移动端逐卡展开，切换与全页 `eventType` 同步。
+- 热门板块覆盖全部三类交易并始终保留在 SUMMARY；面积与周环比使用事件笔数，未披露金额、进程中 IPO/MA 不消失，提示中的金额按融资、IPO、公司对价、资产/BD 分线。点击板块不再强制跳回融资。
+- 已上市 IPO 的二级市场入口改为东方财富，A/H 股使用证券行情页，美股使用带代码的查询入口；IPO/MA 事件条款全部逐行单列。

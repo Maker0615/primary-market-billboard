@@ -290,8 +290,24 @@ test('SUMMARY 类型切换共用自然周且融资、IPO、并购金额不混算
 test('IPO 二级市场链接仅在已上市后开放，并按市场生成代码', () => {
   assert.equal(secondaryMarketUrl(filedIpo), null);
   assert.equal(secondaryMarketUrl(pricedIpo), null);
-  assert.match(secondaryMarketUrl(listedIpo), /0002\.HK\/$/);
-  assert.match(secondaryMarketUrl({ ...listedIpo, listingMarket: 'US', ticker: 'MTSR' }), /MTSR\/$/);
-  assert.match(secondaryMarketUrl({ ...listedIpo, listingMarket: 'A_SHARE', ticker: '600000' }), /600000\.SS\/$/);
-  assert.match(secondaryMarketUrl({ ...listedIpo, listingMarket: 'A_SHARE', ticker: '000001' }), /000001\.SZ\/$/);
+  assert.equal(secondaryMarketUrl(listedIpo), 'https://quote.eastmoney.com/hk/00002.html');
+  assert.equal(
+    secondaryMarketUrl({ ...listedIpo, listingMarket: 'US', ticker: 'MTSR' }),
+    'https://so.eastmoney.com/web/s?keyword=MTSR',
+  );
+  assert.equal(
+    secondaryMarketUrl({ ...listedIpo, listingMarket: 'A_SHARE', ticker: '600000' }),
+    'https://quote.eastmoney.com/sh600000.html',
+  );
+  assert.equal(
+    secondaryMarketUrl({ ...listedIpo, listingMarket: 'A_SHARE', ticker: '000001' }),
+    'https://quote.eastmoney.com/sz000001.html',
+  );
+  assert.equal(
+    secondaryMarketUrl({ ...listedIpo, listingMarket: 'A_SHARE', ticker: '920001.BJ' }),
+    'https://quote.eastmoney.com/bj920001.html',
+  );
+  for (const deal of [listedIpo, { ...listedIpo, listingMarket: 'US', ticker: 'MTSR' }]) {
+    assert.doesNotMatch(secondaryMarketUrl(deal), /finance\.yahoo\.com/);
+  }
 });

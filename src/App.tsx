@@ -386,7 +386,7 @@ export default function App() {
   const selectWeekTheme = (t: string) => {
     const next = dealFilter === t ? '全部' : t;
     weekThemePickedRef.current = next !== '全部';
-    setResearchFilters((current) => normalizeEventFilters({ ...current, eventType: 'financing', track: next }));
+    setResearchFilters((current) => normalizeEventFilters({ ...current, eventType: current.eventType ?? 'all', track: next }));
     setDealViewReset((n) => n + 1);
   };
   const selectWorkbenchView = (view: WorkbenchView) => {
@@ -667,8 +667,8 @@ export default function App() {
         <header className="section-head">
           <span className="section-title">ANALYTICS</span>
         </header>
-        {(workbenchView === 'overview' || workbenchView === 'financing') && <StatsPanel rows={dealList} filters={researchFilters} setFilters={updateResearchFilters} />}
-        {(workbenchView === 'ipo' || workbenchView === 'ma') && <EventAnalytics view={workbenchView} rows={dealList} period={researchFilters.period} onPeriodChange={(period: ResearchPeriod) => updateResearchFilters({ ...researchFilters, period })} />}
+        {(workbenchView === 'overview' || workbenchView === 'financing') && <StatsPanel rows={dealList} filters={researchFilters} setFilters={updateResearchFilters} onViewChange={selectWorkbenchView} />}
+        {(workbenchView === 'ipo' || workbenchView === 'ma') && <EventAnalytics view={workbenchView} rows={dealList} period={researchFilters.period} onPeriodChange={(period: ResearchPeriod) => updateResearchFilters({ ...researchFilters, period })} onViewChange={selectWorkbenchView} />}
       </section>
 
       {/* ── 03 数据源（默认折叠） ── */}

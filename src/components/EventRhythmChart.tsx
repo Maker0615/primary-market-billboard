@@ -3,6 +3,7 @@ import { DATA_ASOF, type Deal } from '../lib/universe';
 import { certainPaymentUSDm, eventAmountUSDm, ipoDeals, maDeals } from '../lib/stats';
 import type { ResearchPeriod } from '../lib/research';
 import { formatUSDmCompact } from '../lib/eventDisplay';
+import ResponsiveSelect from './ResponsiveSelect';
 
 type EventView = 'ipo' | 'ma';
 type Granularity = 'week' | 'month' | 'quarter';
@@ -11,6 +12,7 @@ interface EventRhythmChartProps {
   view: EventView;
   rows: Deal[];
   period: ResearchPeriod;
+  onPeriodChange: (period: ResearchPeriod) => void;
 }
 
 interface RhythmBucket {
@@ -28,6 +30,18 @@ const GRANULARITIES: ReadonlyArray<readonly [Granularity, string]> = [
   ['month', '月度'],
   ['quarter', '季度'],
 ];
+
+const PERIOD_OPTIONS: ReadonlyArray<readonly [ResearchPeriod, string]> = [
+  ['all', '全部时间'],
+  ['1m', '近1月'],
+  ['3m', '近3月'],
+  ['6m', '近6月'],
+  ['1y', '近1年'],
+];
+
+function isResearchPeriod(value: string): value is ResearchPeriod {
+  return PERIOD_OPTIONS.some(([period]) => period === value);
+}
 
 function defaultGranularity(period: ResearchPeriod): Granularity {
   if (period === '1m' || period === '3m') return 'week';
@@ -144,7 +158,7 @@ function amountUpperBound(value: number): number {
   return (Math.ceil((value / magnitude) * 4) / 4) * magnitude;
 }
 
-function EventRhythmChartView({ view, rows, period }: EventRhythmChartProps) {
+function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhythmChartProps) {
   const [granularity, setGranularity] = useState<Granularity>(() => defaultGranularity(period));
   const titleId = useId();
   const descriptionId = useId();
@@ -185,14 +199,23 @@ function EventRhythmChartView({ view, rows, period }: EventRhythmChartProps) {
 
   return (
     <section className="event-rhythm" aria-labelledby={titleId}>
+      <h3 id={titleId} className="event-rhythm-sr-only">{view === 'ipo' ? 'IPO' : '收并购'}交易节奏</h3>
+      <p id={descriptionId} className="event-rhythm-sr-only">
+        {view === 'ipo'
+          ? '笔数含全部 IPO 进程；金额仅计已定价 / 已上市发行募资。'
+          : '笔数含全部收并购事件；两类确定金额分列，已终止不计金额。'}
+      </p>
       <div className="event-rhythm-head">
-        <div className="event-rhythm-heading">
-          <h3 id={titleId}>交易节奏</h3>
-          <p id={descriptionId}>
-            {view === 'ipo'
-              ? '笔数含全部 IPO 进程；金额仅计已定价 / 已上市发行募资。'
-              : '笔数含全部收并购事件；两类确定金额分列，已终止不计金额。'}
-          </p>
+        <div className="event-period-control">
+          <span>日期区间</span>
+          <ResponsiveSelect
+            label="统计日期区间"
+            value={period}
+            options={PERIOD_OPTIONS}
+            onChange={(value) => { if (isResearchPeriod(value)) onPeriodChange(value); }}
+            desktopVariant="range"
+            className="event-period-select"
+          />
         </div>
         <div className="event-rhythm-granularity" role="group" aria-label="交易节奏时间粒度">
           {GRANULARITIES.map(([key, label]) => (

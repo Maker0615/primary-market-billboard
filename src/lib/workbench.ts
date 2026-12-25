@@ -36,21 +36,25 @@ export const eventStatusLabel = (deal: Deal): string => dealEventType(deal) === 
 export const maSubtypeLabel = (subtype?: string): string => MA_TYPE_LABELS[subtype ?? ''] ?? subtype ?? '收并购';
 export const listingMarketLabel = (market?: string): string => IPO_MARKET_LABELS[market ?? ''] ?? market ?? '未披露';
 
-/** 已上市项目的二级市场行情入口；递表、聆讯、招股和定价阶段不伪造交易页面。 */
+/** 已上市项目的二级市场行情入口；递表、聆讯、招股和定价阶段不伪造交易页面。
+ * 使用中国大陆可访问的东方财富，避免 Yahoo Finance 的地区限制页。
+ * A/H 股可稳定定位到证券行情页；美股使用带证券代码的搜索入口，兼容退市或代码变更后的查询。
+ */
 export function secondaryMarketUrl(deal: Deal): string | null {
   if (dealEventType(deal) !== 'ipo' || deal.status !== 'listed' || !deal.ticker) return null;
   const raw = deal.ticker.trim().toUpperCase();
+  if (!raw) return null;
   if (deal.listingMarket === 'HK') {
     const code = raw.replace(/\.HK$/, '').replace(/\D/g, '');
-    return code ? `https://finance.yahoo.com/quote/${encodeURIComponent(`${code.padStart(4, '0')}.HK`)}/` : null;
+    return code ? `https://quote.eastmoney.com/hk/${code.padStart(5, '0')}.html` : null;
   }
   if (deal.listingMarket === 'A_SHARE') {
     const code = raw.replace(/\.(SS|SZ|BJ)$/, '').replace(/\D/g, '');
     if (!code) return null;
     const suffix = raw.endsWith('.SS') || raw.endsWith('.SZ') || raw.endsWith('.BJ')
-      ? raw.slice(-3)
-      : code.startsWith('6') ? '.SS' : code.startsWith('0') || code.startsWith('3') ? '.SZ' : '.BJ';
-    return `https://finance.yahoo.com/quote/${encodeURIComponent(`${code}${suffix}`)}/`;
+      ? raw.slice(-2).toLowerCase()
+      : code.startsWith('6') ? 'sh' : code.startsWith('0') || code.startsWith('3') ? 'sz' : 'bj';
+    return `https://quote.eastmoney.com/${suffix}${code}.html`;
   }
-  return `https://finance.yahoo.com/quote/${encodeURIComponent(raw.replace('.', '-'))}/`;
+  return `https://so.eastmoney.com/web/s?keyword=${encodeURIComponent(raw)}`;
 }
