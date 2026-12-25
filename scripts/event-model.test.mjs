@@ -37,6 +37,7 @@ const {
 } = context.research;
 const { eventAmountDisplay } = context.eventDisplay;
 const { secondaryMarketUrl } = context.workbench;
+const { makeTimeline } = context.rhythm;
 
 let nextId = 900000;
 function makeDeal(overrides = {}) {
@@ -318,5 +319,16 @@ test('IPO 二级市场链接在已上市及已定价美股开放，并按市场�
     const ticker = deal.ticker.trim().toUpperCase();
     const expected = ticker === 'MTSR' ? 'https://stockanalysis.com/stocks/mtsr/' : `https://www.coinglass.com/zh/stocks/${ticker}`;
     assert.equal(secondaryMarketUrl(deal), expected, `${deal.co} 必须直达自己的个股页，退市项目使用历史行情页`);
+  }
+});
+
+test('三类交易节奏均支持中美筛选，跨境项目双侧计入且全部视图不重复', () => {
+  for (const view of ['financing', 'ipo', 'ma']) {
+    const source = view === 'financing' ? financing : view === 'ipo' ? listedIpo : companyMa;
+    const rows = ['CN', 'US', 'CN/US'].map((mkt, index) => ({ ...source, id: 920000 + index, mkt }));
+    const count = (market) => makeTimeline(rows, view, 'all', 'quarter', market).buckets.reduce((sum, bucket) => sum + bucket.count, 0);
+    assert.equal(count('全部'), 3, `${view} 全部市场不得重复`);
+    assert.equal(count('CN'), 2, `${view} 中国包含 CN/US 跨境项目`);
+    assert.equal(count('US'), 2, `${view} 美国包含 CN/US 跨境项目`);
   }
 });

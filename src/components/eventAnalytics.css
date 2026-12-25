@@ -3,6 +3,11 @@
   max-width: 100%;
 }
 
+/* 超宽时间轴只在自身容器滚动；统计区不得把 SVG 的笔数文字计成页面溢出。 */
+#stats.section {
+  overflow-x: clip;
+}
+
 .event-analytics > .analytics-type-switch {
   align-self: flex-end;
   margin: 0 0 2px auto;
@@ -33,6 +38,13 @@
   font-family: var(--sans);
 }
 
+.chart-body > .rhythm-root {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+}
+
 .event-rhythm-head {
   display: flex;
   align-items: center;
@@ -40,6 +52,20 @@
   flex-wrap: wrap;
   gap: 10px 14px;
   min-width: 0;
+}
+
+.event-rhythm-head-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.event-rhythm-fullscreen {
+  width: 36px;
+  height: 36px;
 }
 
 .event-period-control {
@@ -171,9 +197,10 @@
 
 .event-rhythm-svg {
   display: block;
-  width: 100%;
+  width: var(--event-rhythm-width);
   height: auto;
   min-width: 0;
+  max-width: none;
 }
 
 .event-rhythm-grid {
@@ -264,6 +291,32 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* 三类交易共用全屏：浮层内保留日期、市场、粒度控件，绘图区按可用空间增高。 */
+.rhythm-fs-body > .event-rhythm {
+  height: 100%;
+  min-height: 0;
+}
+
+.rhythm-fs .event-rhythm-head,
+.rhythm-fs .event-rhythm-meta,
+.rhythm-fs .event-rhythm-foot {
+  flex-shrink: 0;
+}
+
+.rhythm-fs .event-rhythm-scroll {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.rhythm-fs .event-rhythm-svg {
+  flex: 0 0 auto;
+}
+
+.rhythm-fs .event-rhythm-fullscreen {
+  display: none;
 }
 
 /* 02 · 与融资机构榜共用 HBars，仅增加分组标题和窄标签列。 */
@@ -405,6 +458,11 @@
     gap: 10px;
   }
 
+  .event-rhythm-head-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
   .event-period-control {
     width: 100%;
     justify-content: space-between;
@@ -433,11 +491,6 @@
     white-space: normal;
   }
 
-  .event-rhythm-svg {
-    width: var(--event-rhythm-width);
-    max-width: none;
-  }
-
   .event-rhythm-mobile-hint {
     display: inline;
   }
@@ -449,6 +502,11 @@
 
   .event-theme .donut-legend {
     width: 100%;
+  }
+
+  .event-rhythm-head-actions {
+    display: grid;
+    grid-template-columns: 1fr;
   }
 
   .event-metric dd {

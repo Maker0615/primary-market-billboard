@@ -1,36 +1,33 @@
-import { useId, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
+import { Maximize2, X } from 'lucide-react';
 import { DATA_ASOF, type Deal } from '../lib/universe';
-import { certainPaymentUSDm, eventAmountUSDm, ipoDeals, maDeals } from '../lib/stats';
+import { ipoDeals, maDeals, statisticDeals } from '../lib/stats';
 import type { ResearchPeriod } from '../lib/research';
+import { makeTimeline, type EventRhythmView, type RhythmGranularity, type RhythmMarket } from '../lib/eventRhythm';
 import { formatUSDmCompact } from '../lib/eventDisplay';
+import { useIsMobile } from '../lib/useIsMobile';
 import ResponsiveSelect from './ResponsiveSelect';
-
-type EventView = 'ipo' | 'ma';
-type Granularity = 'week' | 'month' | 'quarter';
+import './eventAnalytics.css';
 
 interface EventRhythmChartProps {
-  view: EventView;
+  view: EventRhythmView;
   rows: Deal[];
   period: ResearchPeriod;
   onPeriodChange: (period: ResearchPeriod) => void;
 }
 
-interface RhythmBucket {
-  key: string;
-  label: string;
-  fullLabel: string;
-  count: number;
-  ipoAmount: number;
-  companyAmount: number;
-  assetAmount: number;
-}
-
-const GRANULARITIES: ReadonlyArray<readonly [Granularity, string]> = [
+const VIEW_LABELS: Record<EventRhythmView, string> = { financing: '股权融资', ipo: 'IPO', ma: '收并购' };
+const GRANULARITIES: ReadonlyArray<readonly [RhythmGranularity, string]> = [
   ['week', '周度'],
   ['month', '月度'],
   ['quarter', '季度'],
 ];
-
+const MARKETS: ReadonlyArray<readonly [RhythmMarket, string]> = [
+  ['全部', '全部'],
+  ['CN', '中国'],
+  ['US', '美国'],
+];
 const PERIOD_OPTIONS: ReadonlyArray<readonly [ResearchPeriod, string]> = [
   ['all', '全部时间'],
   ['1m', '近1月'],
@@ -43,108 +40,10 @@ function isResearchPeriod(value: string): value is ResearchPeriod {
   return PERIOD_OPTIONS.some(([period]) => period === value);
 }
 
-function defaultGranularity(period: ResearchPeriod): Granularity {
+function defaultGranularity(period: ResearchPeriod): RhythmGranularity {
   if (period === '1m' || period === '3m') return 'week';
   if (period === '6m' || period === '1y') return 'month';
   return 'quarter';
-}
-
-function utcDate(value: string): Date {
-  return new Date(`${value}T00:00:00Z`);
-}
-
-function isoDate(value: Date): string {
-  return value.toISOString().slice(0, 10);
-}
-
-function subtractMonths(end: Date, months: number): Date {
-  const endDay = end.getUTCDate();
-  const start = new Date(end);
-  start.setUTCDate(1);
-  start.setUTCMonth(start.getUTCMonth() - months);
-  const daysInMonth = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0)).getUTCDate();
-  start.setUTCDate(Math.min(endDay, daysInMonth));
-  return start;
-}
-
-function bucketStart(value: Date, granularity: Granularity): Date {
-  const start = new Date(value);
-  if (granularity === 'week') {
-    const day = start.getUTCDay() || 7;
-    start.setUTCDate(start.getUTCDate() - day + 1);
-  } else {
-    start.setUTCDate(1);
-    if (granularity === 'quarter') start.setUTCMonth(Math.floor(start.getUTCMonth() / 3) * 3);
-  }
-  return start;
-}
-
-function advanceBucket(value: Date, granularity: Granularity): Date {
-  const next = new Date(value);
-  if (granularity === 'week') next.setUTCDate(next.getUTCDate() + 7);
-  else next.setUTCMonth(next.getUTCMonth() + (granularity === 'month' ? 1 : 3));
-  return next;
-}
-
-function bucketLabel(start: Date, granularity: Granularity): { label: string; fullLabel: string } {
-  const year = start.getUTCFullYear();
-  const month = start.getUTCMonth() + 1;
-  if (granularity === 'week') {
-    const key = isoDate(start);
-    return { label: `${String(month).padStart(2, '0')}/${key.slice(8)}`, fullLabel: `${key} 起当周` };
-  }
-  if (granularity === 'month') {
-    return {
-      label: `${String(year).slice(2)}-${String(month).padStart(2, '0')}`,
-      fullLabel: `${year}年${month}月`,
-    };
-  }
-  const quarter = Math.floor(start.getUTCMonth() / 3) + 1;
-  return { label: `${year} Q${quarter}`, fullLabel: `${year}年第${quarter}季度` };
-}
-
-function makeTimeline(eventRows: Deal[], view: EventView, period: ResearchPeriod, granularity: Granularity) {
-  const end = utcDate(DATA_ASOF);
-  const months = period === '1m' ? 1 : period === '3m' ? 3 : period === '6m' ? 6 : 12;
-  const earliest = eventRows.reduce((value, deal) => (deal.date < value ? deal.date : value), DATA_ASOF);
-  const rangeStart = period === 'all' ? isoDate(utcDate(earliest)) : isoDate(subtractMonths(end, months));
-  const first = bucketStart(utcDate(rangeStart), granularity);
-  const last = bucketStart(end, granularity);
-  const buckets: RhythmBucket[] = [];
-  const byKey = new Map<string, RhythmBucket>();
-
-  for (let cursor = first; cursor.getTime() <= last.getTime(); cursor = advanceBucket(cursor, granularity)) {
-    const key = isoDate(cursor);
-    const labels = bucketLabel(cursor, granularity);
-    const bucket: RhythmBucket = {
-      key,
-      ...labels,
-      count: 0,
-      ipoAmount: 0,
-      companyAmount: 0,
-      assetAmount: 0,
-    };
-    buckets.push(bucket);
-    byKey.set(key, bucket);
-  }
-
-  for (const deal of eventRows) {
-    const key = isoDate(bucketStart(utcDate(deal.date), granularity));
-    const bucket = byKey.get(key);
-    if (!bucket) continue;
-    bucket.count += 1;
-    if (view === 'ipo') {
-      if (deal.status === 'priced' || deal.status === 'listed') bucket.ipoAmount += eventAmountUSDm(deal);
-      continue;
-    }
-    if (deal.status === 'terminated') continue;
-    if (deal.eventSubtype === 'company_acquisition' || deal.eventSubtype === 'merger') {
-      bucket.companyAmount += certainPaymentUSDm(deal);
-    } else {
-      bucket.assetAmount += certainPaymentUSDm(deal);
-    }
-  }
-  return { buckets, rangeStart };
 }
 
 function countUpperBound(value: number): number {
@@ -159,17 +58,75 @@ function amountUpperBound(value: number): number {
 }
 
 function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhythmChartProps) {
-  const [granularity, setGranularity] = useState<Granularity>(() => defaultGranularity(period));
+  const [granularity, setGranularity] = useState<RhythmGranularity>(() => defaultGranularity(period));
+  const [market, setMarket] = useState<RhythmMarket>('全部');
+  const [full, setFull] = useState(false);
+  const [fullSize, setFullSize] = useState<{ width: number; height: number } | null>(null);
   const titleId = useId();
   const descriptionId = useId();
-  const eventRows = useMemo(() => (view === 'ipo' ? ipoDeals(rows) : maDeals(rows)), [rows, view]);
+  const isMobile = useIsMobile();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const savedScrollRef = useRef(0);
+  const eventRows = useMemo(() => {
+    if (view === 'financing') return statisticDeals(rows);
+    return view === 'ipo' ? ipoDeals(rows) : maDeals(rows);
+  }, [rows, view]);
   const { buckets, rangeStart } = useMemo(
-    () => makeTimeline(eventRows, view, period, granularity),
-    [eventRows, granularity, period, view],
+    () => makeTimeline(eventRows, view, period, granularity, market),
+    [eventRows, granularity, market, period, view],
   );
 
-  const width = Math.max(640, buckets.length * 52 + 126);
-  const height = 300;
+  useLayoutEffect(() => {
+    if (!full) return;
+    const element = scrollRef.current;
+    if (!element) return;
+    const measure = () => {
+      const width = element.clientWidth;
+      const height = element.clientHeight;
+      if (width <= 0 || height <= 0) return;
+      setFullSize((current) => current?.width === width && current.height === height ? current : { width, height });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    window.addEventListener('resize', measure);
+    window.addEventListener('orientationchange', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('orientationchange', measure);
+    };
+  }, [full]);
+
+  useEffect(() => {
+    if (!full) return;
+    const root = document.documentElement;
+    const previousOverflow = document.body.style.overflow;
+    const previousPadding = document.body.style.paddingRight;
+    const scrollGap = window.innerWidth - root.clientWidth;
+    root.classList.add('rhythm-fs-open');
+    document.body.style.overflow = 'hidden';
+    if (scrollGap > 0) document.body.style.paddingRight = `${scrollGap}px`;
+    const timer = window.setTimeout(() => closeRef.current?.focus({ preventScroll: true }), 40);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setFull(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.clearTimeout(timer);
+      root.classList.remove('rhythm-fs-open');
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPadding;
+      document.removeEventListener('keydown', onKeyDown);
+      window.scrollTo({ top: savedScrollRef.current, behavior: 'instant' as ScrollBehavior });
+    };
+  }, [full]);
+
+  const naturalWidth = Math.max(640, buckets.length * 52 + 126);
+  const width = full && fullSize ? Math.max(fullSize.width, buckets.length * 52 + 126) : naturalWidth;
+  const height = full && fullSize ? Math.max(300, fullSize.height) : 300;
   const left = 52;
   const right = 72;
   const top = 34;
@@ -180,31 +137,37 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
   const step = plotWidth / buckets.length;
   const x = (index: number) => left + step * (index + 0.5);
   const countMax = countUpperBound(Math.max(0, ...buckets.map((bucket) => bucket.count)));
-  const amountMax = amountUpperBound(Math.max(0, ...buckets.flatMap((bucket) => (
-    view === 'ipo' ? [bucket.ipoAmount] : [bucket.companyAmount, bucket.assetAmount]
-  ))));
+  const amountMax = amountUpperBound(Math.max(0, ...buckets.flatMap((bucket) => {
+    if (view === 'financing') return [bucket.financingAmount];
+    return view === 'ipo' ? [bucket.ipoAmount] : [bucket.companyAmount, bucket.assetAmount];
+  })));
   const yCount = (count: number) => plotBottom - (count / countMax) * plotHeight;
   const yAmount = (amount: number) => plotBottom - (amount / amountMax) * plotHeight;
   const barWidth = Math.min(24, step * 0.42);
   const labelEvery = buckets.length > 24 ? Math.ceil(buckets.length / 18) : buckets.length > 12 ? 2 : 1;
   const svgStyle = { '--event-rhythm-width': `${width}px` } as CSSProperties;
-  const amountSeries = view === 'ipo'
-    ? [{ key: 'ipoAmount' as const, label: '发行募资', className: 'event-rhythm-line-primary' }]
-    : [
-      { key: 'companyAmount' as const, label: '公司并购公告对价', className: 'event-rhythm-line-primary' },
-      { key: 'assetAmount' as const, label: '资产 / BD 确定付款', className: 'event-rhythm-line-secondary' },
-    ];
+  const amountSeries = view === 'financing'
+    ? [{ key: 'financingAmount' as const, label: '融资金额', className: 'event-rhythm-line-primary' }]
+    : view === 'ipo'
+      ? [{ key: 'ipoAmount' as const, label: '发行募资', className: 'event-rhythm-line-primary' }]
+      : [
+        { key: 'companyAmount' as const, label: '公司并购公告对价', className: 'event-rhythm-line-primary' },
+        { key: 'assetAmount' as const, label: '资产 / BD 确定付款', className: 'event-rhythm-line-secondary' },
+      ];
   const granularityLabel = GRANULARITIES.find(([key]) => key === granularity)?.[1] ?? '';
+  const marketLabel = MARKETS.find(([key]) => key === market)?.[1] ?? '全部';
+  const viewLabel = VIEW_LABELS[view];
   const ticks = [0, 1, 2, 3, 4];
+  const description = view === 'financing'
+    ? '笔数为股权融资统计样本；金额包含有公开披露的融资与估算，未披露金额只计笔数。'
+    : view === 'ipo'
+      ? '笔数含全部 IPO 进程；金额仅计已定价 / 已上市发行募资。'
+      : '笔数含全部收并购事件；两类确定金额分列，已终止不计金额。';
 
-  return (
-    <section className="event-rhythm" aria-labelledby={titleId}>
-      <h3 id={titleId} className="event-rhythm-sr-only">{view === 'ipo' ? 'IPO' : '收并购'}交易节奏</h3>
-      <p id={descriptionId} className="event-rhythm-sr-only">
-        {view === 'ipo'
-          ? '笔数含全部 IPO 进程；金额仅计已定价 / 已上市发行募资。'
-          : '笔数含全部收并购事件；两类确定金额分列，已终止不计金额。'}
-      </p>
+  const chart = (
+    <section className="event-rhythm" aria-labelledby={titleId} data-event-view={view} data-market={market}>
+      <h3 id={titleId} className="event-rhythm-sr-only">{viewLabel}交易节奏</h3>
+      <p id={descriptionId} className="event-rhythm-sr-only">{description}</p>
       <div className="event-rhythm-head">
         <div className="event-period-control">
           <span>日期区间</span>
@@ -217,18 +180,46 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
             className="event-period-select"
           />
         </div>
-        <div className="event-rhythm-granularity" role="group" aria-label="交易节奏时间粒度">
-          {GRANULARITIES.map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              className={granularity === key ? 'event-rhythm-granularity-on' : ''}
-              aria-pressed={granularity === key}
-              onClick={() => setGranularity(key)}
-            >
-              {label}
-            </button>
-          ))}
+        <div className="event-rhythm-head-actions">
+          <div className="event-rhythm-granularity event-rhythm-market" role="group" aria-label="交易市场范围">
+            {MARKETS.map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                className={market === key ? 'event-rhythm-granularity-on' : ''}
+                aria-pressed={market === key}
+                onClick={() => setMarket(key)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="event-rhythm-granularity" role="group" aria-label="交易节奏时间粒度">
+            {GRANULARITIES.map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                className={granularity === key ? 'event-rhythm-granularity-on' : ''}
+                aria-pressed={granularity === key}
+                onClick={() => setGranularity(key)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <button
+            ref={triggerRef}
+            type="button"
+            className="q-fs-btn event-rhythm-fullscreen"
+            aria-label="全屏查看交易节奏"
+            onClick={() => {
+              savedScrollRef.current = window.scrollY;
+              setFullSize(null);
+              setFull(true);
+            }}
+          >
+            <Maximize2 size={14} aria-hidden="true" />
+          </button>
         </div>
       </div>
 
@@ -242,10 +233,10 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
             </span>
           ))}
         </div>
-        <span className="event-rhythm-units">{granularityLabel} · 左轴：笔 · 右轴：美元（M / B）</span>
+        <span className="event-rhythm-units">{marketLabel} · {granularityLabel} · 左轴：笔 · 右轴：美元（M / B）</span>
       </div>
 
-      <div className="event-rhythm-scroll" role="region" aria-label={`${granularityLabel}交易节奏图，可横向滚动`} tabIndex={0}>
+      <div ref={scrollRef} className="event-rhythm-scroll" role="region" aria-label={`${marketLabel}${granularityLabel}交易节奏图，可横向滚动`} tabIndex={0}>
         <svg
           className="event-rhythm-svg"
           viewBox={`0 0 ${width} ${height}`}
@@ -330,7 +321,7 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
 
       <table className="event-rhythm-sr-only">
         <caption>
-          {view === 'ipo' ? 'IPO' : '收并购'}{granularityLabel}交易节奏数据，{rangeStart} 至 {DATA_ASOF}；金额单位为美元。
+          {viewLabel}{marketLabel}{granularityLabel}交易节奏数据，{rangeStart} 至 {DATA_ASOF}；金额单位为美元。
         </caption>
         <thead>
           <tr>
@@ -351,9 +342,27 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
       </table>
     </section>
   );
+
+  if (!full) return <div className="rhythm-root">{chart}</div>;
+  return createPortal(
+    <div className={`rhythm-fs event-rhythm-fs${isMobile ? ' rhythm-fs-mobile' : ''}`} role="dialog" aria-modal="true" aria-label={`${viewLabel}交易节奏全屏`}>
+      <div className="rhythm-fs-inner">
+        <div className="rhythm-fs-head">
+          <span className="chart-no">01</span>
+          <span className="chart-title">交易节奏</span>
+          <span className="chart-sub">{viewLabel} · {marketLabel} · {granularityLabel}</span>
+          <button ref={closeRef} type="button" className="rhythm-fs-close" onClick={() => setFull(false)} aria-label="退出全屏">
+            <X size={19} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="rhythm-fs-body">{chart}</div>
+      </div>
+    </div>,
+    document.body,
+  );
 }
 
 export default function EventRhythmChart(props: EventRhythmChartProps) {
-  // key 在日期区间变化时重建本地粒度状态；无需 effect，也不会保留上一次手动选择。
+  // 日期区间变化时重建本地粒度状态；市场与全屏操作始终保留在当前组件内。
   return <EventRhythmChartView key={props.period} {...props} />;
 }

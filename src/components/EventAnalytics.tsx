@@ -7,7 +7,6 @@ import { useIsMobile } from '../lib/useIsMobile';
 import AnalyticsTypeSwitch from './AnalyticsTypeSwitch';
 import EventRhythmChart from './EventRhythmChart';
 import { ChartCard, DONUT_COLORS, HBars, ThemeDonut } from './charts';
-import './eventAnalytics.css';
 
 const PERIOD_LABELS: Record<ResearchPeriod, string> = {
   all: '全部时间',

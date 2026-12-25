@@ -4,14 +4,15 @@ import { createPortal } from 'react-dom';
 import { Activity, ArrowDown, ArrowUp, Building2, ChartLine, ChevronDown, ChevronRight, ChevronUp, DollarSign, Filter, Globe2, Handshake, Landmark, Link2, Megaphone, Package, Search } from 'lucide-react';
 import { DEALS, DATA_ASOF, dealDateLabel, dealEventType, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
 import {
-  quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix,
+  byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix,
   transactionThemeHeat, changeHeatLevel,
   type TransactionThemeHeat, type TransactionThemeHeatChild, type HeatTrend,
   amountStatus, countedAmount, statisticDeals, analyticsSnapshot, eventAmountUSDm, transactionWeekGlance,
 } from '../lib/stats';
 import { DEFAULT_RESEARCH_FILTERS, type ResearchFilters } from '../lib/research';
 import { moneyShort, weeklyTickerArticles } from '../lib/weekly';
-import { QuarterlyChart, HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, IVORY, GRAY, DONUT_COLORS } from './charts';
+import { HBars, RoundStackedBars, ThemeDonut, ChartCard, GOLD, IVORY, GRAY, DONUT_COLORS } from './charts';
+import EventRhythmChart from './EventRhythmChart';
 import { useIsMobile } from '../lib/useIsMobile';
 import { shieldNextClick } from '../lib/overlayDismiss';
 import { InfoTip } from './InfoTip';
@@ -29,8 +30,6 @@ export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, s
   onViewChange?: (view: 'financing' | 'ipo' | 'ma') => void;
 }) {
   const statsRows = useMemo(() => statisticDeals(rows), [rows]);
-  const q = useMemo(() => quarterly('全部板块', statsRows), [statsRows]);
-  const [rhythmUnit, setRhythmUnit] = useState('周度');
   const themes = useMemo(() => byTheme(statsRows), [statsRows]);
   const dirs = useMemo(() => byScienceDir(statsRows), [statsRows]);
   const themeOrder = useMemo(() => themes.map((t) => t.key), [themes]);
@@ -84,14 +83,15 @@ export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, s
     {onViewChange && <AnalyticsTypeSwitch view="financing" onChange={onViewChange} />}
     <div className="stats-grid" data-analytics={analyticsProbe}>
       <ChartCard
-        no="01" title="交易节奏" sub={rhythmUnit} open={chartOpen('01')}
+        no="01" title="交易节奏" sub={`${statsRows.length} 笔`} open={chartOpen('01')}
         onToggle={isMobile ? () => toggleChart('01') : undefined}
         note={rhythmNote}
       >
-        <QuarterlyChart
-          data={q} deals={statsRows} onUnitChange={setRhythmUnit}
-          track={filters.track === '全部' ? '全部板块' : filters.track}
-          onTrackChange={(track) => setFilters?.({ ...filters, track: track === '全部板块' ? '全部' : track })}
+        <EventRhythmChart
+          view="financing"
+          rows={statsRows}
+          period={filters.period}
+          onPeriodChange={(period) => setFilters?.({ ...filters, period })}
         />
       </ChartCard>
       <ChartCard no="02" title="轮次分布" sub={roundNote} open={chartOpen('02')} onToggle={isMobile ? () => toggleChart('02') : undefined}>
