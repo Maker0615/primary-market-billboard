@@ -6,6 +6,7 @@ const context = await loadAnalyticsContext();
 after(async () => context.close());
 
 const {
+  DEALS,
   dealEventType,
   dealEventSubtype,
   dealValuation,
@@ -289,12 +290,12 @@ test('SUMMARY 类型切换共用自然周且融资、IPO、并购金额不混算
 
 test('IPO 二级市场链接在已上市及已定价美股开放，并按市场生成代码', () => {
   assert.equal(secondaryMarketUrl(filedIpo), null);
-  assert.equal(secondaryMarketUrl(pricedIpo), 'https://www.coinglass.com/zh');
+  assert.equal(secondaryMarketUrl(pricedIpo), 'https://www.coinglass.com/zh/stocks/SMAL');
   assert.equal(secondaryMarketUrl({ ...pricedIpo, listingMarket: 'HK' }), null);
   assert.equal(secondaryMarketUrl(listedIpo), 'https://quote.eastmoney.com/hk/00002.html');
   assert.equal(
     secondaryMarketUrl({ ...listedIpo, listingMarket: 'US', ticker: 'MTSR' }),
-    'https://www.coinglass.com/zh',
+    'https://stockanalysis.com/stocks/mtsr/',
   );
   assert.equal(
     secondaryMarketUrl({ ...listedIpo, listingMarket: 'A_SHARE', ticker: '600000' }),
@@ -310,5 +311,12 @@ test('IPO 二级市场链接在已上市及已定价美股开放，并按市场�
   );
   for (const deal of [listedIpo, { ...listedIpo, listingMarket: 'US', ticker: 'MTSR' }]) {
     assert.doesNotMatch(secondaryMarketUrl(deal), /finance\.yahoo\.com/);
+  }
+  const eligibleUsDeals = DEALS.filter((deal) => dealEventType(deal) === 'ipo' && deal.listingMarket === 'US' && deal.ticker && (deal.status === 'listed' || deal.status === 'priced'));
+  assert(eligibleUsDeals.length > 1, '必须覆盖多个真实美股 IPO，而非只检查 ANT');
+  for (const deal of eligibleUsDeals) {
+    const ticker = deal.ticker.trim().toUpperCase();
+    const expected = ticker === 'MTSR' ? 'https://stockanalysis.com/stocks/mtsr/' : `https://www.coinglass.com/zh/stocks/${ticker}`;
+    assert.equal(secondaryMarketUrl(deal), expected, `${deal.co} 必须直达自己的个股页，退市项目使用历史行情页`);
   }
 });

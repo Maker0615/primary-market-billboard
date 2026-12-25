@@ -830,7 +830,7 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
     ['权益地区', deal.territories?.join('、') || '未披露'],
   ] : [];
   const secondaryUrl = eventType === 'ipo' ? secondaryMarketUrl(deal) : null;
-  const secondarySource = deal.listingMarket === 'US' ? 'Coinglass' : '东方财富';
+  const secondarySource = secondaryUrl?.includes('coinglass.com') ? 'Coinglass' : secondaryUrl?.includes('stockanalysis.com') ? 'StockAnalysis' : '东方财富';
   return (
     <div className="panel detail">
       <div className="detail-co">{deal.co}</div>
@@ -873,7 +873,7 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
           {eventTerms.map(({ label, value, Icon }) => <div className="event-term" key={label}><span className="event-term-label" aria-label={label}><Icon size={15} strokeWidth={1.8} /><span className="sr-only">{label}</span></span><strong>{value}</strong></div>)}
           {eventType === 'ipo' && (
             <div className="event-term"><span className="event-term-label" aria-label="二级市场"><ChartLine size={15} strokeWidth={1.8} /><span className="sr-only">二级市场</span></span>{secondaryUrl
-              ? <a className="newslink" href={secondaryUrl} target="_blank" rel="noopener noreferrer" aria-label={`在${secondarySource}查询 ${deal.ticker} 的二级市场行情与市值（新窗口打开）`}>{secondarySource}查询 {deal.ticker} ↗</a>
+              ? <a className="newslink" href={secondaryUrl} target="_blank" rel="noopener noreferrer" aria-label={`在${secondarySource}查看 ${deal.ticker} 的二级市场行情与市值（新窗口打开）`}>{secondarySource} {deal.ticker} ↗</a>
               : <strong>{deal.status === 'listed' ? '行情链接未披露' : '尚未上市，暂无二级市场交易'}</strong>}</div>
           )}
         </div>

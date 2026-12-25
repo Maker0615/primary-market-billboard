@@ -165,7 +165,7 @@ try {
   assert.match(ipoDetail, /二级市场/);
   assert.match(ipoDetail, /历史融资/);
   assert.doesNotMatch(ipoDetail, /上市市值|上市市场|全球发售/);
-  assert.equal(await evaluate(`document.querySelector('.event-term a[href*="coinglass.com"]')?.getAttribute('href') ?? ''`), 'https://www.coinglass.com/zh');
+  assert.equal(await evaluate(`document.querySelector('.event-term a[href*="stockanalysis.com"]')?.getAttribute('href') ?? ''`), 'https://stockanalysis.com/stocks/mtsr/');
   assert.equal(await evaluate(`[...document.querySelectorAll('.event-terms .event-term')].every((term, index, terms) => index === 0 || term.getBoundingClientRect().top > terms[index - 1].getBoundingClientRect().top)`), true);
   assert.doesNotMatch(ipoDetail, /股比稀释10%推算/);
   await evaluate(`document.querySelector('.hist-toggle').click()`);
@@ -180,9 +180,9 @@ try {
   const pricedUsDetail = await evaluate(`document.querySelector('.modal').textContent`);
   assert.match(pricedUsDetail, /Anthropic PBC/);
   assert.match(pricedUsDetail, /已定价/);
-  assert.match(pricedUsDetail, /Coinglass查询 ANT/);
+  assert.match(pricedUsDetail, /Coinglass ANT/);
   assert.doesNotMatch(pricedUsDetail, /尚未上市，暂无二级市场交易/);
-  assert.equal(await evaluate(`document.querySelector('.event-term a[href*="coinglass.com"]')?.getAttribute('href') ?? ''`), 'https://www.coinglass.com/zh');
+  assert.equal(await evaluate(`document.querySelector('.event-term a[href*="coinglass.com"]')?.getAttribute('href') ?? ''`), 'https://www.coinglass.com/zh/stocks/ANT');
   await screenshot('ipo-priced-us-detail-dark.png');
   await evaluate(`document.querySelector('.modal-close').click()`);
 
