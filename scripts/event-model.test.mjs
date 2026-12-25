@@ -287,9 +287,10 @@ test('SUMMARY 类型切换共用自然周且融资、IPO、并购金额不混算
   assert.equal(overview.topDeal, null);
 });
 
-test('IPO 二级市场链接仅在已上市后开放，并按市场生成代码', () => {
+test('IPO 二级市场链接在已上市及已定价美股开放，并按市场生成代码', () => {
   assert.equal(secondaryMarketUrl(filedIpo), null);
-  assert.equal(secondaryMarketUrl(pricedIpo), null);
+  assert.equal(secondaryMarketUrl(pricedIpo), 'https://www.coinglass.com/zh');
+  assert.equal(secondaryMarketUrl({ ...pricedIpo, listingMarket: 'HK' }), null);
   assert.equal(secondaryMarketUrl(listedIpo), 'https://quote.eastmoney.com/hk/00002.html');
   assert.equal(
     secondaryMarketUrl({ ...listedIpo, listingMarket: 'US', ticker: 'MTSR' }),

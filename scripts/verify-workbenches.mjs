@@ -176,6 +176,16 @@ try {
   await evaluate(`document.querySelector('.modal-close').click()`);
   pass('IPO 详情不显示融资估值推算');
 
+  await navigate('?eventType=ipo&deal=1037');
+  const pricedUsDetail = await evaluate(`document.querySelector('.modal').textContent`);
+  assert.match(pricedUsDetail, /Anthropic PBC/);
+  assert.match(pricedUsDetail, /已定价/);
+  assert.match(pricedUsDetail, /Coinglass查询 ANT/);
+  assert.doesNotMatch(pricedUsDetail, /尚未上市，暂无二级市场交易/);
+  assert.equal(await evaluate(`document.querySelector('.event-term a[href*="coinglass.com"]')?.getAttribute('href') ?? ''`), 'https://www.coinglass.com/zh');
+  await screenshot('ipo-priced-us-detail-dark.png');
+  await evaluate(`document.querySelector('.modal-close').click()`);
+
   await evaluate(`document.querySelector('select[aria-label="交易类型"]').value = 'ma'`);
   await evaluate(`document.querySelector('select[aria-label="交易类型"]').dispatchEvent(new Event('change', { bubbles: true }))`);
   await wait();
