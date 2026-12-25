@@ -246,7 +246,6 @@ function EventRhythmChartView({ view, rows, period, onPeriodChange }: EventRhyth
             </span>
           ))}
         </div>
-        <span className="event-rhythm-units">{marketLabel} · {sector} · {granularityLabel} · 左轴：笔 · 右轴：美元（M / B）</span>
       </div>
 
       <div ref={scrollRef} className="event-rhythm-scroll" role="region" aria-label={`${marketLabel}${sector}${granularityLabel}交易节奏图`} tabIndex={0}>

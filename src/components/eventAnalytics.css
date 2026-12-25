@@ -173,17 +173,13 @@
   border-top: 2px solid currentColor;
 }
 
+/* 金额线使用紫色系提高与绿色笔数柱的对比度；主/次线复用主题内置紫与蓝紫。 */
 .event-rhythm-line-primary {
-  color: var(--gold-bright);
+  color: var(--donut-7);
 }
 
 .event-rhythm-line-secondary {
-  color: var(--us-blue);
-}
-
-.event-rhythm-units {
-  margin-left: auto;
-  white-space: nowrap;
+  color: var(--donut-2);
 }
 
 .event-rhythm-scroll {
@@ -436,12 +432,6 @@
     grid-template-columns: 1fr;
     gap: 14px;
   }
-
-  .event-rhythm-units {
-    width: 100%;
-    margin-left: 0;
-    white-space: normal;
-  }
 }
 
 @media (max-width: 900px) {
@@ -489,12 +479,6 @@
 
   .event-rhythm-granularity button {
     min-height: 36px;
-  }
-
-  .event-rhythm-units {
-    width: 100%;
-    margin-left: 0;
-    white-space: normal;
   }
 
   .event-rhythm-mobile-hint {
