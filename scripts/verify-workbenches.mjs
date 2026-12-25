@@ -165,7 +165,7 @@ try {
   assert.match(ipoDetail, /二级市场/);
   assert.match(ipoDetail, /历史融资/);
   assert.doesNotMatch(ipoDetail, /上市市值|上市市场|全球发售/);
-  assert.match(await evaluate(`document.querySelector('.event-term a[href*="eastmoney.com"]')?.getAttribute('href') ?? ''`), /keyword=MTSR/);
+  assert.equal(await evaluate(`document.querySelector('.event-term a[href*="coinglass.com"]')?.getAttribute('href') ?? ''`), 'https://www.coinglass.com/zh');
   assert.equal(await evaluate(`[...document.querySelectorAll('.event-terms .event-term')].every((term, index, terms) => index === 0 || term.getBoundingClientRect().top > terms[index - 1].getBoundingClientRect().top)`), true);
   assert.doesNotMatch(ipoDetail, /股比稀释10%推算/);
   await evaluate(`document.querySelector('.hist-toggle').click()`);

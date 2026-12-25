@@ -293,7 +293,7 @@ test('IPO 二级市场链接仅在已上市后开放，并按市场生成代码'
   assert.equal(secondaryMarketUrl(listedIpo), 'https://quote.eastmoney.com/hk/00002.html');
   assert.equal(
     secondaryMarketUrl({ ...listedIpo, listingMarket: 'US', ticker: 'MTSR' }),
-    'https://so.eastmoney.com/web/s?keyword=MTSR',
+    'https://www.coinglass.com/zh',
   );
   assert.equal(
     secondaryMarketUrl({ ...listedIpo, listingMarket: 'A_SHARE', ticker: '600000' }),

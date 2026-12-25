@@ -37,8 +37,8 @@ export const maSubtypeLabel = (subtype?: string): string => MA_TYPE_LABELS[subty
 export const listingMarketLabel = (market?: string): string => IPO_MARKET_LABELS[market ?? ''] ?? market ?? '未披露';
 
 /** 已上市项目的二级市场行情入口；递表、聆讯、招股和定价阶段不伪造交易页面。
- * 使用中国大陆可访问的东方财富，避免 Yahoo Finance 的地区限制页。
- * A/H 股可稳定定位到证券行情页；美股使用带证券代码的搜索入口，兼容退市或代码变更后的查询。
+ * 使用中国大陆可访问的东方财富与 Coinglass，避免 Yahoo Finance 的地区限制页。
+ * A/H 股可稳定定位到东方财富证券行情页；美股使用 Coinglass 中文站查询，兼容退市或代码变更后的检索。
  */
 export function secondaryMarketUrl(deal: Deal): string | null {
   if (dealEventType(deal) !== 'ipo' || deal.status !== 'listed' || !deal.ticker) return null;
@@ -56,5 +56,5 @@ export function secondaryMarketUrl(deal: Deal): string | null {
       : code.startsWith('6') ? 'sh' : code.startsWith('0') || code.startsWith('3') ? 'sz' : 'bj';
     return `https://quote.eastmoney.com/${suffix}${code}.html`;
   }
-  return `https://so.eastmoney.com/web/s?keyword=${encodeURIComponent(raw)}`;
+  return 'https://www.coinglass.com/zh';
 }
