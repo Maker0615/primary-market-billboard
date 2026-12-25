@@ -1,0 +1,371 @@
+[
+  {
+    "co": "BioNTech",
+    "mkt": "US",
+    "date": "2025-06-02",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "global strategic co-development and co-commercialization",
+    "theme": "生物科技",
+    "amt": "首付款$1.5bn + 至2028年非或有周年付款$2bn；里程碑最高$7.6bn",
+    "amtUSDm": 3500,
+    "status": "announced",
+    "counterparty": "Bristol Myers Squibb",
+    "targetAsset": "BNT327（PD-L1/VEGF-A双特异性抗体）",
+    "upfrontUSDm": 1500,
+    "nearTermUSDm": 2000,
+    "milestoneUSDm": 7600,
+    "potentialTotalUSDm": 11100,
+    "royalties": "全球50:50利润与亏损分担",
+    "territories": [
+      "全球共同开发及商业化"
+    ],
+    "inv": [],
+    "investors": "BioNTech与BMS共同开发",
+    "progress": "35亿美元确定付款仅由首付和明确非或有周年款构成。",
+    "links": [
+      {
+        "label": "BioNTech新闻稿 2025-06-02",
+        "url": "https://www.biontech.com/de/de/home/mediaroom/news/press-releases/2025/06/biontech-and-bristol-myers-squibb-announce-global-strategic.html"
+      },
+      {
+        "label": "AACR条款摘要 2025-06-02",
+        "url": "https://aacrjournals.org/cdnews/news/2418/"
+      }
+    ],
+    "hist": [],
+    "id": 859,
+    "eventKey": "ma:biontech:2025-06-02:globalstrategicco-developmentandco-commercialization:bnt327(pdl1vegfa双特异性抗体):bristolmyerssquibb",
+    "financingCandidates": []
+  },
+  {
+    "co": "Hansoh Pharmaceutical",
+    "mkt": "CN/US",
+    "date": "2025-06-02",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive worldwide ex-Greater China license",
+    "theme": "生物科技",
+    "amt": "首付款$80m；里程碑最高$1.93bn",
+    "amtUSDm": 80,
+    "status": "announced",
+    "counterparty": "Regeneron Pharmaceuticals",
+    "targetAsset": "HS-20094（GLP-1/GIP双受体激动剂）",
+    "upfrontUSDm": 80,
+    "milestoneUSDm": 1930,
+    "potentialTotalUSDm": 2010,
+    "royalties": "潜在产品销售额双位数特许权使用费",
+    "territories": [
+      "全球，不含中国大陆、香港、澳门"
+    ],
+    "inv": [],
+    "investors": "翰森制药授权Regeneron",
+    "progress": "协议须满足HSR等惯常交割条件。",
+    "links": [
+      {
+        "label": "Hansoh新闻稿 2025-06-02",
+        "url": "https://www.hspharm.com/news/news-detail-513320.htm"
+      }
+    ],
+    "hist": [],
+    "id": 860,
+    "eventKey": "ma:hansohpharmaceutical:2025-06-02:exclusiveworldwideex-greaterchinalicense:hs20094(glp1gip双受体激动剂):regeneron",
+    "financingCandidates": []
+  },
+  {
+    "co": "Chongqing Genrix Biopharmaceutical",
+    "mkt": "CN/US",
+    "date": "2025-06-04",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive ex-Greater China license",
+    "theme": "生物科技",
+    "amt": "首付款$20m；开发注册里程碑$292m + 销售里程碑$400m",
+    "amtUSDm": 20,
+    "status": "announced",
+    "counterparty": "Cullinan Therapeutics",
+    "targetAsset": "GR1803 / velinotamig（BCMA/CD3双特异性T细胞衔接抗体）",
+    "upfrontUSDm": 20,
+    "milestoneUSDm": 692,
+    "potentialTotalUSDm": 712,
+    "royalties": "授权区域净销售额最高中双位数分级特许权使用费",
+    "territories": [
+      "全球，不含大中华区"
+    ],
+    "inv": [],
+    "investors": "智翔金泰授权Cullinan",
+    "progress": "Cullinan获得velinotamig全适应症独家开发及商业化权。",
+    "links": [
+      {
+        "label": "Cullinan 8-K 2025-06-04",
+        "url": "https://investors.cullinantherapeutics.com/static-files/0d97d5af-c93c-4f06-86fe-0775776dc16f"
+      },
+      {
+        "label": "智翔金泰公告报道 2025-06-05",
+        "url": "https://www.cnstock.com/commonDetail/449746"
+      }
+    ],
+    "hist": [],
+    "id": 861,
+    "eventKey": "ma:chongqinggenrixbiopharmaceutical:2025-06-04:exclusiveex-greaterchinalicense:gr1803velinotamig(bcmacd3双特异性t细胞衔接抗体):cullinan",
+    "financingCandidates": []
+  },
+  {
+    "co": "Camurus",
+    "mkt": "US",
+    "date": "2025-06-03",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "collaboration and exclusive worldwide license",
+    "theme": "生物科技",
+    "amt": "未披露（首付款、开发及注册里程碑合计最高$290m（未拆首付）+ 销售里程碑$580m）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Eli Lilly and Company",
+    "targetAsset": "FluidCrystal长效肠促胰岛素产品及最多四个Lilly专有药物化合物",
+    "milestoneUSDm": 580,
+    "potentialTotalUSDm": 870,
+    "royalties": "全球净销售额中个位数分级特许权使用费",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "Camurus授权Lilly使用FluidCrystal技术",
+    "progress": "2.9亿美元包含未拆分首付款，故只有5.8亿美元单列销售里程碑列入milestoneUSDm，确定主金额为0。",
+    "links": [
+      {
+        "label": "Camurus新闻稿 2025-06-03",
+        "url": "https://www.camurus.com/media/press-releases/2025/camurus-and-lilly-enter-collaboration-and-license-agreement-for-long-acting-fluidcrystal-incretins/"
+      }
+    ],
+    "hist": [],
+    "id": 862,
+    "eventKey": "ma:camurus:2025-06-03:collaborationandexclusiveworldwidelicense:fluidcrystal长效肠促胰岛素产品及最多四个lilly专有药物化合物:elilillyandcompany",
+    "financingCandidates": []
+  },
+  {
+    "co": "23andMe consumer genetics and research assets",
+    "mkt": "US",
+    "date": "2025-05-19",
+    "eventType": "ma",
+    "eventSubtype": "asset_acquisition",
+    "round": "bankruptcy asset purchase agreement",
+    "theme": "大健康",
+    "amt": "资产购买价$256m",
+    "amtUSDm": 256,
+    "considerationUSDm": 256,
+    "status": "announced",
+    "counterparty": "Regeneron Pharmaceuticals",
+    "targetAsset": "23andMe消费者基因检测业务、生物样本库及相关资产",
+    "royalties": "不适用",
+    "territories": [
+      "资产收购（以购买协议范围为准）"
+    ],
+    "inv": [],
+    "investors": "Regeneron为破产程序成功竞买人",
+    "progress": "资产收购须获破产法院及监管批准，不是23andMe股权融资。",
+    "links": [
+      {
+        "label": "Regeneron新闻稿 2025-05-19",
+        "url": "https://newsroom.regeneron.com/node/31021/pdf"
+      }
+    ],
+    "hist": [],
+    "id": 863,
+    "eventKey": "ma:23andmeconsumergeneticsandresearchassets:2025-05-19:bankruptcyassetpurchaseagreement:23andme消费者基因检测业务、生物样本库及相关资产:regeneron",
+    "financingCandidates": []
+  },
+  {
+    "co": "CSPC Pharmaceutical Group",
+    "mkt": "CN/US",
+    "date": "2025-07-01",
+    "datePrecision": "month",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive global license",
+    "theme": "生物科技",
+    "amt": "首付款$120m；开发、注册及商业里程碑最高$2.0bn",
+    "amtUSDm": 120,
+    "status": "completed",
+    "counterparty": "Madrigal Pharmaceuticals",
+    "targetAsset": "SYH2086 / MGL-2086（口服小分子GLP-1受体激动剂）",
+    "upfrontUSDm": 120,
+    "milestoneUSDm": 2000,
+    "potentialTotalUSDm": 2120,
+    "royalties": "净销售额中个位数至低双位数特许权使用费",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "石药集团授权Madrigal",
+    "progress": "原始10-K仅披露2025年7月签约，日期为月份占位；2025年9月交割、10月支付首付款。",
+    "links": [
+      {
+        "label": "Madrigal 10-K许可披露",
+        "url": "https://ir.madrigalpharma.com/node/17221/html"
+      }
+    ],
+    "hist": [],
+    "id": 864,
+    "eventKey": "ma:cspcpharmaceuticalgroup:2025-07-01:exclusivegloballicense:syh2086mgl2086(口服小分子glp1受体激动剂):madrigal",
+    "financingCandidates": []
+  },
+  {
+    "co": "Gilgamesh Pharmaceuticals",
+    "mkt": "US",
+    "date": "2025-08-25",
+    "eventType": "ma",
+    "eventSubtype": "asset_acquisition",
+    "round": "definitive agreement to acquire lead candidate",
+    "theme": "生物科技",
+    "amt": "未披露（含首付款及开发里程碑总值最高$1.2bn；首付款未披露）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "AbbVie",
+    "targetAsset": "bretisilocin / GM-2505",
+    "potentialTotalUSDm": 1200,
+    "royalties": "未披露",
+    "territories": [
+      "全球（项目收购）"
+    ],
+    "inv": [],
+    "investors": "AbbVie收购Gilgamesh先导项目，其余项目分拆",
+    "progress": "明确的管线资产出售，不把潜在12亿美元当确定付款。",
+    "links": [
+      {
+        "label": "AbbVie新闻稿 2025-08-25",
+        "url": "https://news.abbvie.com/2025-08-25-AbbVie-to-Acquire-Gilgamesh-Pharmaceuticals-Bretisilocin,-a-Novel,-Investigational-Therapy-for-Major-Depressive-Disorder,-Expanding-Psychiatry-Pipeline"
+      },
+      {
+        "label": "交易法律顾问条款摘要 2025-08-25",
+        "url": "https://www.ropesgray.com/en/news-and-events/news/2025/08/client-gilgamesh-pharmaceuticals-to-sell-psychedelic-major-depression-disorder-program-to-abbvie"
+      }
+    ],
+    "hist": [],
+    "id": 865,
+    "eventKey": "ma:gilgamesh:2025-08-25:definitiveagreementtoacquireleadcandidate:bretisilocingm2505:abbvie",
+    "financingCandidates": [
+      {
+        "id": 615,
+        "co": "Gilgamesh Pharma",
+        "date": "2026-03-24",
+        "round": "Series A",
+        "amt": "$60M",
+        "amtUSDm": 60,
+        "investors": "Satori Neuro领投，Prime Movers Lab等新老机构投资者参与。",
+        "progress": "临床阶段神经科学公司，由原Gilgamesh Pharmaceuticals未被AbbVie收购的团队和项目组成。先导blixeprodil（GM-1020）为口服NMDA受体拮抗剂，用于重度抑郁症，预计2026年进入后期开发。",
+        "links": [
+          {
+            "label": "PR Newswire 2026-03-24",
+            "url": "https://www.prnewswire.com/news-releases/gilgamesh-pharma-closes-oversubscribed-60-million-series-a-to-develop-next-generation-neuropsychiatric-therapies-302723671.html"
+          }
+        ],
+        "hist": []
+      }
+    ]
+  },
+  {
+    "co": "Cyclerion Therapeutics",
+    "mkt": "US",
+    "date": "2025-09-19",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive worldwide patent license",
+    "theme": "生物科技",
+    "amt": "未披露（名义首付款（未披露数额）；开发、注册及销售里程碑最高$4.4m）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Massachusetts Institute of Technology",
+    "targetAsset": "用于抑郁症等神经精神疾病治疗的MIT专利技术",
+    "milestoneUSDm": 4.4,
+    "royalties": "净销售额低个位数分级特许权使用费",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "MIT授权Cyclerion",
+    "progress": "专利许可明确，名义首付款未量化，故主金额为0。",
+    "links": [
+      {
+        "label": "Cyclerion 8-K 2025-09-19",
+        "url": "https://cyclerion.gcs-web.com/node/8686/html"
+      }
+    ],
+    "hist": [],
+    "id": 866,
+    "eventKey": "ma:cyclerion:2025-09-19:exclusiveworldwidepatentlicense:用于抑郁症等神经精神疾病治疗的mit专利技术:massachusettsinstituteoftechnology",
+    "financingCandidates": []
+  },
+  {
+    "co": "InnoCare Pharma",
+    "mkt": "CN/US",
+    "date": "2025-10-08",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive license for three autoimmune candidates",
+    "theme": "生物科技",
+    "amt": "未披露（首付款及近期里程碑现金最高$100m + 最多7,000,000股；三项目潜在总额超过$2bn）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Zenas BioPharma",
+    "targetAsset": "orelabrutinib、临床前IL-17AA/AF抑制剂及口服透脑TYK2抑制剂",
+    "potentialTotalUSDm": 2000,
+    "royalties": "年度净销售额最高百分之十几的分层特许权使用费",
+    "territories": [
+      "奥布替尼MS：全球",
+      "奥布替尼非肿瘤：大中华区及东南亚以外",
+      "IL-17：大中华区及东南亚以外",
+      "TYK2：全球"
+    ],
+    "inv": [],
+    "investors": "诺诚健华授权Zenas；股票为许可对价一部分而非独立股权投资事件",
+    "progress": "近期里程碑仍属或有且首付款未单列，故amtUSDm为0；20亿美元为下限。",
+    "links": [
+      {
+        "label": "Cooley交易条款 2025-10-08",
+        "url": "https://www.cooley.com/news/coverage/2025/2025-10-08-innocare-pharma-and-zenas-biopharma-announce-license-agreement"
+      },
+      {
+        "label": "诺诚健华公告报道 2025-10-08",
+        "url": "http://stcn.com/article/detail/3368916.html"
+      }
+    ],
+    "hist": [],
+    "id": 867,
+    "eventKey": "ma:innocarepharma:2025-10-08:exclusivelicenseforthreeautoimmunecandidates:orelabrutinib、临床前il17aaaf抑制剂及口服透脑tyk2抑制剂:zenas",
+    "financingCandidates": []
+  },
+  {
+    "co": "BFLY Operations / Butterfly Network",
+    "mkt": "US",
+    "date": "2025-11-17",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "five-year co-development and exclusive field-of-use license",
+    "theme": "大健康",
+    "amt": "一次性费用$15m + 每年许可费$10m（五年期）+ 里程碑最高$9m",
+    "amtUSDm": 15,
+    "status": "announced",
+    "counterparty": "Midjourney",
+    "targetAsset": "semiconductor-based ultrasound-on-chip技术、软件及后端技术",
+    "upfrontUSDm": 15,
+    "milestoneUSDm": 9,
+    "royalties": "硬件产品商业化revenue sharing；另有芯片采购付款",
+    "territories": [
+      "特定人体2D/3D断层超声成像field of use"
+    ],
+    "inv": [],
+    "investors": "Butterfly授权Midjourney",
+    "progress": "年许可费受五年协议期限及提前终止条款约束，未并入确定近期付款或潜在总额。",
+    "links": [
+      {
+        "label": "Butterfly 8-K 2025-11-17",
+        "url": "https://www.sec.gov/Archives/edgar/data/1804176/000180417625000015/bfly-20251117.htm"
+      }
+    ],
+    "hist": [],
+    "id": 868,
+    "eventKey": "ma:bflyoperationsbutterflynetwork:2025-11-17:five-yearco-developmentandexclusivefield-of-uselicense:semiconductorbasedultrasoundonchip技术、软件及后端技术:midjourney",
+    "financingCandidates": []
+  }
+]

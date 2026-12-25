@@ -1,0 +1,387 @@
+[
+  {
+    "co": "Monolith AI",
+    "mkt": "US",
+    "date": "2025-10-06",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "AI4S",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "CoreWeave",
+    "inv": [],
+    "investors": "CoreWeave跨境收购英国Monolith AI",
+    "progress": "CoreWeave同意收购将AI/机器学习用于复杂物理和工程问题的Monolith AI。",
+    "links": [
+      {
+        "label": "CoreWeave 2025-10-06",
+        "url": "https://www.coreweave.com/news/coreweave-to-acquire-monolith-expanding-ai-cloud-platform-into-industrial-innovation"
+      }
+    ],
+    "hist": [],
+    "dir": "泛科学智能",
+    "id": 1081,
+    "eventKey": "ma:monolithai:2025-10-06:definitiveagreement::coreweave",
+    "financingCandidates": []
+  },
+  {
+    "co": "Inari Medical",
+    "mkt": "US",
+    "date": "2025-01-06",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "大健康",
+    "amt": "approximately $4.9 billion",
+    "amtUSDm": 4900,
+    "status": "announced",
+    "counterparty": "Stryker",
+    "considerationUSDm": 4900,
+    "cashUSDm": 4900,
+    "inv": [],
+    "investors": "Stryker现金收购Inari全部股份",
+    "progress": "Stryker以每股80美元现金收购Inari，完全稀释股权价值约49亿美元。",
+    "links": [
+      {
+        "label": "Stryker 2025-01-06",
+        "url": "https://www.stryker.com/us/en/about/news/2025/stryker-announces-definitive-agreement-to-acquire-inari-medical-inc.html"
+      }
+    ],
+    "hist": [],
+    "id": 1082,
+    "eventKey": "ma:inarimedical:2025-01-06:definitiveagreement::stryker",
+    "financingCandidates": []
+  },
+  {
+    "co": "Accolade",
+    "mkt": "US",
+    "date": "2025-01-08",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "大健康",
+    "amt": "approximately $621 million",
+    "amtUSDm": 621,
+    "status": "announced",
+    "counterparty": "Transcarent",
+    "considerationUSDm": 621,
+    "cashUSDm": 621,
+    "inv": [],
+    "investors": "Transcarent现金收购Accolade",
+    "progress": "Transcarent以每股7.03美元现金收购Accolade，股权价值约6.21亿美元。",
+    "links": [
+      {
+        "label": "Transcarent 2025-01-08",
+        "url": "https://transcarent.com/press-releases/transcarent-to-acquire-accolade"
+      }
+    ],
+    "hist": [],
+    "id": 1083,
+    "eventKey": "ma:accolade:2025-01-08:definitiveagreement::transcarent",
+    "financingCandidates": []
+  },
+  {
+    "co": "Iodine Software",
+    "mkt": "US",
+    "date": "2025-07-23",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "Physical AI",
+    "amt": "$1.25 billion enterprise value",
+    "amtUSDm": 1250,
+    "status": "announced",
+    "counterparty": "Waystar",
+    "considerationUSDm": 1250,
+    "inv": [],
+    "investors": "Waystar收购Advent International等股东持有的100% Iodine",
+    "progress": "Waystar以12.5亿美元企业价值收购医疗支付临床智能软件公司Iodine。",
+    "links": [
+      {
+        "label": "Waystar 2025-07-23",
+        "url": "https://www.waystar.com/news/waystar-to-acquire-iodine-software-accelerating-the-ai-powered-transformation-of-healthcare-payments/"
+      }
+    ],
+    "hist": [],
+    "id": 1084,
+    "eventKey": "ma:iodinesoftware:2025-07-23:definitiveagreement::waystar",
+    "financingCandidates": []
+  },
+  {
+    "co": "Pathway Medical",
+    "mkt": "US",
+    "date": "2025-08-07",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "acquisition completed",
+    "theme": "Physical AI",
+    "amt": "$63 million",
+    "amtUSDm": 63,
+    "status": "completed",
+    "counterparty": "Doximity",
+    "considerationUSDm": 63,
+    "inv": [],
+    "investors": "Doximity收购加拿大医疗AI公司Pathway",
+    "progress": "Doximity以6300万美元完成收购Pathway Medical，将临床参考AI团队和数据集并入其AI套件。",
+    "links": [
+      {
+        "label": "Doximity 2025-08-07",
+        "url": "https://investors.doximity.com/news/news-details/2025/Doximity-Acquires-Pathway-a-Leader-in-AI-Clinical-Reference"
+      }
+    ],
+    "hist": [],
+    "id": 1085,
+    "eventKey": "ma:pathwaymedical:2025-08-07:acquisitioncompleted::doximity",
+    "financingCandidates": []
+  },
+  {
+    "co": "Hologic",
+    "mkt": "US",
+    "date": "2025-10-21",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "大健康",
+    "amt": "enterprise value up to $18.3 billion",
+    "amtUSDm": 18300,
+    "status": "announced",
+    "counterparty": "Blackstone and TPG",
+    "considerationUSDm": 18300,
+    "potentialTotalUSDm": 18300,
+    "inv": [],
+    "investors": "Blackstone与TPG基金收购；ADIA和GIC为少数共同投资方",
+    "progress": "Blackstone和TPG以每股76美元现金加最高3美元CVR收购Hologic，企业价值最高183亿美元。",
+    "links": [
+      {
+        "label": "Hologic 2025-10-21",
+        "url": "https://www.hologic.com/about/press-release/hologic-be-acquired-blackstone-and-tpg-79-share"
+      }
+    ],
+    "hist": [],
+    "id": 1086,
+    "eventKey": "ma:hologic:2025-10-21:definitiveagreement::blackstoneandtpg",
+    "financingCandidates": []
+  },
+  {
+    "co": "Exact Sciences",
+    "mkt": "US",
+    "date": "2025-11-20",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "大健康",
+    "amt": "approximately $21 billion equity value",
+    "amtUSDm": 21000,
+    "status": "announced",
+    "counterparty": "Abbott",
+    "considerationUSDm": 21000,
+    "cashUSDm": 21000,
+    "inv": [],
+    "investors": "Abbott现金收购Exact Sciences",
+    "progress": "Abbott以每股105美元、约210亿美元股权价值收购癌症筛查与精准诊断公司Exact Sciences。",
+    "links": [
+      {
+        "label": "Abbott SEC公告2025-11-20",
+        "url": "https://www.abbottinvestor.com/node/37631/html"
+      }
+    ],
+    "hist": [],
+    "id": 1087,
+    "eventKey": "ma:exactsciences:2025-11-20:definitiveagreement::abbott",
+    "financingCandidates": [
+      {
+        "id": 333,
+        "co": "Science Corp.",
+        "date": "2025-04-14",
+        "round": "Series B",
+        "amt": "$104 million",
+        "amtUSDm": 104,
+        "investors": "由Khosla Ventures领投，其他投资者未在报道中完整披露。",
+        "progress": "由Neuralink联合创始人Max Hodak创办的脑技术公司，专注人脑相关神经接口技术；本轮完成超过1亿美元的Series B融资。",
+        "links": [
+          {
+            "label": "Bloomberg 2025-04-14",
+            "url": "https://www.bloomberg.com/news/articles/2025-04-14/neuralink-rival-science-corp-raises-104-million-led-by-khosla"
+          },
+          {
+            "label": "SetterVC 2025-04-14",
+            "url": "https://settervc.com/company/science-theraeutic-devices"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-07",
+            "round": "Series A",
+            "amt": "$47.3 million",
+            "amtUSDm": 47.3,
+            "investors": "Serafund领投，Protocol Labs、Avalanche VC、Artis Ventures等参与",
+            "url": "https://www.caplight.com/company/science-therapeutic-devices"
+          },
+          {
+            "date": "2022-11",
+            "round": "Series B",
+            "amt": "$113 million",
+            "amtUSDm": 113,
+            "investors": "投资方未完整披露",
+            "url": "https://www.caplight.com/company/science-therapeutic-devices"
+          }
+        ]
+      },
+      {
+        "id": 601,
+        "co": "Science Corp",
+        "date": "2026-03-05",
+        "round": "Series C",
+        "amt": "$230M",
+        "amtUSDm": 230,
+        "investors": "本轮全部由现有股东参与，包括Khosla Ventures、Lightspeed Venture Partners、Y Combinator、IQT、Quiet Capital等。",
+        "progress": "美国神经工程公司，PRIMA为视网膜下植入式脑机接口，用于晚期干性年龄相关性黄斑变性等致盲眼病，临床已显示可恢复部分功能性中心视力。本轮2.3亿美元用于PRIMA欧洲商业化、扩展视网膜疾病临床试验，并推进其他管线与制造基础设施。",
+        "links": [
+          {
+            "label": "Science Corporation 2026-03-05",
+            "url": "https://science.xyz/news/series-c/"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-07",
+            "round": "Series A",
+            "amt": "$47.3M",
+            "amtUSDm": 47.3,
+            "investors": "Artis Ventures、Olive Capital、PL Capital、Rsquared、The Longevity Fund",
+            "url": "https://forgeglobal.com/science-corporation_stock/"
+          },
+          {
+            "date": "2022-11",
+            "round": "Series B",
+            "amt": "$113M",
+            "amtUSDm": 113,
+            "investors": "Khosla Ventures、Artis Ventures、Conversion Capital、Y Combinator、In-Q-Tel、Quiet Capital、Lightspeed Venture Partners等",
+            "url": "https://www.caplight.dev/company/science-therapeutic-devices"
+          },
+          {
+            "date": "2025-04",
+            "round": "可转换票据（Convertible Note）",
+            "amt": "$104M",
+            "amtUSDm": 104,
+            "investors": "Khosla Ventures领投，Unbound Ventures等参投",
+            "url": "https://profiles.crustdata.com/company/science-1049298"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "Intelerad",
+    "mkt": "US",
+    "date": "2025-11-20",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "大健康",
+    "amt": "approximately $2.3 billion",
+    "amtUSDm": 2300,
+    "status": "completed",
+    "counterparty": "GE HealthCare",
+    "considerationUSDm": 2300,
+    "cashUSDm": 2300,
+    "inv": [],
+    "investors": "GE HealthCare收购医疗影像云软件公司Intelerad",
+    "progress": "GE HealthCare以约23亿美元收购Intelerad，2026年3月18日完成。",
+    "links": [
+      {
+        "label": "GE HealthCare 2025-11-20",
+        "url": "https://www.gehealthcare.com/en-us/about/newsroom/press-releases/ge-healthcare-to-acquire-intelerad-advancing-cloud-enabled-enterprise-imaging-across-care-settings"
+      },
+      {
+        "label": "GE HealthCare完成公告2026-03-18",
+        "url": "https://www.gehealthcare.com/en-us/about/newsroom/press-releases/ge-healthcare-completes-intelerad-acquisition-accelerating-shift-to-cloud-first-enterprise-solutions-to-deliver-precision-care"
+      }
+    ],
+    "hist": [],
+    "id": 1088,
+    "eventKey": "ma:intelerad:2025-11-20:definitiveagreement::gehealthcare",
+    "financingCandidates": []
+  },
+  {
+    "co": "Penumbra",
+    "mkt": "US",
+    "date": "2026-01-15",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "大健康",
+    "amt": "approximately $14.5 billion enterprise value",
+    "amtUSDm": 14500,
+    "status": "announced",
+    "counterparty": "Boston Scientific",
+    "considerationUSDm": 14500,
+    "inv": [],
+    "investors": "Boston Scientific以现金和股票组合收购Penumbra",
+    "progress": "Boston Scientific以每股374美元现金和股票收购Penumbra，企业价值约145亿美元。",
+    "links": [
+      {
+        "label": "Penumbra/Boston Scientific 2026-01-15",
+        "url": "https://www.penumbrainc.com/press-releases/boston-scientific-announces-agreement-to-acquire-penumbra-inc/"
+      }
+    ],
+    "hist": [],
+    "id": 1089,
+    "eventKey": "ma:penumbra:2026-01-15:definitiveagreement::bostonscientific",
+    "financingCandidates": []
+  },
+  {
+    "co": "Photoneo",
+    "mkt": "US",
+    "date": "2025-03-03",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "acquisition completed",
+    "theme": "具身智能",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "completed",
+    "counterparty": "Zebra Technologies",
+    "inv": [],
+    "investors": "美国Zebra跨境收购斯洛伐克3D机器视觉公司Photoneo",
+    "progress": "Zebra完成Photoneo收购，扩展机器人3D视觉和智能自动化能力。",
+    "links": [
+      {
+        "label": "Zebra完成公告2025-03-03",
+        "url": "https://investors.zebra.com/news-and-events/news/news-details/2025/Zebra-Technologies-Completes-Acquisition-of-Photoneo/"
+      }
+    ],
+    "hist": [],
+    "id": 1090,
+    "eventKey": "ma:photoneo:2025-03-03:acquisitioncompleted::zebratechnologies",
+    "financingCandidates": []
+  },
+  {
+    "co": "EpiSci",
+    "mkt": "US",
+    "date": "2025-02-06",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "acquisition completed",
+    "theme": "具身智能",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "completed",
+    "counterparty": "Applied Intuition",
+    "inv": [],
+    "investors": "Applied Intuition收购自主系统软件公司EpiSci",
+    "progress": "Applied Intuition收购EpiSys Science，将战术AI自主软件纳入其多域自主系统业务。",
+    "links": [
+      {
+        "label": "Applied Intuition 2025-02-06",
+        "url": "https://www.appliedintuition.com/ja/press-releases/applied-intuition-acquires-episci"
+      }
+    ],
+    "hist": [],
+    "id": 1091,
+    "eventKey": "ma:episci:2025-02-06:acquisitioncompleted::appliedintuition",
+    "financingCandidates": []
+  }
+]

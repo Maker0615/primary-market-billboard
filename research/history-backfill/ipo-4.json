@@ -1,0 +1,1701 @@
+[
+  {
+    "co": "北京同仁堂医养投资股份有限公司",
+    "mkt": "CN",
+    "date": "2026-07-07",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "5.95亿港元（募资总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02667.HK",
+    "offerPrice": "5.50港元/股",
+    "progress": "中医医疗服务集团在港上市。",
+    "links": [
+      {
+        "label": "21世纪经济报道 2026-07-07",
+        "url": "https://stcn.com/article/detail/4001975.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 76.3,
+    "id": 963,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:北京同仁堂医养投资股份有限公司:2026-07-07:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "珞石（山东）机器人集团股份有限公司",
+    "mkt": "CN",
+    "date": "2026-07-09",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "8.752亿港元（基础全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "03752.HK",
+    "offerPrice": "38.00港元/股",
+    "progress": "工业、协作及具身智能机器人企业在港上市。",
+    "links": [
+      {
+        "label": "证券时报配发结果 2026-07-09",
+        "url": "https://stcn.com/article/detail/4007494.html"
+      },
+      {
+        "label": "中国经营报 2026-12-16",
+        "url": "http://www.cb.com.cn/index/show/zj/cv/cv135409951265"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 112.2,
+    "id": 964,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:珞石(山东)机器人集团股份有限公司:2026-07-09:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "梅卡曼德（雄安）机器人科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-09-01",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "23.53亿港元（IPO募资）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "09615.HK",
+    "offerPrice": "101.70港元/股",
+    "progress": "AI+3D视觉引导机器人企业在港上市。",
+    "links": [
+      {
+        "label": "河北省地方金融管理局 2026-09-01",
+        "url": "https://hebswjrb.gov.cn/content/3891/1.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 301.7,
+    "id": 965,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:梅卡曼德(雄安)机器人科技股份有限公司:2026-09-01:ipo::",
+    "financingCandidates": [
+      {
+        "id": 424,
+        "co": "梅卡曼德（Mech-Mind）",
+        "date": "2025-08-25",
+        "round": "新一轮",
+        "amt": "近5亿元",
+        "amtUSDm": 69.4,
+        "investors": "雄安基金、大洋电机、华创资本、中金保时捷基金、上河动量基金、南翔创投、海河基金、河北结构调整基金、天创资本等投资。",
+        "progress": "工业机器人“眼脑手”全栈技术公司梅卡曼德完成近5亿元新一轮融资，资金将用于加速具身智能“眼脑手”全栈技术进化与全球规模化落地。",
+        "links": [
+          {
+            "label": "梅卡曼德官网 2025-08-25",
+            "url": "https://www.mech-mind.com.cn/NewsStd/mkmdwcxylj5yyrzjsjsznyns.html"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2016-12",
+            "round": "天使轮",
+            "amt": "数百万元",
+            "amtUSDm": 0.5,
+            "investors": "PreAngel投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2017-05",
+            "round": "Pre-A轮",
+            "amt": "数千万元",
+            "amtUSDm": 5,
+            "investors": "华创资本、伽利略资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2017-12",
+            "round": "A轮",
+            "amt": "亿元级",
+            "amtUSDm": 13.9,
+            "investors": "德联资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2019-04",
+            "round": "A+轮",
+            "amt": "亿元级",
+            "amtUSDm": 13.9,
+            "investors": "启明创投、沄柏资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2019-08",
+            "round": "战略融资",
+            "amt": "未披露",
+            "investors": "英特尔资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2020-03",
+            "round": "B轮",
+            "amt": "过亿元",
+            "amtUSDm": 13.9,
+            "investors": "红杉中国投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2020-11",
+            "round": "B+轮",
+            "amt": "近亿元",
+            "amtUSDm": 13.9,
+            "investors": "源码资本、红杉中国投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2021-04",
+            "round": "C轮",
+            "amt": "数亿元",
+            "amtUSDm": 41.7,
+            "investors": "美团战略投资部、红杉中国、源码资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2021-09",
+            "round": "C+轮",
+            "amt": "近10亿元",
+            "amtUSDm": 138.9,
+            "investors": "美团战略投资部、IDG资本领投，红杉中国、源码资本跟投",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2022-06",
+            "round": "C++轮",
+            "amt": "未披露",
+            "investors": "IDG资本、瀚富资产、Coatue Management等投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2023-08",
+            "round": "D轮",
+            "amt": "未披露",
+            "investors": "伽利略资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2024-01",
+            "round": "D+轮",
+            "amt": "未披露",
+            "investors": "铭哲资产、旌银投资投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2024-12",
+            "round": "D++轮",
+            "amt": "未披露",
+            "investors": "中国雄安集团投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2025-02",
+            "round": "D轮（追加）",
+            "amt": "5.05亿元",
+            "amtUSDm": 70.1,
+            "investors": "伽利略资本、雄安基金、旌银投资等参与",
+            "url": "https://stock.stockstar.com/RB2026090200004301.shtml"
+          },
+          {
+            "date": "2025-07",
+            "round": "Pre-IPO轮",
+            "amt": "3.17亿元",
+            "amtUSDm": 44,
+            "investors": "上河动量、海河产业基金、大洋电机等参与",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          }
+        ]
+      },
+      {
+        "id": 794,
+        "co": "梅卡曼德（Mech-Mind）",
+        "date": "2025-02-14",
+        "round": "D轮",
+        "amt": "5.05亿元",
+        "amtUSDm": 70.1,
+        "val": "¥60.4亿（投后）",
+        "investors": "伽利略资本、雄安基金、旌银投资等参与",
+        "progress": "工业机器人“眼脑手”全栈技术公司梅卡曼德完成D轮融资，用于具身智能技术研发与全球商业化。",
+        "links": [
+          {
+            "label": "证券之星 2026-09-02（历史融资记录）",
+            "url": "https://stock.stockstar.com/RB2026090200004301.shtml"
+          },
+          {
+            "label": "老虎社区 2026-08-17（招股书融资记录）",
+            "url": "https://www.itiger.com/hans/news/1182554918"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2016-12",
+            "round": "天使轮",
+            "amt": "数百万元",
+            "amtUSDm": 0.5,
+            "investors": "PreAngel投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2017-05",
+            "round": "Pre-A轮",
+            "amt": "数千万元",
+            "amtUSDm": 5,
+            "investors": "华创资本、伽利略资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2017-12",
+            "round": "A轮",
+            "amt": "亿元级",
+            "amtUSDm": 13.9,
+            "investors": "德联资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2019-04",
+            "round": "A+轮",
+            "amt": "亿元级",
+            "amtUSDm": 13.9,
+            "investors": "启明创投、沄柏资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2019-08",
+            "round": "战略融资",
+            "amt": "未披露",
+            "investors": "英特尔资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2020-03",
+            "round": "B轮",
+            "amt": "过亿元",
+            "amtUSDm": 13.9,
+            "investors": "红杉中国投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2020-11",
+            "round": "B+轮",
+            "amt": "近亿元",
+            "amtUSDm": 13.9,
+            "investors": "源码资本、红杉中国投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2021-04",
+            "round": "C轮",
+            "amt": "数亿元",
+            "amtUSDm": 41.7,
+            "investors": "美团战略投资部、红杉中国、源码资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2021-09",
+            "round": "C+轮",
+            "amt": "近10亿元",
+            "amtUSDm": 138.9,
+            "investors": "美团战略投资部、IDG资本领投，红杉中国、源码资本跟投",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2022-06",
+            "round": "C++轮",
+            "amt": "未披露",
+            "investors": "IDG资本、瀚富资产、Coatue Management等投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2023-08",
+            "round": "D轮",
+            "amt": "未披露",
+            "investors": "伽利略资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2024-01",
+            "round": "D+轮",
+            "amt": "未披露",
+            "investors": "铭哲资产、旌银投资投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2024-12",
+            "round": "D++轮",
+            "amt": "未披露",
+            "investors": "中国雄安集团投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          }
+        ]
+      },
+      {
+        "id": 795,
+        "co": "梅卡曼德（Mech-Mind）",
+        "date": "2025-07-01",
+        "round": "Pre-IPO轮",
+        "amt": "3.17亿元",
+        "amtUSDm": 44,
+        "val": "¥63.67亿（投后）",
+        "investors": "上河动量、海河产业基金、大洋电机等参与",
+        "progress": "工业机器人“眼脑手”全栈技术公司梅卡曼德完成3.17亿元Pre-IPO轮融资，投后估值63.67亿元。",
+        "links": [
+          {
+            "label": "老虎社区 2026-08-17（招股书融资记录）",
+            "url": "https://www.itiger.com/hans/news/1182554918"
+          },
+          {
+            "label": "界面新闻 2026（招股书拆解）",
+            "url": "https://www.jiemian.com/article/14942991.html"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2016-12",
+            "round": "天使轮",
+            "amt": "数百万元",
+            "amtUSDm": 0.5,
+            "investors": "PreAngel投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2017-05",
+            "round": "Pre-A轮",
+            "amt": "数千万元",
+            "amtUSDm": 5,
+            "investors": "华创资本、伽利略资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2017-12",
+            "round": "A轮",
+            "amt": "亿元级",
+            "amtUSDm": 13.9,
+            "investors": "德联资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2019-04",
+            "round": "A+轮",
+            "amt": "亿元级",
+            "amtUSDm": 13.9,
+            "investors": "启明创投、沄柏资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2019-08",
+            "round": "战略融资",
+            "amt": "未披露",
+            "investors": "英特尔资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2020-03",
+            "round": "B轮",
+            "amt": "过亿元",
+            "amtUSDm": 13.9,
+            "investors": "红杉中国投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2020-11",
+            "round": "B+轮",
+            "amt": "近亿元",
+            "amtUSDm": 13.9,
+            "investors": "源码资本、红杉中国投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2021-04",
+            "round": "C轮",
+            "amt": "数亿元",
+            "amtUSDm": 41.7,
+            "investors": "美团战略投资部、红杉中国、源码资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2021-09",
+            "round": "C+轮",
+            "amt": "近10亿元",
+            "amtUSDm": 138.9,
+            "investors": "美团战略投资部、IDG资本领投，红杉中国、源码资本跟投",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2022-06",
+            "round": "C++轮",
+            "amt": "未披露",
+            "investors": "IDG资本、瀚富资产、Coatue Management等投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2023-08",
+            "round": "D轮",
+            "amt": "未披露",
+            "investors": "伽利略资本投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2024-01",
+            "round": "D+轮",
+            "amt": "未披露",
+            "investors": "铭哲资产、旌银投资投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2024-12",
+            "round": "D++轮",
+            "amt": "未披露",
+            "investors": "中国雄安集团投资",
+            "url": "https://vc.pedaily.cn/invest/426676.html"
+          },
+          {
+            "date": "2025-02",
+            "round": "D轮（追加）",
+            "amt": "5.05亿元",
+            "amtUSDm": 70.1,
+            "investors": "伽利略资本、雄安基金、旌银投资等参与",
+            "url": "https://stock.stockstar.com/RB2026090200004301.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "深圳麦科田生物医疗技术股份有限公司",
+    "mkt": "CN",
+    "date": "2026-09-07",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "6.000亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02041.HK",
+    "offerPrice": "15.42港元/股",
+    "progress": "医疗器械企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2026-09-04",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0904/2026090401843_c.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 76.9,
+    "id": 966,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:深圳麦科田生物医疗技术股份有限公司:2026-09-07:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "优地机器人（无锡）股份有限公司",
+    "mkt": "CN",
+    "date": "2026-09-09",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "6.5025亿港元（全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "03231.HK",
+    "offerPrice": "14.45港元/股",
+    "progress": "商用服务机器人及AI视觉模型企业在港上市。",
+    "links": [
+      {
+        "label": "肇庆市国资委 2026-09-14",
+        "url": "https://www.zhaoqing.gov.cn/zqchyh/gkmlpt/content/3/3278/mpost_3278074.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 83.4,
+    "id": 967,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:优地机器人(无锡)股份有限公司:2026-09-09:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "星环信息科技（上海）股份有限公司",
+    "mkt": "CN",
+    "date": "2026-09-21",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "AI4AI",
+    "amt": "6.865亿港元（H股募资总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "06727.HK",
+    "offerPrice": "49.00港元/股",
+    "progress": "AI基础设施软件企业完成H股IPO。",
+    "links": [
+      {
+        "label": "证券时报 2026-09-21",
+        "url": "https://www.163.com/dy/article/L7DSF4PL053469RG.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 88,
+    "id": 968,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:星环信息科技(上海)股份有限公司:2026-09-21:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "四川新荷花中药饮片股份有限公司",
+    "mkt": "CN",
+    "date": "2026-11-11",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "2.62亿港元（募资总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02206.HK",
+    "offerPrice": "40.20港元/股",
+    "progress": "中药饮片企业在港上市。",
+    "links": [
+      {
+        "label": "央广网 2026-11-11",
+        "url": "https://finance.cnr.cn/ycbd/20261111/t20261111_527869016.shtml"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 33.6,
+    "id": 969,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:四川新荷花中药饮片股份有限公司:2026-11-11:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "北京先通国际医药科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-11-24",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "3.4117亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "09941.HK",
+    "offerPrice": "52.00港元/股",
+    "progress": "放射性药物企业在港上市。",
+    "links": [
+      {
+        "label": "新华财经 2026-11-24",
+        "url": "https://m.cnfin.com/wx/share?url=//m.cnfin.com/gs-lb//zixun/20261124/4499485_1.html"
+      },
+      {
+        "label": "配发结果报道 2026-11-23",
+        "url": "https://4g.stockstar.com/detail/IG2026112300039799"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 43.7,
+    "id": 970,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:北京先通国际医药科技股份有限公司:2026-11-24:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "保济元和TCM有限公司",
+    "mkt": "CN",
+    "date": "2026-12-16",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "1.914亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "07682.HK",
+    "offerPrice": "1.32港元/股",
+    "progress": "中成药及中医诊所平台在港上市。",
+    "links": [
+      {
+        "label": "中国经济网 2026-12-16",
+        "url": "http://news.sohu.com/a/1115652230_120702"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 24.5,
+    "id": 971,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:保济元和tcm有限公司:2026-12-16:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "博睿康技术（上海）股份有限公司",
+    "mkt": "CN",
+    "date": "2026-06-11",
+    "eventType": "ipo",
+    "round": "科创板IPO申请",
+    "theme": "脑机接口",
+    "amt": "未披露（拟募资25亿元人民币，非实际发行募资）",
+    "status": "filed",
+    "listingMarket": "A_SHARE",
+    "exchange": "上海证券交易所科创板",
+    "progress": "脑机接口企业科创板IPO获受理，尚未定价或上市。",
+    "links": [
+      {
+        "label": "上海证券报 2026-06-13",
+        "url": "https://stcn.com/article/detail/3960097.html"
+      },
+      {
+        "label": "上交所问询回复 2026-09",
+        "url": "http://static.sse.com.cn/stock/disclosure/announcement/c/202609/002198_20260929_9IJE.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 0,
+    "id": 972,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:博睿康技术(上海)股份有限公司:2026-06-11:科创板ipo申请::",
+    "financingCandidates": []
+  },
+  {
+    "co": "合肥优艾智合机器人股份有限公司",
+    "mkt": "CN",
+    "date": "2026-12-21",
+    "eventType": "ipo",
+    "round": "全球发售",
+    "theme": "具身智能",
+    "amt": "未披露（预计募资5.63亿港元，仍在招股）",
+    "status": "offering",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "03671.HK",
+    "offerPrice": "最高16.20港元/股（非最终定价）",
+    "progress": "移动操作机器人公司正在招股，预计2026-12-30上市；截至覆盖截止日未上市。",
+    "links": [
+      {
+        "label": "证券时报 2026-12-21",
+        "url": "https://stcn.com/article/detail/4388771.html"
+      },
+      {
+        "label": "招股公告报道 2026-12-21",
+        "url": "https://www.163.com/dy/article/LELGRR5505198ETO.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 0,
+    "id": 973,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:合肥优艾智合机器人股份有限公司:2026-12-21:全球发售::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Ascentage Pharma Group International",
+    "mkt": "CN/US",
+    "date": "2025-01-24",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "$126M",
+    "amtUSDm": 126,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "AAPG",
+    "offerPrice": "$17.25/ADS",
+    "progress": "港股上市亚盛医药完成美国ADS IPO定价，基础发行730万份ADS。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-01-24",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/108942/hong-kong-listed-biotech-ascentage-pharma-prices-us-ipo-at-17.25"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 974,
+    "investors": "未披露",
+    "eventKey": "ipo:ascentagepharmagroupinternational:2025-01-24:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Maze Therapeutics, Inc.",
+    "mkt": "US",
+    "date": "2025-01-31",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "$140M",
+    "amtUSDm": 140,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "MAZE",
+    "offerPrice": "$16.00/share",
+    "progress": "精准小分子肾病药物公司Maze Therapeutics完成IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-01-31",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/109074/precision-medicine-biotech-maze-therapeutics-prices-upsized-ipo-at-the-16"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 975,
+    "investors": "未披露",
+    "eventKey": "ipo:mazetherapeutics:2025-01-31:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Beta Bionics, Inc.",
+    "mkt": "US",
+    "date": "2025-01-30",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "$204M",
+    "amtUSDm": 204,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "BBNX",
+    "offerPrice": "$17.00/share",
+    "progress": "自动胰岛素输送设备公司Beta Bionics完成IPO定价；另有$17M同步私募，未计入amt。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-01-30",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/109052/insulin-delivery-device-maker-beta-bionics-prices-further-upsized-ipo-at"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 976,
+    "investors": "未披露",
+    "eventKey": "ipo:betabionics:2025-01-30:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Sionna Therapeutics, Inc.",
+    "mkt": "US",
+    "date": "2025-02-07",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "$191M",
+    "amtUSDm": 191,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "SION",
+    "offerPrice": "$18.00/share",
+    "progress": "囊性纤维化药物公司Sionna Therapeutics完成扩大规模IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-02-07",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/109225/cystic-fibrosis-biotech-sionna-therapeutics-prices-upsized-ipo-at-18"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 977,
+    "investors": "未披露",
+    "eventKey": "ipo:sionnatherapeutics:2025-02-07:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Aardvark Therapeutics, Inc.",
+    "mkt": "US",
+    "date": "2025-02-13",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "$94M",
+    "amtUSDm": 94,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "AARD",
+    "offerPrice": "$16.00/share",
+    "progress": "代谢疾病小分子药物公司Aardvark Therapeutics完成IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-02-13",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/109366/metabolic-disease-biotech-aardvark-therapeutics-prices-ipo-at-16-the-low"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 978,
+    "investors": "未披露",
+    "eventKey": "ipo:aardvarktherapeutics:2025-02-13:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Anbio Biotechnology",
+    "mkt": "US",
+    "date": "2025-02-18",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "$8M",
+    "amtUSDm": 8,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "NNNN",
+    "offerPrice": "$5.00/Class A ordinary share",
+    "progress": "体外诊断产品公司Anbio Biotechnology完成美国IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-02-18",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/109460/diagnostics-company-anbio-biotechnology-prices-us-ipo-at-5-low-end"
+      },
+      {
+        "label": "SEC公司公告 2025-02-18",
+        "url": "https://www.sec.gov/Archives/edgar/data/1982708/000121390025016129/ea023179401ex99-2_anbio.htm"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 979,
+    "investors": "未披露",
+    "eventKey": "ipo:anbiobiotechnology:2025-02-18:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Micropolis Holding Company",
+    "mkt": "US",
+    "date": "2025-03-06",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "$15.5M",
+    "amtUSDm": 15.5,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "NYSE American",
+    "ticker": "MCRP",
+    "offerPrice": "$4.00/ordinary share",
+    "progress": "自主移动机器人及相关软件开发商Micropolis完成美国IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-03-07",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/109774/dubai-based-robotics-developer-micropolis-holding-prices-downsized-us-ipo"
+      },
+      {
+        "label": "Micropolis官方定价公告 2025-03-06",
+        "url": "https://micropolis.ai/posts/micropolis-holding-company-announces-pricing-of-its-initial-public-offering"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 980,
+    "investors": "未披露",
+    "eventKey": "ipo:micropolisholdingcompany:2025-03-06:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Kestra Medical Technologies, Ltd.",
+    "mkt": "US",
+    "date": "2025-03-06",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "$202M",
+    "amtUSDm": 202,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "KMTS",
+    "offerPrice": "$17.00/share",
+    "progress": "可穿戴心脏复律除颤器公司Kestra完成扩大规模IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-03-06",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/109736/wearable-cardiac-device-maker-kestra-medical-technologies-prices-upsized"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 981,
+    "investors": "未披露",
+    "eventKey": "ipo:kestramedicaltechnologies:2025-03-06:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "CoreWeave, Inc.",
+    "mkt": "US",
+    "date": "2025-03-27",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "AI4AI",
+    "amt": "$1.5B",
+    "amtUSDm": 1500,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "CRWV",
+    "offerPrice": "$40.00/Class A share",
+    "progress": "AI云算力服务商CoreWeave完成缩减规模IPO定价；另向OpenAI发行股份不属于本IPO金额。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-03-27",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/110124/ai-focused-cloud-computing-provider-coreweave-prices-downsized-ipo-at-40"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 982,
+    "investors": "未披露",
+    "eventKey": "ipo:coreweave:2025-03-27:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Cuprina Holdings (Cayman) Limited",
+    "mkt": "US",
+    "date": "2025-04-10",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "$12M",
+    "amtUSDm": 12,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "CUPR",
+    "offerPrice": "$4.00/share",
+    "progress": "慢性伤口护理与护肤产品公司Cuprina完成缩减规模美国IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-04-10",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/110345/singapore-medical-products-provider-cuprina-holdings-prices-downsized-us"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 983,
+    "investors": "未披露",
+    "eventKey": "ipo:cuprinaholdings(cayman):2025-04-10:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Apimeds Pharmaceuticals US, Inc.",
+    "mkt": "US",
+    "date": "2025-05-08",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "$14M",
+    "amtUSDm": 14,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "NYSE American",
+    "ticker": "APUS",
+    "offerPrice": "$4.00/share",
+    "progress": "蜂毒来源炎症治疗药物开发商Apimeds完成IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-05-08",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/110822/inflammation-drug-developer-apimeds-pharmaceuticals-us-prices-ipo-at-4.00"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 984,
+    "investors": "未披露",
+    "eventKey": "ipo:apimedspharmaceuticalsus:2025-05-08:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Hinge Health, Inc.",
+    "mkt": "US",
+    "date": "2025-05-21",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "Physical AI",
+    "amt": "$437M",
+    "amtUSDm": 437,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "NYSE",
+    "ticker": "HNGE",
+    "offerPrice": "$32.00/share",
+    "progress": "AI动作追踪支持的数字肌骨健康平台Hinge Health完成IPO定价，含38%老股。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-05-21",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/111084/digital-health-platform-hinge-health-prices-ipo-at-32-the-high-end"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 985,
+    "investors": "未披露",
+    "eventKey": "ipo:hingehealth:2025-05-21:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Omada Health, Inc.",
+    "mkt": "US",
+    "date": "2025-06-05",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "$150M",
+    "amtUSDm": 150,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "OMDA",
+    "offerPrice": "$19.00/share",
+    "progress": "慢病数字健康管理平台Omada Health完成IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-06-05",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/111372/chronic-care-management-platform-omada-health-prices-ipo-at-19-midpoint"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 986,
+    "investors": "未披露",
+    "eventKey": "ipo:omadahealth:2025-06-05:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Caris Life Sciences, Inc.",
+    "mkt": "US",
+    "date": "2025-06-17",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "Physical AI",
+    "amt": "$494M",
+    "amtUSDm": 494,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "CAI",
+    "offerPrice": "$21.00/share",
+    "progress": "AI驱动的肿瘤分子诊断与精准医学平台Caris Life Sciences完成IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-06-17",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/111604/caris-life-sciences-prices-ipo-at-21-above-the-upwardly-revised-range"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 987,
+    "investors": "未披露",
+    "eventKey": "ipo:carislifesciences:2025-06-17:ipo::",
+    "financingCandidates": [
+      {
+        "id": 326,
+        "co": "Caris Life Sciences",
+        "date": "2025-04-07",
+        "round": "Growth capital（成长轮）",
+        "amt": "$168 million",
+        "amtUSDm": 168,
+        "investors": "由Braidwell LP领投，新投资者Perceptive Advisors、Woodline、Ghisallo及现有投资者Millennium Management、First Light Asset Management参与。",
+        "progress": "精准肿瘤学与分子检测公司，通过多组学平台提供肿瘤分子图谱；本轮成长融资用于继续扩展平台。",
+        "links": [
+          {
+            "label": "Caris Life Sciences 新闻稿 2025-04-07",
+            "url": "https://investor.carislifesciences.com/news-releases/news-release-details/caris-life-sciences-raises-168-million-private-capital-leading-0"
+          },
+          {
+            "label": "Caris Life Sciences 公司新闻 2025-04-07",
+            "url": "https://www.carislifesciences.com/about/news-and-media/caris-life-sciences-raises-168-million-in-private-capital/"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2018-10",
+            "round": "Growth capital（高级担保债务及可转换票据）",
+            "amt": "$150 million",
+            "amtUSDm": 150,
+            "investors": "TPG Sixth Street Partners（TSSP）出资",
+            "url": "https://www.carislifesciences.com/about/news-and-media/caris-life-sciences-raises-150-million-growth-capital-tpg-sixth-street-partners/"
+          },
+          {
+            "date": "2020-10",
+            "round": "Growth capital",
+            "amt": "$310 million",
+            "amtUSDm": 310,
+            "investors": "由Highland Capital Management与Coatue共同领投，T. Rowe Price、OrbiMed、Millennium Management、Neuberger Berman、ClearBridge Investments、First Light Asset Management等参与（含$235M股权与$75M债务）",
+            "url": "https://www.carislifesciences.com/about/news-and-media/caris-life-sciences-raises-310-million-in-growth-capital-from-a-broad-syndicate-of-leading-investors/"
+          },
+          {
+            "date": "2021-05",
+            "round": "Growth equity",
+            "amt": "$830 million",
+            "amtUSDm": 830,
+            "val": "$7.83 billion（投后）",
+            "investors": "Sixth Street领投，T. Rowe Price、Silver Lake、Fidelity Management & Research、Coatue等主要参与，Columbia Threadneedle、CPPIB、Millennium、OrbiMed等跟投",
+            "url": "https://www.carislifesciences.com/about/news-and-media/caris-life-sciences-raises-830-million-in-growth-equity-capital-to-continue-to-expand-its-precision-medicine-platform/"
+          },
+          {
+            "date": "2023-01",
+            "round": "债权融资（高级担保定期贷款）",
+            "amt": "$400 million",
+            "amtUSDm": 400,
+            "investors": "OrbiMed与Braidwell出资",
+            "url": "https://www.carislifesciences.com/about/news-and-media/caris-life-sciences-raises-400-million-in-senior-secured-debt/"
+          }
+        ]
+      },
+      {
+        "id": 333,
+        "co": "Science Corp.",
+        "date": "2025-04-14",
+        "round": "Series B",
+        "amt": "$104 million",
+        "amtUSDm": 104,
+        "investors": "由Khosla Ventures领投，其他投资者未在报道中完整披露。",
+        "progress": "由Neuralink联合创始人Max Hodak创办的脑技术公司，专注人脑相关神经接口技术；本轮完成超过1亿美元的Series B融资。",
+        "links": [
+          {
+            "label": "Bloomberg 2025-04-14",
+            "url": "https://www.bloomberg.com/news/articles/2025-04-14/neuralink-rival-science-corp-raises-104-million-led-by-khosla"
+          },
+          {
+            "label": "SetterVC 2025-04-14",
+            "url": "https://settervc.com/company/science-theraeutic-devices"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-07",
+            "round": "Series A",
+            "amt": "$47.3 million",
+            "amtUSDm": 47.3,
+            "investors": "Serafund领投，Protocol Labs、Avalanche VC、Artis Ventures等参与",
+            "url": "https://www.caplight.com/company/science-therapeutic-devices"
+          },
+          {
+            "date": "2022-11",
+            "round": "Series B",
+            "amt": "$113 million",
+            "amtUSDm": 113,
+            "investors": "投资方未完整披露",
+            "url": "https://www.caplight.com/company/science-therapeutic-devices"
+          }
+        ]
+      },
+      {
+        "id": 601,
+        "co": "Science Corp",
+        "date": "2026-03-05",
+        "round": "Series C",
+        "amt": "$230M",
+        "amtUSDm": 230,
+        "investors": "本轮全部由现有股东参与，包括Khosla Ventures、Lightspeed Venture Partners、Y Combinator、IQT、Quiet Capital等。",
+        "progress": "美国神经工程公司，PRIMA为视网膜下植入式脑机接口，用于晚期干性年龄相关性黄斑变性等致盲眼病，临床已显示可恢复部分功能性中心视力。本轮2.3亿美元用于PRIMA欧洲商业化、扩展视网膜疾病临床试验，并推进其他管线与制造基础设施。",
+        "links": [
+          {
+            "label": "Science Corporation 2026-03-05",
+            "url": "https://science.xyz/news/series-c/"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-07",
+            "round": "Series A",
+            "amt": "$47.3M",
+            "amtUSDm": 47.3,
+            "investors": "Artis Ventures、Olive Capital、PL Capital、Rsquared、The Longevity Fund",
+            "url": "https://forgeglobal.com/science-corporation_stock/"
+          },
+          {
+            "date": "2022-11",
+            "round": "Series B",
+            "amt": "$113M",
+            "amtUSDm": 113,
+            "investors": "Khosla Ventures、Artis Ventures、Conversion Capital、Y Combinator、In-Q-Tel、Quiet Capital、Lightspeed Venture Partners等",
+            "url": "https://www.caplight.dev/company/science-therapeutic-devices"
+          },
+          {
+            "date": "2025-04",
+            "round": "可转换票据（Convertible Note）",
+            "amt": "$104M",
+            "amtUSDm": 104,
+            "investors": "Khosla Ventures领投，Unbound Ventures等参投",
+            "url": "https://profiles.crustdata.com/company/science-1049298"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "Jyong Biotech Ltd.",
+    "mkt": "CN/US",
+    "date": "2025-06-17",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "$20M",
+    "amtUSDm": 20,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "MENS",
+    "offerPrice": "$7.50/share",
+    "progress": "泌尿系统疾病植物来源新药公司Jyong Biotech完成美国IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-06-17",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/111576/urinary-disease-biotech-jyong-biotech-prices-us-ipo-at-7.50-the-low-end"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 988,
+    "investors": "未披露",
+    "eventKey": "ipo:jyongbiotech:2025-06-17:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "CapsoVision, Inc.",
+    "mkt": "US",
+    "date": "2025-07-02",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "$28M",
+    "amtUSDm": 28,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "CV",
+    "offerPrice": "$5.00/share",
+    "progress": "胶囊内镜医疗器械公司CapsoVision完成IPO定价；AI辅助阅片功能不改变其大健康归类。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-07-02",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/111904/medical-device-maker-capsovision-prices-ipo-at-5-the-low-end-of-the-range"
+      },
+      {
+        "label": "SEC公司公告 2025-07-03",
+        "url": "https://www.sec.gov/Archives/edgar/data/1378325/000119312525155527/d55184dex992.htm"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 989,
+    "investors": "未披露",
+    "eventKey": "ipo:capsovision:2025-07-02:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "WhiteFiber, Inc.",
+    "mkt": "US",
+    "date": "2025-08-06",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "AI4AI",
+    "amt": "$159M",
+    "amtUSDm": 159,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "WYFI",
+    "offerPrice": "$17.00/share",
+    "progress": "Bit Digital分拆的AI/HPC云基础设施公司WhiteFiber完成扩大规模IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-08-06",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/112621/cloud-services-carve-out-whitefiber-prices-upsized-ipo-at-17-high-end"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 990,
+    "investors": "未披露",
+    "eventKey": "ipo:whitefiber:2025-08-06:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Heartflow, Inc.",
+    "mkt": "US",
+    "date": "2025-08-07",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "Physical AI",
+    "amt": "$317M",
+    "amtUSDm": 317,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "HTFL",
+    "offerPrice": "$19.00/share",
+    "progress": "AI心脏影像与冠脉诊断软件公司Heartflow完成IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-08-07",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/112644/heart-imaging-software-provider-heartflow-prices-above-the-range-at-19"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 991,
+    "investors": "未披露",
+    "eventKey": "ipo:heartflow:2025-08-07:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Nasus Pharma Ltd.",
+    "mkt": "US",
+    "date": "2025-08-13",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "$10M",
+    "amtUSDm": 10,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "NYSE American",
+    "ticker": "NSRX",
+    "offerPrice": "$8.00/share",
+    "progress": "鼻用急救药物公司Nasus Pharma完成美国IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-08-13",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/112742/israeli-biotech-nasus-pharma-prices-us-ipo-at-the-8-low-end"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 992,
+    "investors": "未披露",
+    "eventKey": "ipo:nasuspharma:2025-08-13:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Curanex Pharmaceuticals Inc.",
+    "mkt": "US",
+    "date": "2025-08-26",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "$15M",
+    "amtUSDm": 15,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "CURX",
+    "offerPrice": "$4.00/share",
+    "progress": "植物来源候选药物公司Curanex完成IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-08-26",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/112988/preclinical-biotech-curanex-pharmaceuticals-prices-ipo-at-4-the-low-end"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 993,
+    "investors": "未披露",
+    "eventKey": "ipo:curanexpharmaceuticals:2025-08-26:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Picard Medical, Inc.",
+    "mkt": "US",
+    "date": "2025-08-29",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "$17M",
+    "amtUSDm": 17,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "NYSE American",
+    "ticker": "PMI",
+    "offerPrice": "$4.00/share",
+    "progress": "SynCardia植入式全人工心脏公司Picard Medical完成IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-08-29",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/113081/the-next-generation-of-hearts-medical-device-maker-picard-medical-prices"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 994,
+    "investors": "未披露",
+    "eventKey": "ipo:picardmedical:2025-08-29:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "LB Pharmaceuticals Inc.",
+    "mkt": "US",
+    "date": "2025-09-10",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "$285M",
+    "amtUSDm": 285,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "LBRX",
+    "offerPrice": "$15.00/share",
+    "progress": "神经精神疾病药物公司LB Pharmaceuticals完成扩大规模IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-09-10",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/113397/lb-pharmaceuticals-prices-upsized-ipo-at-15-midpoint"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 995,
+    "investors": "未披露",
+    "eventKey": "ipo:lbpharmaceuticals:2025-09-10:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "MapLight Therapeutics, Inc.",
+    "mkt": "US",
+    "date": "2025-10-27",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "$251M",
+    "amtUSDm": 251,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "MPLT",
+    "offerPrice": "$17.00/share",
+    "progress": "中枢神经系统疾病药物公司MapLight完成IPO定价；另有$8M同步私募，未计入amt。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-10-27",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/114491/cns-disorder-biotech-maplight-therapeutics-prices-ipo-at-17-as-expected"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 996,
+    "investors": "未披露",
+    "eventKey": "ipo:maplighttherapeutics:2025-10-27:ipo::",
+    "financingCandidates": [
+      {
+        "id": 149,
+        "co": "T-Therapeutics",
+        "date": "2026-11-05",
+        "round": "B轮",
+        "amt": "$1.33亿",
+        "amtUSDm": 133,
+        "investors": "Advent Life Sciences/英国商业银行领投",
+        "progress": "英国T-Therapeutics以OpTiMus转基因小鼠平台产生全人源TCR，开发TCR-CD3双特异性T细胞衔接器，覆盖实体瘤及自身免疫病。公司2023年获4800万英镑A轮、2025年扩展至9100万美元；本轮1.33亿美元B轮由Advent Life Sciences与英国商业银行联合领投，礼来等参投，用于取得临床概念验证。",
+        "links": [
+          {
+            "label": "TechStartups 2026-11-09",
+            "url": "https://techstartups.com/2026/11/09"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2023-11",
+            "round": "A轮",
+            "amt": "$5,900万（£4,800万）",
+            "investors": "Sofinnova Partners、F-Prime Capital、Digitalis Ventures、Cambridge Innovation Capital领投，Sanofi Ventures、剑桥大学风险基金跟投",
+            "amtUSDm": 59,
+            "url": "https://t-therapeutics.com/t-therapeutics-raises-48-million-series-a-for-development-of-next-generation-tcr-therapeutics-to-transform-cancer-treatment/"
+          },
+          {
+            "date": "2025-11",
+            "round": "A+轮",
+            "amt": "$3,200万",
+            "investors": "腾讯（Tencent）、BGF等新投资方及Sofinnova Partners、F-Prime Capital等现有主要股东（A轮累计扩至$9,100万）",
+            "amtUSDm": 32,
+            "url": "https://t-therapeutics.com/t-therapeutics-announces-series-a-extension-to-91-million-to-advance-first-in-class-bispecifics-towards-the-clinic/"
+          }
+        ]
+      },
+      {
+        "id": 401,
+        "co": "MapLight Therapeutics",
+        "date": "2025-07-28",
+        "round": "D轮",
+        "amt": "$372.5 million",
+        "amtUSDm": 372.5,
+        "investors": "Forbion与Life Sciences at Goldman Sachs Alternatives共同领投，Sanofi、T. Rowe Price Investment Management、Avego BioScience Capital等新投资方及Novo Holdings、5AM Ventures、Blue Owl Healthcare Opportunities等老股东参与。",
+        "progress": "总部加州Redwood City的临床阶段神经科学公司，推进口服M1/M4毒蕈碱受体激动剂与外围抗胆碱能药固定复方ML-007C-MA，用于精神分裂症。本轮资金支持该候选药推进2期临床，被视为Bristol Myers Squibb的Cobenfy潜在挑战者。",
+        "links": [
+          {
+            "label": "MapLight Therapeutics新闻稿 2025-07-28",
+            "url": "https://maplightrx.com/maplight-announces-series-d-financing/"
+          },
+          {
+            "label": "Fierce Biotech 2025-12-19",
+            "url": "https://www.fiercebiotech.com/biotech/fierce-biotech-fundraising-tracker-25"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2019-02",
+            "round": "Series A",
+            "amt": "$5M",
+            "amtUSDm": 5,
+            "investors": "未披露",
+            "url": "https://forgeglobal.com/maplight-therapeutics_stock/"
+          },
+          {
+            "date": "2019-08",
+            "round": "Series A-1",
+            "amt": "$16M",
+            "amtUSDm": 16,
+            "investors": "未披露",
+            "url": "https://forgeglobal.com/maplight-therapeutics_stock/"
+          },
+          {
+            "date": "2021-02",
+            "round": "Series B",
+            "amt": "$30M（首关；2021年7月追加$1.8M）",
+            "amtUSDm": 30,
+            "investors": "公司未披露具体投资方",
+            "url": "https://maplighttherapeutics.gcs-web.com/node/6726/html"
+          },
+          {
+            "date": "2023-10",
+            "round": "Series C",
+            "amt": "$225M",
+            "amtUSDm": 225,
+            "investors": "Novo Holdings联合领投，5AM Ventures、Cowen Healthcare Investments等新老投资方参与",
+            "url": "http://maplightrx.com/wp-content/uploads/2023/10/Series-C-Invest-PR_v.3-10-30.pdf"
+          }
+        ]
+      },
+      {
+        "id": 494,
+        "co": "T-Therapeutics",
+        "date": "2025-11-01",
+        "round": "A+轮",
+        "amt": "$3,200万",
+        "amtUSDm": 32,
+        "investors": "腾讯（Tencent）、BGF等新投资方及Sofinnova Partners、F-Prime Capital等现有主要股东（A轮累计扩至$9,100万）",
+        "progress": "英国T-Therapeutics以OpTiMus转基因小鼠平台产生全人源TCR，开发TCR-CD3双特异性T细胞衔接器，覆盖实体瘤及自身免疫病。公司2023年获4800万英镑A轮、2025年扩展至9100万美元；本轮1.33亿美元B轮由Advent Life Sciences与英国商业银行联合领投，礼来等参投，用于取得临床概念验证。",
+        "links": [
+          {
+            "label": "t-therapeutics.com · 历史轮次来源",
+            "url": "https://t-therapeutics.com/t-therapeutics-announces-series-a-extension-to-91-million-to-advance-first-in-class-bispecifics-towards-the-clinic/"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2023-11",
+            "round": "A轮",
+            "amt": "$5,900万（£4,800万）",
+            "investors": "Sofinnova Partners、F-Prime Capital、Digitalis Ventures、Cambridge Innovation Capital领投，Sanofi Ventures、剑桥大学风险基金跟投",
+            "amtUSDm": 59,
+            "url": "https://t-therapeutics.com/t-therapeutics-raises-48-million-series-a-for-development-of-next-generation-tcr-therapeutics-to-transform-cancer-treatment/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "BillionToOne, Inc.",
+    "mkt": "US",
+    "date": "2025-11-06",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "$273M",
+    "amtUSDm": 273,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "BLLN",
+    "offerPrice": "$60.00/share",
+    "progress": "单分子测序产前与肿瘤诊断公司BillionToOne完成扩大规模IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-11-06",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/114724/molecular-diagnostics-company-billiontoone-prices-upsized-ipo-at-60-above"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 997,
+    "investors": "未披露",
+    "eventKey": "ipo:billiontoone:2025-11-06:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Evommune, Inc.",
+    "mkt": "US",
+    "date": "2025-11-06",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "$150M",
+    "amtUSDm": 150,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "NYSE",
+    "ticker": "EVMN",
+    "offerPrice": "$16.00/share",
+    "progress": "慢性炎症疾病药物公司Evommune完成IPO定价。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-11-06",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/114721/chronic-inflammatory-disease-biotech-evommune-prices-ipo-at-16-midpoint"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 998,
+    "investors": "未披露",
+    "eventKey": "ipo:evommune:2025-11-06:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Medline, Inc.",
+    "mkt": "US",
+    "date": "2025-12-16",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "$6.3B",
+    "amtUSDm": 6300,
+    "status": "priced",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "MDLN",
+    "offerPrice": "$29.00/Class A share",
+    "progress": "医疗用品制造与分销商Medline完成扩大规模IPO定价；金额为来源四舍五入口径。",
+    "links": [
+      {
+        "label": "Renaissance Capital 2025-12-16",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/115622/medical-supplies-giant-medline-prices-upsized-ipo-at-29-above-the-midpoint"
+      }
+    ],
+    "inv": [],
+    "hist": [],
+    "id": 999,
+    "investors": "未披露",
+    "eventKey": "ipo:medline:2025-12-16:ipo::",
+    "financingCandidates": []
+  }
+]

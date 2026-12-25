@@ -238,6 +238,14 @@ test('新记录必须显式 eventType，融资仍执行 10M 美元下限', () =>
   assert.equal(validateDeal({ ...validFinancing, amt: '$10M', amtUSDm: 10 }, ...validationWindow), true);
 });
 
+test('IPO 与收并购新增同样必须显式提供历史融资数组', () => {
+  const ipo = { ...validFinancing, eventType: 'ipo', eventSubtype: undefined, round: '招股', status: 'offering', listingMarket: 'US' };
+  assert.equal(validateDeal({ ...ipo, hist: undefined }, ...validationWindow), false);
+  assert.equal(validateDeal({ ...ipo, hist: [] }, ...validationWindow), true);
+  const ma = { ...validFinancing, eventType: 'ma', eventSubtype: 'company_acquisition', round: '公司收购', status: 'announced', counterparty: 'Buyer' };
+  assert.equal(validateDeal({ ...ma, hist: undefined }, ...validationWindow), false);
+});
+
 test('IPO 不套融资门槛，且港股必须有独立 listingMarket', () => {
   const ipo = {
     ...validFinancing,

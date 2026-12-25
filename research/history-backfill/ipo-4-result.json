@@ -1,0 +1,2238 @@
+[
+  {
+    "id": 963,
+    "co": "北京同仁堂医养投资股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2024-03",
+        "round": "Pre-IPO增资",
+        "amt": "合计3.66亿元（含股权作价及现金）",
+        "val": "¥23亿（增资后整体估值）",
+        "investors": "同仁堂养老产业基金、同仁堂医疗产业基金、同清基金、同康基金、朱智彪、潘松琴等",
+        "url": "https://www.donews.com/article/detail/8189/88948.html"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "投资者网/DoNews：同仁堂医养Pre-IPO增资明细",
+        "url": "https://www.donews.com/article/detail/8189/88948.html"
+      },
+      {
+        "label": "南方+：招股书所列2024年3月增资对价",
+        "url": "https://static.nfnews.com/content/202607/23/c12655030.html"
+      },
+      {
+        "label": "证券时报：同仁堂医养招股",
+        "url": "https://www.stcn.com/article/detail/3980687.html"
+      }
+    ],
+    "queries": [
+      "北京同仁堂医养投资股份有限公司 上市前融资 股权 融资 招股书",
+      "同仁堂医养 增资 融资 投资方 2021 2022",
+      "同仁堂医养 2024 3.66亿元 增资 23亿元 估值"
+    ],
+    "notes": "仅计入招股书披露的2024年3月Pre-IPO增资；对价包含三溪堂、粹和药店等股权作价及现金，未把此前的收购交易额另列融资。IPO基石认购未计入。"
+  },
+  {
+    "id": 964,
+    "co": "珞石（山东）机器人集团股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2015-07",
+        "round": "天使轮",
+        "amt": "数百万元",
+        "investors": "孝昌水木投资、梅花天使创投、天使汇",
+        "url": "https://news.pedaily.cn/202412/544827.shtml"
+      },
+      {
+        "date": "2016-03",
+        "round": "Pre-A轮",
+        "amt": "未披露",
+        "investors": "德联资本等",
+        "url": "https://news.pedaily.cn/202412/544827.shtml"
+      },
+      {
+        "date": "2017-11",
+        "round": "A轮",
+        "amt": "4000万元",
+        "investors": "清控银杏领投，德联资本跟投",
+        "url": "https://news.pedaily.cn/202412/544827.shtml"
+      },
+      {
+        "date": "2018-09",
+        "round": "B轮",
+        "amt": "1.6亿元",
+        "investors": "顺为资本领投，金沙江联合资本、清控银杏、梅花创投跟投",
+        "url": "https://news.pedaily.cn/202412/544827.shtml"
+      },
+      {
+        "date": "2020-08",
+        "round": "C轮",
+        "amt": "1亿元",
+        "investors": "襄禾资本",
+        "url": "https://news.pedaily.cn/202412/544827.shtml"
+      },
+      {
+        "date": "2021-05",
+        "round": "C+轮",
+        "amt": "2亿元",
+        "investors": "深创投集团、远翼投资联合领投",
+        "url": "https://news.pedaily.cn/202412/544827.shtml"
+      },
+      {
+        "date": "2022-02",
+        "round": "战略融资",
+        "amt": "4亿元",
+        "investors": "新希望集团领投",
+        "url": "https://news.pedaily.cn/202412/544827.shtml"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "投资界：珞石机器人历轮融资时间线",
+        "url": "https://news.pedaily.cn/202412/544827.shtml"
+      },
+      {
+        "label": "中国经营报：珞石机器人上市及股东情况",
+        "url": "http://www.cb.com.cn/index/show/bzyc/cv/cv135297721642"
+      }
+    ],
+    "queries": [
+      "珞石机器人 上市前融资 股权 融资 招股书",
+      "珞石机器人 A轮 B轮 C轮 融资 金额 投资方",
+      "珞石机器人 2018 A轮 融资 投资方 2020 B轮 1.6亿 2021 C轮 1亿 2022 C+轮 2亿"
+    ],
+    "notes": "不同数据库对B/C/C+及2022年融资金额的轮次标签存在错位，采用投资界较完整且含投资方的融资时间线；未把创始人老股转让或IPO计入。"
+  },
+  {
+    "id": 965,
+    "co": "梅卡曼德（雄安）机器人科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2016-12",
+        "round": "天使轮",
+        "amt": "数百万元",
+        "amtUSDm": 0.5,
+        "investors": "PreAngel投资",
+        "url": "https://vc.pedaily.cn/invest/426676.html"
+      },
+      {
+        "date": "2017-05",
+        "round": "Pre-A轮",
+        "amt": "数千万元",
+        "amtUSDm": 5,
+        "investors": "华创资本、伽利略资本投资",
+        "url": "https://vc.pedaily.cn/invest/426676.html"
+      },
+      {
+        "date": "2017-12",
+        "round": "A轮",
+        "amt": "亿元级",
+        "amtUSDm": 13.9,
+        "investors": "德联资本投资",
+        "url": "https://vc.pedaily.cn/invest/426676.html"
+      },
+      {
+        "date": "2019-04",
+        "round": "A+轮",
+        "amt": "亿元级",
+        "amtUSDm": 13.9,
+        "investors": "启明创投、沄柏资本投资",
+        "url": "https://vc.pedaily.cn/invest/426676.html"
+      },
+      {
+        "date": "2019-08",
+        "round": "战略融资",
+        "amt": "未披露",
+        "investors": "英特尔资本投资",
+        "url": "https://vc.pedaily.cn/invest/426676.html"
+      },
+      {
+        "date": "2020-03",
+        "round": "B轮",
+        "amt": "过亿元",
+        "amtUSDm": 13.9,
+        "investors": "红杉中国投资",
+        "url": "https://vc.pedaily.cn/invest/426676.html"
+      },
+      {
+        "date": "2020-11",
+        "round": "B+轮",
+        "amt": "近亿元",
+        "amtUSDm": 13.9,
+        "investors": "源码资本、红杉中国投资",
+        "url": "https://vc.pedaily.cn/invest/426676.html"
+      },
+      {
+        "date": "2021-04",
+        "round": "C轮",
+        "amt": "数亿元",
+        "amtUSDm": 41.7,
+        "investors": "美团战略投资部、红杉中国、源码资本投资",
+        "url": "https://vc.pedaily.cn/invest/426676.html"
+      },
+      {
+        "date": "2021-09",
+        "round": "C+轮",
+        "amt": "近10亿元",
+        "amtUSDm": 138.9,
+        "investors": "美团战略投资部、IDG资本领投，红杉中国、源码资本跟投",
+        "url": "https://vc.pedaily.cn/invest/426676.html"
+      },
+      {
+        "date": "2022-06",
+        "round": "C++轮",
+        "amt": "未披露",
+        "investors": "IDG资本、瀚富资产、Coatue Management等投资",
+        "url": "https://vc.pedaily.cn/invest/426676.html"
+      },
+      {
+        "date": "2023-08",
+        "round": "D轮",
+        "amt": "未披露",
+        "investors": "伽利略资本投资",
+        "url": "https://vc.pedaily.cn/invest/426676.html"
+      },
+      {
+        "date": "2024-01",
+        "round": "D+轮",
+        "amt": "未披露",
+        "investors": "铭哲资产、旌银投资投资",
+        "url": "https://vc.pedaily.cn/invest/426676.html"
+      },
+      {
+        "date": "2024-12",
+        "round": "D++轮",
+        "amt": "未披露",
+        "investors": "中国雄安集团投资",
+        "url": "https://vc.pedaily.cn/invest/426676.html"
+      },
+      {
+        "date": "2025-02",
+        "round": "D轮（追加）",
+        "amt": "5.05亿元",
+        "amtUSDm": 70.1,
+        "val": "¥60.4亿（投后）",
+        "investors": "伽利略资本、雄安基金、旌银投资等参与",
+        "url": "https://stock.stockstar.com/RB2026090200004301.shtml"
+      },
+      {
+        "date": "2025-07",
+        "round": "Pre-IPO轮",
+        "amt": "3.17亿元",
+        "amtUSDm": 44,
+        "val": "¥63.67亿（投后）",
+        "investors": "上河动量、海河产业基金、大洋电机等参与",
+        "url": "https://www.itiger.com/hans/news/1182554918"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "梅卡曼德官网：2025年新一轮近5亿元融资新闻",
+        "url": "https://www.mech-mind.com.cn/NewsStd/mkmdwcxylj5yyrzjsjsznyns.html"
+      },
+      {
+        "label": "蓝鲸财经：招股书披露2025年2月及7月融资",
+        "url": "https://www.lanjinger.com/d/1786958716465951921"
+      },
+      {
+        "label": "投资界：梅卡曼德历史融资",
+        "url": "https://vc.pedaily.cn/invest/426676.html"
+      }
+    ],
+    "queries": [
+      "梅卡曼德 上市前融资 股权 融资 招股书",
+      "梅卡曼德 2025年8月25日 近5亿元 新一轮融资 3.17亿元 Pre-IPO",
+      "梅卡曼德 2025 5.05亿元 3.17亿元 近5亿元 区别"
+    ],
+    "notes": "已合并融资候选424、794、795并按日期、轮次和金额去重。官网2025-08-25称“近5亿元新一轮融资”，而招股书报道明确最后一笔为2025年7月3.17亿元Pre-IPO轮，二者可能为同一融资的不同披露口径，故未另增一条重复记录。"
+  },
+  {
+    "id": 966,
+    "co": "深圳麦科田生物医疗技术股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2016-02",
+        "round": "A轮",
+        "amt": "4000万人民币",
+        "investors": "国中资本、深创投",
+        "url": "https://www.cyzone.cn/article/818862.html"
+      },
+      {
+        "date": "2017-03",
+        "round": "B轮",
+        "amt": "1.02亿人民币",
+        "investors": "高瓴创投",
+        "url": "https://www.cyzone.cn/article/818862.html"
+      },
+      {
+        "date": "2019-03",
+        "round": "C轮",
+        "amt": "2.178亿人民币",
+        "investors": "高瓴创投、深创投、Lilly Asia Ventures（礼来亚洲基金）",
+        "url": "https://www.cyzone.cn/article/818862.html"
+      },
+      {
+        "date": "2021-03",
+        "round": "D轮",
+        "amt": "4.76亿人民币",
+        "investors": "基石资本、同创伟业、深创投、博众信合、分享投资、软银中国、嘉远资本、高特佳投资、粤科鑫泰、佳银基金、深圳高新投、道合科技投资、小禾投资、高瓴创投",
+        "url": "https://www.cyzone.cn/article/818862.html"
+      },
+      {
+        "date": "2023-09",
+        "round": "E轮",
+        "amt": "8875万人民币",
+        "val": "¥82.45亿（投后）",
+        "investors": "信达汉石、信达鲲鹏",
+        "url": "https://www.cyzone.cn/article/818862.html"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "创业邦：麦科田A轮至E轮融资表",
+        "url": "https://www.cyzone.cn/article/818862.html"
+      },
+      {
+        "label": "消费日报：麦科田招股书估值及股份转让说明",
+        "url": "http://mp.weixin.qq.com/s?__biz=Mzk0MzY0MTIwOQ==&mid=2247521039&idx=3&sn=b6ccd4045f5aedbef7f9a6048bed71b7"
+      }
+    ],
+    "queries": [
+      "深圳麦科田生物医疗技术股份有限公司 上市前融资 股权 融资 招股书",
+      "麦科田 A轮 B轮 C轮 D轮 E轮 融资 金额 投资方",
+      "麦科田 E轮 2023 8875万 投后估值82亿"
+    ],
+    "notes": "2023年及2024年存量股份转让不属于公司新增股权融资，未列入；并购润普生物、生科原、唯德康等交易亦未列入。"
+  },
+  {
+    "id": 967,
+    "co": "优地机器人（无锡）股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2013",
+        "round": "天使轮",
+        "amt": "未披露",
+        "investors": "UT斯达康",
+        "url": "https://www.dutenews.com/n/article/10108083"
+      },
+      {
+        "date": "2016",
+        "round": "A轮",
+        "amt": "数千万元",
+        "investors": "新恒基、科大讯飞",
+        "url": "https://www.36kr.com/p/3581208120032387"
+      },
+      {
+        "date": "2018",
+        "round": "B轮",
+        "amt": "数千万元",
+        "investors": "君联资本、元禾润新",
+        "url": "https://www.36kr.com/p/3581208120032387"
+      },
+      {
+        "date": "2019",
+        "round": "B2轮",
+        "amt": "数千万元",
+        "investors": "索道投资",
+        "url": "https://www.36kr.com/p/3581208120032387"
+      },
+      {
+        "date": "2019",
+        "round": "B3轮",
+        "amt": "1亿元",
+        "investors": "雪球资本领投",
+        "url": "https://www.36kr.com/p/3581208120032387"
+      },
+      {
+        "date": "2020",
+        "round": "战略投资",
+        "amt": "未披露",
+        "investors": "华住集团、首旅如家",
+        "url": "https://www.dutenews.com/n/article/10108083"
+      },
+      {
+        "date": "2021",
+        "round": "C轮",
+        "amt": "3亿元",
+        "investors": "云锋基金、饿了么领投",
+        "url": "https://www.36kr.com/p/3581208120032387"
+      },
+      {
+        "date": "2021",
+        "round": "C2轮",
+        "amt": "2亿元",
+        "investors": "诚鼎基金、云锋基金",
+        "url": "https://www.36kr.com/p/3581208120032387"
+      },
+      {
+        "date": "2025",
+        "round": "战略融资",
+        "amt": "10亿元",
+        "investors": "Fluidra、云启资本等",
+        "url": "https://www.36kr.com/p/3581208120032387"
+      },
+      {
+        "date": "2025-07",
+        "round": "Pre-IPO轮",
+        "amt": "4000万元",
+        "val": "¥38.4亿（投后）",
+        "investors": "未完整披露",
+        "url": "https://finance.sina.cn/2026-08-31/detail-iniqfuyi7051880.d.html"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "36氪/铅笔道：优地机器人融资时间线",
+        "url": "https://www.36kr.com/p/3581208120032387"
+      },
+      {
+        "label": "新浪财经：优地机器人招股及Pre-IPO融资",
+        "url": "https://finance.sina.cn/2026-08-31/detail-iniqfuyi7051880.d.html"
+      },
+      {
+        "label": "宝安日报：优地机器人早期融资与产业投资方",
+        "url": "https://www.dutenews.com/n/article/10108083"
+      }
+    ],
+    "queries": [
+      "优地机器人 上市前融资 股权 融资 招股书",
+      "优地机器人 A轮 B轮 C轮 融资 金额 投资方",
+      "优地机器人 2025 10亿元 战略融资 4000万 Pre-IPO"
+    ],
+    "notes": "仅列公开报道能明确时间、轮次或金额的股权融资；未把IPO基石投资计入。公开报道所称13轮中未能独立核验详情的轮次未臆填。"
+  },
+  {
+    "id": 968,
+    "co": "星环信息科技（上海）股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2014-04",
+        "round": "天使轮",
+        "amt": "数百万元",
+        "investors": "未披露",
+        "url": "https://m.lieyunpro.com/archives/451528"
+      },
+      {
+        "date": "2014-08",
+        "round": "A轮",
+        "amt": "近千万美元",
+        "investors": "方广资本领投，恒生电子、信雅达跟投",
+        "url": "https://m.lieyunpro.com/archives/451528"
+      },
+      {
+        "date": "2015-01",
+        "round": "A+轮",
+        "amt": "数千万元",
+        "investors": "启明创投领投，方广资本、恒生电子、信雅达跟投",
+        "url": "https://m.lieyunpro.com/archives/451528"
+      },
+      {
+        "date": "2016-03",
+        "round": "B轮",
+        "amt": "1.55亿元",
+        "investors": "上海瑞力投资、深创投、中小企业发展基金、基石资本等",
+        "url": "https://m.lieyunpro.com/archives/451528"
+      },
+      {
+        "date": "2017-05",
+        "round": "C轮",
+        "amt": "2.35亿元",
+        "investors": "腾讯领投",
+        "url": "https://www.chinanews.com/it/2017/05-04/8216005.shtml"
+      },
+      {
+        "date": "2019-02",
+        "round": "D1轮",
+        "amt": "数亿元",
+        "investors": "TCL创投、中金智德联合领投，深创投跟投",
+        "url": "https://m.lieyunpro.com/archives/451528"
+      },
+      {
+        "date": "2019-10",
+        "round": "D2轮",
+        "amt": "约5亿元",
+        "investors": "金石投资、中金资本、渤海中盛及国家级产业投资基金等",
+        "url": "http://mp.weixin.qq.com/s?__biz=MzA4ODExNDExNw==&mid=2649959413&idx=1&sn=f8b13df9d3aa1dfc1a79620db21362ec"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "猎云网：星环科技D1轮及此前历轮融资",
+        "url": "https://m.lieyunpro.com/archives/451528"
+      },
+      {
+        "label": "中国新闻网：腾讯领投星环科技C轮",
+        "url": "https://www.chinanews.com/it/2017/05-04/8216005.shtml"
+      },
+      {
+        "label": "中国证券报：星环科技H股招股公告",
+        "url": "http://app.cnstock.com/zzb/zgzqb/html/2026-09/12/nw.D110000zgzqb_20260912_5-B033.htm"
+      }
+    ],
+    "queries": [
+      "星环信息科技 上市前融资 股权 融资 招股书",
+      "星环科技 融资 A轮 B轮 C轮 腾讯 2014 2019",
+      "星环科技 2019 D1轮 数亿元 投资方 2020 D2轮"
+    ],
+    "notes": "记录2022年科创板IPO前的私募股权融资；2022年A股IPO及本次H股发行均未写入hist。"
+  },
+  {
+    "id": 969,
+    "co": "四川新荷花中药饮片股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2020-02",
+        "round": "战略增资",
+        "amt": "5000万元",
+        "investors": "国药君柏",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1030/12388901/2026103000037.pdf"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "港交所文件：新荷花2020年2月第五次增资及验资记录",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1030/12388901/2026103000037.pdf"
+      },
+      {
+        "label": "星岛：新荷花上市及股权融资历史",
+        "url": "https://m.stnn.cc/detail/6af4035d8f9d2b19dd63f8ba.html"
+      }
+    ],
+    "queries": [
+      "四川新荷花中药饮片 上市前融资 股权 融资 招股书",
+      "新荷花 中药饮片 增资 投资方 融资 历史",
+      "新荷花 国药君柏 5000万元 2020 增资"
+    ],
+    "notes": "以港交所披露的法律文件及验资报告为准：国药君柏实际缴纳增资款5000万元。五次老股转让不属于公司新增融资，未列入。"
+  },
+  {
+    "id": 970,
+    "co": "北京先通国际医药科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2016",
+        "round": "A轮",
+        "amt": "1.3亿元人民币",
+        "investors": "深圳物明基金领投",
+        "url": "http://www.sinotau.com/about/history/"
+      },
+      {
+        "date": "2017",
+        "round": "B轮",
+        "amt": "1.5亿元人民币",
+        "investors": "启明创投、本草资本等",
+        "url": "http://www.sinotau.com/about/history/"
+      },
+      {
+        "date": "2020",
+        "round": "C轮及C+轮",
+        "amt": "共2.8亿元人民币",
+        "investors": "核建基金、国药资本、荷塘基金、国科嘉和、物明基金等",
+        "url": "http://www.sinotau.com/about/history/"
+      },
+      {
+        "date": "2021",
+        "round": "D轮及D+轮",
+        "amt": "共6.4亿元人民币",
+        "investors": "中金启德基金、国寿大健康基金、大钲资本等",
+        "url": "http://www.sinotau.com/about/history/"
+      },
+      {
+        "date": "2023-07",
+        "round": "新一轮融资",
+        "amt": "超11亿元人民币",
+        "investors": "国投创业、金石投资、国调基金、通用技术创投、中信证券投资、锡创投、国投创益、粤科金融、济民可信投资、广发乾和、无锡新尚资本等，国寿股权、荷塘创投等老股东增持",
+        "url": "https://www.sinotau.com/2023/07/%E6%94%BE%E5%B0%84%E6%80%A7%E9%9D%B6%E5%90%91%E8%AF%8A%E7%96%97%E4%B8%80%E4%BD%93%E5%8C%96%E9%BE%99%E5%A4%B4%E4%BC%81%E4%B8%9A-%E5%85%88%E9%80%9A%E5%8C%BB%E8%8D%AF%E5%AE%8C%E6%88%90/"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "先通医药官网：发展历程及历轮融资",
+        "url": "http://www.sinotau.com/about/history/"
+      },
+      {
+        "label": "先通医药官网：2023年超11亿元融资",
+        "url": "https://www.sinotau.com/2023/07/%E6%94%BE%E5%B0%84%E6%80%A7%E9%9D%B6%E5%90%91%E8%AF%8A%E7%96%97%E4%B8%80%E4%BD%93%E5%8C%96%E9%BE%99%E5%A4%B4%E4%BC%81%E4%B8%9A-%E5%85%88%E9%80%9A%E5%8C%BB%E8%8D%AF%E5%AE%8C%E6%88%90/"
+      },
+      {
+        "label": "融中财经：先通医药上市前投资与股东",
+        "url": "https://finance.sina.cn/2026-11-24/detail-inizvqtf2222529.d.html"
+      }
+    ],
+    "queries": [
+      "北京先通国际医药 上市前融资 股权 融资 招股书",
+      "先通医药 A轮 B轮 C轮 D轮 融资 金额 投资方",
+      "先通医药 2023 超11亿元 融资 投资方 日期"
+    ],
+    "notes": "公司官网将C/C+及D/D+按年度合并披露，hist沿用该口径，未拆分臆造单次交割金额；老股购买未列入。"
+  },
+  {
+    "id": 971,
+    "co": "保济元和TCM有限公司",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessSources": [
+      {
+        "label": "证券时报：保济元和TCM招股与业务架构",
+        "url": "https://www.163.com/dy/article/LDK90SAN053469RG.html"
+      },
+      {
+        "label": "道君说财：保济元和品牌收购与分拆背景",
+        "url": "https://www.163.com/dy/article/LE7LOMKS05568W0A.html"
+      }
+    ],
+    "queries": [
+      "保济元和TCM 上市前融资 股权 融资 招股书",
+      "保济元和 融资 股东 增资 上市前",
+      "保济元和 上市前 私募 融资 历史 投资者"
+    ],
+    "notes": "已检索公司名、上市前融资及股东/增资记录，未发现可核验的IPO前外部股权融资。品牌收购、集团分拆重组及IPO基石投资均不属于hist口径。"
+  },
+  {
+    "id": 972,
+    "co": "博睿康技术（上海）股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2015-12",
+        "round": "天使轮",
+        "amt": "1200万元",
+        "investors": "未披露",
+        "url": "https://finance.ifeng.com/c/8qa8uGW1dvM"
+      },
+      {
+        "date": "2018-03",
+        "round": "Pre-A轮",
+        "amt": "3000万元",
+        "investors": "未披露",
+        "url": "https://finance.ifeng.com/c/8qa8uGW1dvM"
+      },
+      {
+        "date": "2019-08",
+        "round": "A轮",
+        "amt": "6000万元",
+        "investors": "未披露",
+        "url": "https://finance.ifeng.com/c/8qa8uGW1dvM"
+      },
+      {
+        "date": "2021-03",
+        "round": "B轮",
+        "amt": "过亿元",
+        "investors": "红杉中国独家领投，凯风创投、熔拓资本跟投",
+        "url": "https://finance.ifeng.com/c/8qa8uGW1dvM"
+      },
+      {
+        "date": "2022-12",
+        "round": "C轮",
+        "amt": "数亿人民币",
+        "investors": "松禾资本、红杉中国、华控基金、熔拓资本、凯风创投、力中投资、常州政府投资基金、BV百度风投",
+        "url": "https://vc.pedaily.cn/invest/88819.html"
+      },
+      {
+        "date": "2024-11",
+        "round": "D轮",
+        "amt": "未披露",
+        "investors": "未披露",
+        "url": "https://vc.pedaily.cn/invest/88819.html"
+      },
+      {
+        "date": "2025-03",
+        "round": "D+轮",
+        "amt": "未披露",
+        "investors": "联新资本、德同资本、元科创投、孚腾资本、浦东资本",
+        "url": "https://vc.pedaily.cn/invest/88819.html"
+      },
+      {
+        "date": "2025-12",
+        "round": "E轮",
+        "amt": "未披露",
+        "investors": "招商局中国基金全资附属公司等",
+        "url": "https://finance.ifeng.com/c/8qa8uGW1dvM"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "凤凰网：博睿康融资历史与E轮披露",
+        "url": "https://finance.ifeng.com/c/8qa8uGW1dvM"
+      },
+      {
+        "label": "投资界：博睿康B轮及后续融资记录",
+        "url": "https://vc.pedaily.cn/invest/88819.html"
+      },
+      {
+        "label": "上海证券报：博睿康科创板IPO受理",
+        "url": "https://m.cnstock.com/commonDetail/729151"
+      }
+    ],
+    "queries": [
+      "博睿康技术 上市前融资 股权 融资 招股书",
+      "博睿康 A轮 B轮 C轮 融资 金额 投资方",
+      "博睿康 2022 C轮 2024 D轮 2025 D+轮 融资"
+    ],
+    "notes": "E轮公开信息仅称招商局中国基金附属公司出资1500万元参与，该金额不是整轮总额，因此amt记为未披露；科创板拟募资25亿元未计入。"
+  },
+  {
+    "id": 973,
+    "co": "合肥优艾智合机器人股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2017",
+        "round": "种子轮",
+        "amt": "未披露",
+        "investors": "西交一八九六资本",
+        "url": "https://m.sohu.com/a/939932683_115362/"
+      },
+      {
+        "date": "2018",
+        "round": "天使轮",
+        "amt": "未披露",
+        "investors": "西交一八九六资本、英诺天使基金",
+        "url": "https://m.sohu.com/a/939932683_115362/"
+      },
+      {
+        "date": "2020-04",
+        "round": "Pre-A轮",
+        "amt": "数千万人民币",
+        "investors": "真格基金、HAX Accelerator、常见投资、SOSV Ventures",
+        "url": "https://m.pedaily.cn/vc/company/125189.html"
+      },
+      {
+        "date": "2020-12",
+        "round": "A轮",
+        "amt": "近亿元人民币",
+        "investors": "海纳亚洲创投基金、真格基金、常见投资、HAX Accelerator、SOSV中国加速",
+        "url": "https://m.pedaily.cn/vc/company/125189.html"
+      },
+      {
+        "date": "2020-12",
+        "round": "A+轮",
+        "amt": "未披露",
+        "investors": "蓝驰创投",
+        "url": "https://m.pedaily.cn/vc/company/125189.html"
+      },
+      {
+        "date": "2021-05",
+        "round": "B轮",
+        "amt": "近亿元人民币",
+        "investors": "软银亚洲、海纳亚洲创投基金、蓝驰创投",
+        "url": "https://m.pedaily.cn/vc/company/125189.html"
+      },
+      {
+        "date": "2021-12",
+        "round": "B+轮",
+        "amt": "未披露",
+        "investors": "方广资本、松禾资本、SOSV中国加速",
+        "url": "https://m.pedaily.cn/vc/company/125189.html"
+      },
+      {
+        "date": "2021-12",
+        "round": "B++轮",
+        "amt": "超3亿元人民币",
+        "investors": "熙诚金睿、IDG资本、松禾资本、海纳亚洲创投基金、蓝驰创投、软银亚洲、HAX Accelerator",
+        "url": "https://m.pedaily.cn/vc/company/125189.html"
+      },
+      {
+        "date": "2024-06",
+        "round": "C轮",
+        "amt": "未披露",
+        "investors": "合肥东城产投、吴兴人才产业集团",
+        "url": "https://m.pedaily.cn/vc/company/125189.html"
+      },
+      {
+        "date": "2025-07",
+        "round": "C+轮",
+        "amt": "未披露",
+        "val": "¥20.8亿（IPO前最后一轮后估值）",
+        "investors": "松禾资本",
+        "url": "https://m.pedaily.cn/vc/company/125189.html"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "投资界：优艾智合融资时间轴",
+        "url": "https://m.pedaily.cn/vc/company/125189.html"
+      },
+      {
+        "label": "每日经济新闻：优艾智合早期融资及IPO前估值",
+        "url": "https://m.sohu.com/a/939932683_115362/"
+      },
+      {
+        "label": "同花顺：优艾智合港股招股",
+        "url": "http://stock.10jqka.com.cn/hks/20261221/c683104680.shtml"
+      }
+    ],
+    "queries": [
+      "合肥优艾智合机器人 上市前融资 股权 融资 招股书",
+      "优艾智合 A轮 B轮 C轮 融资 金额 投资方",
+      "优艾智合 2025 C+轮 松禾资本 2024 C轮 2021 B++ 超3亿元"
+    ],
+    "notes": "IPO基石认购未计入；A/A+及B+/B++同月不同轮次按公开融资时间轴分别保留。"
+  },
+  {
+    "id": 974,
+    "co": "Ascentage Pharma Group International",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2010-02",
+        "round": "天使轮",
+        "amt": "$3 million",
+        "amtUSDm": 3,
+        "investors": "三生制药",
+        "url": "https://www.jiemian.com/article/3621625.html"
+      },
+      {
+        "date": "2015-08",
+        "round": "A轮",
+        "amt": "9600万元人民币",
+        "investors": "元禾原点、元明资本、元生创投等",
+        "url": "https://www.vcbeathealth.com/article/51087"
+      },
+      {
+        "date": "2016-12",
+        "round": "B轮",
+        "amt": "5亿元人民币",
+        "investors": "国投创新管理的先进制造产业投资基金领投，拾玉资本、潜龙投资、方正韩投、元禾原点、元明资本、倚锋创投等",
+        "url": "https://m.pedaily.cn/news/407188"
+      },
+      {
+        "date": "2018-07",
+        "round": "C轮",
+        "amt": "10亿元人民币",
+        "val": "¥40亿（预计投后）",
+        "investors": "元明方圆基金、元禾原点、腾跃基金共同领投，ArrowMark Partners、HDY International Investment、清松资本、建银国际等跟投",
+        "url": "http://www.jksb.com.cn/html/2018/newspaper_0731/128393.html"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "VCBeat：Ascentage Pharma赴港IPO前A至C轮融资",
+        "url": "https://www.vcbeathealth.com/article/51087"
+      },
+      {
+        "label": "投资界：亚盛医药B轮融资",
+        "url": "https://m.pedaily.cn/news/407188"
+      },
+      {
+        "label": "亚盛医药：2019年港股IPO及后续配售的SEC资料",
+        "url": "https://ir.ascentage.com/static-files/f3775b29-5d14-466a-b2ce-19e5bad3308c"
+      }
+    ],
+    "queries": [
+      "Ascentage Pharma 上市前融资 pre-IPO financing Series",
+      "Ascentage Pharma Series A B C financing 2015 2016 2018 official",
+      "Ascentage Pharma 2018 Series C RMB 1 billion post-money valuation"
+    ],
+    "notes": "当前事件为2025年美国ADS IPO；2019年香港IPO及2021年港股配售分别属于IPO和上市后配售，未写入hist。"
+  },
+  {
+    "id": 975,
+    "co": "Maze Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2019-02",
+        "round": "Series A（启动融资）",
+        "amt": "$191 million",
+        "amtUSDm": 191,
+        "investors": "Third Rock Ventures、ARCH Venture Partners领投，GV、Foresite Capital、Casdin Capital、Alexandria Venture Investments等参与",
+        "url": "https://ir.mazetx.com/news-releases/news-release-details/maze-therapeutics-launches-191-million-focus-translating-genetic"
+      },
+      {
+        "date": "2021-02",
+        "round": "Series B",
+        "amt": "$158.3 million",
+        "amtUSDm": 158.3,
+        "investors": "未完整披露",
+        "url": "https://ir.mazetx.com/node/6456/html"
+      },
+      {
+        "date": "2022-03",
+        "round": "Series C",
+        "amt": "$120.6 million",
+        "amtUSDm": 120.6,
+        "investors": "Matrix Capital Management、General Catalyst、a16z Bio+Health、Woodline Partners、Casdin Capital、City Hill Ventures、Foresite Capital等",
+        "url": "https://ir.mazetx.com/static-files/ff2e1ff1-a81b-4f5c-9934-959edcc56cbb"
+      },
+      {
+        "date": "2024-11",
+        "round": "Series D",
+        "amt": "$75.0 million",
+        "amtUSDm": 75,
+        "investors": "未完整披露",
+        "url": "https://ir.mazetx.com/static-files/ec6a183f-c3ce-4116-9a57-f395695871d8"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "Maze Therapeutics：2019年启动融资",
+        "url": "https://ir.mazetx.com/news-releases/news-release-details/maze-therapeutics-launches-191-million-focus-translating-genetic"
+      },
+      {
+        "label": "Maze Therapeutics SEC文件：优先股融资明细",
+        "url": "https://ir.mazetx.com/node/6456/html"
+      },
+      {
+        "label": "Renaissance Capital：Maze Therapeutics IPO",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/109074/precision-medicine-biotech-maze-therapeutics-prices-upsized-ipo-at-the-16"
+      }
+    ],
+    "queries": [
+      "Maze Therapeutics pre-IPO financing Series funding",
+      "Maze Therapeutics 2019 $191 million Series A financing Third Rock ARCH",
+      "site:ir.mazetx.com \"Series B Preferred Stock\"",
+      "site:ir.mazetx.com \"Series C Preferred Stock\""
+    ],
+    "notes": "Series B和C采用SEC实际股票发行总所得，分别跨越2020-12至2021-02、2021-12至2022-03；Series D-1由可转换票据转换形成，未作为现金融资另列。"
+  },
+  {
+    "id": 976,
+    "co": "Beta Bionics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2015-12",
+        "round": "Series A Preferred Stock",
+        "amt": "$5,000,000",
+        "amtUSDm": 5,
+        "investors": "Eli Lilly and Company",
+        "url": "https://www.betabionics.com/downloads/reports/2020_Reg_CF_Report.pdf"
+      },
+      {
+        "date": "2016-09",
+        "round": "Series A-2 Preferred Stock",
+        "amt": "$5,000,000",
+        "amtUSDm": 5,
+        "investors": "Novo Nordisk A/S",
+        "url": "https://www.betabionics.com/downloads/reports/2020_Reg_CF_Report.pdf"
+      },
+      {
+        "date": "2016-09",
+        "round": "股权众筹（Class C Common Stock）",
+        "amt": "$969,100",
+        "amtUSDm": 0.9691,
+        "investors": "通过Wefunder参与的投资者",
+        "url": "https://www.betabionics.com/downloads/reports/2020_Reg_CF_Report.pdf"
+      },
+      {
+        "date": "2017-12",
+        "round": "Series B Preferred Stock",
+        "amt": "$63,052,909",
+        "amtUSDm": 63.052909,
+        "investors": "多名合格投资者（首次交割2017-12-20，最终交割2018-12-31）",
+        "url": "https://www.betabionics.com/downloads/reports/2020_Reg_CF_Report.pdf"
+      },
+      {
+        "date": "2019-06",
+        "round": "Series B-2 Preferred Stock",
+        "amt": "$63,360,000",
+        "amtUSDm": 63.36,
+        "investors": "多名合格投资者",
+        "url": "https://www.betabionics.com/downloads/reports/2020_Reg_CF_Report.pdf"
+      },
+      {
+        "date": "2022-02",
+        "round": "Series C",
+        "amt": "$57 million",
+        "amtUSDm": 57,
+        "investors": "Soleus Capital、Perceptive Advisors、Farallon Capital Management、RTW Investments、Eventide Asset Management共同领投，Pura Vida Investments、ArrowMark Partners、LifeSci Venture Partners、Novo Nordisk等参与",
+        "url": "https://www.betabionics.com/2022/02/"
+      },
+      {
+        "date": "2023-08",
+        "round": "Series D",
+        "amt": "$101.7 million",
+        "amtUSDm": 101.7,
+        "investors": "未完整披露",
+        "url": "https://investors.betabionics.com/static-files/9f561968-9299-4a7f-b972-744833ff3831"
+      },
+      {
+        "date": "2024-11",
+        "round": "Series E",
+        "amt": "$60 million",
+        "amtUSDm": 60,
+        "investors": "Wellington Management领投，Eventide Asset Management、RTW Investments、Sands Capital、Soleus Capital、Omega Funds、Perceptive Advisors、Marshall Wace等参与",
+        "url": "https://investors.betabionics.com/news-releases/news-release-details/beta-bionics-announces-closing-60-million-series-e-financing"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "Beta Bionics 2020 Reg CF报告：早期股权发行",
+        "url": "https://www.betabionics.com/downloads/reports/2020_Reg_CF_Report.pdf"
+      },
+      {
+        "label": "Beta Bionics：Series C融资",
+        "url": "https://www.betabionics.com/2022/02/"
+      },
+      {
+        "label": "Beta Bionics：Series E融资",
+        "url": "https://investors.betabionics.com/news-releases/news-release-details/beta-bionics-announces-closing-60-million-series-e-financing"
+      }
+    ],
+    "queries": [
+      "Beta Bionics pre-IPO financing Series funding",
+      "Beta Bionics 2019 Series B $ financing",
+      "Beta Bionics 2022 Series C $63 million financing",
+      "Beta Bionics 2024 Series E $60 million financing investors"
+    ],
+    "notes": "Series D采用SEC披露的$101.7M总所得（媒体常四舍五入为$100M）；IPO同步私募和IPO本身未列入。"
+  },
+  {
+    "id": 977,
+    "co": "Sionna Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2019-12",
+        "round": "Series Seed",
+        "amt": "$8.2 million",
+        "amtUSDm": 8.2,
+        "investors": "若干投资者（未完整披露）",
+        "url": "https://investors.sionnatx.com/node/6661/html"
+      },
+      {
+        "date": "2020-06",
+        "round": "Series Seed追加",
+        "amt": "$4.0 million",
+        "amtUSDm": 4,
+        "investors": "一名追加投资者（未披露名称）",
+        "url": "https://investors.sionnatx.com/node/6661/html"
+      },
+      {
+        "date": "2020-09",
+        "round": "Series A",
+        "amt": "$25.3 million",
+        "amtUSDm": 25.3,
+        "investors": "未完整披露",
+        "url": "https://investors.sionnatx.com/node/6661/html"
+      },
+      {
+        "date": "2022-04",
+        "round": "Series B",
+        "amt": "$111 million",
+        "amtUSDm": 111,
+        "investors": "OrbiMed领投，T. Rowe Price Associates、Q Healthcare Holdings及RA Capital、TPG's The Rise Fund、Atlas Venture、Cystic Fibrosis Foundation等参与",
+        "url": "https://investors.sionnatx.com/news-releases/news-release-details/sionna-therapeutics-launches-111-million-series-b-financing"
+      },
+      {
+        "date": "2024-03",
+        "round": "Series C",
+        "amt": "$182 million",
+        "amtUSDm": 182,
+        "investors": "Enavate Sciences领投，Viking Global Investors、Perceptive Advisors及RA Capital、OrbiMed、TPG's The Rise Fund、Atlas Venture、Cystic Fibrosis Foundation等参与",
+        "url": "https://investors.sionnatx.com/news-releases/news-release-details/sionna-therapeutics-announces-182-million-series-c-financing"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "Sionna Therapeutics SEC文件：Seed及Series A发行",
+        "url": "https://investors.sionnatx.com/node/6661/html"
+      },
+      {
+        "label": "Sionna Therapeutics：Series B融资",
+        "url": "https://investors.sionnatx.com/news-releases/news-release-details/sionna-therapeutics-launches-111-million-series-b-financing"
+      },
+      {
+        "label": "Sionna Therapeutics：Series C融资",
+        "url": "https://investors.sionnatx.com/news-releases/news-release-details/sionna-therapeutics-announces-182-million-series-c-financing"
+      }
+    ],
+    "queries": [
+      "Sionna Therapeutics pre-IPO financing Series funding",
+      "Sionna Therapeutics 2022 Series B $111 million financing",
+      "Sionna Therapeutics 2024 Series C $182 million financing investors",
+      "site:investors.sionnatx.com/node/6661/html \"Series A\" \"gross proceeds\""
+    ],
+    "notes": "Seed首次发行及2020年追加分别列示；IPR&D收购所发股份、期权行使和IPO未计入。"
+  },
+  {
+    "id": 978,
+    "co": "Aardvark Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2019",
+        "round": "Series A",
+        "amt": "$14.7 million（现金总所得；另有$0.2 million债务转换）",
+        "amtUSDm": 14.7,
+        "investors": "未完整披露",
+        "url": "https://ir.aardvarktherapeutics.com/node/6836/html"
+      },
+      {
+        "date": "2021-08",
+        "round": "Series B",
+        "amt": "$29.1 million",
+        "amtUSDm": 29.1,
+        "investors": "Sorrento Therapeutics领投，Vickers Venture Partners、Foundation for Prader-Willi Research等现有投资者参与",
+        "url": "https://aardvarktherapeutics.com/aardvark-therapeutics-inc-completes-29m-series-b-funding-led-by-sorrento-therapeutics-and-including-existing-investors-and-the-foundation-for-prader-willi-research/"
+      },
+      {
+        "date": "2024-05",
+        "round": "Series C",
+        "amt": "$85.0 million",
+        "amtUSDm": 85,
+        "investors": "Decheng Capital领投，Cormorant Asset Management、Surveyor Capital、SymBiosis、Tetragon Financial Group、Walleye Capital、Laurion Capital Management、LG Technology Ventures、Cantor Ventures、Silver Arc Private Capital等参与",
+        "url": "https://aardvarktherapeutics.com/aardvark-therapeutics-announces-85-million-oversubscribed-series-c-financing/"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "Aardvark Therapeutics SEC文件：优先股发行",
+        "url": "https://ir.aardvarktherapeutics.com/node/6836/html"
+      },
+      {
+        "label": "Aardvark Therapeutics：Series B融资",
+        "url": "https://aardvarktherapeutics.com/aardvark-therapeutics-inc-completes-29m-series-b-funding-led-by-sorrento-therapeutics-and-including-existing-investors-and-the-foundation-for-prader-willi-research/"
+      },
+      {
+        "label": "Aardvark Therapeutics：Series C融资",
+        "url": "https://aardvarktherapeutics.com/aardvark-therapeutics-announces-85-million-oversubscribed-series-c-financing/"
+      }
+    ],
+    "queries": [
+      "Aardvark Therapeutics pre-IPO financing Series funding",
+      "Aardvark Therapeutics Series C $85 million investors",
+      "Aardvark Therapeutics Series B $29 million",
+      "Aardvark Therapeutics Series A $14.7 million"
+    ],
+    "notes": "Series A仅将现金所得计入amtUSDm，债务转换部分未计入；IPO未列入。"
+  },
+  {
+    "id": 979,
+    "co": "Anbio Biotechnology",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessSources": [
+      {
+        "label": "Anbio F-1/A：Recent Sales of Unregistered Securities",
+        "url": "https://content-archive.fast-edgar.com/20250210/AR22G22CLC22MT42222S2ZY2DHBNW222E272/"
+      },
+      {
+        "label": "SEC：Anbio IPO公告",
+        "url": "https://www.sec.gov/Archives/edgar/data/1982708/000121390025016129/ea023179401ex99-2_anbio.htm"
+      }
+    ],
+    "queries": [
+      "Anbio Biotechnology pre-IPO financing equity funding",
+      "Anbio Biotechnology F-1 recent sales unregistered securities 2021 2024 shares proceeds",
+      "Anbio Biotechnology funding investors pre IPO"
+    ],
+    "notes": "F-1仅披露2021年设立时向创始股东按面值发行100股及后续重组，不构成可核验的外部融资历史，故hist为空。"
+  },
+  {
+    "id": 980,
+    "co": "Micropolis Holding Company",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessSources": [
+      {
+        "label": "Micropolis F-1：近期未注册证券发行",
+        "url": "https://content-archive.fast-edgar.com/20250310/AO22K22CLM22C2A2222R22Y2FWNHW222O272/index.html"
+      },
+      {
+        "label": "Micropolis官方IPO定价公告",
+        "url": "https://micropolis.ai/posts/micropolis-holding-company-announces-pricing-of-its-initial-public-offering"
+      }
+    ],
+    "queries": [
+      "Micropolis Holding Company pre-IPO financing equity funding",
+      "Micropolis Holding F-1 recent sales unregistered securities 2023 2024 private placement",
+      "\"Micropolis\" \"Recent Sales of Unregistered Securities\" ordinary shares"
+    ],
+    "notes": "招股书可见设立/创始人股份和股东借款，未发现可核验的外部股权融资；股东借款属于债权，未列入。"
+  },
+  {
+    "id": 981,
+    "co": "Kestra Medical Technologies, Ltd.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2023",
+        "round": "可赎回优先股",
+        "amt": "$75.0 million（截至2023年4月财年）",
+        "amtUSDm": 75,
+        "investors": "West Affum Holdings, L.P.",
+        "url": "https://investors.kestramedical.com/static-files/6129bbbc-f857-41af-9277-caa132d8f727"
+      },
+      {
+        "date": "2024",
+        "round": "可赎回优先股",
+        "amt": "$102.1 million（截至2024年4月财年）",
+        "amtUSDm": 102.1,
+        "investors": "West Affum Holdings, L.P.",
+        "url": "https://investors.kestramedical.com/static-files/6129bbbc-f857-41af-9277-caa132d8f727"
+      },
+      {
+        "date": "2024-05",
+        "round": "优先股私募",
+        "amt": "$12.5 million",
+        "amtUSDm": 12.5,
+        "investors": "West Affum Holdings, L.P.",
+        "url": "https://investors.kestramedical.com/static-files/6129bbbc-f857-41af-9277-caa132d8f727"
+      },
+      {
+        "date": "2024-07",
+        "round": "优先股私募",
+        "amt": "$90.9 million",
+        "amtUSDm": 90.9,
+        "investors": "West Affum Holdings, L.P.",
+        "url": "https://investors.kestramedical.com/static-files/6129bbbc-f857-41af-9277-caa132d8f727"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "Kestra SEC文件：优先股融资与资本来源",
+        "url": "https://investors.kestramedical.com/static-files/6129bbbc-f857-41af-9277-caa132d8f727"
+      },
+      {
+        "label": "Kestra SEC文件：IPO前运营资金来源",
+        "url": "https://investors.kestramedical.com/node/7026/html"
+      }
+    ],
+    "queries": [
+      "Kestra Medical Technologies pre-IPO financing Series funding",
+      "Kestra Medical Technologies 2023 financing $75 million",
+      "Kestra Medical Technologies 2024 $75 million preferred stock",
+      "site:investors.kestramedical.com \"May and July of 2024\""
+    ],
+    "notes": "财年融资与2024年5月、7月追加投资按披露分别列示；2024年5月及7月合计$103.4M。定期贷款及IPO未列入。"
+  },
+  {
+    "id": 982,
+    "co": "CoreWeave, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2021-11",
+        "round": "股权融资（Series B）",
+        "amt": "$50 million",
+        "amtUSDm": 50,
+        "investors": "Magnetar Capital",
+        "url": "https://www.coreweave.com/blog/coreweave-specialized-cloud-provider-raises-50-million-in-new-capital-from-magnetar"
+      },
+      {
+        "date": "2023-04",
+        "round": "Series B",
+        "amt": "$221 million",
+        "amtUSDm": 221,
+        "investors": "Magnetar Capital领投，NVIDIA、Nat Friedman、Daniel Gross参与",
+        "url": "https://coreweave.com/news/coreweave-secures-2-3-billion-debt-financing-facility-led-by-magnetar-capital-and-blackstone-to-meet-surging-demand-and-ongoing-expansion-of-specialized-cloud-infrastructure-to-power-ai"
+      },
+      {
+        "date": "2023-05",
+        "round": "Series B扩展",
+        "amt": "$200 million",
+        "amtUSDm": 200,
+        "investors": "Magnetar Capital",
+        "url": "https://www.businesswire.com/news/home/20230531005132/en/CoreWeave-Secures-200-Million-Series-B-Extension-Bringing-Total-Round-to-421-Million"
+      },
+      {
+        "date": "2024-05",
+        "round": "Series C",
+        "amt": "$1.1 billion",
+        "amtUSDm": 1100,
+        "investors": "Coatue领投，Magnetar Capital、Altimeter Capital、Fidelity Management & Research Company、Lykos Global Management参与",
+        "url": "https://investors.coreweave.com/news/news-details/2024/CoreWeave-Secures-1-1-Billion-in-Series-C-Funding-to-Drive-the-Next-Generation-of-Cloud-Computing-for-the-Future-of-AI/default.aspx"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "CoreWeave：2021年Magnetar股权投资",
+        "url": "https://www.coreweave.com/blog/coreweave-specialized-cloud-provider-raises-50-million-in-new-capital-from-magnetar"
+      },
+      {
+        "label": "CoreWeave：2024年Series C融资",
+        "url": "https://investors.coreweave.com/news/news-details/2024/CoreWeave-Secures-1-1-Billion-in-Series-C-Funding-to-Drive-the-Next-Generation-of-Cloud-Computing-for-the-Future-of-AI/default.aspx"
+      },
+      {
+        "label": "Renaissance Capital：CoreWeave IPO",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/110124/ai-focused-cloud-computing-provider-coreweave-prices-downsized-ipo-at-40"
+      }
+    ],
+    "queries": [
+      "CoreWeave pre-IPO equity financing Series funding",
+      "CoreWeave 2021 $50 million funding Magnetar",
+      "CoreWeave April 2023 $221 million Series B Magnetar",
+      "CoreWeave May 2023 $200 million Series B extension",
+      "CoreWeave December 2023 $642 million funding investors"
+    ],
+    "notes": "2023年12月$642M为老股二级交易，未计入；2023年8月$2.3B、2024年5月$7.5B等债权融资及IPO均未列入。"
+  },
+  {
+    "id": 983,
+    "co": "Cuprina Holdings (Cayman) Limited",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessSources": [
+      {
+        "label": "Cuprina F-1/A：近期未注册证券发行及重组",
+        "url": "https://capedge.com/filing/1995704/0001493152-24-037765/F1A"
+      },
+      {
+        "label": "Renaissance Capital：Cuprina IPO",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/110345/singapore-medical-products-provider-cuprina-holdings-prices-downsized-us"
+      }
+    ],
+    "queries": [
+      "Cuprina Holdings pre-IPO financing equity funding",
+      "Cuprina Holdings F-1 recent sales unregistered securities 2023 2024 shares",
+      "Cuprina Holdings funding investment 2019 2023"
+    ],
+    "notes": "检索所见为控股公司设立和集团重组发行股份，未发现独立外部股权融资记录，故hist为空。"
+  },
+  {
+    "id": 984,
+    "co": "Apimeds Pharmaceuticals US, Inc.",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessSources": [
+      {
+        "label": "Apimeds Pharmaceuticals US 2025年招股书及财务报表",
+        "url": "https://ir.apimedsus.com/sec-filings/all-sec-filings/content/0001213900-25-041193/ea0201124-22.htm"
+      },
+      {
+        "label": "Renaissance Capital：Apimeds IPO",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/110822/inflammation-drug-developer-apimeds-pharmaceuticals-us-prices-ipo-at-4.00"
+      }
+    ],
+    "queries": [
+      "Apimeds Pharmaceuticals US pre-IPO financing equity funding",
+      "Apimeds Pharmaceuticals US S-1 recent sales unregistered securities 2022 2023 2024",
+      "\"Apimeds Pharmaceuticals US\" \"private placement\""
+    ],
+    "notes": "已核对Apimeds Pharmaceuticals US自身招股书和后续财务披露，未发现IPO前公开股权融资。检索中出现的Apnimed/Shionogi为不同主体，未采用；IPO后融资亦未列入。"
+  },
+  {
+    "id": 985,
+    "co": "Hinge Health, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2016-06",
+        "round": "种子轮",
+        "amt": "$1.3 million",
+        "amtUSDm": 1.3,
+        "investors": "The Vertical Group、Jon Reynolds、11.2 Capital等",
+        "url": "https://www.hingehealth.com/resources/press-releases/hinge-health-raises-usd8m-series-a/"
+      },
+      {
+        "date": "2017-07",
+        "round": "Series A",
+        "amt": "$8 million",
+        "amtUSDm": 8,
+        "investors": "Atomico领投，既有种子投资者参与",
+        "url": "https://www.hingehealth.com/resources/press-releases/hinge-health-raises-usd8m-series-a/"
+      },
+      {
+        "date": "2018-08",
+        "round": "Series B",
+        "amt": "$26 million",
+        "amtUSDm": 26,
+        "investors": "Insight Venture Partners领投，Atomico参与",
+        "url": "https://www.hingehealth.com/resources/support/we-raised-26-million-to-ensure-health-doesnt-get-in-the-way-of-anyones-goals/"
+      },
+      {
+        "date": "2020-02",
+        "round": "Series C",
+        "amt": "$90 million",
+        "amtUSDm": 90,
+        "investors": "Bessemer Venture Partners领投，Lead Edge Capital、Insight Partners、Atomico、Heuristic Capital、11.2 Capital、Quadrille Capital等参与",
+        "url": "https://mercomcapital.com/hinge-health-raises-90-million/"
+      },
+      {
+        "date": "2021-01",
+        "round": "Series D",
+        "amt": "$300 million",
+        "amtUSDm": 300,
+        "val": "$3 billion",
+        "investors": "Coatue Management、Tiger Global共同领投，Atomico、Insight Partners、Quadrille、11.2 Capital、Lead Edge Capital、Bessemer Venture Partners、Heuristic Capital等参与",
+        "url": "https://www.hingehealth.com/resources/press-releases/hinge-health-raises-series-d/"
+      },
+      {
+        "date": "2021-10",
+        "round": "Series E",
+        "amt": "$400 million",
+        "amtUSDm": 400,
+        "val": "$6.2 billion",
+        "investors": "Tiger Global、Coatue Management领投",
+        "url": "https://www.hingehealth.com/resources/press-releases/hinge-health-announces-600-million-investment-coatue-tiger-global/"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "Hinge Health：Series A及种子轮",
+        "url": "https://www.hingehealth.com/resources/press-releases/hinge-health-raises-usd8m-series-a/"
+      },
+      {
+        "label": "Hinge Health：Series D融资及估值",
+        "url": "https://www.hingehealth.com/resources/press-releases/hinge-health-raises-series-d/"
+      },
+      {
+        "label": "Hinge Health：Series E及二级投资说明",
+        "url": "https://www.hingehealth.com/resources/press-releases/hinge-health-announces-600-million-investment-coatue-tiger-global/"
+      }
+    ],
+    "queries": [
+      "Hinge Health pre-IPO financing Series funding",
+      "Hinge Health 2017 Series A $8 million Atomico",
+      "Hinge Health 2018 Series B $26 million",
+      "Hinge Health 2020 Series C $90 million Bessemer",
+      "Hinge Health 2021 Series D $300 million Tiger Global Coatue",
+      "Hinge Health 2021 Series E $400 million Insight Partners valuation $6.2 billion"
+    ],
+    "notes": "2021年公告的$600M由$400M Series E和$200M老股二级交易构成，hist仅计$400M股权融资。"
+  },
+  {
+    "id": 986,
+    "co": "Omada Health, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2011-12",
+        "round": "种子轮",
+        "amt": "$800K",
+        "amtUSDm": 0.8,
+        "investors": "未完整披露",
+        "url": "https://Tracxn.com/d/companies/omada/__vuTI9RnzKaJix1q1QIfDxt2Y1ZTzZ6VjZdqHjby6Np8/funding-and-investors"
+      },
+      {
+        "date": "2013-03",
+        "round": "Series A",
+        "amt": "$4.7 million",
+        "amtUSDm": 4.7,
+        "investors": "U.S. Venture Partners",
+        "url": "https://lb.crunchbase.com/funding_round/omada-health-series-a--3b1fabe9"
+      },
+      {
+        "date": "2014-04",
+        "round": "Series B",
+        "amt": "$23 million",
+        "amtUSDm": 23,
+        "investors": "Andreessen Horowitz等",
+        "url": "https://www.crunchbase.com/funding_round/omada-health-series-b--d51698ad"
+      },
+      {
+        "date": "2015-09",
+        "round": "Series C",
+        "amt": "$48.7 million",
+        "amtUSDm": 48.7,
+        "investors": "16名投资者（未完整披露）",
+        "url": "https://capedge.com/company/1611115/filings"
+      },
+      {
+        "date": "2017-06",
+        "round": "Series D",
+        "amt": "$50 million",
+        "amtUSDm": 50,
+        "investors": "未完整披露",
+        "url": "https://Tracxn.com/d/companies/omada/__vuTI9RnzKaJix1q1QIfDxt2Y1ZTzZ6VjZdqHjby6Np8/funding-and-investors"
+      },
+      {
+        "date": "2019-06",
+        "round": "Series D追加",
+        "amt": "$73 million",
+        "amtUSDm": 73,
+        "investors": "Wellington Management Company LLP领投",
+        "url": "https://www.omadahealth.com/resource-center/omada-health-raises-73-million-to-accelerate-program-expansion"
+      },
+      {
+        "date": "2020-05",
+        "round": "Series D追加",
+        "amt": "$57 million",
+        "amtUSDm": 57,
+        "investors": "未完整披露",
+        "url": "https://Tracxn.com/d/companies/omada/__vuTI9RnzKaJix1q1QIfDxt2Y1ZTzZ6VjZdqHjby6Np8/funding-and-investors"
+      },
+      {
+        "date": "2022-02",
+        "round": "Series E",
+        "amt": "$192 million",
+        "amtUSDm": 192,
+        "val": "$1.01 billion",
+        "investors": "Fidelity Management & Research Company领投，aMoon、Perceptive Advisors、Wellington Management、Civilization Ventures等参与",
+        "url": "https://www.omadahealth.com/resource-center/omada-health-closes-192-million-series-e-financing-to-bring-virtual-first-care-to-millions"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "Omada Health：2019年融资",
+        "url": "https://www.omadahealth.com/resource-center/omada-health-raises-73-million-to-accelerate-program-expansion"
+      },
+      {
+        "label": "Omada Health：Series E融资",
+        "url": "https://www.omadahealth.com/resource-center/omada-health-closes-192-million-series-e-financing-to-bring-virtual-first-care-to-millions"
+      },
+      {
+        "label": "Omada Health SEC文件：Series E交割明细",
+        "url": "https://investors.omadahealth.com/node/7011/html"
+      }
+    ],
+    "queries": [
+      "Omada Health pre-IPO financing Series funding",
+      "Omada Health 2013 Series A $4.7 million",
+      "Omada Health 2014 Series B $23 million",
+      "Omada Health 2015 Series C $48 million",
+      "Omada Health 2019 $73 million financing",
+      "site:omadahealth.com \"192 million\" \"2022\""
+    ],
+    "notes": "Series E采用公司公告的$192M口径；SEC多次交割精确总额为$193.6M。上市前二级市场交易和IPO未列入。"
+  },
+  {
+    "id": 987,
+    "co": "Caris Life Sciences, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2020-10",
+        "round": "Growth capital（股权部分）",
+        "amt": "$235 million（股权；另含$75 million债务，未计入）",
+        "amtUSDm": 235,
+        "investors": "Highland Capital Management与Coatue共同领投，T. Rowe Price、OrbiMed、Millennium Management、Neuberger Berman、ClearBridge Investments、First Light Asset Management等参与",
+        "url": "https://www.carislifesciences.com/about/news-and-media/caris-life-sciences-raises-310-million-in-growth-capital-from-a-broad-syndicate-of-leading-investors/"
+      },
+      {
+        "date": "2021-05",
+        "round": "Growth equity",
+        "amt": "$830 million",
+        "amtUSDm": 830,
+        "val": "$7.83 billion（投后）",
+        "investors": "Sixth Street领投，T. Rowe Price、Silver Lake、Fidelity Management & Research、Coatue、Columbia Threadneedle、CPPIB、Millennium、OrbiMed等参与",
+        "url": "https://www.carislifesciences.com/about/news-and-media/caris-life-sciences-raises-830-million-in-growth-equity-capital-to-continue-to-expand-its-precision-medicine-platform/"
+      },
+      {
+        "date": "2025-04",
+        "round": "Growth capital（成长轮）",
+        "amt": "$168 million",
+        "amtUSDm": 168,
+        "investors": "Braidwell LP领投，Perceptive Advisors、Woodline、Ghisallo及Millennium Management、First Light Asset Management等参与",
+        "url": "https://investor.carislifesciences.com/news-releases/news-release-details/caris-life-sciences-raises-168-million-private-capital-leading-0"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "Caris Life Sciences：2021年Growth equity",
+        "url": "https://www.carislifesciences.com/about/news-and-media/caris-life-sciences-raises-830-million-in-growth-equity-capital-to-continue-to-expand-its-precision-medicine-platform/"
+      },
+      {
+        "label": "Caris Life Sciences：2025年私募资本",
+        "url": "https://investor.carislifesciences.com/news-releases/news-release-details/caris-life-sciences-raises-168-million-private-capital-leading-0"
+      },
+      {
+        "label": "Renaissance Capital：Caris Life Sciences IPO",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/111604/caris-life-sciences-prices-ipo-at-21-above-the-upwardly-revised-range"
+      }
+    ],
+    "queries": [
+      "Caris Life Sciences pre-IPO equity financing growth capital",
+      "site:investor.carislifesciences.com \"Pre-IPO Financing\"",
+      "Caris Life Sciences 2020 $310 million equity debt"
+    ],
+    "notes": "已采用融资候选326，Science Corp.候选与本公司无关未采用。2018年高级担保债务/可转换票据及2023年$400M高级担保定期贷款均属债权，未列入；2020年$310M仅将其中$235M股权计入。"
+  },
+  {
+    "id": 988,
+    "co": "Jyong Biotech Ltd.",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessSources": [
+      {
+        "label": "Jyong Biotech F-1：公司招股资料",
+        "url": "https://www.sec.gov/Archives/edgar/data/1954488/000121390025022817/ea0200696-21.htm"
+      },
+      {
+        "label": "Jyong Biotech招股文件：Taizhou老股购买争议",
+        "url": "https://content-archive.fast-edgar.com/20240307/AC22G22CLM22JJ92222S2ZY2DSBN22224262/index.html"
+      }
+    ],
+    "queries": [
+      "Jyong Biotech pre-IPO financing equity funding",
+      "Jyong Biotech F-1 recent sales unregistered securities 2020 2021 2022 financing",
+      "Jyong Biotech pre IPO investment RMB 112.5 million 2019",
+      "\"Jyong Biotech\" \"private placement\""
+    ],
+    "notes": "2019年Taizhou Investment以RMB112.5M购买的是原股东转让股份，不是公司新增股权融资；未找到其他可核验的公开股权融资，故hist为空。"
+  },
+  {
+    "id": 989,
+    "co": "CapsoVision, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2006-10",
+        "round": "Series A Preferred Stock",
+        "amt": "$4,850 thousand",
+        "amtUSDm": 4.85,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://capsovision.gcs-web.com/static-files/76630d74-f3ad-4b71-be9f-e53b534af83c"
+      },
+      {
+        "date": "2008-11",
+        "round": "Series B Preferred Stock",
+        "amt": "$4,319 thousand",
+        "amtUSDm": 4.319,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://capsovision.gcs-web.com/static-files/76630d74-f3ad-4b71-be9f-e53b534af83c"
+      },
+      {
+        "date": "2010-02",
+        "round": "Series C Preferred Stock",
+        "amt": "$2,549,989",
+        "amtUSDm": 2.549989,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://capsovision.gcs-web.com/static-files/45cbec98-0db9-40ea-8771-cb94644b0524"
+      },
+      {
+        "date": "2011-01",
+        "round": "Series C-1 Preferred Stock",
+        "amt": "$2,514,993",
+        "amtUSDm": 2.514993,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://capsovision.gcs-web.com/static-files/45cbec98-0db9-40ea-8771-cb94644b0524"
+      },
+      {
+        "date": "2011-12",
+        "round": "Series D Preferred Stock",
+        "amt": "$1,560 thousand",
+        "amtUSDm": 1.56,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://content.edgar-online.com/ExternalLink/EDGAR/0001193125-25-140836.html"
+      },
+      {
+        "date": "2012-06",
+        "round": "Series D-1 Preferred Stock",
+        "amt": "$500 thousand",
+        "amtUSDm": 0.5,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://investors.capsovision.com/node/6606/html"
+      },
+      {
+        "date": "2012-10",
+        "round": "Series D-2 Preferred Stock",
+        "amt": "$8,387 thousand",
+        "amtUSDm": 8.387,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://investors.capsovision.com/node/6606/html"
+      },
+      {
+        "date": "2014-01",
+        "round": "Series E Preferred Stock",
+        "amt": "$15,899,997",
+        "amtUSDm": 15.899997,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://capsovision.gcs-web.com/node/6616/html"
+      },
+      {
+        "date": "2016-03",
+        "round": "Series F-1 Preferred Stock",
+        "amt": "$4,600,006",
+        "amtUSDm": 4.600006,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://capsovision.gcs-web.com/static-files/45cbec98-0db9-40ea-8771-cb94644b0524"
+      },
+      {
+        "date": "2016-10",
+        "round": "Series F-2 Preferred Stock",
+        "amt": "$10,400,000",
+        "amtUSDm": 10.4,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1378325/000095012325003072/filename1.htm"
+      },
+      {
+        "date": "2018-01",
+        "round": "Series G Preferred Stock",
+        "amt": "$8,000,007",
+        "amtUSDm": 8.000007,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://investors.capsovision.com/node/6616/html"
+      },
+      {
+        "date": "2018-08",
+        "round": "Series G-1 Preferred Stock",
+        "amt": "$9,848,964",
+        "amtUSDm": 9.848964,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://investors.capsovision.com/node/6616/html"
+      },
+      {
+        "date": "2019-11",
+        "round": "Series H Preferred Stock",
+        "amt": "$34,474 thousand（2019年11月至2022年12月）",
+        "amtUSDm": 34.474,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://content.edgar-online.com/ExternalLink/EDGAR/0001193125-25-132293.html"
+      },
+      {
+        "date": "2023",
+        "round": "Series H Preferred Stock",
+        "amt": "$20,355 thousand",
+        "amtUSDm": 20.355,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://content.edgar-online.com/ExternalLink/EDGAR/0001193125-25-132293.html"
+      },
+      {
+        "date": "2024",
+        "round": "Series H Preferred Stock",
+        "amt": "$15.0 million",
+        "amtUSDm": 15,
+        "investors": "多名投资者（未逐一披露）",
+        "url": "https://investors.capsovision.com/static-files/ea4ec65c-ddd1-43e5-ae73-46f5d7aa9630"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "CapsoVision SEC文件：优先股融资编年记录",
+        "url": "https://capsovision.gcs-web.com/static-files/76630d74-f3ad-4b71-be9f-e53b534af83c"
+      },
+      {
+        "label": "CapsoVision SEC文件：Series H发行",
+        "url": "https://investors.capsovision.com/static-files/ea4ec65c-ddd1-43e5-ae73-46f5d7aa9630"
+      },
+      {
+        "label": "Renaissance Capital：CapsoVision IPO",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/111904/medical-device-maker-capsovision-prices-ipo-at-5-the-low-end-of-the-range"
+      }
+    ],
+    "queries": [
+      "CapsoVision pre-IPO financing Series funding",
+      "\"CapsoVision\" \"Series A\" \"Series B\" \"Series C\" preferred stock proceeds",
+      "\"CapsoVision\" \"Series D-2\" \"proceeds of\"",
+      "\"CapsoVision\" \"Series F-1\" \"proceeds of\"",
+      "\"CapsoVision\" \"Series G Preferred\" \"proceeds of\""
+    ],
+    "notes": "SEC原文部分早期金额以千美元列示，amt保留该口径，amtUSDm统一换算为百万美元；跨年度发行的Series H按可核验交割阶段列示。"
+  },
+  {
+    "id": 990,
+    "co": "WhiteFiber, Inc.",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessSources": [
+      {
+        "label": "WhiteFiber SEC文件：Bit Digital业务注入与股本",
+        "url": "https://s4.biz.itc.cn/us/2026/0514/19442284.html"
+      },
+      {
+        "label": "WhiteFiber SEC文件：IPO前股东结构",
+        "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390025109964/R17.htm"
+      }
+    ],
+    "queries": [
+      "WhiteFiber pre-IPO equity financing funding",
+      "WhiteFiber S-1 recent sales unregistered securities Bit Digital capitalization pre-IPO",
+      "WhiteFiber Bit Digital pre-IPO funding 2025 equity investment $",
+      "\"WhiteFiber\" \"capital contribution\" \"Bit Digital\" 2024"
+    ],
+    "notes": "IPO前Bit Digital持有全部股份，2025年8月业务注入属于分拆重组对价，不是外部股权融资；未发现其他公开融资记录。"
+  },
+  {
+    "id": 991,
+    "co": "Heartflow, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2011-02",
+        "round": "Series B",
+        "amt": "$20.4 million",
+        "amtUSDm": 20.4,
+        "investors": "未完整披露",
+        "url": "https://www.crunchbase.com/funding_round/heartflow-series-b--829aa929"
+      },
+      {
+        "date": "2011-12",
+        "round": "Series C",
+        "amt": "$65.0 million",
+        "amtUSDm": 65,
+        "investors": "未披露",
+        "url": "https://www.evaluate.com/node/12867/pdf"
+      },
+      {
+        "date": "2012-02",
+        "round": "Series C第二次交割",
+        "amt": "$10.0 million",
+        "amtUSDm": 10,
+        "investors": "未披露",
+        "url": "https://www.evaluate.com/node/12867/pdf"
+      },
+      {
+        "date": "2014-02",
+        "round": "Series C第三次交割",
+        "amt": "$29.7 million",
+        "amtUSDm": 29.7,
+        "investors": "未披露",
+        "url": "https://www.evaluate.com/node/12867/pdf"
+      },
+      {
+        "date": "2015",
+        "round": "Series D",
+        "amt": "$99.9 million",
+        "amtUSDm": 99.9,
+        "investors": "Panorama Point Partners等",
+        "url": "https://www.crunchbase.com/funding_round/heartflow-series-d--a53ad150"
+      },
+      {
+        "date": "2018-02",
+        "round": "Series E",
+        "amt": "$240 million",
+        "amtUSDm": 240,
+        "investors": "未完整披露",
+        "url": "https://www.biospace.com/bay-area-s-heartflow-scores-240m"
+      },
+      {
+        "date": "2023-03",
+        "round": "Series F（现金部分）",
+        "amt": "$174.9 million（另有$41.0 million由可转换债务转换，未计入现金融资）",
+        "amtUSDm": 174.9,
+        "investors": "Bain Capital Life Sciences领投，Janus Henderson Investors、Baillie Gifford、Capricorn Investment Group、Hayfin Capital Management、HealthCor、Martis Capital、USVP、Wellington Management等参与",
+        "url": "https://ir.heartflow.com/node/6971/html"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "Heartflow：2023年Series F公告",
+        "url": "https://ir.heartflow.com/news-releases/news-release-details/heartflow-leader-revolutionizing-precision-heart-care-closes-215"
+      },
+      {
+        "label": "Heartflow SEC文件：Series F现金与债务转换明细",
+        "url": "https://ir.heartflow.com/node/6971/html"
+      },
+      {
+        "label": "Renaissance Capital：Heartflow IPO",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/112644/heart-imaging-software-provider-heartflow-prices-above-the-range-at-19"
+      }
+    ],
+    "queries": [
+      "Heartflow pre-IPO financing Series funding",
+      "Heartflow Series B financing 2011 $",
+      "Heartflow Series C financing 2013 $",
+      "Heartflow Series D financing 2015 $",
+      "Heartflow Series E financing 2018 $",
+      "Heartflow 2023 Series F $215 million financing"
+    ],
+    "notes": "2023年公司公告称Series F为$215M，其中SEC披露$174.9M现金及$41.0M可转换债务转换；仅现金部分计入。2025年可转换票据及IPO未列入。"
+  },
+  {
+    "id": 992,
+    "co": "Nasus Pharma Ltd.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2023-03",
+        "round": "SAFE（2023年3月至4月）",
+        "amt": "$995,000",
+        "amtUSDm": 0.995,
+        "investors": "若干股东及第三方投资者（未完整披露）",
+        "url": "https://www.sec.gov/Archives/edgar/data/2029039/000149315225029210/ex99-1.htm"
+      },
+      {
+        "date": "2024-03",
+        "round": "SAFE（2024年3月至2025年3月）",
+        "amt": "$1,986,500（其中$300,000于2024年11月取消；含旧贷款转换部分）",
+        "amtUSDm": 1.9865,
+        "investors": "若干SAFE投资者（未完整披露）",
+        "url": "https://capedge.com/filing/2029039/0001493152-25-011444/F1A"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "Nasus Pharma SEC文件：2023 SAFE",
+        "url": "https://www.sec.gov/Archives/edgar/data/2029039/000149315225029210/ex99-1.htm"
+      },
+      {
+        "label": "Nasus Pharma F-1/A：2024 SAFE及转换条款",
+        "url": "https://capedge.com/filing/2029039/0001493152-25-011444/F1A"
+      },
+      {
+        "label": "Renaissance Capital：Nasus Pharma IPO",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/112742/israeli-biotech-nasus-pharma-prices-us-ipo-at-the-8-low-end"
+      }
+    ],
+    "queries": [
+      "Nasus Pharma pre-IPO financing equity funding",
+      "Nasus Pharma F-1 recent sales unregistered securities private placement 2022 2023 2024",
+      "\"Nasus Pharma\" \"2024 SAFEs\" $1,986,500"
+    ],
+    "notes": "SAFE为未来股权简单协议并于IPO时转换，非纯债权，故列入；第二笔金额保留原始累计口径并注明取消及旧贷款转换，IPO后2026年私募未列入。"
+  },
+  {
+    "id": 993,
+    "co": "Curanex Pharmaceuticals Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2024",
+        "round": "普通股私募",
+        "amt": "$630,000",
+        "amtUSDm": 0.63,
+        "investors": "未完整披露",
+        "url": "https://content.edgar-online.com/ExternalLink/EDGAR/0001493152-26-013677.html"
+      },
+      {
+        "date": "2024",
+        "round": "优先股发行",
+        "amt": "$100",
+        "amtUSDm": 0.0001,
+        "investors": "未披露",
+        "url": "https://content.edgar-online.com/ExternalLink/EDGAR/0001493152-26-013677.html"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "Curanex 2025年10-K：私募发行现金流",
+        "url": "https://content.edgar-online.com/ExternalLink/EDGAR/0001493152-26-013677.html"
+      },
+      {
+        "label": "Curanex S-1/A：股本及认购安排",
+        "url": "https://www.sec.gov/Archives/edgar/data/2025942/000164117225020262/forms-1a.htm"
+      }
+    ],
+    "queries": [
+      "Curanex Pharmaceuticals pre-IPO financing equity funding",
+      "Curanex Pharmaceuticals S-1 recent sales unregistered securities 2023 2024",
+      "\"Curanex\" \"$630,000\" private placements 2024",
+      "\"Curanex\" \"Preferred Stock\" \"100\" 2024"
+    ],
+    "notes": "2024年普通股私募和优先股发行按10-K现金流列示。Xiaohong Song的$200,000认购在IPO完成后才发行股份，属于IPO附带认购，未列入；资产收购换股亦未列入。"
+  },
+  {
+    "id": 994,
+    "co": "Picard Medical, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2021-09",
+        "round": "Series A-1 Preferred Stock（现金发行）",
+        "amt": "$10,000,000",
+        "amtUSDm": 10,
+        "investors": "未完整披露",
+        "url": "https://content.edgar-online.com/ExternalLink/EDGAR/0001829126-25-005568.html"
+      },
+      {
+        "date": "2022-12",
+        "round": "Series A-1 Preferred Stock（现金发行）",
+        "amt": "$2,650,000",
+        "amtUSDm": 2.65,
+        "investors": "未完整披露",
+        "url": "https://content.edgar-online.com/ExternalLink/EDGAR/0001829126-25-005568.html"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "Picard Medical S-1/A：Series A-1现金及债转股明细",
+        "url": "https://content.edgar-online.com/ExternalLink/EDGAR/0001829126-25-005568.html"
+      },
+      {
+        "label": "Renaissance Capital：Picard Medical IPO",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/113081/the-next-generation-of-hearts-medical-device-maker-picard-medical-prices"
+      }
+    ],
+    "queries": [
+      "Picard Medical pre-IPO financing equity funding SynCardia",
+      "Picard Medical S-1 recent sales unregistered securities pre-IPO 2023 2024 2025",
+      "\"Picard Medical\" \"In December 2022\" \"total consideration\""
+    ],
+    "notes": "2021年另有$2.065M、2022年另有$5.55M为既有可转换票据/借款转换，未作为现金融资计入；未完成的SPAC并购和IPO后融资均未列入。"
+  },
+  {
+    "id": 995,
+    "co": "LB Pharmaceuticals Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2017-11",
+        "round": "Series Seed Preferred Stock",
+        "amt": "$442,500",
+        "amtUSDm": 0.4425,
+        "investors": "未披露",
+        "url": "https://www.sec.gov/Archives/edgar/data/1691082/000119312525197877/d12080ds1a.htm"
+      },
+      {
+        "date": "2018-11",
+        "round": "Series A Preferred Stock",
+        "amt": "$8.4 million",
+        "amtUSDm": 8.4,
+        "investors": "未披露",
+        "url": "https://www.sec.gov/Archives/edgar/data/1691082/000119312525197877/d12080ds1a.htm"
+      },
+      {
+        "date": "2022-05",
+        "round": "Series B Preferred Stock",
+        "amt": "$903,000",
+        "amtUSDm": 0.903,
+        "investors": "未披露",
+        "url": "https://www.sec.gov/Archives/edgar/data/1691082/000119312525197877/d12080ds1a.htm"
+      },
+      {
+        "date": "2023-08",
+        "round": "Series C Preferred Stock",
+        "amt": "$75.0 million",
+        "amtUSDm": 75,
+        "investors": "四个新投资者群体（未完整披露）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1691082/000119312525197877/d12080ds1a.htm"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "LB Pharmaceuticals S-1/A：优先股发行表及Series C条款",
+        "url": "https://www.sec.gov/Archives/edgar/data/1691082/000119312525197877/d12080ds1a.htm"
+      },
+      {
+        "label": "Renaissance Capital：LB Pharmaceuticals IPO",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/113397/lb-pharmaceuticals-prices-upsized-ipo-at-15-midpoint"
+      }
+    ],
+    "queries": [
+      "LB Pharmaceuticals pre-IPO financing Series funding",
+      "LB Pharmaceuticals 2017 Series Seed $435,000",
+      "LB Pharmaceuticals 2018 Series A $8.4 million",
+      "LB Pharmaceuticals August 2023 Series C"
+    ],
+    "notes": "按发行股数与发行价计算Series Seed、A、B的总认购额；Series C采用SEC披露的承诺投资额$75M，未把清算优先权或账面净值误作融资金额。"
+  },
+  {
+    "id": 996,
+    "co": "MapLight Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2019-02",
+        "round": "Series A",
+        "amt": "$5M",
+        "amtUSDm": 5,
+        "investors": "未披露",
+        "url": "https://forgeglobal.com/maplight-therapeutics_stock/"
+      },
+      {
+        "date": "2019-08",
+        "round": "Series A-1",
+        "amt": "$16M",
+        "amtUSDm": 16,
+        "investors": "未披露",
+        "url": "https://forgeglobal.com/maplight-therapeutics_stock/"
+      },
+      {
+        "date": "2021-02",
+        "round": "Series B",
+        "amt": "$30M（首关；2021年7月追加$1.8M）",
+        "amtUSDm": 30,
+        "investors": "公司未披露具体投资方",
+        "url": "https://maplighttherapeutics.gcs-web.com/node/6726/html"
+      },
+      {
+        "date": "2022-03",
+        "round": "Series B追加",
+        "amt": "$21.2 million",
+        "amtUSDm": 21.2,
+        "investors": "两家机构投资者（未披露名称）",
+        "url": "https://ir.maplightrx.com/static-files/9c7431df-75c0-418d-928b-f97b74506aa8"
+      },
+      {
+        "date": "2022-10",
+        "round": "Series B-1",
+        "amt": "$12.0 million",
+        "amtUSDm": 12,
+        "investors": "一家机构投资者（未披露名称）",
+        "url": "https://ir.maplightrx.com/static-files/9c7431df-75c0-418d-928b-f97b74506aa8"
+      },
+      {
+        "date": "2023-10",
+        "round": "Series C",
+        "amt": "$225M",
+        "amtUSDm": 225,
+        "investors": "Novo Holdings联合领投，5AM Ventures、Cowen Healthcare Investments等新老投资方参与",
+        "url": "https://legacy.novoholdings.dk/news/novo-holdings-co-leads-225-million-series-c-financing-to-advance-central-nervous-system-therapeutics/"
+      },
+      {
+        "date": "2025-07",
+        "round": "Series D",
+        "amt": "$372.5 million",
+        "amtUSDm": 372.5,
+        "investors": "Forbion与Life Sciences at Goldman Sachs Alternatives共同领投，Sanofi、T. Rowe Price Investment Management、Avego BioScience Capital、Novo Holdings、5AM Ventures、Blue Owl Healthcare Opportunities等参与",
+        "url": "https://maplightrx.com/maplight-announces-series-d-financing/"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "MapLight SEC文件：Series B历次交割",
+        "url": "https://maplighttherapeutics.gcs-web.com/node/6726/html"
+      },
+      {
+        "label": "Novo Holdings：MapLight Series C",
+        "url": "https://legacy.novoholdings.dk/news/novo-holdings-co-leads-225-million-series-c-financing-to-advance-central-nervous-system-therapeutics/"
+      },
+      {
+        "label": "MapLight：Series D融资",
+        "url": "https://maplightrx.com/maplight-announces-series-d-financing/"
+      }
+    ],
+    "queries": [
+      "MapLight Therapeutics pre-IPO financing Series funding",
+      "MapLight Therapeutics 2021 Series B $30 million",
+      "MapLight Therapeutics March 2022 $21.2 million Series B",
+      "MapLight Therapeutics October 2022 $12 million Series B-1",
+      "MapLight Therapeutics 2025 Series D $372.5 million investors"
+    ],
+    "notes": "已采用融资候选401并合并其Series D与历史轮次，补入2022年B轮追加和B-1；T-Therapeutics候选与本公司无关未采用。IPO同步私募未列入。"
+  },
+  {
+    "id": 997,
+    "co": "BillionToOne, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2019-03",
+        "round": "Series A",
+        "amt": "$15 million",
+        "amtUSDm": 15,
+        "investors": "Hummingbird Ventures、NeoTribe Ventures领投，Y Combinator、Civilization Ventures、Fifty Years、500 Startups Istanbul、HOF Capital参与",
+        "url": "https://www.finsmes.com/2019/03/billiontoone-raises-15m-in-series-a-funding.html"
+      },
+      {
+        "date": "2021-06",
+        "round": "Series B",
+        "amt": "$55 million",
+        "amtUSDm": 55,
+        "investors": "Hummingbird Ventures、Four Rivers Group领投，Neotribe Ventures、Y Combinator等参与",
+        "url": "https://www.finsmes.com/2021/07/billiontoone-closes-55m-series-b-funding.html"
+      },
+      {
+        "date": "2022-03",
+        "round": "Series C",
+        "amt": "$125 million",
+        "amtUSDm": 125,
+        "investors": "Adams Street Partners、Hummingbird Ventures领投，Baillie Gifford、Neotribe Ventures、Norwest Venture Partners、Civilization Ventures、Fifty Years VC、Pacific 8 Ventures、Time BioVentures、Libertus Capital参与",
+        "url": "https://www.finsmes.com/2022/03/billiontoone-raises-125m-in-series-c-funding.html"
+      },
+      {
+        "date": "2022-12",
+        "round": "Series C追加",
+        "amt": "$48.5 million",
+        "amtUSDm": 48.5,
+        "investors": "Libertus Capital、Hummingbird Ventures、Baillie Gifford、Adams Street Partners、Neotribe Ventures、Fifty Years VC、Norwest Venture Partners等既有Series C投资者",
+        "url": "https://www.billiontoone.com/news-media/billiontoone-announces-48-5m-additional-capital-raise-and-35m-upsized-term-loan-facility-demonstrating-investor-and-lender-confidence-in-the-companys-rapid-growth"
+      },
+      {
+        "date": "2024-05",
+        "round": "Series D",
+        "amt": "$130.5 million",
+        "amtUSDm": 130.5,
+        "investors": "未完整披露",
+        "url": "https://investors.billiontoone.com/node/6596/html"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "BillionToOne：公司融资里程碑",
+        "url": "https://billiontoone.gcs-web.com/node/6601/html"
+      },
+      {
+        "label": "BillionToOne：2022年Series C追加融资",
+        "url": "https://www.billiontoone.com/news-media/billiontoone-announces-48-5m-additional-capital-raise-and-35m-upsized-term-loan-facility-demonstrating-investor-and-lender-confidence-in-the-companys-rapid-growth"
+      },
+      {
+        "label": "BillionToOne SEC文件：Series D",
+        "url": "https://investors.billiontoone.com/node/6596/html"
+      }
+    ],
+    "queries": [
+      "BillionToOne pre-IPO financing Series funding",
+      "BillionToOne Series A 2019 $15 million",
+      "BillionToOne Series B 2021 $55 million",
+      "BillionToOne Series C 2022 $125 million",
+      "BillionToOne Series D 2024 $130 million investors"
+    ],
+    "notes": "2022年12月公告同时包含$48.5M股权和最高$35M定期贷款，hist仅计股权部分；Series D采用SEC精确总额$130.5M。"
+  },
+  {
+    "id": 998,
+    "co": "Evommune, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2020-11",
+        "round": "种子轮",
+        "amt": "$12.5 million",
+        "amtUSDm": 12.5,
+        "investors": "Pivotal bioVenture Partners",
+        "url": "https://www.evommune.com/pdfs/Evommune_Seed_Funding_Launch_Press_Release_11_18.pdf"
+      },
+      {
+        "date": "2021-09",
+        "round": "Series A",
+        "amt": "$83 million",
+        "amtUSDm": 83,
+        "investors": "Andera Partners、LSP及全球投资财团、Pivotal bioVenture Partners",
+        "url": "https://ir.evommune.com/sec-filings/all-sec-filings/content/0001193125-25-283141/0001193125-25-283141.pdf"
+      },
+      {
+        "date": "2023-06",
+        "round": "Series B",
+        "amt": "$57.5 million（2023年3月至6月累计）",
+        "amtUSDm": 57.5,
+        "investors": "Amplitude Venture Capital、Andera Partners、Arix Bioscience、EQT Life Sciences、Pivotal bioVenture Partners、SymBiosis等",
+        "url": "https://ir.evommune.com/financial-information/sec-filings/content/0000950123-25-008631/filename1.htm"
+      },
+      {
+        "date": "2024-10",
+        "round": "Series C",
+        "amt": "$115 million（含2025年6月第二期$65.3M）",
+        "amtUSDm": 115,
+        "investors": "RA Capital Management、Sectoral Asset Management共同领投，B Capital、Marshall Wace、Avego Bioscience Capital、Longwood Fund、RTW Investments、ADAR1 Capital Management、NEXTBio Capital、Beiersdorf Venture Capital、FemHealth Ventures、Allostery Investments及既有股东参与",
+        "url": "https://ir.evommune.com/news-events/press-releases/detail/93/evommune-announces-115-million-series-c-financing-to-accelerate-advancement-of-clinical-stage-pipeline-addressing-chronic-inflammatory-diseases"
+      }
+    ],
+    "businessSources": [
+      {
+        "label": "Evommune：种子轮公告",
+        "url": "https://www.evommune.com/pdfs/Evommune_Seed_Funding_Launch_Press_Release_11_18.pdf"
+      },
+      {
+        "label": "Evommune SEC文件：Series B交割",
+        "url": "https://ir.evommune.com/financial-information/sec-filings/content/0000950123-25-008631/filename1.htm"
+      },
+      {
+        "label": "Evommune：Series C融资",
+        "url": "https://ir.evommune.com/news-events/press-releases/detail/93/evommune-announces-115-million-series-c-financing-to-accelerate-advancement-of-clinical-stage-pipeline-addressing-chronic-inflammatory-diseases"
+      }
+    ],
+    "queries": [
+      "Evommune pre-IPO financing Series funding",
+      "Evommune 2020 Series A $33 million",
+      "Evommune 2023 $105 million Series B investors",
+      "Evommune 2024 $115 million Series C investors",
+      "Evommune 2025 $65 million Series C"
+    ],
+    "notes": "Series B按SEC在2023年3、4、6月发行的累计总额列示；Series C采用公司公告的整轮$115M，包含2025年6月里程碑第二期，未重复另列。2026年IPO后私募未列入。"
+  },
+  {
+    "id": 999,
+    "co": "Medline, Inc.",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessSources": [
+      {
+        "label": "Medline SEC文件：2021年多数股权投资及IPO前股东",
+        "url": "https://ir.medline.com/node/7356/html"
+      },
+      {
+        "label": "Renaissance Capital：Medline IPO",
+        "url": "https://www.renaissancecapital.com/IPO-Center/News/115622/medical-supplies-giant-medline-prices-upsized-ipo-at-29-above-the-midpoint"
+      }
+    ],
+    "queries": [
+      "Medline pre-IPO equity financing private investment funding",
+      "Medline 2021 Blackstone Carlyle Hellman Friedman majority investment acquisition",
+      "Medline pre IPO venture financing rounds"
+    ],
+    "notes": "2021年Blackstone、Carlyle、H&F财团的多数股权投资属于控制权收购/并购交易，按任务口径不写入hist；未找到其他可核验的IPO前公开股权融资记录。"
+  }
+]

@@ -35,6 +35,7 @@ const {
   researchSearch,
 } = context.research;
 const { eventAmountDisplay } = context.eventDisplay;
+const { secondaryMarketUrl } = context.workbench;
 
 let nextId = 900000;
 function makeDeal(overrides = {}) {
@@ -284,4 +285,13 @@ test('SUMMARY 类型切换共用自然周且融资、IPO、并购金额不混算
   assert.equal(overview.companyMaUsdM, 8);
   assert.equal(overview.assetMaUsdM, 15);
   assert.equal(overview.topDeal, null);
+});
+
+test('IPO 二级市场链接仅在已上市后开放，并按市场生成代码', () => {
+  assert.equal(secondaryMarketUrl(filedIpo), null);
+  assert.equal(secondaryMarketUrl(pricedIpo), null);
+  assert.match(secondaryMarketUrl(listedIpo), /0002\.HK\/$/);
+  assert.match(secondaryMarketUrl({ ...listedIpo, listingMarket: 'US', ticker: 'MTSR' }), /MTSR\/$/);
+  assert.match(secondaryMarketUrl({ ...listedIpo, listingMarket: 'A_SHARE', ticker: '600000' }), /600000\.SS\/$/);
+  assert.match(secondaryMarketUrl({ ...listedIpo, listingMarket: 'A_SHARE', ticker: '000001' }), /000001\.SZ\/$/);
 });

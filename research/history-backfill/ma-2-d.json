@@ -1,0 +1,388 @@
+[
+  {
+    "co": "智元创新（上海）科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-12-05",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "软件代码使用许可",
+    "theme": "具身智能",
+    "amt": "2,600万元人民币授权使用费",
+    "amtUSDm": 3.61,
+    "upfrontUSDm": 3.61,
+    "status": "announced",
+    "counterparty": "上纬新材料科技股份有限公司",
+    "targetAsset": "ARM嵌入式软件及通信中间件软件代码（4类14项）",
+    "royalties": "未披露",
+    "inv": [],
+    "investors": "关联交易；智元创新为上纬新材实控人邓泰华控制企业",
+    "progress": "一次性披露授权使用费2,600万元人民币；按固定汇率7.2折算，amtUSDm与upfrontUSDm均约3.61。",
+    "links": [
+      {
+        "label": "证券时报，2025-12-05",
+        "url": "https://stcn.com/article/detail/3527499.html"
+      }
+    ],
+    "hist": [],
+    "id": 838,
+    "eventKey": "ma:智元创新(上海)科技股份有限公司:2025-12-05:软件代码使用许可:arm嵌入式软件及通信中间件软件代码(4类14项):上纬新材料科技股份有限公司",
+    "financingCandidates": []
+  },
+  {
+    "co": "Earendil Labs（华深智药/Helixon关联）",
+    "mkt": "CN/US",
+    "date": "2026-01-05",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "AI发现平台合作及商业化授权",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "首付款及近期付款合计最高1.6亿美元（未拆分）",
+    "amtUSDm": 160,
+    "status": "announced",
+    "counterparty": "Sanofi",
+    "targetAsset": "多个自身免疫和炎症疾病双特异性抗体项目",
+    "potentialTotalUSDm": 2560,
+    "royalties": "净产品销售分级特许权使用费，最高低双位数百分比",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；Sanofi主导候选物开发及全球商业化",
+    "progress": "1.6亿美元首付与近期款未拆分；总潜在价值包含首付、开发和商业里程碑，故不另填纯里程碑。",
+    "links": [
+      {
+        "label": "Cooley交易说明，2026-01-05",
+        "url": "https://www.cooley.com/news/coverage/2026/2026-01-05-earendil-labs-announces-strategic-collaboration-with-sanofi"
+      },
+      {
+        "label": "Fierce Biotech，2026-01-05",
+        "url": "https://www.fiercebiotech.com/biotech/sanofis-latest-autoimmune-bispecific-pact-ai-biotech-could-reach-25b"
+      }
+    ],
+    "hist": [],
+    "id": 839,
+    "eventKey": "ma:earendillabs(华深智药helixon关联):2026-01-05:ai发现平台合作及商业化授权:多个自身免疫和炎症疾病双特异性抗体项目:sanofi",
+    "financingCandidates": [
+      {
+        "id": 42,
+        "co": "Earendil Labs",
+        "date": "2026-03-20",
+        "round": "股权融资",
+        "amt": "$7.87亿",
+        "amtUSDm": 787,
+        "investors": "公开披露未完整",
+        "progress": "AI驱动生物药发现开发（蛋白语言模型进化人源抗体）；2025-04与赛诺菲达成自免/肠炎双抗全球独家授权；2026年最大单笔生物融资之一",
+        "links": [
+          {
+            "label": "PR Newswire 2026-03-20（英文源建议浏览器打开）",
+            "url": "https://www.prnewswire.com/news-releases/earendil-labs-announces-787-million-in-financing-to-scale-ai-driven-biologics-discovery-and-development-302719748.html"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-10",
+            "round": "天使轮",
+            "amt": "千万级美元",
+            "investors": "襄禾资本、高瓴创投、清智资本等",
+            "amtUSDm": 10,
+            "url": "https://m.lieyunpro.com/archives/478501"
+          },
+          {
+            "date": "2022-06",
+            "round": "A轮",
+            "amt": "近¥5亿",
+            "investors": "五源资本领投，高榕资本、Neumann Capital及天使轮股东襄禾资本、高瓴创投、清智资本跟投",
+            "amtUSDm": 69.4,
+            "url": "https://36kr.com/newsflashes/1795613174235399"
+          },
+          {
+            "date": "2026-03",
+            "round": "B轮（私募配售）",
+            "amt": "$7.87亿",
+            "investors": "Dimension Capital、DST Global、渶策资本、Luminous Ventures、Miracle Capital、赛诺菲及Biotech Development Fund（高瓴与辉瑞发起）等",
+            "amtUSDm": 787,
+            "url": "https://www.prnewswire.com/news-releases/earendil-labs-announces-787-million-in-financing-to-scale-ai-driven-biologics-discovery-and-development-302719748.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "信达生物制药集团",
+    "mkt": "CN",
+    "date": "2026-02-08",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "全球研发合作及License-out",
+    "theme": "生物科技",
+    "amt": "3.5亿美元首付款",
+    "amtUSDm": 350,
+    "status": "announced",
+    "counterparty": "Eli Lilly and Company（礼来）",
+    "targetAsset": "肿瘤及免疫领域多个创新药项目",
+    "upfrontUSDm": 350,
+    "milestoneUSDm": 8500,
+    "potentialTotalUSDm": 8850,
+    "royalties": "大中华区以外各产品净销售额分级特许权使用费",
+    "territories": [
+      "全球（不含中国大陆、香港、澳门和台湾）"
+    ],
+    "inv": [],
+    "investors": "非股权融资；信达推进至中国II期概念验证，礼来获区域外独家开发和商业化权利",
+    "progress": "最高约85亿美元为开发、监管及商业里程碑，与3.5亿美元首付款分列。",
+    "links": [
+      {
+        "label": "信达生物公司新闻稿，2026-02-08",
+        "url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=578"
+      },
+      {
+        "label": "Paul Weiss交易说明，2026-02-08",
+        "url": "https://www.paulweiss.com/insights/client-news/eli-lilly-to-enter-strategic-collaboration-with-innovent-biologics"
+      }
+    ],
+    "hist": [],
+    "id": 840,
+    "eventKey": "ma:信达生物制药集团:2026-02-08:全球研发合作及license-out:肿瘤及免疫领域多个创新药项目:elilillyandcompany(礼来)",
+    "financingCandidates": []
+  },
+  {
+    "co": "药明合联生物技术有限公司",
+    "mkt": "CN",
+    "date": "2026-02-27",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "技术平台独家许可",
+    "theme": "生物科技",
+    "amt": "未披露（首付款未单列）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Earendil Labs",
+    "targetAsset": "WuXiTecan-2载荷连接子技术（多个特定靶点ADC）",
+    "potentialTotalUSDm": 885,
+    "royalties": "ADC产品商业化后按净销售额支付分级特许权使用费",
+    "territories": [
+      "全球（多个特定靶点）"
+    ],
+    "inv": [],
+    "investors": "非股权融资；Earendil以AI发现抗体结合药明合联载荷连接子技术",
+    "progress": "最高约8.85亿美元包含首付款及研发、注册、销售里程碑；首付款未单列，主金额不使用潜在总额。",
+    "links": [
+      {
+        "label": "药明合联公司新闻稿，2026-02-27",
+        "url": "https://wuxixdc.com/wuxi-xdc-enters-strategic-collaboration-with-earendil-labs-on-wuxitecan-2-payload-linker-technology-platform/"
+      }
+    ],
+    "hist": [],
+    "id": 841,
+    "eventKey": "ma:药明合联生物技术有限公司:2026-02-27:技术平台独家许可:wuxitecan2载荷连接子技术(多个特定靶点adc):earendillabs",
+    "financingCandidates": []
+  },
+  {
+    "co": "德琪医药有限公司",
+    "mkt": "CN",
+    "date": "2026-03-04",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "8,000万美元确定付款（6,000万美元首付款+已触发近期里程碑2,000万美元）",
+    "amtUSDm": 80,
+    "status": "announced",
+    "counterparty": "UCB",
+    "targetAsset": "ATG-201（CD19/CD3双特异性T细胞衔接器）及相关生产技术",
+    "upfrontUSDm": 60,
+    "nearTermUSDm": 20,
+    "milestoneUSDm": 1100,
+    "royalties": "未来净销售额分级特许权使用费，比例未披露",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；UCB获得全球独家开发、生产、商业化及相关生产技术使用权",
+    "progress": "首付款6,000万美元及近期里程碑2,000万美元明确拆分；后续里程碑为‘超过11亿美元’，数值仅列披露下限。",
+    "links": [
+      {
+        "label": "德琪医药公司新闻稿，2026-03-04",
+        "url": "https://antengene.com/newsinfo/463"
+      },
+      {
+        "label": "近期款进展，2026-12-24",
+        "url": "https://antengene.com/newsinfo/502"
+      }
+    ],
+    "hist": [],
+    "id": 842,
+    "eventKey": "ma:德琪医药有限公司:2026-03-04:license-out:atg201(cd19cd3双特异性t细胞衔接器)及相关生产技术:ucb",
+    "financingCandidates": []
+  },
+  {
+    "co": "中国生物制药有限公司（正大天晴）",
+    "mkt": "CN",
+    "date": "2026-03-04",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "1.35亿美元首付款",
+    "amtUSDm": 135,
+    "status": "announced",
+    "counterparty": "Sanofi",
+    "targetAsset": "Rovadicitinib（口服JAK/ROCK抑制剂）",
+    "upfrontUSDm": 135,
+    "potentialTotalUSDm": 1530,
+    "royalties": "年度净销售额分级特许权使用费，最高双位数",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；正大天晴授予赛诺菲全球独家开发、生产和商业化许可",
+    "progress": "最高15.3亿美元总额包含1.35亿美元首付及开发、监管、销售里程碑；里程碑未单列。",
+    "links": [
+      {
+        "label": "中国生物制药公司新闻稿，2026-03-04",
+        "url": "https://www.en.sbpgroup.com/news-center/dynamic/24953.html"
+      }
+    ],
+    "hist": [],
+    "id": 843,
+    "eventKey": "ma:中国生物制药有限公司(正大天晴):2026-03-04:license-out:rovadicitinib(口服jakrock抑制剂):sanofi",
+    "financingCandidates": []
+  },
+  {
+    "co": "英矽智能（Insilico Medicine）",
+    "mkt": "CN",
+    "date": "2026-03-29",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "AI研发合作及全球独家许可",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "1.15亿美元首付款",
+    "amtUSDm": 115,
+    "status": "announced",
+    "counterparty": "Eli Lilly and Company（礼来）",
+    "targetAsset": "特定适应症临床前口服治疗药物组合及多个礼来选定靶点项目",
+    "upfrontUSDm": 115,
+    "potentialTotalUSDm": 2750,
+    "royalties": "未来销售分级特许权使用费，比例未披露",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；礼来获得临床前口服疗法全球独家开发、生产及商业化许可",
+    "progress": "总交易价值约27.5亿美元包含首付款及开发、监管、商业里程碑；纯里程碑未单列。",
+    "links": [
+      {
+        "label": "英矽智能公司新闻稿，2026-03-29",
+        "url": "https://insilico.com/news/uiy12zcjg1-insilico-medicine-announces-global-rampd"
+      }
+    ],
+    "hist": [],
+    "id": 844,
+    "eventKey": "ma:英矽智能(insilicomedicine):2026-03-29:ai研发合作及全球独家许可:特定适应症临床前口服治疗药物组合及多个礼来选定靶点项目:elilillyandcompany(礼来)",
+    "financingCandidates": []
+  },
+  {
+    "co": "上海复星医药（集团）股份有限公司",
+    "mkt": "CN",
+    "date": "2026-05-13",
+    "eventType": "ma",
+    "eventSubtype": "option_license",
+    "round": "License-in / 独家选择权",
+    "theme": "生物科技",
+    "amt": "6,000万美元选择权费",
+    "amtUSDm": 60,
+    "status": "announced",
+    "counterparty": "AriBio Co., Ltd.",
+    "targetAsset": "AR1001（阿尔茨海默病PDE-5小分子口服药）新增区域权益",
+    "upfrontUSDm": 60,
+    "milestoneUSDm": 100,
+    "royalties": "年度净销售额低两位数百分比销售分成；特定情形可下调",
+    "territories": [
+      "全球，但排除已获许可的中国境内及港澳、约定东南亚10国和其他特定国家/地区"
+    ],
+    "inv": [],
+    "investors": "非股权融资；复星医药产业获得独家选择权，尚未行权",
+    "progress": "签约后应付6,000万美元选择权费；行权后另付8,000万美元首付和最高1亿美元监管里程碑，销售里程碑未量化，故不填potentialTotalUSDm。",
+    "links": [
+      {
+        "label": "复星医药法定报刊公告，2026-05-14",
+        "url": "https://paper.cnstock.com/html/2026-05/14/content_2216669.htm"
+      }
+    ],
+    "hist": [],
+    "id": 845,
+    "eventKey": "ma:上海复星医药(集团)股份有限公司:2026-05-13:license-in/独家选择权:ar1001(阿尔茨海默病pde5小分子口服药)新增区域权益:aribioco",
+    "financingCandidates": []
+  },
+  {
+    "co": "云顶新耀医药科技有限公司",
+    "mkt": "CN",
+    "date": "2026-06-16",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-in",
+    "theme": "生物科技",
+    "amt": "1,000万美元首付款",
+    "amtUSDm": 10,
+    "status": "announced",
+    "counterparty": "Dimerix Limited",
+    "targetAsset": "DMX-200（CCR2小分子抑制剂）",
+    "upfrontUSDm": 10,
+    "milestoneUSDm": 330,
+    "potentialTotalUSDm": 340,
+    "royalties": "授权区域年度净销售额10%至15%的分级特许权使用费",
+    "territories": [
+      "大中华区（中国大陆、香港、澳门、台湾）",
+      "韩国",
+      "新加坡、马来西亚、泰国、印度尼西亚、越南、菲律宾"
+    ],
+    "inv": [],
+    "investors": "非股权融资；云顶新耀获得临床开发及商业化独家权益",
+    "progress": "开发及注册里程碑最高3,000万美元、商业化里程碑最高3亿美元，合计3.3亿美元。",
+    "links": [
+      {
+        "label": "研发客，2026-06-16",
+        "url": "https://www.pharmadj.com/ssr/article/2066784483346022401"
+      }
+    ],
+    "hist": [],
+    "id": 846,
+    "eventKey": "ma:云顶新耀医药科技有限公司:2026-06-16:license-in:dmx200(ccr2小分子抑制剂):dimerix",
+    "financingCandidates": []
+  },
+  {
+    "co": "SciBrunch Therapeutics Co., Ltd.",
+    "mkt": "CN",
+    "date": "2026-09-28",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "4亿美元首付款",
+    "amtUSDm": 400,
+    "status": "completed",
+    "counterparty": "Merck & Co.（MSD/默沙东）",
+    "targetAsset": "SPR2015（口服KRAS G12D (ON)抑制剂）",
+    "upfrontUSDm": 400,
+    "potentialTotalUSDm": 2130,
+    "royalties": "未披露",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；Merck获得全球独家开发、生产及商业化权利",
+    "progress": "交易已交割；总潜在价值21.3亿美元含4亿美元首付，其他里程碑未单列。",
+    "links": [
+      {
+        "label": "Merck公司新闻稿，2026-09-28",
+        "url": "https://www.merck.com/news/merck-enters-into-exclusive-global-license-agreement-with-scibrunch-therapeutics-for-spr2015-an-investigational-oral-kras-g12d-on-inhibitor/"
+      }
+    ],
+    "hist": [],
+    "id": 847,
+    "eventKey": "ma:scibrunchtherapeuticsco:2026-09-28:license-out:spr2015(口服krasg12d(on)抑制剂):merck&co(msd默沙东)",
+    "financingCandidates": []
+  }
+]

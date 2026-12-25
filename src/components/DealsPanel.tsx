@@ -353,7 +353,7 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
           const mobileAmountText = eventType === 'financing' ? amountText : compactEventAmount(deal);
           const barWidth = Math.max(1.5, (eventAmountUSDm(deal) / maxRowUSDm) * 100);
           const marketText = view === 'ipo' && eventType === 'ipo' ? listingMarketLabel(deal.listingMarket) : deal.mkt;
-          const roundText = eventType === 'ma' ? maSubtypeLabel(deal.eventSubtype) : eventType === 'ipo' && view === 'ipo' ? eventStatusLabel(deal) : deal.round;
+          const roundText = eventType === 'ma' ? maSubtypeLabel(deal.eventSubtype) : eventType === 'ipo' ? (view === 'ipo' ? eventStatusLabel(deal) : 'IPO') : deal.round;
           const trailingText = eventType === 'ipo'
             ? `${deal.exchange ?? '未披露'}${deal.ticker ? ` / ${deal.ticker}` : ''}`
             : eventType === 'ma' ? deal.counterparty ?? '未披露' : valueText;

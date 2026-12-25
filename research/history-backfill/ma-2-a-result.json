@@ -1,0 +1,555 @@
+[
+  {
+    "id": 1081,
+    "co": "Monolith AI",
+    "targetName": "Monolith AI",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2019-05",
+        "round": "Seed",
+        "amt": "£1.9 million",
+        "amtUSDm": 2.4,
+        "investors": "Pentech Ventures（领投）、Stanford Angels of the UK、Ascension Ventures、Charlie Songhurst",
+        "url": "https://techround.co.uk/news/ai-start-up-monolith-ai-raises-1-9m-via-pentech-ventures/"
+      },
+      {
+        "date": "2021-08",
+        "round": "Series A",
+        "amt": "£8.5 million",
+        "amtUSDm": 11.7,
+        "investors": "Insight Partners（领投）、Pentech、Touchstone、Alejandro Agag、Apex Black、Stanford Angels of the UK",
+        "url": "https://www.monolithai.com/press-release/monolith-series-a-funding"
+      },
+      {
+        "date": "2025-01",
+        "round": "Series B",
+        "amt": "£21 million",
+        "amtUSDm": 26.5,
+        "investors": "未披露（公开来源未列明投资方）",
+        "url": "https://www.imperial.ac.uk/news/articles/engineering/aeronautics/2025/aeronautics-spinout-monolith-ai-acquired-by-us-cloud-computing-company/"
+      }
+    ],
+    "businessProgress": "Monolith AI 是一家总部位于英国伦敦的AI工程软件公司，由帝国理工学院孵化，其平台把机器学习直接嵌入工程研发流程，基于仿真与试验数据提供物理建模、异常检测、测试计划优化和下一步测试推荐，服务汽车、航空航天、赛车及电池等领域客户。公司处于商业化增长阶段，客户包括宝马等制造企业。",
+    "businessSources": [
+      {
+        "label": "CoreWeave 2025-10-06 公告",
+        "url": "https://www.coreweave.com/news/coreweave-to-acquire-monolith-expanding-ai-cloud-platform-into-industrial-innovation"
+      },
+      {
+        "label": "Imperial College London 2025",
+        "url": "https://www.imperial.ac.uk/news/articles/engineering/aeronautics/2025/aeronautics-spinout-monolith-ai-acquired-by-us-cloud-computing-company/"
+      }
+    ],
+    "queries": [
+      "Monolith AI funding raised Series A investors",
+      "Monolith AI raises Series B 2025 funding",
+      "Monolith AI Series A 2023 Insight Partners funding",
+      "Monolith AI £21 million Series B 2025 investors",
+      "\"Monolith AI\" \"£1.9 million\" seed 2019 investors",
+      "\"Monolith AI\" \"£21 million\" Series B investors 2025",
+      "\"Monolith AI\" \"£8.5 million\" Series A Insight Partners 2021",
+      "\"Monolith AI\" Series B £21m 2025 press release investors",
+      "Monolith AI Series B 2025 funding round announcement software engineering",
+      "Monolith AI raises £21m Series B Sifted 2025",
+      "Monolith AI Series B January 2025 investors funding",
+      "Monolith AI engineering software physics simulation automotive aerospace"
+    ],
+    "notes": "本项为公司收购，标的方即co（被收购方Monolith AI），targetName=co。融资币种为英镑，amtUSDm按融资时点汇率近似折算（2019年约1.27、2021年约1.38、2025年约1.26），仅供参考。Series B公开报道仅披露金额£21M，未披露投资方，UK Capital Intelligence亦标注投资方Not stated；日期取2025-01（UKCI记录2025-01-01，Imperial仅称2025年）。2019年5月种子轮、2021年8月A轮与2025年B轮均早于2025-10交易；被收购前未上市，无IPO/定增记录。"
+  },
+  {
+    "id": 1082,
+    "co": "Inari Medical",
+    "targetName": "Inari Medical",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2013-10",
+        "round": "Series A",
+        "amt": "$4.7 million",
+        "amtUSDm": 4.7,
+        "investors": "U.S. Venture Partners、Versant Ventures（共同领投）",
+        "url": "https://www.ocbj.com/finance/versant-47m-round-incubator/"
+      },
+      {
+        "date": "2015-06",
+        "round": "Series B",
+        "amt": "$12.4 million",
+        "amtUSDm": 12.4,
+        "investors": "公司董事成员、Versant Ventures、U.S. Venture Partners及数名未披露的医疗器械行业资深人士",
+        "url": "https://www.finsmes.com/2015/06/inari-medical-closes-12-4m-series-b-financing.html"
+      },
+      {
+        "date": "2015",
+        "round": "Series B extension（股权融资）",
+        "amt": "$6.1 million",
+        "amtUSDm": 6.1,
+        "investors": "未披露（SEC文件显示来自5名匿名投资者）",
+        "url": "https://www.massdevice.com/inari-medical-raises-6m/"
+      },
+      {
+        "date": "2018-03",
+        "round": "Series C",
+        "amt": "$27.0 million",
+        "amtUSDm": 27.0,
+        "investors": "Gilde Healthcare（领投）、Versant Ventures、U.S. Venture Partners",
+        "url": "https://gildehealthcare.com/de/news/venture-and-growth/gilde-healthcare-leads-usd-27-million-financing-round-of-innovative-catheter-company-inari-medical/"
+      }
+    ],
+    "businessProgress": "Inari Medical 是一家总部位于美国加州欧文的医疗器械公司，专注静脉血栓栓塞（VTE）的介入治疗，核心产品包括用于肺栓塞的 FlowTriever 取栓/抽吸系统以及用于深静脉血栓的 ClotTriever 系统。公司处于商业化阶段，产品已获FDA批准并在美国上市销售。",
+    "businessSources": [
+      {
+        "label": "Stryker 2025-01-06 公告",
+        "url": "https://www.stryker.com/us/en/about/news/2025/stryker-announces-definitive-agreement-to-acquire-inari-medical-inc.html"
+      },
+      {
+        "label": "Inari Medical 官网",
+        "url": "https://www.inarimedical.com/"
+      }
+    ],
+    "queries": [
+      "Inari Medical funding history Series C pre-IPO investors",
+      "Inari Medical Series C $21 million Gilde Healthcare 2018",
+      "Inari Medical Series A $5 million Versant Ventures 2013 funding",
+      "Inari Medical \"Series B\" 2015 funding Versant",
+      "Inari Medical \"Series C\" $21 million 2018 Gilde",
+      "Inari Medical Series C $21 million Gilde Healthcare 2018 announcement",
+      "Inari Medical Series B $12.4 million September 2015",
+      "Inari Medical Series B 12.4 million 2015 date",
+      "Inari Medical 2018 Series C Gilde Healthcare 21 million",
+      "Inari Medical announces $21 million Series C financing 2018",
+      "Inari Medical Series C 2018 $27 million preferred stock",
+      "\"Inari Medical\" \"Series C\" 2018 financing",
+      "Inari Medical $6.1 million financing 2015"
+    ],
+    "notes": "本项为公司收购，标的方即co（被收购方Inari Medical），targetName=co。所列为IPO前风险融资/可转换优先股：A轮$4.7M（2013-10，USVP与Versant领投）、B轮$12.4M（2015-06-30完成）、2015年另有$6.1M股权融资（SEC文件口径、投资方匿名，具体月份未公开，date取2015）、C轮$27.0M（2018年3月完成，Gilde 2018-04-02公告；S-1披露按$1.2901/股发行20,928,610股，合计约$27.0M）。公司2020年IPO及此后公开市场增发属于排除项，未收录。"
+  },
+  {
+    "id": 1083,
+    "co": "Accolade",
+    "targetName": "Accolade",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2010-06",
+        "round": "Series B",
+        "amt": "$16.9 million",
+        "amtUSDm": 16.9,
+        "investors": "Comcast Interactive Capital等组成的投资财团；Accretive、Oak Hill Capital Partners为既有投资方",
+        "url": "https://www.inquirer.com/philly/blogs/inq-phillydeals/17_million_for_Accolade.html"
+      },
+      {
+        "date": "2013-12",
+        "round": "Series C",
+        "amt": "$30 million",
+        "amtUSDm": 30,
+        "investors": "Carrick Capital Partners",
+        "url": "https://www.crunchbase.com/funding_round/accolade-series-c--311cc129"
+      },
+      {
+        "date": "2014-05",
+        "round": "Series D",
+        "amt": "$2.8 million",
+        "amtUSDm": 2.8,
+        "investors": "未披露",
+        "url": "https://globalventuring.com/blog/2015/12/14/accolade-achieves-38m/"
+      },
+      {
+        "date": "2015-12",
+        "round": "Growth round（2015年7月首关、12月扩募）",
+        "amt": "$38.6 million（首关$22.5 million）",
+        "amtUSDm": 38.6,
+        "investors": "McKesson Ventures、Independence Health Group；扩募部分的出资方未披露",
+        "url": "https://globalventuring.com/blog/2015/12/14/accolade-achieves-38m/"
+      },
+      {
+        "date": "2016-08",
+        "round": "Series E",
+        "amt": "more than $70 million",
+        "amtUSDm": 70,
+        "investors": "Andreessen Horowitz（领投）、Madrona Venture Group及其他未披露投资方",
+        "url": "https://globalventuring.com/blog/2016/08/11/accolade-wins-70m-in-series-e-cash/"
+      },
+      {
+        "date": "2018-03",
+        "round": "Growth financing",
+        "amt": "$50 million",
+        "amtUSDm": 50,
+        "investors": "Andreessen Horowitz、Carrick Capital Partners、Madrona Venture Group、McKesson Ventures（既有投资方领投）；Cross Creek Advisors、Madera Technology Partners（新投资方）",
+        "url": "https://markets.businessinsider.com/news/stocks/accolade-announces-50-million-in-financing-supports-solution-innovation-and-growth-to-more-than-1-1-million-members-1002215006"
+      },
+      {
+        "date": "2019-10",
+        "round": "Strategic preferred stock investment",
+        "amt": "$20 million",
+        "amtUSDm": 20,
+        "investors": "Humana",
+        "url": "https://globalventuring.com/blog/2019/10/14/accolade-recognises-20m-investment/"
+      }
+    ],
+    "businessProgress": "Accolade 是美国健康福利与医疗导航服务公司，通过技术平台和健康顾问团队为雇主及健康计划成员提供个性化医疗导航、专家第二诊疗意见、福利决策支持和慢病管理服务。公司2020年在纳斯达克上市（ACCD），服务逾百万成员，处于规模化商业运营阶段。",
+    "businessSources": [
+      {
+        "label": "Transcarent 2025-01-08 公告",
+        "url": "https://transcarent.com/press-releases/transcarent-to-acquire-accolade"
+      },
+      {
+        "label": "Accolade 官网",
+        "url": "https://www.accolade.com/"
+      }
+    ],
+    "queries": [
+      "Accolade funding history Series E pre-IPO investors",
+      "Accolade raises $50 million 2018 McKesson Ventures",
+      "Accolade raises Series D Series C funding history 2011 2013 2015",
+      "Accolade raises $70 million Series E Andreessen Horowitz 2016",
+      "Accolade raises $22.5 million 2015 McKesson Ventures Independence Health",
+      "Accolade $20 million strategic investment 2019",
+      "Accolade Series C $30 million 2013 funding",
+      "Accolade raises Series B 2012 funding",
+      "Accolade Series D 2014 funding",
+      "Accolade S-1 preferred stock Series A Series B financing",
+      "Accolade raises $30 million Series C Carrick Capital 2013",
+      "Accolade raises $17 million 2010 Comcast Ventures",
+      "Accolade 2018 $50 million funding round Cross Creek",
+      "Accolade announces $50 million financing March 2018 press release",
+      "Accolade secures $70 million Series E funding Andreessen Horowitz 2016 McKesson",
+      "Accolade $50 million financing press release March 2018 PRNewswire",
+      "Accolade Humana $20 million preferred stock investment October 2019",
+      "Accolade Series B 2010 Comcast Interactive Capital $17 million"
+    ],
+    "notes": "本项为公司收购，标的方即co（被收购方Accolade），targetName=co。所列为2020年7月IPO前的私募股权/风险融资：2010年每轮约$16.9M（媒体称$17M，SEC文件口径$16.9M；另有一笔$4M债权融资已排除）、2013年12月C轮$30M、2014年5月D轮$2.8M、2015年7月首关$22.5M并于12月扩募至$38.6M（Global Venturing未命名轮次，故记为Growth round；另有报道称其为Series E募集，存在口径差异，不重复计入）、2016年8月Series E超$70M、2018年3月$50M、2019年10月Humana $20M优先股战略投资。2020年IPO及上市后公开股权融资按口径排除。"
+  },
+  {
+    "id": 1084,
+    "co": "Iodine Software",
+    "targetName": "Iodine Software",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2018",
+        "round": "Growth equity investment",
+        "amt": "未披露",
+        "investors": "Bain Capital Ventures、Silversmith Capital Partners",
+        "url": "https://www.bizjournals.com/austin/inno/stories/news/2021/12/02/iodine-software-unicorn.html"
+      },
+      {
+        "date": "2021-12",
+        "round": "Strategic growth investment（PE成长股权）",
+        "amt": "未披露",
+        "val": "超过10亿美元",
+        "investors": "Advent International（取得重要股份）；Bain Capital Ventures、Silversmith Capital Partners（保留股东身份）",
+        "url": "https://sa.marketscreener.com/news/latest/Iodine-Software-Surpasses-1-Billion-Valuation-With-Strategic-Growth-Investment-from-Advent-Internat-37178812/"
+      }
+    ],
+    "businessProgress": "Iodine Software 是美国医疗AI软件公司，面向医院和医生提供临床智能、临床文档完整性（CDI）与败血症检测等产品，帮助医疗机构提升临床文书质量、识别败血症风险并改善收入周期表现。公司处于商业化增长阶段，客户涵盖多家大型医疗系统。",
+    "businessSources": [
+      {
+        "label": "Waystar 2025-07-23 公告",
+        "url": "https://www.waystar.com/news/waystar-to-acquire-iodine-software-accelerating-the-ai-powered-transformation-of-healthcare-payments/"
+      },
+      {
+        "label": "Iodine 官网",
+        "url": "https://iodinesoftware.com/"
+      }
+    ],
+    "queries": [
+      "Iodine Software funding history Advent International investment",
+      "Iodine Software Advent International growth investment 2021",
+      "Iodine Software Bain Capital Ventures Silversmith 2018 investment amount",
+      "Iodine Software Bain Capital Ventures Silversmith 2018 investment announcement",
+      "\"Iodine Software Surpasses $1 Billion Valuation\"",
+      "Iodine Software clinical intelligence platform sepsis documentation company",
+      "Iodine Software surpasses $1 billion valuation Advent International press release",
+      "Iodine Software funding history seed Series A 2016 2018"
+    ],
+    "notes": "本项为公司收购，标的方即co（被收购方Iodine Software；Waystar向Advent等股东收购100%股权），targetName=co。公司2010年成立后长期自筹资金（bootstrapped），公开记录的外部股权融资为2018年（Bain Capital Ventures、Silversmith Capital Partners，金额未披露）与2021年12月Advent International战略成长投资（公告未披露金额，仅披露估值超过10亿美元）。据Austin Business Journal，2021年交易中Advent受让了Bain/Silversmith部分老股，但与公司公告及Advent均将该交易定性为“strategic growth investment”且Bain、Silversmith保留少数股权，属成长股权与老股受让混合交易，故收录并说明。未发现IPO或公开市场定增记录；amtUSDm因未披露而省略。"
+  },
+  {
+    "id": 1085,
+    "co": "Pathway Medical",
+    "targetName": "Pathway Medical",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2021-10",
+        "round": "Pre-seed / Early-stage VC",
+        "amt": "$1.3 million (C$1.6 million)",
+        "amtUSDm": 1.3,
+        "investors": "Panache Ventures、Amplify Capital、Desjardins Venture Capital、BoxOne Ventures、Formentera Capital等；天使投资人包括Dialogue CEO Cherif Habib等",
+        "url": "https://www.finsmes.com/2021/10/pathway-raises-1-3m-in-funding.html"
+      },
+      {
+        "date": "2023-11",
+        "round": "Seed",
+        "amt": "$5 million",
+        "amtUSDm": 5,
+        "investors": "Yamaha Motor Ventures（领投）、Verge HealthTech Fund、Amplify Capital、BoxOne Ventures、Formentera Capital",
+        "url": "https://www.finsmes.com/2023/11/pathway-raises-5m-in-seed-funding.html"
+      }
+    ],
+    "businessProgress": "Pathway Medical 是加拿大蒙特利尔的医疗AI公司，开发面向临床医生的医疗知识平台，利用AI检索和汇总循证医学证据，为医生提供快速、可溯源的临床决策支持，缓解信息过载。公司处于早期商业化阶段，产品用于临床参考场景。",
+    "businessSources": [
+      {
+        "label": "Doximity 2025-08-07 公告",
+        "url": "https://investors.doximity.com/news/news-details/2025/Doximity-Acquires-Pathway-a-Leader-in-AI-Clinical-Reference"
+      },
+      {
+        "label": "FinSMEs 2023-11 种子轮报道",
+        "url": "https://www.finsmes.com/2023/11/pathway-raises-5m-in-seed-funding.html"
+      }
+    ],
+    "queries": [
+      "Pathway Medical Canada funding raised investors",
+      "Pathway Medical $ funding 2023 Yamaha Motor Ventures",
+      "Pathway Medical raises $1.3 million 2021 investors",
+      "Pathway Medical $1.3 million seed 2021 Panache Amplify Desjardins"
+    ],
+    "notes": "本项为公司收购，标的方即co（被收购方Pathway Medical），targetName=co。2021年10月$1.3M（C$1.6M）一轮报道未统一命名：PitchBook记为Early Stage VC、Seedtable记为Other，本表按早期VC/种子前轮记录；2023年11月$5M为种子轮（Yamaha Motor Ventures领投）。未发现IPO、定增、纯债权或老股转让记录。"
+  },
+  {
+    "id": 1086,
+    "co": "Hologic",
+    "targetName": "Hologic",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessProgress": "Hologic 是一家总部位于美国马萨诸塞州的女性健康医疗科技公司，业务覆盖乳腺X线成像、宫颈癌筛查与分子诊断、骨密度测量以及妇科微创手术设备等。公司为纳斯达克上市公司（HOLX），处于成熟商业化阶段，产品销往全球多个市场。",
+    "businessSources": [
+      {
+        "label": "Hologic 2025-10-21 公告",
+        "url": "https://www.hologic.com/about/press-release/hologic-be-acquired-blackstone-and-tpg-79-share"
+      },
+      {
+        "label": "Hologic 中国官网-关于我们",
+        "url": "https://hologic.com.cn/about.html"
+      }
+    ],
+    "queries": [
+      "Hologic venture funding before IPO 1990 history",
+      "Hologic founded 1985 venture capital $3.5 million IPO 1990",
+      "Hologic venture capital investors 1987 1988 funding round",
+      "Hologic Ascent Venture Partners 1988 funding",
+      "Hologic 1988 venture round Ascent Venture Partners amount"
+    ],
+    "notes": "本项为公司收购，标的方即co（被收购方Hologic），targetName=co。Hologic 1985年成立、1990年上市；公开资料仅见创始人访谈称IPO前累计使用约350万美元风险投资，Crunchbase列有1988年一轮Venture Round（Ascent Venture Partners），但无轮次金额、准确日期与完整投资方等可核验的公开记录，故hist置空、researchStatus=no-public-history。上市后的股权增发、可转债等均属定增/债权，按口径排除；未发现IPO前可核验的轮次级公开股权融资记录。"
+  },
+  {
+    "id": 1087,
+    "co": "Exact Sciences",
+    "targetName": "Exact Sciences",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessProgress": "Exact Sciences 是一家总部位于美国威斯康星州麦迪逊的癌症筛查与精准诊断公司，核心产品包括用于结直肠癌筛查的 Cologuard 以及指导乳腺癌等治疗的 Oncotype DX 基因检测，并布局多癌种早筛。公司为纳斯达克上市公司（EXAS），处于规模化商业运营阶段。",
+    "businessSources": [
+      {
+        "label": "Abbott 2025-11-20 公告",
+        "url": "https://www.abbottinvestor.com/node/37631/html"
+      },
+      {
+        "label": "Exact Sciences 官网",
+        "url": "https://www.exactsciences.com/"
+      }
+    ],
+    "queries": [
+      "Exact Sciences funding history pre-IPO venture rounds",
+      "Exact Sciences 2009 $8.2 million financing",
+      "Exact Sciences IPO 2001 history funding",
+      "Exact Sciences Series A preferred stock investors 1996 1997 financing history",
+      "Exact Sciences \"Series A\" preferred stock 1996 $1.25",
+      "Exact Sciences \"Series C\" preferred stock 1999 financing",
+      "Exact Sciences \"Series B\" \"Series C\" \"Series D\" convertible preferred stock 1997 1998 1999",
+      "Exact Sciences 1998 Series C preferred financing investors"
+    ],
+    "notes": "本项为公司收购，标的方即co（被收购方Exact Sciences），targetName=co。公司1995年成立、2001年IPO；2000年10-K显示IPO前存在Series A-D可转换优先股，但未能查到可核验的各轮日期、金额与投资方（仅见A轮1995-1996年按$1.16/股发行的零星记载），不足以形成可靠条目，故hist置空、researchStatus=no-public-history。2009年6月$8.2M为上市后普通股私募（PIPE，属定增性质），此后公开增发亦按口径排除。注意：输入financingCandidates中的Science Corp./Science Corp（id 333、601）与Exact Sciences并非同一主体，属错误候选，已全部排除，不合并。"
+  },
+  {
+    "id": 1088,
+    "co": "Intelerad",
+    "targetName": "Intelerad",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2016-02",
+        "round": "Growth investment（PE）",
+        "amt": "未披露",
+        "investors": "Novacap（通过NOVACAP TMT IV基金）",
+        "url": "https://www.itnonline.com/content/intelerad-receives-investment-major-canadian-private-equity-firm"
+      },
+      {
+        "date": "2022-07",
+        "round": "Growth investment（TA Associates）",
+        "amt": "超过4亿美元（约30%股权；含老股受让，直投部分未单独披露）",
+        "investors": "TA Associates；Hg（多数股东）、ST6（少数股东）继续持股",
+        "url": "https://www.theglobeandmail.com/business/article-ta-pays-400-million-plus-for-30-per-cent-stake-in-montreal-imaging/"
+      }
+    ],
+    "businessProgress": "Intelerad 是总部位于加拿大蒙特利尔的医学影像软件公司，提供企业级医学影像平台、PACS、诊断阅片与报告、影像共享等解决方案，服务医院、影像中心和门诊等医疗机构。公司客户遍及全球，每年支持数亿次影像检查，处于全球化商业运营阶段。",
+    "businessSources": [
+      {
+        "label": "GE HealthCare 2025-11-20 公告",
+        "url": "https://www.gehealthcare.com/en-us/about/newsroom/press-releases/ge-healthcare-to-acquire-intelerad-advancing-cloud-enabled-enterprise-imaging-across-care-settings"
+      },
+      {
+        "label": "Intelerad 官网",
+        "url": "https://www.intelerad.com/"
+      }
+    ],
+    "queries": [
+      "Intelerad investors TA Associates Hg growth investment",
+      "Intelerad raises funding TA Associates 2016 investors",
+      "Intelerad Medical Systems raises $ funding 2012 2014 investors",
+      "Intelerad Novacap investment 2016 growth",
+      "Hg Capital Intelerad majority investment 2021",
+      "TA Associates Intelerad recapitalization 2022",
+      "Intelerad Novacap strategic investment February 2016 press release English",
+      "Intelerad TA Associates 2022 investment amount primary growth",
+      "Intelerad 2022 TA growth investment amount Globe and Mail"
+    ],
+    "notes": "本项为公司收购，标的方即co（被收购方Intelerad），targetName=co。公司1999年成立，2016年2月Novacap为首次引入外部投资（金额未披露，TMT IV基金）；2020年初Hg从Novacap收购控股权（媒体报道对价超过6.5亿美元）属控制权并购/老股转让，未收录；2022年TA Associates以超过4亿美元取得约30%股权（大部分受让自Hg、余额为公司直投），公司及TA均定性为growth investment，因含对公司直投而收录并注明其老股受让属性，直投金额未单独披露。未发现IPO或公开市场定增记录。"
+  },
+  {
+    "id": 1089,
+    "co": "Penumbra",
+    "targetName": "Penumbra",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2014-05",
+        "round": "Series F",
+        "amt": "$60.0 million（毛额；净收益$57.2 million）",
+        "amtUSDm": 60,
+        "investors": "Fidelity系基金（认购3,030,303股）、Redmile基金、PWP EIV LLC - Series C等",
+        "url": "http://biobase.whitefordresearch.com/companies/penumbra"
+      }
+    ],
+    "businessProgress": "Penumbra 是一家总部位于美国加州阿拉米达的介入医疗器械公司，专注于神经血管和心血管/外周血管领域的取栓、栓塞及通路产品，包括用于卒中和肺栓塞等疾病的抽吸取栓系统。公司为纽交所上市公司（PEN），处于商业化阶段，产品销往全球100多个市场。",
+    "businessSources": [
+      {
+        "label": "Penumbra/Boston Scientific 2026-01-15 公告",
+        "url": "https://www.penumbrainc.com/press-releases/boston-scientific-announces-agreement-to-acquire-penumbra-inc/"
+      },
+      {
+        "label": "Penumbra 官网-产品",
+        "url": "https://www.penumbrainc.com/providers/"
+      }
+    ],
+    "queries": [
+      "Penumbra Inc pre-IPO funding rounds investors Series D 2014",
+      "Penumbra raises Series E financing 2014 investors",
+      "Penumbra Inc Series D preferred stock financing amount 2014",
+      "Penumbra Inc raises funding 2014 Series E preferred stock",
+      "Penumbra Inc 2012 Series C financing raises",
+      "Penumbra \"Series F Preferred Stock\" proceeds 2015",
+      "Penumbra raises $57 million Series F 2014",
+      "Penumbra preferred stock Series A B C D E financing dates S-1",
+      "Penumbra raises $57 million 2014 funding round",
+      "Penumbra Series E preferred stock issued 2013 Series D 2012"
+    ],
+    "notes": "本项为公司收购，标的方即co（被收购方Penumbra），targetName=co。IPO前共发行A-F六轮可转换优先股，S-1/A披露合计净收益约1.1147亿美元：A轮净$0.299M、B轮净$6.536M（2004年）、C轮净$13.266M、D轮净$19.647M、E轮净$14.507M、F轮净$57.212M；其中仅F轮（2014-05-16，$60.0M毛额/$57.2M净额，$13.20/股）有明确日期、金额与投资方，故单列；A-E轮公开文件未按轮次披露具体日期与投资方，未单列（B轮日期2004年亦仅见于二手整理）。2015-09-23 IPO与2020-05 follow-on公开增发按口径排除。amtUSDm按F轮毛额$60M计。"
+  },
+  {
+    "id": 1090,
+    "co": "Photoneo",
+    "targetName": "Photoneo",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2015-09",
+        "round": "Seed",
+        "amt": "€2.1 million",
+        "amtUSDm": 2.4,
+        "investors": "Credo Ventures（领投）、RSJ投资部门、Avast联合创始人Eduard Kučera与Pavel Baudiš、Ximea CEO Max Larin等",
+        "url": "https://www.photoneo.com/photoneo-raises-one-of-the-largest-seed-rounds-in-central-europe/"
+      },
+      {
+        "date": "2018-12",
+        "round": "Series A",
+        "amt": "€9 million",
+        "amtUSDm": 10.2,
+        "investors": "Earlybird Venture Capital（领投）；其他投资方未完整披露",
+        "url": "https://www.crunchbase.com/funding_round/photoneo-series-a--6d8b02ad"
+      },
+      {
+        "date": "2021-12",
+        "round": "Series B",
+        "amt": "$21 million",
+        "amtUSDm": 21,
+        "investors": "IPM Group（领投）、AI Capital、Earlybird、Venture to Future Fund、Credo Ventures及既有投资方",
+        "url": "https://www.therobotreport.com/photoneo-announces-brightpick-and-21-million-in-funding/"
+      },
+      {
+        "date": "2023-01",
+        "round": "Series B extension",
+        "amt": "$19 million",
+        "amtUSDm": 19,
+        "investors": "Taiwania Capital（领投）、H&D Asset Management、Venture to Future Fund、Kolowrat Group",
+        "url": "https://www.photoneo.com/photoneo-brightpick-group-raises-additional-19-million-to-complete-40-million-series-b/"
+      }
+    ],
+    "businessProgress": "Photoneo 是一家总部位于斯洛伐克布拉迪斯拉发的3D机器视觉与机器人智能公司，开发高精度3D传感器、Bin Picking Studio 等机器人抓取软件以及面向电商仓储的自动化解决方案。公司处于商业化增长阶段，产品应用于汽车、物流、电商等工业自动化场景。",
+    "businessSources": [
+      {
+        "label": "Zebra Technologies 2025-03-03 公告",
+        "url": "https://investors.zebra.com/news-and-events/news/news-details/2025/Zebra-Technologies-Completes-Acquisition-of-Photoneo/"
+      },
+      {
+        "label": "Photoneo 官网-关于我们",
+        "url": "https://www.photoneo.com/about-us"
+      }
+    ],
+    "queries": [
+      "Photoneo funding Series A investors raised",
+      "Photoneo raises $21 million Series B 2021 investors",
+      "Photoneo raises $19 million 2023 investors",
+      "Photoneo Series A funding 2020 investors raised",
+      "Photoneo raises Series A 2020 investors amount",
+      "Photoneo raises Series A 2019 2020 funding round million",
+      "Photoneo funding 2020 Series A $12 million",
+      "Photoneo 2018 investment million funding round",
+      "Photoneo €9 million Series A December 2018 Earlybird investors",
+      "Photoneo seed round €2.1 million 2015 investors",
+      "Photoneo €9 million Series A 2018 Earlybird press release",
+      "Photoneo 3D vision sensors Brightpick warehouse automation company profile"
+    ],
+    "notes": "本项为公司收购，标的方即co（被收购方Photoneo），targetName=co。种子轮€2.1M（2015-09-15）、A轮€9M（2018-12），amtUSDm按融资时点汇率近似折算（2015年约1.13、2018年约1.14），仅供参考；A轮公开细节有限，投资方以Crunchbase记录为主。2021年12月B轮$21M加2023年1月扩展$19M合计$40M，公司称累计融资约$53M；公司自2021年起与Brightpick同属Photoneo Brightpick Group。未发现IPO、定增或纯债权融资记录；所有轮次早于2025-03交易。"
+  },
+  {
+    "id": 1091,
+    "co": "EpiSci",
+    "targetName": "EpiSci",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2022-12",
+        "round": "Seed / strategic minority investment",
+        "amt": "未披露",
+        "investors": "RTX Ventures（Raytheon Technologies旗下风投）；Lockheed Martin Ventures（PitchBook记录同日参投）",
+        "url": "https://in.marketscreener.com/quote/stock/RTX-CORPORATION-4840/news/RTX-Ventures-invests-in-EpiSci-to-further-develop-next-generation-autonomy-solutions-42506084/"
+      }
+    ],
+    "businessProgress": "EpiSci 是一家美国国防自主软件公司，开发面向国家安全任务的战术自主（Tactical AI）软件栈，应用于无人机蜂群、有人-无人编队、认知传感器与网络、战场管理指挥控制等场景。公司处于技术验证与业务早期增长阶段，客户包括美国国防机构。",
+    "businessSources": [
+      {
+        "label": "Applied Intuition 2025-02-06 公告",
+        "url": "https://www.appliedintuition.com/ja/press-releases/applied-intuition-acquires-episci"
+      },
+      {
+        "label": "EpiSci 官网-Newsroom",
+        "url": "https://www.episci.com/newsroom"
+      }
+    ],
+    "queries": [
+      "EpiSci funding raised investors Series A",
+      "EpiSci seed round Series A funding investors Applied Intuition",
+      "EpiSci raises funding round million 2023",
+      "EpiSys Science raises Series A funding 2021",
+      "EpiSci RTX Ventures Lockheed Martin Ventures investment",
+      "EpiSci seed round funding 2023 RTX Ventures Lockheed Martin",
+      "EpiSci investment RTX Ventures 2023 defense automation startup funding",
+      "EpiSci Lockheed Martin Ventures investment date",
+      "EpiSci Tactical AI autonomy software unmanned systems company",
+      "EpiSci Receives Investment from RTX Ventures PRNewswire December 2022"
+    ],
+    "notes": "本项为公司收购，标的方即co（EpiSys Science, Inc.，以EpiSci品牌经营；Applied Intuition收购的被收购方），targetName=EpiSci。2022年12月8日RTX Ventures的少数股权投资为公司首次外部融资（PRNewswire原文未披露金额）；PitchBook记录Lockheed Martin Ventures同日参投、公司累计融资约$9.5M/8轮，但其余轮次无公开日期、金额与轮次名称，未编造条目。amtUSDm因未披露而省略。未发现IPO、定增或公开市场融资记录；该融资早于2025-02交易。"
+  }
+]

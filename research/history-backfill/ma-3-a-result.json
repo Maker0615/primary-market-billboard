@@ -1,0 +1,298 @@
+[
+  {
+    "id": 848,
+    "co": "江苏恒瑞医药股份有限公司",
+    "targetName": "江苏恒瑞医药股份有限公司",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessProgress": "恒瑞医药聚焦肿瘤、代谢和心血管疾病、免疫和呼吸系统疾病以及神经科学等领域的创新药研发与商业化，已有多款创新药上市。HRS-1596为每周一次口服GLP-1/GIP双受体激动剂，拟用于肥胖症、2型糖尿病等代谢性疾病，2026年9月已在中国获批开展I期临床试验。",
+    "businessSources": [
+      {"label": "恒瑞医药公司简介（治疗领域）", "url": "https://www.hengrui.com/about/survey.html"},
+      {"label": "恒瑞医药HRS-1596独家许可公告，2026-09-29", "url": "https://www.hengrui.com/en/media/detail-1042.html"}
+    ],
+    "queries": [
+      "江苏恒瑞医药 上市前 股权融资 历史 轮次",
+      "Hengrui Medicine pre-IPO financing history 2000 IPO",
+      "恒瑞医药 HRS-1596 临床 GLP-1 GIP 2026",
+      "Hengrui HRS-1596 Phase 1 oral GLP-1 GIP",
+      "site:hengrui.com 恒瑞医药 公司简介 治疗领域 肿瘤 代谢 免疫",
+      "恒瑞医药 公司概况 聚焦 肿瘤 代谢 心血管 免疫 呼吸 神经科学"
+    ],
+    "notes": "本次为License-out，授权方为co恒瑞医药，故标的方=co。公司2000年A股IPO、2025年H股IPO及上市后资本市场融资均不纳入；检索未发现可确认的上市前外部股权融资轮次，故hist=[]、researchStatus=no-public-history。"
+  },
+  {
+    "id": 849,
+    "co": "翰森制药集团有限公司",
+    "targetName": "翰森制药集团有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date": "2016-02", "round": "Pre-IPO优先股", "amt": "US$179,906,705（约HK$1,412,231,653）", "amtUSDm": 179.906705, "investors": "Hillhouse（高瓴）", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0614/a19858/ehp-20190519-16.pdf"},
+      {"date": "2019-01", "round": "Pre-IPO优先股", "amt": "US$248,581,849（约HK$1,951,317,798）", "amtUSDm": 248.581849, "investors": "Boyu（博裕）", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0614/a19858/ehp-20190519-16.pdf"}
+    ],
+    "businessProgress": "翰森制药聚焦肿瘤、代谢、自身免疫、中枢神经系统及抗感染等领域的创新药研发与商业化，已有多款创新药上市，并建立自有ADC技术平台。其ADC组合包含两个临床前项目及多个基于提名靶点、依托该平台开发的ADC项目，整体处于早期/临床前研发阶段。",
+    "businessSources": [
+      {"label": "翰森制药公司简介", "url": "https://cn.hspharm.com/about/about_us.htm"},
+      {"label": "翰森制药ADC组合授权公告，2026-10-19", "url": "https://tc.hspharm.com/news/news-detail-513519.htm"}
+    ],
+    "queries": [
+      "翰森制药 招股书 高瓴 博裕 优先股 2016 2019 投资金额",
+      "Hansoh Pharmaceutical pre-IPO Hillhouse Boyu investment 2016 2019 prospectus",
+      "翰森制药 ADC 平台 临床前 管线 2026 Roche",
+      "Hansoh ADC pipeline preclinical 2026 oncology",
+      "site:hspharm.com 翰森制药 公司简介 肿瘤 中枢神经 抗感染",
+      "翰森制药 官网 公司概况 聚焦 治疗领域 创新药"
+    ],
+    "notes": "本次为License-out，授权方为co翰森制药，故标的方=co。两轮均为2019年港股IPO前优先股融资，金额与日期取自港交所招股书：高瓴于2016-02-19认购、博裕于2019-01-25签约（2019-02-13结清）。IPO及基石投资不纳入。"
+  },
+  {
+    "id": 850,
+    "co": "荣昌生物制药（烟台）股份有限公司",
+    "targetName": "烟台荣昌制药股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date": "2009-11", "round": "首轮融资（A轮，含2010年后续增资）", "amt": "近1亿元人民币（官网口径；公开数据库列2009-11 A轮3,000万元）", "investors": "江苏高投集团（A轮）；烟台创投（2010-02增资）、中科招商（2010-03）等", "url": "https://www.rongchang.com/index.php?v=listing&cid=3"},
+      {"date": "2017-12", "round": "第二轮股权融资", "amt": "人民币12.5亿元（官网口径；2017-12媒体报道为10亿元并另含数亿元认股权证）", "investors": "深创投、国投创业、PAG太盟投资集团、龙磐投资、国投创合联合领投；华泰大健康基金、山东吉富创投、国中创投、鲁信创投、中泰汇银等参与", "url": "https://www.rongchang.com/index.php?v=listing&cid=3"}
+    ],
+    "businessProgress": "烟台荣昌制药股份有限公司成立于1993年，业务横跨现代中药、小分子与生物制药、CDMO及生物医药孵化，2023年设立小分子靶向创新药事业部。其泛RAS(ON)小分子抑制剂项目（含RCZY-690）已于2026年8月获准开展I/II期临床，9月完成首例患者给药，尚处早期临床阶段。",
+    "businessSources": [
+      {"label": "荣昌制药官网发展历史", "url": "https://www.rongchang.com/index.php?v=listing&cid=3"},
+      {"label": "荣昌生物泛RAS(ON)项目许可公告，2026-11-09", "url": "https://www.remegen.com/index.php?v=show&cid=39&id=10375"},
+      {"label": "RCZY690 I/II期临床试验登记（NCT07806175）", "url": "https://clinicaltrials.gov/study/NCT07806175"}
+    ],
+    "queries": [
+      "荣昌生物 融资历程 上市前 A轮 B轮 PAG 清池资本 2020",
+      "RemeGen pre-IPO financing 2020 $105 million PAG 2019",
+      "烟台荣昌制药股份有限公司 股权融资 历史 融资 轮次",
+      "荣昌制药 2017年12月 10亿元 融资 深创投 国投创业 太盟 龙磐",
+      "荣昌制药 完成 十亿元 融资 2017 官网 新闻 第二轮",
+      "荣昌制药 1.25 billion 2017 equity financing",
+      "荣昌制药 2009年 首轮融资 近亿元 投资者",
+      "烟台荣昌制药 2010 烟台创投 增资 4.20元 股权",
+      "鲁泰A 荣昌制药 2010 投资 天使轮",
+      "荣昌制药 2010年6月 融资 鲁泰 烟台创投 中科招商",
+      "荣昌制药 名信中国成长基金 2016 融资 增资",
+      "荣昌制药 2019年12月 华泰大健康 鲁泰A 融资 股权",
+      "RCZY-690 泛RAS 荣昌制药 临床前 2026",
+      "荣昌生物 泛RAS(ON) 小分子抑制剂 RCZY-690 临床 阶段"
+    ],
+    "notes": "本次为License-in（关联交易），co荣昌生物为被许可方，依交易实质标的方为许可方/交易对方烟台荣昌制药股份有限公司（counterparty），非co；hist与businessProgress均按荣昌制药口径。官网历史沿革载2009年首轮融资近亿元、2017年第二轮股权融资12.5亿元；媒体2017-12报道第二轮为10亿元并另含数亿元认股权证。首轮按官网口径合并为一条，公开数据库另列2009-11 A轮3,000万元（江苏高投集团）及2010年烟台创投/中科招商等后续增资（2010-02烟台创投增资见荣昌生物招股书）；2010-06鲁泰A以鲁泰环中股权增资属并购性质、2016年名信中国成长基金及2019年华泰大健康等数据库记录未能确认新增股本融资，均未纳入，荣昌生物自身Pre-IPO融资亦未混入。"
+  },
+  {
+    "id": 851,
+    "co": "苏州瑞博生物技术股份有限公司及Ribocure Pharmaceuticals AB",
+    "targetName": "苏州瑞博生物技术股份有限公司及Ribocure Pharmaceuticals AB",
+    "researchStatus": "verified",
+    "hist": [
+      {"date": "2016-09", "round": "Series A（2015-11/12签约，2016-09完成）", "amt": "人民币123,998,400元（首期98,998,400元+二期25,000,000元）", "val": "投后估值约人民币4.57亿元", "investors": "Wise Vigour（智魄）、苏州纪源源星、宁波磐霖仟源、天津联想之星、昆山小核酸研究所", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/11985610/sehk25122100094.pdf"},
+      {"date": "2018-02", "round": "Series B（2017-02/04签约，2018-02完成）", "amt": "人民币353,611,061元（首期246,242,640元+Ionis二期107,368,421元）", "val": "投后估值约人民币11.4亿元", "investors": "先进制造产业投资基金、嘉兴福通投资、华润生命科学、珠海启迪融创、智魄、纪源源星、磐霖仟源、Ionis", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/11985610/sehk25122100094.pdf"},
+      {"date": "2020-01", "round": "Series C1", "amt": "人民币202,956,800元", "val": "投后估值约人民币23.0亿元", "investors": "磐霖资本系基金（磐霖仟源、磐霖盛晖、磐龙投资）、三一众志、Trinity UCSF、新苏融合、双禺投资、蓝石投资、蓝海壹号、象田投资、先进制造基金、智魄、上海创源垣、大榭允公等", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/11985610/sehk25122100094.pdf"},
+      {"date": "2020-04", "round": "Series C2", "amt": "人民币454,000,000元", "val": "投后估值约人民币31.5亿元", "investors": "深圳翼龙、高瓴（珠海骐恒）、中金启德、上海长三角产业升级基金、宁波祺睿、朗玛十七号、朗玛二十号、弘陶优选、众汇银田、筑陆咨询等", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/11985610/sehk25122100094.pdf"},
+      {"date": "2020-09", "round": "Series C+", "amt": "人民币250,000,000元", "val": "投后估值约人民币35.5亿元", "investors": "智魄、磐霖鸿裕、先进制造基金、福通投资、大榭允公、珠海融谦、海河凯莱英基金、双禺投资、蓝石投资、蓝海壹号、象田投资、深圳翼龙、高瓴、长三角产业升级基金、朗玛三十二号、弘陶嘉信、筑陆咨询、昆山高新创投、昆山国科等", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/11985610/sehk25122100094.pdf"},
+      {"date": "2020-09", "round": "Series D", "amt": "人民币60,781,352元", "val": "投后估值约人民币36.1亿元", "investors": "上海泽鸿、昆山工研创投、昆山高新创投", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/11985610/sehk25122100094.pdf"},
+      {"date": "2022-09", "round": "Series E1", "amt": "人民币254,000,000元（投资者247,650,000元+创始人梁博士6,350,000元）", "val": "投后估值约人民币45.5亿元", "investors": "海河凯莱英基金、磐霖广慈、智魄、磐霖旭康、三一众志二期、TIF、陈之雅、王兴国、天津酬勤天成等；创始人梁博士跟投", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/11985610/sehk25122100094.pdf"},
+      {"date": "2025-01", "round": "Series E2（2024-08签约，2025-01结清）", "amt": "人民币65,779,540元", "val": "投后估值约人民币48.7亿元", "investors": "烟台牟信（上海名信指定）、深圳欣创、温州酬勤、磐霖旭康", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/11985610/sehk25122100094.pdf"},
+      {"date": "2025-06", "round": "Series E3", "amt": "人民币151,720,479元", "val": "投后估值约人民币50.2亿元", "investors": "济南名信、朗玛九十五号、朗玛九十六号、宓仲业、昆山高新创投、昆山国科、李晓峰", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/11985610/sehk25122100094.pdf"},
+      {"date": "2025-06", "round": "Ribocure AB股权融资（子公司层面）", "amt": "US$33,000,000", "amtUSDm": 33, "investors": "Erik Selin Fastigheter AB（US$32m）、CoActivate AB（US$1m）", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/11985610/sehk25122100094.pdf"}
+    ],
+    "businessProgress": "瑞博生物及Ribocure专注siRNA药物研发与商业化，依托自主小核酸技术平台，重点布局心血管代谢、肝脏、肾脏等疾病领域，核心管线覆盖临床前至II期临床。SR122为同时靶向ApoC3/PCSK9的siRNA疗法，用于血脂异常，2026年11月已向欧盟递交I期临床试验申请，尚处早期临床阶段。",
+    "businessSources": [
+      {"label": "瑞博生物与Sobi授权合作公告，2026-12-10", "url": "https://www.ribolia.com/media-center/ribo-newsroom/189"},
+      {"label": "瑞博生物产品研发管线", "url": "https://www.ribolia.com/pipeline/pipeline/cardiovascular"},
+      {"label": "BioPharm International关于SR122欧盟I期临床的报道，2026-12", "url": "https://www.biopharminternational.com/view/sirna-deal-gives-sobi-options-on-6-ribo-programs-for-100-million"}
+    ],
+    "queries": [
+      "瑞博生物 招股书 融资历程 A轮 B轮 C轮 E轮 金额 投资者",
+      "Ribo Life Science financing history Series A B C E investors HKEX prospectus",
+      "瑞博生物 SR122 siRNA 临床 2026 Sobi 六个项目",
+      "瑞博生物 管线 RBD1016 RBD4059 临床阶段 2026 公司"
+    ],
+    "notes": "本次为License-out/选择权授权，授予方为co瑞博生物及子公司Ribocure，故标的方=co。按港交所招股书新增股本对价列示A/B/C1/C2/C+/D/E1/E2/E3各轮，老股转让、员工激励平台及IPO均剔除；日期取完成/结清月份（A 2016-09、B 2018-02、C1 2020-01、C2 2020-04、C+与D 2020-09、E1 2022-09、E2 2025-01、E3 2025-06）；E2于2024-08签约、2025-01-26结清，取结清月份。Ribocure 2025-06融资为子公司层面外部股权融资，单独列示。"
+  },
+  {
+    "id": 852,
+    "co": "Insilico Medicine",
+    "targetName": "Insilico Medicine",
+    "researchStatus": "verified",
+    "hist": [
+      {"date": "2014-04", "round": "种子轮", "amt": "未披露", "investors": "Deep Knowledge Ventures", "url": "https://www.finsmes.com/2014/04/insilico-medicine-receives-seed-funding-from-deep-knowledge-ventures.html"},
+      {"date": "2018-06", "round": "Series A", "amt": "US$6.0 million", "amtUSDm": 6, "val": "投后估值约5,440万美元", "investors": "Juvenescence、WuXi PharmaTech Healthcare Fund、Palace Investments、Synaro、Bold Capital Partners、Deep Knowledge Ventures等", "url": "https://ir.insilico.com/media/rgwjwpqu/global-offering-en.pdf"},
+      {"date": "2019-08", "round": "Series B", "amt": "US$36.8 million", "amtUSDm": 36.8, "val": "投后估值约1.068亿美元", "investors": "启明创投领投；Juvenescence、Eight Roads、F-Prime、礼来亚洲基金、创新工场、百度风投、Pavilion Capital等", "url": "https://ir.insilico.com/media/rgwjwpqu/global-offering-en.pdf"},
+      {"date": "2021-06", "round": "Series C（C1+C2）", "amt": "US$255 million（C1 US$68.2m + C2 US$186.8m）", "amtUSDm": 255, "val": "投后估值约5.703亿美元", "investors": "Warburg Pincus领投；CPE、奥博资本、Mirae Asset、B Capital、Deerfield、红杉中国等", "url": "https://ir.insilico.com/media/rgwjwpqu/global-offering-en.pdf"},
+      {"date": "2021-11", "round": "Series C+", "amt": "US$15.0 million", "amtUSDm": 15, "val": "投后估值约5.853亿美元", "investors": "Fosun Industrial Co., Limited（复星工业）", "url": "https://ir.insilico.com/media/rgwjwpqu/global-offering-en.pdf"},
+      {"date": "2022-05", "round": "Series D", "amt": "US$60.2 million", "amtUSDm": 60.2, "val": "投后估值约8.602亿美元", "investors": "Warburg Pincus、B Capital、启明创投、BOLD Capital Partners、Pavilion Capital等现有投资者；Prosperity7 Ventures、BHR Partners等新投资者；创始人Alex Zhavoronkov跟投", "url": "https://ir.insilico.com/media/rgwjwpqu/global-offering-en.pdf"},
+      {"date": "2022-07", "round": "Series D（第二次交割）", "amt": "US$34.5 million", "amtUSDm": 34.5, "val": "投后估值约8.947亿美元", "investors": "招股书列示的D轮投资者（第二交割）", "url": "https://ir.insilico.com/media/rgwjwpqu/global-offering-en.pdf"}
+    ],
+    "businessProgress": "英矽智能以生成式AI平台Pharma.AI（PandaOmics、Chemistry42、InClinico）开展靶点发现和药物设计，同时自建临床前及临床管线。MEN2501/ISM9682为AI发现的KIF18A小分子抑制剂，2025年1月处于临床前阶段，用于染色体不稳定性癌症。",
+    "businessSources": [
+      {"label": "Insilico/Menarini第二次授权公告（EurekAlert），2025-01-10", "url": "https://www.eurekalert.org/news-releases/1070072"},
+      {"label": "Insilico关于MEN2501完成首例患者给药的公告，2026-02-02", "url": "https://insilico.com/news/g3l291v091-insilico-medicine-receives-usd-5-million"}
+    ],
+    "queries": [
+      "Insilico Medicine 融资历程 A轮 B轮 C轮 D轮 E轮 金额 投资方 2024 2025",
+      "Insilico Medicine Series E 2025 funding amount investors official",
+      "Insilico Medicine 2014 seed funding Deep Knowledge Ventures FinSMEs",
+      "Insilico Medicine founded 2014 seed round Deep Knowledge Ventures",
+      "Insilico Medicine Series D 60.2 million 34.5 million 2022 investors",
+      "Insilico Medicine Series C+ 15 million November 2021 investors",
+      "Insilico Medicine Series C+ $15 million November 2021 investors extension",
+      "Insilico Medicine Series D second closing $34.5 million July 2022 investors",
+      "Menarini Stemline Insilico MEN2501 ISM9682 KIF18A preclinical January 2025",
+      "ISM9682 MEN2501 KIF18A inhibitor clinical trial 2026"
+    ],
+    "notes": "本次为License-out，授权方为co英矽智能，故标的方=co。历史按港交所招股书Pre-IPO投资表列示，2014年种子轮据FinSMEs/DKV报道（金额未披露）；Series C由C1 US$68.2m与C2 US$186.8m合计US$255m（C1所得曾用于回购股份，仍为公司新增优先股发行）；2025-02 E轮晚于本次2025-01交易，未纳入；数据库另见2015-2017年种子/天使/A轮等冲突记录，未采纳。"
+  },
+  {
+    "id": 853,
+    "co": "Scorpion Therapeutics",
+    "targetName": "Scorpion Therapeutics",
+    "researchStatus": "verified",
+    "hist": [
+      {"date": "2020-10", "round": "Series A", "amt": "$108 million", "amtUSDm": 108, "investors": "Atlas Venture、Omega Funds、Vida Ventures领投；Abingworth、Partners HealthCare Innovation等参与", "url": "https://www.biospace.com/scorpion-therapeutics-launches-with-108-million-to-advance-precision-oncology-2-0?s=61"},
+      {"date": "2021-01", "round": "Series B", "amt": "$162 million", "amtUSDm": 162, "investors": "Boxer Capital、EcoR1 Capital、Omega Funds、Vida Ventures领投；Surveyor Capital、Invus、Wellington、OrbiMed等参与", "url": "https://www.businesswire.com/news/home/20210107005191/en/"},
+      {"date": "2024-07", "round": "Series C", "amt": "$150 million", "amtUSDm": 150, "investors": "Frazier Life Sciences、Lightspeed Venture Partners共同领投，新老机构投资者参与", "url": "https://www.businesswire.com/news/home/20240716155044/en/Scorpion-Therapeutics-Announces-%24150-Million-Series-C-Financing-to-Advance-Leading-Clinical-stage-Precision-Oncology-Pipeline"}
+    ],
+    "businessProgress": "Scorpion Therapeutics聚焦突变选择性小分子肿瘤药，拥有精准肿瘤药物发现平台，管线覆盖多个突变驱动的实体瘤靶点。STX-478（tersolisib）为口服、变构、突变选择性PI3Kα抑制剂，2025年1月前已在晚期实体瘤及HR+/HER2-乳腺癌开展I/II期临床。",
+    "businessSources": [
+      {"label": "Scorpion Series C融资及管线公告，2024-07-16", "url": "https://www.businesswire.com/news/home/20240716155044/en/Scorpion-Therapeutics-Announces-%24150-Million-Series-C-Financing-to-Advance-Leading-Clinical-stage-Precision-Oncology-Pipeline"},
+      {"label": "STX-478 I/II期临床试验登记（NCT05768139）", "url": "https://clinicaltrials.gov/study/NCT05768139"}
+    ],
+    "queries": [
+      "Scorpion Therapeutics Series A $108 million 2020 Series B $162 million 2021 Series C $150 million 2024",
+      "Scorpion Therapeutics funding history before 2025 Lilly acquisition",
+      "Scorpion STX-478 Phase 1/2 breast cancer mutant selective PI3Kalpha 2024",
+      "STX-478 clinical trial phase 1 breast cancer Scorpion pipeline"
+    ],
+    "notes": "本次为项目/资产收购，co为卖方Scorpion Therapeutics，故标的方=co。三轮均为2025-01交易前的公司股权融资；License/BD合作首付款及2025年资产交易对价不属于股权融资，未纳入。"
+  },
+  {
+    "id": 854,
+    "co": "Simcere Zaiming",
+    "targetName": "Simcere Zaiming（先声再明）",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessProgress": "先声再明是先声药业旗下专注抗肿瘤创新药研发、生产和商业化的公司，已上市恩泽舒、科赛拉、恩维达、恩度、恩立妥等5款创新药。SIM0500为自主研发的GPRC5D/BCMA/CD3三特异性抗体，2025年1月正在中国和美国开展复发/难治性多发性骨髓瘤I期临床。",
+    "businessSources": [
+      {"label": "先声再明公司简介及已上市产品（SIM0500获FDA孤儿药资格公告）", "url": "https://www.simcere.com/news/detail.aspx?mtt=1633"},
+      {"label": "AbbVie/Simcere Zaiming SIM0500公告，2025-01-13", "url": "https://news.abbvie.com/2025-01-13-AbbVie-and-Simcere-Zaiming-Announce-Partnership-to-Develop-a-Novel-Trispecific-Antibody-Candidate-in-Multiple-Myeloma"},
+      {"label": "Simcere Zaiming SIM0500 I期临床进展，2025-06-19", "url": "https://www.simcere.com/news/detail.aspx?mtt=1508"}
+    ],
+    "queries": [
+      "先声再明 融资 历史 A轮 2024 2025 10.7亿元",
+      "Simcere Zaiming financing history Series A 2025 valuation investors",
+      "先声再明 公司介绍 肿瘤 管线 商业化 产品 SIM0500 I期",
+      "Simcere Zaiming SIM0500 Phase 1 multiple myeloma 2025"
+    ],
+    "notes": "本次为先声再明向AbbVie授予许可选择权（license-out/option-out），授权方为co，故标的方=co。2025-01交易前无独立外部股权融资，主要依赖母公司先声药业投入；2025-06 A轮10.7亿元（投后估值约85.7亿元）晚于本次交易，未纳入。"
+  },
+  {
+    "id": 855,
+    "co": "Stoke Therapeutics",
+    "targetName": "Stoke Therapeutics",
+    "researchStatus": "verified",
+    "hist": [
+      {"date": "2015-07", "round": "Series A（首关）", "amt": "US$5.8 million", "amtUSDm": 5.8, "investors": "Apple Tree Partners IV, L.P.", "url": "https://www.sec.gov/Archives/edgar/data/1623526/000119312519155301/d675029ds1.htm"},
+      {"date": "2016-07", "round": "Series A（追加）", "amt": "US$3.0 million", "amtUSDm": 3, "investors": "Apple Tree Partners IV, L.P.", "url": "https://www.sec.gov/Archives/edgar/data/1623526/000119312519155301/d675029ds1.htm"},
+      {"date": "2017-02", "round": "Series A（追加）", "amt": "US$3.0 million", "amtUSDm": 3, "investors": "Apple Tree Partners IV, L.P.", "url": "https://www.sec.gov/Archives/edgar/data/1623526/000119312519155301/d675029ds1.htm"},
+      {"date": "2018-01", "round": "Series A-2（首关，含2017-10 SAFE转股）", "amt": "US$15.5 million（其中US$3.0m为2017-10 SAFE转股）", "amtUSDm": 15.5, "investors": "Apple Tree Partners IV, L.P.", "url": "https://www.sec.gov/Archives/edgar/data/1623526/000119312519155301/d675029ds1.htm"},
+      {"date": "2018-09", "round": "Series A-2（追加）", "amt": "US$13.5 million", "amtUSDm": 13.5, "investors": "Apple Tree Partners IV, L.P.", "url": "https://www.sec.gov/Archives/edgar/data/1623526/000119312519155301/d675029ds1.htm"},
+      {"date": "2018-10", "round": "Series B", "amt": "US$90 million", "amtUSDm": 90, "investors": "RTW Investments领投；Apple Tree Partners、RA Capital Management、Cormorant Asset Management、Perceptive Advisors、Janus Henderson Investors、Redmile Group、Sphera Funds Management、Alexandria Venture Investments等参与", "url": "https://www.sec.gov/Archives/edgar/data/1623526/000119312519155301/d675029ds1.htm"}
+    ],
+    "businessProgress": "Stoke Therapeutics基于TANGO平台研发反义寡核苷酸，旨在恢复单倍剂量不足基因的正常蛋白表达。zorevunersen（STK-001）靶向SCN1A，用于Dravet综合征，2025年2月前处于I/IIa期及开放标签扩展研究，并计划推进III期。",
+    "businessSources": [
+      {"label": "Biogen与Stoke合作公告，2025-02-18", "url": "https://investors.biogen.com/news-releases/news-release-details/biogen-and-stoke-therapeutics-enter-collaboration-develop-and"},
+      {"label": "Stoke zorevunersen监管对齐及III期计划，2025-01-07", "url": "https://investor.stoketherapeutics.com/static-files/684bf453-f3fb-4731-8a59-b89c915e2400"}
+    ],
+    "queries": [
+      "Stoke Therapeutics Series A $40 million 2018 Series B $90 million October 2018 investors",
+      "Stoke Therapeutics funding history before IPO 2019",
+      "Stoke Therapeutics 2017 SAFE $3 million Apple Tree Partners convertible notes pre-IPO financing",
+      "Stoke Therapeutics S-1 convertible notes payable 2017 2018 preferred stock financing",
+      "Stoke Therapeutics $90 million Series B October 2018 RTW Apple Tree RA Capital Cormorant Perceptive Janus Redmile full investor list",
+      "Stoke Therapeutics Series B 2018 investors \"Perceptive\" \"Sphera\" \"Alexandria\"",
+      "Stoke Therapeutics zorevunersen STK-001 Phase 1/2a open label extension Dravet 2025",
+      "Stoke Therapeutics TANGO platform pipeline STK-001 Dravet syndrome Phase 3 2025"
+    ],
+    "notes": "本次为License-out，授权方为co Stoke，故标的方=co。历史按2019年IPO招股书(S-1)实际售股口径：Series A 2015-2017三次合计US$11.85m、Series A-2 2018年两次合计US$29.0m（含2017-10 US$3.0m SAFE转股，首关US$15.5m已含该转股）、Series B US$90m；2018-01新闻稿所称US$40m A轮与S-1实际售股不一致，本表采用S-1。IPO及上市后融资不纳入。"
+  },
+  {
+    "id": 856,
+    "co": "Zealand Pharma",
+    "targetName": "Zealand Pharma",
+    "researchStatus": "verified",
+    "hist": [
+      {"date": "1998-11", "round": "首轮融资（首期）", "amt": "DKK 35 million", "investors": "BankInvest", "url": "https://ing.dk/artikel/millioninvestering-i-milliardmarked"},
+      {"date": "1999-12", "round": "第二轮融资", "amt": "DKK 57 million（US$7.8 million）", "amtUSDm": 7.8, "investors": "五家丹麦机构投资者，BankInvest领投", "url": "https://www.bioworld.com/articles/print/480092"},
+      {"date": "2003-03", "round": "私募股权融资", "amt": "€5 million（US$5.45 million）", "amtUSDm": 5.45, "investors": "BankInvest领投，现有主要股东及员工参与", "url": "https://www.bioworld.com/articles/print/470927"},
+      {"date": "2005-02", "round": "C轮", "amt": "€26 million（US$34 million）", "amtUSDm": 34, "investors": "BankInvest、LD Pensions、Dansk Erhvervsinvestering、Vaekstfonden、CDC Entreprises Innovation、AGF Private Equity、Life Sciences Partners等", "url": "https://www.biocentury.com/article/26424/zealand-raises-eur-13m"},
+      {"date": "2006-09", "round": "Series D（供股）", "amt": "€29 million（US$36.8 million）", "amtUSDm": 36.8, "investors": "现有股东（BankInvest、LD Pensions、Dansk Erhvervsinvestering、Sunstone Capital、CDC Entreprises Innovation、AGF Private Equity、Life Sciences Partners等）", "url": "https://www.bioworld.com/articles/457185"}
+    ],
+    "businessProgress": "Zealand Pharma聚焦多肽药物研发，管线覆盖肥胖及代谢、罕见病等领域，已有上市产品并有多款候选药物进入临床。petrelintide为长效胰淀素类似物，2025年3月处于肥胖症II期临床，并探索与GLP-1/GIP双激动剂CT-388组成固定剂量复方。",
+    "businessSources": [
+      {"label": "Roche与Zealand合作公告，2025-03-12", "url": "https://www.roche.com/media/releases/med-cor-2025-03-12"},
+      {"label": "Zealand Pharma 2025年中期报告（petrelintide II期）", "url": "https://zealandpharma.com/media/dj0diajj/zealand-pharma-h1-2025-interim-report.pdf"}
+    ],
+    "queries": [
+      "Zealand Pharma funding history before IPO venture capital rounds 2003 2005 2007",
+      "Zealand Pharma 2005 Series C EUR 26 million investors BankInvest",
+      "Zealand Pharma 2003 EUR 5 million financing BankInvest press release",
+      "Zealand Pharma funding rounds 1998 2001 2002 2003 2004 investors BankInvest LD Pensions",
+      "Zealand Pharma 1999 2000 2001 financing rounds investors BankInvest founded 1998",
+      "Zealand Pharma first financing round 1998 1999 DKK 35 million BankInvest",
+      "Zealand Pharma \"DKK 57 million\" first round 1998",
+      "Zealand Pharma raised DKK 114 million 1999 second financing round total",
+      "Zealand Pharma financing 2006 2007 2008 2009 raises venture round before IPO",
+      "Zealand Pharma 2006 funding round investors Sunstone CDC AGF Life Sciences Partners",
+      "site:zealandpharma.com Zealand Pharma raises capital September 2006 rights issue",
+      "site:zealandpharma.com Zealand Pharma completes international EUR 26 million financing",
+      "Zealand Pharma petrelintide Phase 2 obesity March 2025 pipeline",
+      "Zealand Pharma company profile peptide pipeline petrelintide amylin 2025"
+    ],
+    "notes": "本次为License-out，授权方为co Zealand Pharma，故标的方=co。采用公司历史新闻稿、Bioworld及2010年公司资料：1998-11首轮首期、1999-12第二轮、2003-03私募、2005-02 C轮、2006-09 D轮（供股）均为2010年IPO前股权融资；1998-1999两轮未见A/B轮命名，更早及后续轮次无可靠原始披露；IPO及上市后发行不纳入。"
+  },
+  {
+    "id": 857,
+    "co": "Dren Bio / Dren-0201",
+    "targetName": "Dren Bio",
+    "researchStatus": "verified",
+    "hist": [
+      {"date": "2019", "round": "种子轮", "amt": "$6 million", "amtUSDm": 6, "investors": "8VC领投；Mission BioCapital及产业资深人士参与", "url": "https://www.drenbio.com/pdf/Dren%20Series%20A%20press%20release.pdf"},
+      {"date": "2020-10", "round": "Series A", "amt": "$60 million", "amtUSDm": 60, "investors": "SR One、Taiho Ventures领投；8VC、Mission BioCapital、BVF Partners、HBM Healthcare Investments、Alexandria Venture Investments等参与", "url": "https://www.drenbio.com/pdf/Dren%20Series%20A%20press%20release.pdf"},
+      {"date": "2022-06", "round": "Series B", "amt": "$65 million", "amtUSDm": 65, "investors": "Aisling Capital、HBM Healthcare Investments共同领投；Pfizer、ArrowMark Partners、Revelation Partners等参与", "url": "https://www.biospace.com/dren-bio-announces-65-million-series-b-financing-to-advance-its-lead-asset-into-the-clinic-and-to-accelerate-development-of-new-product-candidates-from-its-targeted-myeloid-engager-and-phagocytosis-platform?keywords=LEO"}
+    ],
+    "businessProgress": "Dren Bio开发靶向髓系细胞衔接与吞噬的平台及工程化抗体，用于耗竭致病细胞，管线覆盖血液肿瘤和免疫疾病。DR-0201为双特异性髓系细胞衔接抗体，通过靶向吞噬清除B细胞，2024年起在复发/难治性B细胞非霍奇金淋巴瘤开展I期临床。",
+    "businessSources": [
+      {"label": "Dren Bio Series A融资及平台公告，2020-10-16", "url": "https://www.drenbio.com/pdf/Dren%20Series%20A%20press%20release.pdf"},
+      {"label": "DR-0201 I期临床试验登记（NCT06392477）", "url": "https://clinicaltrials.gov/study/NCT06392477"}
+    ],
+    "queries": [
+      "Dren Bio Series A $60 million October 2020 Series B $65 million June 2022 investors seed funding",
+      "Dren Bio funding history before Sanofi DR-0201 acquisition 2025",
+      "Dren Bio 2019 seed $6 million investors 8VC Mission BioCapital",
+      "Dren Bio Series A 60 million October 2020 SR One Taiho press release",
+      "Dren Bio DR-0201 bispecific myeloid engager Phase 1 B-cell non-Hodgkin lymphoma CD94",
+      "DR-0201 clinical trial phase 1 2024 Dren Bio"
+    ],
+    "notes": "本次为项目资产收购，co为卖方Dren Bio，故标的方=co。2019种子轮、2020-10 A轮、2022-06 B轮均据公司新闻稿/权威媒体；合作预付款及2025年DR-0201项目交易对价不计入股权融资。"
+  },
+  {
+    "id": 858,
+    "co": "The United Bio-Technology (Hengqin) / United Laboratories",
+    "targetName": "The United Bio-Technology (Hengqin) Co., Ltd.（联邦生物科技（珠海横琴）有限公司）",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessProgress": "联邦生物科技（珠海横琴）是联邦制药的生物药研发总部，聚焦代谢等慢性疾病的高端生物药开发。UBT251为长效合成肽GLP-1/GIP/胰高血糖素三受体激动剂，2025年3月已启动中国超重/肥胖II期临床，此前完成一项I期b试验。",
+    "businessSources": [
+      {"label": "Novo Nordisk与联邦制药UBT251公告，2025-03-24", "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=915958"},
+      {"label": "联邦制药珠海横琴生物药研发基地介绍", "url": "http://www.tul.com.cn/cn/guanyulianbang/zhuhai"}
+    ],
+    "queries": [
+      "联邦生物科技 横琴 融资 历史 股权 联邦制药 全资子公司",
+      "The United Bio-Technology Hengqin financing equity investors United Laboratories subsidiary",
+      "联邦生物科技 珠海横琴 增资 混改 外部投资 融资",
+      "联邦生物科技 横琴 公司 成立 2021 注册资本 平汇 全资",
+      "UBT251 Phase 2 2025 United Bio-Technology obesity trial",
+      "UBT251 联邦生物 临床 II期 2025 减重 2型糖尿病"
+    ],
+    "notes": "本次为License-out，授权方为co联邦生物科技（横琴），故标的方=co。公司为联邦制药国际控股全资附属（平汇有限公司100%持股），公开工商及公司资料未见独立外部股权融资；母公司投入及集团内注资不属于独立融资轮次。"
+  }
+]

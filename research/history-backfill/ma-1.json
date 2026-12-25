@@ -1,0 +1,1632 @@
+[
+  {
+    "co": "普米斯生物技术（珠海）有限公司（Biotheus）",
+    "mkt": "CN/US",
+    "date": "2025-02-03",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "BioNTech完成收购Biotheus",
+    "theme": "生物科技",
+    "amt": "8亿美元 upfront + 最高1.5亿美元绩效付款（潜在总对价9.5亿美元）",
+    "amtUSDm": 950,
+    "status": "completed",
+    "counterparty": "BioNTech SE（买方）；Biotheus原股东（卖方）",
+    "considerationUSDm": 950,
+    "upfrontUSDm": 800,
+    "milestoneUSDm": 150,
+    "potentialTotalUSDm": 950,
+    "inv": [],
+    "investors": "德国BioNTech跨境收购中国生物技术公司",
+    "progress": "BioNTech于2025-02-03完成收购，Biotheus成为其间接中国子公司；交易最早于2024年11月宣布。",
+    "links": [
+      {
+        "label": "BioNTech完成收购新闻稿 2025-02-03",
+        "url": "https://www.biontech.com/au/en/home/mediaroom/news/press-releases/2025/02/biontech-completes-acquisition-biotheus.html"
+      },
+      {
+        "label": "BioNTech 2024全年业绩及交易对价 2025-03-10",
+        "url": "https://www.biontech.com/us/en/home/mediaroom/news/press-releases/2025/03/biontech-announces-fourth-quarter-and-full-year-2024-financial.html"
+      }
+    ],
+    "hist": [],
+    "id": 1038,
+    "eventKey": "ma:普米斯生物技术(珠海)有限公司(biotheus):2025-02-03:biontech完成收购biotheus::biontechse(买方);biotheus原股东(卖方)",
+    "financingCandidates": []
+  },
+  {
+    "co": "澎立生物医药技术（上海）股份有限公司",
+    "mkt": "CN",
+    "date": "2025-02-08",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "奥浦迈发行股份及支付现金收购100%股权",
+    "theme": "生物科技",
+    "amt": "人民币145,050.07万元（现金71,001.37万元+股份74,048.70万元，合计不重复）",
+    "status": "announced",
+    "counterparty": "上海奥浦迈生物科技股份有限公司（688293，买方）；PL HK等31名股东（卖方）",
+    "inv": [],
+    "investors": "买方为科创板上市CRO/CDMO企业奥浦迈",
+    "progress": "2025-02-08披露预案；2025-09-04重组报告书确定100%股权最终交易价格，12月获上交所审核通过。",
+    "links": [
+      {
+        "label": "奥浦迈重组报告书（上交所）2025-09-04",
+        "url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-09-04/688293_20250904_2XV1.pdf"
+      },
+      {
+        "label": "证券日报交易预案报道 2025-02-12",
+        "url": "https://www.sohu.com/a/858187744_121857546"
+      },
+      {
+        "label": "上交所审核通过报道 2025-12-08",
+        "url": "https://www.cnstock.com/commonDetail/599670"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 201.46,
+    "considerationUSDm": 201.46,
+    "cashUSDm": 98.61,
+    "stockUSDm": 102.85,
+    "id": 1039,
+    "eventKey": "ma:澎立生物医药技术(上海)股份有限公司:2025-02-08:奥浦迈发行股份及支付现金收购100%股权::上海奥浦迈生物科技股份有限公司(688293买方);plhk等31名股东(卖方)",
+    "financingCandidates": []
+  },
+  {
+    "co": "南岳生物制药有限公司",
+    "mkt": "CN",
+    "date": "2025-03-26",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "上海莱士现金收购100%股权",
+    "theme": "生物科技",
+    "amt": "基础对价人民币42亿元+或有对价5,000万元（合并成本合计42.5亿元）",
+    "status": "completed",
+    "counterparty": "上海莱士血液制品股份有限公司（002252，买方）；刘令安等87.9766%股东及湖南兴湘基金等12.0234%股东（卖方）",
+    "inv": [],
+    "investors": "买方为A股血液制品公司上海莱士",
+    "progress": "2025-03-26签署两组股权转让协议，2025-06-20完成100%股权收购及工商变更。",
+    "links": [
+      {
+        "label": "上海莱士2025半年报合并成本披露 2025-08-30",
+        "url": "http://static.cninfo.com.cn/finalpage/2025-08-30/1224627286.PDF"
+      },
+      {
+        "label": "上海莱士完成收购（中国证券网）2025-06-20",
+        "url": "https://m.cnstock.com/commonDetail/457015"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 590.28,
+    "considerationUSDm": 590.28,
+    "cashUSDm": 583.33,
+    "id": 1040,
+    "eventKey": "ma:南岳生物制药有限公司:2025-03-26:上海莱士现金收购100%股权::上海莱士血液制品股份有限公司(002252买方);刘令安等879766%股东及湖南兴湘基金等120234%股东(卖方)",
+    "financingCandidates": []
+  },
+  {
+    "co": "上海四维医学科技有限公司",
+    "mkt": "CN",
+    "date": "2025-05-10",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "晶泰科技现金收购90%股权",
+    "theme": "大健康",
+    "amt": "人民币2.5亿元，全部现金",
+    "status": "completed",
+    "counterparty": "深圳晶泰科技有限公司（买方，晶泰控股2228.HK全资附属）；宁波弘睦维等卖方",
+    "inv": [],
+    "investors": "既有关注公司晶泰科技/XtalPi收购远程诊断及医疗AI公司",
+    "progress": "2025-05-10签订90%股权收购协议；晶泰2025年报确认完成后上海四维成为间接非全资附属公司。",
+    "links": [
+      {
+        "label": "晶泰科技收购公告（港交所）2025-05-11",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0511/2025051100004_c.pdf"
+      },
+      {
+        "label": "晶泰科技2025年报业务合并附注 2026-04-17",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0417/2026041701551.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 34.72,
+    "considerationUSDm": 34.72,
+    "cashUSDm": 34.72,
+    "id": 1041,
+    "eventKey": "ma:上海四维医学科技有限公司:2025-05-10:晶泰科技现金收购90%股权::深圳晶泰科技有限公司(买方晶泰控股2228hk全资附属);宁波弘睦维等卖方",
+    "financingCandidates": []
+  },
+  {
+    "co": "Liverpool ChiroChem (LCC) Technologies Limited",
+    "mkt": "CN/US",
+    "date": "2025-06-12",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "晶泰科技完成跨境公司收购",
+    "theme": "AI4S",
+    "dir": "泛科学智能",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "completed",
+    "counterparty": "晶泰控股有限公司/XtalPi（2228.HK，买方）；LCC原股东（卖方）",
+    "inv": [],
+    "investors": "中国AI4S及自动化实验平台晶泰科技收购英国手性化学公司",
+    "progress": "2025-06-12公告完成收购；后续公告将LCC Technologies列为晶泰全资附属公司。",
+    "links": [
+      {
+        "label": "晶泰科技完成收购公告（港交所）2025-06-12",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0612/2025061200017.pdf"
+      },
+      {
+        "label": "晶泰科技公司新闻稿 2025-06-13",
+        "url": "https://en.xtalpi.com/xtalpi-announces-strategic-acquisition-of-liverpool-chirochem-lcc-unlocking-unprecedented-power-in-chemical-space-exploration/"
+      },
+      {
+        "label": "LCC为晶泰全资附属公司的后续公告 2026-09-17",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091701791.pdf"
+      }
+    ],
+    "hist": [],
+    "id": 1042,
+    "eventKey": "ma:liverpoolchirochem(lcc)technologies:2025-06-12:晶泰科技完成跨境公司收购::晶泰控股有限公司xtalpi(2228hk买方);lcc原股东(卖方)",
+    "financingCandidates": []
+  },
+  {
+    "co": "Ucare Inc.",
+    "mkt": "CN/US",
+    "date": "2025-06-30",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "天瑞祥完成全股票收购100%股份",
+    "theme": "大健康",
+    "amt": "1.5亿美元，全部股票对价",
+    "amtUSDm": 150,
+    "status": "completed",
+    "counterparty": "TIAN RUIXIANG Holdings Ltd（TIRX，买方）；Ucare原股东（卖方）",
+    "considerationUSDm": 150,
+    "stockUSDm": 150,
+    "inv": [],
+    "investors": "中国保险经纪商收购云端AI医院及健康保险风险管理平台运营商",
+    "progress": "2025-06-30完成100%股份收购，发行101,486,575股A类普通股作为对价。",
+    "links": [
+      {
+        "label": "天瑞祥SEC附件新闻稿 2025-06-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/1782941/000110465925064057/tm2518837d1_ex99-1.htm"
+      }
+    ],
+    "hist": [],
+    "id": 1043,
+    "eventKey": "ma:ucare:2025-06-30:天瑞祥完成全股票收购100%股份::tianruixiangholdingsltd(tirx买方);ucare原股东(卖方)",
+    "financingCandidates": []
+  },
+  {
+    "co": "杭州福斯特药业有限公司",
+    "mkt": "CN",
+    "date": "2025-07-04",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "昊帆生物分两期现金收购100%股权",
+    "theme": "生物科技",
+    "amt": "人民币1.6亿元",
+    "status": "announced",
+    "counterparty": "昊帆生物（301393，买方）；杭州福斯特原股东（卖方）",
+    "inv": [],
+    "investors": "买方为多肽合成试剂及原料药企业昊帆生物",
+    "progress": "第一期取得85%并形成控股，第二期完成后取得100%，收购总价1.6亿元。",
+    "links": [
+      {
+        "label": "人民财讯/证券时报公告摘要 2025-07-04",
+        "url": "https://stcn.com/article/detail/2418820.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 22.22,
+    "considerationUSDm": 22.22,
+    "cashUSDm": 22.22,
+    "id": 1044,
+    "eventKey": "ma:杭州福斯特药业有限公司:2025-07-04:昊帆生物分两期现金收购100%股权::昊帆生物(301393买方);杭州福斯特原股东(卖方)",
+    "financingCandidates": []
+  },
+  {
+    "co": "礼新医药有限公司（LaNova Medicines）",
+    "mkt": "CN",
+    "date": "2025-07-15",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "中国生物制药收购95.09%股权并实现全资",
+    "theme": "生物科技",
+    "amt": "总对价不超过9.5092亿美元；扣除礼新约4.5亿美元现金及银行存款后净支付约5.009亿美元",
+    "amtUSDm": 950.92,
+    "status": "announced",
+    "counterparty": "中国生物制药有限公司（1177.HK，通过买方附属公司）；礼新医药原股东及Ying Qin Zang",
+    "considerationUSDm": 950.92,
+    "inv": [],
+    "investors": "既有关注公司中国生物制药全资收购创新药公司",
+    "progress": "中国生物制药原持4.91%，本次收购其余95.09%，完成后礼新成为间接全资附属公司。",
+    "links": [
+      {
+        "label": "中国生物制药全资收购公告（港交所）2025-07-15",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0715/2025071500770.pdf"
+      }
+    ],
+    "hist": [],
+    "id": 1045,
+    "eventKey": "ma:礼新医药有限公司(lanovamedicines):2025-07-15:中国生物制药收购95.09%股权并实现全资::中国生物制药有限公司(1177hk通过买方附属公司);礼新医药原股东及yingqinzang",
+    "financingCandidates": []
+  },
+  {
+    "co": "绿谷（上海）医药科技有限公司",
+    "mkt": "CN",
+    "date": "2025-12-15",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "复星医药股权转让+增资控股51%",
+    "theme": "生物科技",
+    "amt": "人民币141,248.1633万元（股权受让14,300万元+认购新增注册资本126,948.1633万元）",
+    "status": "announced",
+    "counterparty": "上海复星医药（集团）股份有限公司控股子公司复星医药产业（买方）；市隐投资、识璧润咨询及绿谷医药现有股东",
+    "inv": [],
+    "investors": "既有关注公司复星医药控股收购中枢神经系统创新药公司",
+    "progress": "一揽子股权转让及增资后复星医药产业直接持有51%；另有员工退股SPV阶段性安排。",
+    "links": [
+      {
+        "label": "复星医药对外投资公告转载（科创板日报）2025-12-16",
+        "url": "https://api3.cls.cn/share/article/2230422?app=stib&sv=212"
+      },
+      {
+        "label": "复星医药回复上交所监管工作函 2025-12-22",
+        "url": "https://wt.cfi.cn/p20251222003149.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 196.18,
+    "considerationUSDm": 196.18,
+    "cashUSDm": 196.18,
+    "id": 1046,
+    "eventKey": "ma:绿谷(上海)医药科技有限公司:2025-12-15:复星医药股权转让+增资控股51%::上海复星医药(集团)股份有限公司控股子公司复星医药产业(买方);市隐投资、识璧润咨询及绿谷医药现有股东",
+    "financingCandidates": []
+  },
+  {
+    "co": "杭州赫吉亚生物医药有限公司（Hygieia）",
+    "mkt": "CN",
+    "date": "2026-01-13",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "中国生物制药收购100%股权",
+    "theme": "生物科技",
+    "amt": "最高基础对价人民币12亿元（可下调，现金+代价股份合计）",
+    "status": "completed",
+    "counterparty": "中国生物制药有限公司（1177.HK，通过全资附属买方）；Hygieia创始人及原股东",
+    "inv": [],
+    "investors": "既有关注公司中国生物制药收购siRNA创新研发公司",
+    "progress": "2026-01-13签署收购协议，2026-03-30全部先决条件达成并完成交割，赫吉亚成为间接全资附属公司。",
+    "links": [
+      {
+        "label": "中国生物制药收购公告（港交所）2026-01-13",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0113/2026011300487.pdf"
+      },
+      {
+        "label": "收购完成报道 2026-03-30",
+        "url": "https://www.vcbeathealth.com/article/4185"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 166.67,
+    "considerationUSDm": 166.67,
+    "id": 1047,
+    "eventKey": "ma:杭州赫吉亚生物医药有限公司(hygieia):2026-01-13:中国生物制药收购100%股权::中国生物制药有限公司(1177hk通过全资附属买方);hygieia创始人及原股东",
+    "financingCandidates": []
+  },
+  {
+    "co": "山东威高普瑞医药包装有限公司",
+    "mkt": "CN",
+    "date": "2026-01-05",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "威高血净发行股份收购100%股权",
+    "theme": "大健康",
+    "amt": "人民币85.11亿元，全部以发行股份方式支付",
+    "status": "announced",
+    "counterparty": "威高血净（603014，买方）；威高股份及威海盛熙、威海瑞明（卖方）",
+    "inv": [],
+    "investors": "威高集团内部医药包装与血液净化上市公司资产重组",
+    "progress": "2026-01-05披露重大资产重组，完成后威高普瑞将成为威高血净全资子公司，上市公司控制权不变。",
+    "links": [
+      {
+        "label": "威高血净重大资产重组报道（证券时报）2026-01-06",
+        "url": "https://www.stcn.com/article/detail/3572323.html"
+      },
+      {
+        "label": "威高集团交易说明会 2026-01-06",
+        "url": "https://www.weigaogroup.com/uploads/20260106/565013f3ed6ec6ab5c257c22005ba59c.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 1182.08,
+    "considerationUSDm": 1182.08,
+    "stockUSDm": 1182.08,
+    "id": 1048,
+    "eventKey": "ma:山东威高普瑞医药包装有限公司:2026-01-05:威高血净发行股份收购100%股权::威高血净(603014买方);威高股份及威海盛熙、威海瑞明(卖方)",
+    "financingCandidates": []
+  },
+  {
+    "co": "博科国信（武汉）科技有限公司",
+    "mkt": "CN",
+    "date": "2026-02-05",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "健麾信息增持38%至70%控股",
+    "theme": "大健康",
+    "amt": "人民币7,371.02万元",
+    "status": "completed",
+    "counterparty": "上海健麾信息技术股份有限公司（605186，买方）；周校平、武汉泽朴等四方股东（卖方）",
+    "inv": [],
+    "investors": "医疗信息化及AI应用公司控股权收购",
+    "progress": "2026-02-05董事会审议收购38%，2026-04-13完成工商变更，持股升至70%并纳入合并报表。",
+    "links": [
+      {
+        "label": "健麾信息收购公告摘要（人民财讯）2026-02-05",
+        "url": "https://stcn.com/article/detail/3631836.html"
+      },
+      {
+        "label": "健麾信息后续完成披露（上交所）2026-04-29",
+        "url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-29/605186_20260429_ME6Z.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 10.24,
+    "considerationUSDm": 10.24,
+    "cashUSDm": 10.24,
+    "id": 1049,
+    "eventKey": "ma:博科国信(武汉)科技有限公司:2026-02-05:健麾信息增持38%至70%控股::上海健麾信息技术股份有限公司(605186买方);周校平、武汉泽朴等四方股东(卖方)",
+    "financingCandidates": []
+  },
+  {
+    "co": "脉得智能科技（无锡）有限公司",
+    "mkt": "CN",
+    "date": "2026-04-14",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "康众医疗现金收购51%或50.7355%控制权",
+    "theme": "大健康",
+    "amt": "本次股权转让对价人民币34,843万元；若含此前7,000万元增资，取得控制权总体成本不高于38,250万元",
+    "status": "announced",
+    "counterparty": "江苏康众数字医疗科技股份有限公司（688607，买方）；脉向共赢等脉得智能股东（卖方）",
+    "inv": [],
+    "investors": "医学影像上市公司收购超声AI实时辅助诊断及AI生信分析公司",
+    "progress": "2026-04-14公告调整前次参股方案并签署股权收购协议，视国有股权受让结果最终持股51%或50.7355%。",
+    "links": [
+      {
+        "label": "康众医疗收购控制权公告（上海证券报）2026-04-15",
+        "url": "https://paper.cnstock.com/html/2026-04/15/content_2199979.htm"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 48.39,
+    "considerationUSDm": 48.39,
+    "cashUSDm": 48.39,
+    "id": 1050,
+    "eventKey": "ma:脉得智能科技(无锡)有限公司:2026-04-14:康众医疗现金收购51%或50.7355%控制权::江苏康众数字医疗科技股份有限公司(688607买方);脉向共赢等脉得智能股东(卖方)",
+    "financingCandidates": []
+  },
+  {
+    "co": "上海开普勒机器人有限公司",
+    "mkt": "CN",
+    "date": "2026-05-19",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "杭州柯林增持41.57%至51%取得控制权",
+    "theme": "具身智能",
+    "amt": "本次41.57%股权对价不超过人民币3亿元；既有9.43%股权系2025年另行以1亿元取得",
+    "status": "completed",
+    "counterparty": "杭州柯林电气股份有限公司（688611，买方）；杨华及其他开普勒股东（卖方）",
+    "inv": [],
+    "investors": "上市公司收购人形机器人及具身智能公司控制权",
+    "progress": "2026-05-19董事会审议，2026-08完成工商变更，杭州柯林持股由9.43%升至51%并纳入合并报表。",
+    "links": [
+      {
+        "label": "开普勒控制权收购完成公告（上交所）2026-08-20",
+        "url": "http://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-20/688611_20260820_W28K.pdf"
+      },
+      {
+        "label": "杭州柯林控股开普勒（中国证券网）2026-05-20",
+        "url": "https://www.cnstock.com/commonDetail/717317"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 41.67,
+    "considerationUSDm": 41.67,
+    "cashUSDm": 41.67,
+    "id": 1051,
+    "eventKey": "ma:上海开普勒机器人有限公司:2026-05-19:杭州柯林增持41.57%至51%取得控制权::杭州柯林电气股份有限公司(688611买方);杨华及其他开普勒股东(卖方)",
+    "financingCandidates": []
+  },
+  {
+    "co": "勃林格殷格翰生物药业（中国）有限公司",
+    "mkt": "CN/US",
+    "date": "2026-09-23",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "上海莱士现金收购100%股权",
+    "theme": "生物科技",
+    "amt": "基准价格人民币1元+收购价格调整，预计最终收购价不超过人民币2,000万元",
+    "status": "announced",
+    "counterparty": "上海莱士血液制品股份有限公司（002252，买方）；勃林格殷格翰（中国）投资有限公司（卖方）",
+    "inv": [],
+    "investors": "上海莱士向德国勃林格殷格翰收购其上海张江生物制药合同生产公司",
+    "progress": "2026-09-23签署《收购和出售协议》及附属协议，收购目标公司100%股权。",
+    "links": [
+      {
+        "label": "上海莱士收购公告（上海证券报）2026-09-24",
+        "url": "https://paper.cnstock.com/html/2026-09/24/content_2272549.htm"
+      },
+      {
+        "label": "定价机制及预计上限（北京商报）2026-09-28",
+        "url": "https://xinwen.bjd.com.cn/content/s6ab9b28ae4b0e42f8f00e9a5.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 2.78,
+    "considerationUSDm": 2.78,
+    "cashUSDm": 2.78,
+    "id": 1052,
+    "eventKey": "ma:勃林格殷格翰生物药业(中国)有限公司:2026-09-23:上海莱士现金收购100%股权::上海莱士血液制品股份有限公司(002252买方);勃林格殷格翰(中国)投资有限公司(卖方)",
+    "financingCandidates": []
+  },
+  {
+    "co": "厦门北洋瑞恒智慧健康有限公司",
+    "mkt": "CN",
+    "date": "2026-10-08",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "盈趣科技收购41%并通过表决权委托取得51%表决权",
+    "theme": "脑机接口",
+    "amt": "人民币205万元",
+    "status": "announced",
+    "counterparty": "厦门盈趣科技股份有限公司（002925，买方）；厦门市北洋脑机接口与智慧健康创新研究院（卖方）",
+    "inv": [],
+    "investors": "上市公司收购非侵入式脑机接口算法、软件及配套设备公司控制权",
+    "progress": "2026-09-30董事会审议，收购后盈趣科技直接持股41%，通过表决权委托等合计享有51%表决权并纳入合并报表。",
+    "links": [
+      {
+        "label": "盈趣科技收购公告（深交所转载）2026-10-09",
+        "url": "https://cnfin.com/announ/detail/index.html?announ=lc&code=002925&dannoun=lcdetail&id=844803714524"
+      },
+      {
+        "label": "公司公告摘要及控制安排 2026-10-08",
+        "url": "https://wap.stockstar.com/detail/AN2026100800035053"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 0.28,
+    "considerationUSDm": 0.28,
+    "cashUSDm": 0.28,
+    "id": 1053,
+    "eventKey": "ma:厦门北洋瑞恒智慧健康有限公司:2026-10-08:盈趣科技收购41%并通过表决权委托取得51%表决权::厦门盈趣科技股份有限公司(002925买方);厦门市北洋脑机接口与智慧健康创新研究院(卖方)",
+    "financingCandidates": []
+  },
+  {
+    "co": "苏州浦合医药科技有限公司",
+    "mkt": "CN",
+    "date": "2026-12-21",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "信达生物全资收购",
+    "theme": "生物科技",
+    "amt": "人民币15亿元现金+与未来对外授权收入相关的潜在有条件付款（上限未披露）",
+    "status": "announced",
+    "counterparty": "信达生物制药（1801.HK，买方）；苏州浦合医药原股东（卖方）",
+    "inv": [],
+    "investors": "既有关注公司信达生物收购小分子精准治疗平台及研发团队",
+    "progress": "2026-12-21公告全资收购，须待常规交割条件达成；完成后浦合将成为信达全资附属公司。",
+    "links": [
+      {
+        "label": "信达生物战略收购公告转载 2026-12-21",
+        "url": "https://data.eastmoney.com/notices/detail/01801/AN202612211832931910.html"
+      },
+      {
+        "label": "China Daily收购报道 2026-12-21",
+        "url": "https://www.chinadaily.com.cn/a/202612/21/WS6b28e65fe4b03ebf851a392f.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 208.33,
+    "considerationUSDm": 208.33,
+    "cashUSDm": 208.33,
+    "id": 1054,
+    "eventKey": "ma:苏州浦合医药科技有限公司:2026-12-21:信达生物全资收购::信达生物制药(1801hk买方);苏州浦合医药原股东(卖方)",
+    "financingCandidates": []
+  },
+  {
+    "co": "重庆祉瑞康养产业有限公司",
+    "mkt": "CN",
+    "date": "2026-12-02",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "新里程收购100%股权暨关联交易",
+    "theme": "大健康",
+    "amt": "人民币25,000.00万元",
+    "status": "announced",
+    "counterparty": "新里程健康科技集团股份有限公司或其子公司（买方）；北京新里程健康产业集团及新里程（天津）健康科技集团（卖方）",
+    "inv": [],
+    "investors": "医疗健康集团收购康养产业公司全部股权",
+    "progress": "2026-12-02签署股权转让协议，交易经董事会审议，尚需股东会批准。",
+    "links": [
+      {
+        "label": "新里程收购公告（深交所）2026-12-03",
+        "url": "https://www.szse.cn/disclosure/listed/bulletinDetail/index.html?8fa86436-b921-4854-92a8-ec92306402b7"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 34.72,
+    "considerationUSDm": 34.72,
+    "cashUSDm": 34.72,
+    "id": 1055,
+    "eventKey": "ma:重庆祉瑞康养产业有限公司:2026-12-02:新里程收购100%股权暨关联交易::新里程健康科技集团股份有限公司或其子公司(买方);北京新里程健康产业集团及新里程(天津)健康科技集团(卖方)",
+    "financingCandidates": []
+  },
+  {
+    "co": "Intra-Cellular Therapies",
+    "mkt": "US",
+    "date": "2025-01-13",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "approximately $14.6 billion",
+    "amtUSDm": 14600,
+    "status": "announced",
+    "counterparty": "Johnson & Johnson",
+    "considerationUSDm": 14600,
+    "cashUSDm": 14600,
+    "inv": [],
+    "investors": "Johnson & Johnson现金收购全部股份",
+    "progress": "强生以每股132美元现金收购Intra-Cellular，取得CAPLYTA及神经科学管线。",
+    "links": [
+      {
+        "label": "Johnson & Johnson 2025-01-13",
+        "url": "https://www.investor.jnj.com/investor-news/news-details/2025/Johnson--Johnson-Strengthens-Neuroscience-Leadership-with-Acquisition-of-Intra-Cellular-Therapies-Inc/default.aspx"
+      }
+    ],
+    "hist": [],
+    "id": 1056,
+    "eventKey": "ma:intracellulartherapies:2025-01-13:definitiveagreement::johnson&johnson",
+    "financingCandidates": []
+  },
+  {
+    "co": "IDRx",
+    "mkt": "US",
+    "date": "2025-01-13",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "up to $1.15 billion",
+    "amtUSDm": 1150,
+    "status": "announced",
+    "counterparty": "GSK",
+    "considerationUSDm": 1150,
+    "cashUSDm": 1000,
+    "upfrontUSDm": 1000,
+    "milestoneUSDm": 150,
+    "potentialTotalUSDm": 1150,
+    "inv": [],
+    "investors": "英国GSK跨境收购美国波士顿IDRx",
+    "progress": "GSK收购临床阶段GIST精准治疗公司IDRx，首付10亿美元，另有1.5亿美元潜在里程碑。",
+    "links": [
+      {
+        "label": "GSK 2025-01-13",
+        "url": "https://www.gsk.com/en-gb/media/press-releases/gsk-enters-agreement-to-acquire-idrx-inc"
+      }
+    ],
+    "hist": [],
+    "id": 1057,
+    "eventKey": "ma:idrx:2025-01-13:definitiveagreement::gsk",
+    "financingCandidates": []
+  },
+  {
+    "co": "Anthos Therapeutics",
+    "mkt": "US",
+    "date": "2025-02-11",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "up to $3.1 billion",
+    "amtUSDm": 3100,
+    "status": "announced",
+    "counterparty": "Novartis",
+    "considerationUSDm": 3100,
+    "upfrontUSDm": 925,
+    "milestoneUSDm": 2175,
+    "potentialTotalUSDm": 3100,
+    "inv": [],
+    "investors": "Novartis收购Blackstone Life Sciences支持的Anthos",
+    "progress": "诺华收购Anthos取得abelacimab，总潜在对价31亿美元。",
+    "links": [
+      {
+        "label": "Anthos Therapeutics 2025-02-11",
+        "url": "https://anthostherapeutics.com/press-release/anthos_2025-02-11_release/"
+      },
+      {
+        "label": "Novartis 2025-02-11",
+        "url": "https://www.novartis.com/news/media-releases/novartis-bolsters-late-stage-cardiovascular-pipeline-agreement-acquire-anthos-therapeutics-usd-925-million-upfront"
+      }
+    ],
+    "hist": [],
+    "id": 1058,
+    "eventKey": "ma:anthos:2025-02-11:definitiveagreement::novartis",
+    "financingCandidates": []
+  },
+  {
+    "co": "Chimerix",
+    "mkt": "US",
+    "date": "2025-03-05",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "approximately $935 million",
+    "amtUSDm": 935,
+    "status": "announced",
+    "counterparty": "Jazz Pharmaceuticals",
+    "considerationUSDm": 935,
+    "cashUSDm": 935,
+    "inv": [],
+    "investors": "Jazz Pharmaceuticals现金收购",
+    "progress": "Jazz以每股8.55美元现金收购Chimerix，总对价约9.35亿美元。",
+    "links": [
+      {
+        "label": "Jazz Pharmaceuticals SEC Exhibit 99.1 2025-03-05",
+        "url": "https://investor.jazzpharma.com/node/21576/html"
+      }
+    ],
+    "hist": [],
+    "id": 1059,
+    "eventKey": "ma:chimerix:2025-03-05:definitiveagreement::jazz",
+    "financingCandidates": []
+  },
+  {
+    "co": "Regulus Therapeutics",
+    "mkt": "US",
+    "date": "2025-04-30",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "up to $1.7 billion",
+    "amtUSDm": 1700,
+    "status": "announced",
+    "counterparty": "Novartis",
+    "considerationUSDm": 1700,
+    "upfrontUSDm": 800,
+    "milestoneUSDm": 900,
+    "potentialTotalUSDm": 1700,
+    "inv": [],
+    "investors": "Novartis跨境收购美国圣地亚哥上市公司",
+    "progress": "诺华收购Regulus，首付8亿美元，另有最高9亿美元监管里程碑。",
+    "links": [
+      {
+        "label": "Novartis日本公告（载明2025-04-30原公告）",
+        "url": "https://www.novartis.com/jp-ja/news/media-releases/prkk20250523"
+      }
+    ],
+    "hist": [],
+    "id": 1060,
+    "eventKey": "ma:regulus:2025-04-30:definitiveagreement::novartis",
+    "financingCandidates": []
+  },
+  {
+    "co": "Inozyme Pharma",
+    "mkt": "US",
+    "date": "2025-05-16",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "approximately $270 million",
+    "amtUSDm": 270,
+    "status": "announced",
+    "counterparty": "BioMarin Pharmaceutical",
+    "considerationUSDm": 270,
+    "cashUSDm": 270,
+    "inv": [],
+    "investors": "BioMarin现金要约收购全部股份",
+    "progress": "BioMarin以每股4美元现金收购Inozyme，总对价约2.70亿美元。",
+    "links": [
+      {
+        "label": "BioMarin 2025-05-16",
+        "url": "https://www.biomarin.com/news/press-releases/biomarin-strengthens-enzyme-therapy-business-with-acquisition-of-inozyme-pharma/"
+      }
+    ],
+    "hist": [],
+    "id": 1061,
+    "eventKey": "ma:inozymepharma:2025-05-16:definitiveagreement::biomarinpharmaceutical",
+    "financingCandidates": []
+  },
+  {
+    "co": "Blueprint Medicines",
+    "mkt": "US",
+    "date": "2025-06-02",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "up to approximately $9.5 billion",
+    "amtUSDm": 9500,
+    "status": "announced",
+    "counterparty": "Sanofi",
+    "considerationUSDm": 9500,
+    "upfrontUSDm": 9100,
+    "milestoneUSDm": 400,
+    "potentialTotalUSDm": 9500,
+    "inv": [],
+    "investors": "法国Sanofi跨境收购美国Blueprint",
+    "progress": "Sanofi以91亿美元股权价值收购Blueprint，并附最高4亿美元CVR。",
+    "links": [
+      {
+        "label": "Sanofi公告2025-06-02",
+        "url": "https://www.sanofi.com/assets/dotcom/pressreleases/2025/2025-06-02-05-00-00-3091541-fr.pdf"
+      },
+      {
+        "label": "Sanofi 2026股东大会通知（交易条款回顾）",
+        "url": "https://www.sanofi.com/assets/dotcom/content-app/events/annual-general-meeting/2026/notice-of-meeting-2026.pdf"
+      }
+    ],
+    "hist": [],
+    "id": 1062,
+    "eventKey": "ma:blueprintmedicines:2025-06-02:definitiveagreement::sanofi",
+    "financingCandidates": []
+  },
+  {
+    "co": "Capstan Therapeutics",
+    "mkt": "US",
+    "date": "2025-06-30",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "$2.1 billion",
+    "amtUSDm": 2100,
+    "status": "announced",
+    "counterparty": "AbbVie",
+    "considerationUSDm": 2100,
+    "cashUSDm": 2100,
+    "inv": [],
+    "investors": "AbbVie收购Capstan全部股权",
+    "progress": "AbbVie支付21亿美元现金取得Capstan全部股权；会计上按资产收购处理不改变法律上的全股权交易性质。",
+    "links": [
+      {
+        "label": "AbbVie 2025-06-30",
+        "url": "https://news.abbvie.com/2025-06-30-AbbVie-to-Acquire-Capstan-Therapeutics,-Further-Strengthening-Commitment-to-Transforming-Patient-Care-in-Immunology"
+      },
+      {
+        "label": "AbbVie 2025Q3 10-Q",
+        "url": "https://abbvie.gcs-web.com/node/20711/xbrl-viewer#63"
+      }
+    ],
+    "hist": [],
+    "id": 1063,
+    "eventKey": "ma:capstan:2025-06-30:definitiveagreement::abbvie",
+    "financingCandidates": []
+  },
+  {
+    "co": "Verve Therapeutics",
+    "mkt": "US",
+    "date": "2025-06-17",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "up to approximately $1.3 billion",
+    "amtUSDm": 1300,
+    "status": "announced",
+    "counterparty": "Eli Lilly",
+    "considerationUSDm": 1300,
+    "cashUSDm": 1000,
+    "upfrontUSDm": 1000,
+    "milestoneUSDm": 300,
+    "potentialTotalUSDm": 1300,
+    "inv": [],
+    "investors": "Eli Lilly现金收购并附CVR",
+    "progress": "礼来以约10亿美元基础对价收购Verve，CVR最高再付3亿美元。",
+    "links": [
+      {
+        "label": "Eli Lilly 2025-06-17",
+        "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-acquire-verve-therapeutics-advance-one-time-treatments"
+      },
+      {
+        "label": "Eli Lilly 2025Q2报告",
+        "url": "https://investor.lilly.com/static-files/778130a3-896d-47f0-aad7-f826a365e6f7"
+      }
+    ],
+    "hist": [],
+    "id": 1064,
+    "eventKey": "ma:verve:2025-06-17:definitiveagreement::elililly",
+    "financingCandidates": []
+  },
+  {
+    "co": "Verona Pharma",
+    "mkt": "US",
+    "date": "2025-07-09",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "approximately $10 billion",
+    "amtUSDm": 10000,
+    "status": "announced",
+    "counterparty": "Merck & Co.",
+    "considerationUSDm": 10000,
+    "cashUSDm": 10000,
+    "inv": [],
+    "investors": "Merck通过子公司现金收购Verona",
+    "progress": "Merck收购Verona并取得COPD药物Ohtuvayre，总交易价值约100亿美元。",
+    "links": [
+      {
+        "label": "Merck 2025-07-09",
+        "url": "https://www.merck.com/news/merck-to-acquire-verona-pharma-expanding-its-portfolio-to-include-ohtuvayre-ensifentrine-a-first-in-class-copd-maintenance-treatment-for-adults-and-expected-to-drive-growth-into-the-next-dec/"
+      }
+    ],
+    "hist": [],
+    "id": 1065,
+    "eventKey": "ma:veronapharma:2025-07-09:definitiveagreement::merck&co",
+    "financingCandidates": []
+  },
+  {
+    "co": "89bio",
+    "mkt": "US",
+    "date": "2025-09-18",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive merger agreement",
+    "theme": "生物科技",
+    "amt": "up to approximately $3.5 billion",
+    "amtUSDm": 3500,
+    "status": "announced",
+    "counterparty": "Roche",
+    "considerationUSDm": 3500,
+    "upfrontUSDm": 2400,
+    "milestoneUSDm": 1100,
+    "potentialTotalUSDm": 3500,
+    "inv": [],
+    "investors": "瑞士Roche跨境收购美国89bio",
+    "progress": "Roche以24亿美元股权价值收购89bio，另有最高11亿美元CVR。",
+    "links": [
+      {
+        "label": "Roche 2025-09-18",
+        "url": "https://www.roche.com/media/releases/med-cor-2025-09-18"
+      }
+    ],
+    "hist": [],
+    "id": 1066,
+    "eventKey": "ma:89bio:2025-09-18:definitivemergeragreement::roche",
+    "financingCandidates": []
+  },
+  {
+    "co": "Metsera",
+    "mkt": "US",
+    "date": "2025-11-07",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "amended merger agreement",
+    "theme": "生物科技",
+    "amt": "up to approximately $10 billion",
+    "amtUSDm": 10000,
+    "status": "completed",
+    "counterparty": "Pfizer",
+    "considerationUSDm": 10000,
+    "milestoneUSDm": 2300,
+    "potentialTotalUSDm": 10000,
+    "inv": [],
+    "investors": "Pfizer修订协议现金加CVR收购",
+    "progress": "Pfizer最终修订报价为每股65.60美元现金加最高20.65美元CVR，合计每股最高86.25美元，交易约100亿美元；11月13日完成。",
+    "links": [
+      {
+        "label": "Metsera SEC Exhibit 99.1 2025-11-07",
+        "url": "https://www.sec.gov/Archives/edgar/data/2040807/000119312525273292/d50740dex991.htm"
+      },
+      {
+        "label": "Pfizer 2025年报收购附注",
+        "url": "https://content-archive.fast-edgar.com/20260226/ANZTD222Z226B2Y2222L22Z2APBGZZ2I2282/R11.htm"
+      },
+      {
+        "label": "Reuters 2025-11-08（最终总交易规模）",
+        "url": "https://www.reuters.com/5f374b32b07b/pt/negocio/M7FNFTHBHJNWBCCPSMMHGUFJXE-2025-11-08/"
+      }
+    ],
+    "hist": [],
+    "id": 1067,
+    "eventKey": "ma:metsera:2025-11-07:amendedmergeragreement::pfizer",
+    "financingCandidates": []
+  },
+  {
+    "co": "Cidara Therapeutics",
+    "mkt": "US",
+    "date": "2025-11-14",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "approximately $9.2 billion",
+    "amtUSDm": 9200,
+    "status": "announced",
+    "counterparty": "Merck & Co.",
+    "considerationUSDm": 9200,
+    "cashUSDm": 9200,
+    "inv": [],
+    "investors": "Merck现金收购Cidara",
+    "progress": "Merck收购Cidara并取得流感预防候选药CD388，总交易价值约92亿美元。",
+    "links": [
+      {
+        "label": "Merck 2025-11-14",
+        "url": "https://www.merck.com/news/merck-to-acquire-cidara-therapeutics-inc-diversifying-its-portfolio-to-include-late-phase-antiviral-agent/"
+      }
+    ],
+    "hist": [],
+    "id": 1068,
+    "eventKey": "ma:cidara:2025-11-14:definitiveagreement::merck&co",
+    "financingCandidates": []
+  },
+  {
+    "co": "Avidity Biosciences",
+    "mkt": "US",
+    "date": "2025-10-26",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "approximately $12 billion",
+    "amtUSDm": 12000,
+    "status": "completed",
+    "counterparty": "Novartis",
+    "considerationUSDm": 12000,
+    "cashUSDm": 12000,
+    "inv": [],
+    "investors": "Novartis现金收购Avidity",
+    "progress": "诺华以每股72美元现金、约120亿美元收购Avidity，2026年2月27日完成。",
+    "links": [
+      {
+        "label": "Reuters 2025-10-27",
+        "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/novartis-shares-slip-avidity-soars-after-12-billion-biotech-deal-2025-10-27/"
+      },
+      {
+        "label": "Novartis完成公告2026-02-27",
+        "url": "https://www.novartis.com/news/media-releases/novartis-successfully-completes-acquisition-avidity-biosciences-strengthening-late-stage-neuroscience-pipeline-and-advancing-xrna-strategy"
+      }
+    ],
+    "hist": [],
+    "id": 1069,
+    "eventKey": "ma:avidity:2025-10-26:definitiveagreement::novartis",
+    "financingCandidates": [
+      {
+        "id": 333,
+        "co": "Science Corp.",
+        "date": "2025-04-14",
+        "round": "Series B",
+        "amt": "$104 million",
+        "amtUSDm": 104,
+        "investors": "由Khosla Ventures领投，其他投资者未在报道中完整披露。",
+        "progress": "由Neuralink联合创始人Max Hodak创办的脑技术公司，专注人脑相关神经接口技术；本轮完成超过1亿美元的Series B融资。",
+        "links": [
+          {
+            "label": "Bloomberg 2025-04-14",
+            "url": "https://www.bloomberg.com/news/articles/2025-04-14/neuralink-rival-science-corp-raises-104-million-led-by-khosla"
+          },
+          {
+            "label": "SetterVC 2025-04-14",
+            "url": "https://settervc.com/company/science-theraeutic-devices"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-07",
+            "round": "Series A",
+            "amt": "$47.3 million",
+            "amtUSDm": 47.3,
+            "investors": "Serafund领投，Protocol Labs、Avalanche VC、Artis Ventures等参与",
+            "url": "https://www.caplight.com/company/science-therapeutic-devices"
+          },
+          {
+            "date": "2022-11",
+            "round": "Series B",
+            "amt": "$113 million",
+            "amtUSDm": 113,
+            "investors": "投资方未完整披露",
+            "url": "https://www.caplight.com/company/science-therapeutic-devices"
+          }
+        ]
+      },
+      {
+        "id": 601,
+        "co": "Science Corp",
+        "date": "2026-03-05",
+        "round": "Series C",
+        "amt": "$230M",
+        "amtUSDm": 230,
+        "investors": "本轮全部由现有股东参与，包括Khosla Ventures、Lightspeed Venture Partners、Y Combinator、IQT、Quiet Capital等。",
+        "progress": "美国神经工程公司，PRIMA为视网膜下植入式脑机接口，用于晚期干性年龄相关性黄斑变性等致盲眼病，临床已显示可恢复部分功能性中心视力。本轮2.3亿美元用于PRIMA欧洲商业化、扩展视网膜疾病临床试验，并推进其他管线与制造基础设施。",
+        "links": [
+          {
+            "label": "Science Corporation 2026-03-05",
+            "url": "https://science.xyz/news/series-c/"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-07",
+            "round": "Series A",
+            "amt": "$47.3M",
+            "amtUSDm": 47.3,
+            "investors": "Artis Ventures、Olive Capital、PL Capital、Rsquared、The Longevity Fund",
+            "url": "https://forgeglobal.com/science-corporation_stock/"
+          },
+          {
+            "date": "2022-11",
+            "round": "Series B",
+            "amt": "$113M",
+            "amtUSDm": 113,
+            "investors": "Khosla Ventures、Artis Ventures、Conversion Capital、Y Combinator、In-Q-Tel、Quiet Capital、Lightspeed Venture Partners等",
+            "url": "https://www.caplight.dev/company/science-therapeutic-devices"
+          },
+          {
+            "date": "2025-04",
+            "round": "可转换票据（Convertible Note）",
+            "amt": "$104M",
+            "amtUSDm": 104,
+            "investors": "Khosla Ventures领投，Unbound Ventures等参投",
+            "url": "https://profiles.crustdata.com/company/science-1049298"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "Akero Therapeutics",
+    "mkt": "US",
+    "date": "2025-10-09",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "up to $5.2 billion",
+    "amtUSDm": 5200,
+    "status": "completed",
+    "counterparty": "Novo Nordisk",
+    "considerationUSDm": 5200,
+    "cashUSDm": 4700,
+    "upfrontUSDm": 4700,
+    "milestoneUSDm": 500,
+    "potentialTotalUSDm": 5200,
+    "inv": [],
+    "investors": "丹麦Novo Nordisk跨境收购美国Akero",
+    "progress": "Novo Nordisk以47亿美元现金收购Akero，并附最高5亿美元CVR；12月9日完成。",
+    "links": [
+      {
+        "label": "Novo Nordisk完成公告2025-12-09",
+        "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916467"
+      }
+    ],
+    "hist": [],
+    "id": 1070,
+    "eventKey": "ma:akero:2025-10-09:definitiveagreement::novonordisk",
+    "financingCandidates": []
+  },
+  {
+    "co": "Ventyx Biosciences",
+    "mkt": "US",
+    "date": "2026-01-07",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "approximately $1.2 billion",
+    "amtUSDm": 1200,
+    "status": "announced",
+    "counterparty": "Eli Lilly",
+    "considerationUSDm": 1200,
+    "cashUSDm": 1200,
+    "inv": [],
+    "investors": "Eli Lilly全现金收购",
+    "progress": "礼来以每股14美元现金收购Ventyx全部流通股，股权价值约12亿美元。",
+    "links": [
+      {
+        "label": "Eli Lilly 2026-01-07",
+        "url": "https://investor.lilly.com/node/53636"
+      },
+      {
+        "label": "Ropes & Gray交易说明2026-01-08",
+        "url": "https://www.ropesgray.com/en/news-and-events/news/2026/01/lilly-to-acquire-ventyx-biosciences"
+      }
+    ],
+    "hist": [],
+    "id": 1071,
+    "eventKey": "ma:ventyx:2026-01-07:definitiveagreement::elililly",
+    "financingCandidates": [
+      {
+        "id": 333,
+        "co": "Science Corp.",
+        "date": "2025-04-14",
+        "round": "Series B",
+        "amt": "$104 million",
+        "amtUSDm": 104,
+        "investors": "由Khosla Ventures领投，其他投资者未在报道中完整披露。",
+        "progress": "由Neuralink联合创始人Max Hodak创办的脑技术公司，专注人脑相关神经接口技术；本轮完成超过1亿美元的Series B融资。",
+        "links": [
+          {
+            "label": "Bloomberg 2025-04-14",
+            "url": "https://www.bloomberg.com/news/articles/2025-04-14/neuralink-rival-science-corp-raises-104-million-led-by-khosla"
+          },
+          {
+            "label": "SetterVC 2025-04-14",
+            "url": "https://settervc.com/company/science-theraeutic-devices"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-07",
+            "round": "Series A",
+            "amt": "$47.3 million",
+            "amtUSDm": 47.3,
+            "investors": "Serafund领投，Protocol Labs、Avalanche VC、Artis Ventures等参与",
+            "url": "https://www.caplight.com/company/science-therapeutic-devices"
+          },
+          {
+            "date": "2022-11",
+            "round": "Series B",
+            "amt": "$113 million",
+            "amtUSDm": 113,
+            "investors": "投资方未完整披露",
+            "url": "https://www.caplight.com/company/science-therapeutic-devices"
+          }
+        ]
+      },
+      {
+        "id": 601,
+        "co": "Science Corp",
+        "date": "2026-03-05",
+        "round": "Series C",
+        "amt": "$230M",
+        "amtUSDm": 230,
+        "investors": "本轮全部由现有股东参与，包括Khosla Ventures、Lightspeed Venture Partners、Y Combinator、IQT、Quiet Capital等。",
+        "progress": "美国神经工程公司，PRIMA为视网膜下植入式脑机接口，用于晚期干性年龄相关性黄斑变性等致盲眼病，临床已显示可恢复部分功能性中心视力。本轮2.3亿美元用于PRIMA欧洲商业化、扩展视网膜疾病临床试验，并推进其他管线与制造基础设施。",
+        "links": [
+          {
+            "label": "Science Corporation 2026-03-05",
+            "url": "https://science.xyz/news/series-c/"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-07",
+            "round": "Series A",
+            "amt": "$47.3M",
+            "amtUSDm": 47.3,
+            "investors": "Artis Ventures、Olive Capital、PL Capital、Rsquared、The Longevity Fund",
+            "url": "https://forgeglobal.com/science-corporation_stock/"
+          },
+          {
+            "date": "2022-11",
+            "round": "Series B",
+            "amt": "$113M",
+            "amtUSDm": 113,
+            "investors": "Khosla Ventures、Artis Ventures、Conversion Capital、Y Combinator、In-Q-Tel、Quiet Capital、Lightspeed Venture Partners等",
+            "url": "https://www.caplight.dev/company/science-therapeutic-devices"
+          },
+          {
+            "date": "2025-04",
+            "round": "可转换票据（Convertible Note）",
+            "amt": "$104M",
+            "amtUSDm": 104,
+            "investors": "Khosla Ventures领投，Unbound Ventures等参投",
+            "url": "https://profiles.crustdata.com/company/science-1049298"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "Terns Pharmaceuticals",
+    "mkt": "US",
+    "date": "2026-03-25",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "approximately $6.7 billion equity value",
+    "amtUSDm": 6700,
+    "status": "announced",
+    "counterparty": "Merck & Co.",
+    "considerationUSDm": 6700,
+    "cashUSDm": 6700,
+    "inv": [],
+    "investors": "Merck现金收购Terns",
+    "progress": "Merck以每股53美元现金收购Terns，股权价值约67亿美元；扣除所得现金约57亿美元，二者不重复相加。",
+    "links": [
+      {
+        "label": "Merck 2026-03-25",
+        "url": "https://www.merck.com/news/merck-to-acquire-terns-pharmaceuticals-inc-expanding-its-hematology-pipeline-with-tern-701-a-novel-candidate-for-chronic-myeloid-leukemia-cml/"
+      }
+    ],
+    "hist": [],
+    "id": 1072,
+    "eventKey": "ma:terns:2026-03-25:definitiveagreement::merck&co",
+    "financingCandidates": []
+  },
+  {
+    "co": "Apogee Therapeutics",
+    "mkt": "US",
+    "date": "2026-06-22",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "approximately $10.9 billion",
+    "amtUSDm": 10900,
+    "status": "announced",
+    "counterparty": "AbbVie",
+    "considerationUSDm": 10900,
+    "cashUSDm": 10900,
+    "inv": [],
+    "investors": "AbbVie现金收购Apogee",
+    "progress": "AbbVie以每股135.11美元现金收购Apogee，总股权价值约109亿美元。",
+    "links": [
+      {
+        "label": "AbbVie 2026-06-22",
+        "url": "https://news.abbvie.com/2026-06-22-AbbVie-to-Acquire-Apogee-Therapeutics,-Deepening-Immunology-Portfolio"
+      },
+      {
+        "label": "AbbVie完成公告2026-09-03",
+        "url": "https://news.abbvie.com/2026-09-03-AbbVie-Completes-Acquisition-of-Apogee-Therapeutics"
+      }
+    ],
+    "hist": [],
+    "id": 1073,
+    "eventKey": "ma:apogee:2026-06-22:definitiveagreement::abbvie",
+    "financingCandidates": []
+  },
+  {
+    "co": "Rhythm Pharmaceuticals",
+    "mkt": "US",
+    "date": "2026-12-15",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "生物科技",
+    "amt": "up to approximately $11.2 billion",
+    "amtUSDm": 11200,
+    "status": "announced",
+    "counterparty": "AstraZeneca",
+    "considerationUSDm": 11200,
+    "cashUSDm": 10100,
+    "upfrontUSDm": 10100,
+    "milestoneUSDm": 1100,
+    "potentialTotalUSDm": 11200,
+    "inv": [],
+    "investors": "AstraZeneca现金加CVR收购",
+    "progress": "AstraZeneca以约101亿美元现金首付收购Rhythm，并附约11亿美元CVR。",
+    "links": [
+      {
+        "label": "AstraZeneca 2026-12-15",
+        "url": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
+      }
+    ],
+    "hist": [],
+    "id": 1074,
+    "eventKey": "ma:rhythm:2026-12-15:definitiveagreement::astrazeneca",
+    "financingCandidates": []
+  },
+  {
+    "co": "Moveworks",
+    "mkt": "US",
+    "date": "2025-03-10",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "AI4AI",
+    "amt": "$2.85 billion",
+    "amtUSDm": 2850,
+    "status": "announced",
+    "counterparty": "ServiceNow",
+    "considerationUSDm": 2850,
+    "inv": [],
+    "investors": "ServiceNow以现金和股票组合支付",
+    "progress": "ServiceNow以28.5亿美元收购企业AI助手和搜索公司Moveworks；现金与股票为构成，不另加。",
+    "links": [
+      {
+        "label": "ServiceNow 2025-03-10",
+        "url": "https://newsroom.servicenow.com/press-releases/details/2025/ServiceNow-to-extend-leading-agentic-AI-to-every-employee-for-every-corner-of-the-business-with-acquisition-of-Moveworks-03-10-2025-traffic/default.aspx"
+      }
+    ],
+    "hist": [],
+    "id": 1075,
+    "eventKey": "ma:moveworks:2025-03-10:definitiveagreement::servicenow",
+    "financingCandidates": []
+  },
+  {
+    "co": "Weights & Biases",
+    "mkt": "US",
+    "date": "2025-03-04",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "AI4AI",
+    "amt": "approximately $1.7 billion",
+    "amtUSDm": 1700,
+    "status": "announced",
+    "counterparty": "CoreWeave",
+    "considerationUSDm": 1700,
+    "inv": [],
+    "investors": "CoreWeave收购AI开发者平台",
+    "progress": "CoreWeave以约17亿美元收购Weights & Biases，将MLOps工具并入AI云。",
+    "links": [
+      {
+        "label": "CoreWeave 2025-03-04",
+        "url": "https://wf.coreweave.com/news/coreweave-to-acquire-weights-biases---industry-leading-ai-developer-platform-for-building-and-deploying-ai-applications"
+      }
+    ],
+    "hist": [],
+    "id": 1076,
+    "eventKey": "ma:weights&biases:2025-03-04:definitiveagreement::coreweave",
+    "financingCandidates": []
+  },
+  {
+    "co": "Windsurf",
+    "mkt": "US",
+    "date": "2025-07-14",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "AI4AI",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Cognition",
+    "inv": [],
+    "investors": "Cognition收购Windsurf业务、IP和团队",
+    "progress": "Cognition签署收购Windsurf的确定协议；此前Google的人才加入及许可安排不是本笔公司收购。",
+    "links": [
+      {
+        "label": "Cognition 2025-07-14",
+        "url": "https://cognition.com/blog/windsurf"
+      },
+      {
+        "label": "Windsurf 2025-07-14",
+        "url": "https://devin.ai/blog/windsurfs-next-chapter"
+      }
+    ],
+    "hist": [],
+    "id": 1077,
+    "eventKey": "ma:windsurf:2025-07-14:definitiveagreement::cognition",
+    "financingCandidates": []
+  },
+  {
+    "co": "Sana",
+    "mkt": "US",
+    "date": "2025-09-16",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "AI4AI",
+    "amt": "approximately $1.1 billion",
+    "amtUSDm": 1100,
+    "status": "announced",
+    "counterparty": "Workday",
+    "considerationUSDm": 1100,
+    "inv": [],
+    "investors": "Workday收购企业AI知识工具公司Sana",
+    "progress": "Workday以约11亿美元收购Sana，将AI搜索、智能体和学习能力并入其企业平台。",
+    "links": [
+      {
+        "label": "Workday 2025-09-16",
+        "url": "https://newsroom.workday.com/2025-09-16-Workday-Signs-Definitive-Agreement-to-Acquire-Sana"
+      }
+    ],
+    "hist": [],
+    "id": 1078,
+    "eventKey": "ma:sana:2025-09-16:definitiveagreement::workday",
+    "financingCandidates": []
+  },
+  {
+    "co": "Fin",
+    "mkt": "US",
+    "date": "2026-06-15",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "AI4AI",
+    "amt": "approximately $3.6 billion",
+    "amtUSDm": 3600,
+    "status": "announced",
+    "counterparty": "Salesforce",
+    "considerationUSDm": 3600,
+    "inv": [],
+    "investors": "Salesforce收购Fin（原Intercom）",
+    "progress": "Salesforce以约36亿美元收购客户AI Agent公司Fin。",
+    "links": [
+      {
+        "label": "Salesforce 2026-06-15",
+        "url": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Signs-Definitive-Agreement-to-Acquire-Fin/"
+      }
+    ],
+    "hist": [],
+    "id": 1079,
+    "eventKey": "ma:fin:2026-06-15:definitiveagreement::salesforce",
+    "financingCandidates": [
+      {
+        "id": 167,
+        "co": "无问芯穹 Infinigence",
+        "date": "2026-10-12",
+        "round": "C轮",
+        "amt": "¥23亿",
+        "amtUSDm": 319,
+        "investors": "国家/联想/腾讯/百度等股东群",
+        "progress": "无问芯穹2023年5月成立于上海，脱胎于清华电子系NICS-EFC实验室，定位AI原生基础设施，以异构算力与推理优化技术连接M种模型与N种芯片，客户含智谱、月之暗面。2026年完成23亿元C轮、累计融资43亿元，股东含腾讯、百度等，已递表港交所。",
+        "links": [
+          {
+            "label": "TechStartups 引新浪 2026-10-12",
+            "url": "https://techstartups.com/2026/10/12"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2023-09",
+            "round": "天使轮",
+            "amt": "未披露（成立16个月累计融资近¥10亿）",
+            "investors": "百度、智谱、经纬创投、真格基金、红杉中国等",
+            "url": "https://www.stcn.com/article/detail/4212949.html"
+          },
+          {
+            "date": "2024-09",
+            "round": "A轮",
+            "amt": "近¥5亿",
+            "investors": "社保基金中关村自主创新专项基金（君联资本担任管理人）、启明创投、洪泰基金联合领投，联想创投、小米、软通高科、国开科创、上海人工智能产业投资基金、徐汇科创投、顺为资本、达晨财智、德同资本等跟投",
+            "amtUSDm": 69.4,
+            "url": "https://finance.sina.cn/2024-09-02/detail-incmtwen0816494.d.html"
+          },
+          {
+            "date": "2025-11",
+            "round": "A+轮",
+            "amt": "近¥5亿",
+            "investors": "珠海科技集团、孚腾资本（元创未来基金）领投，惠远资本、尚颀资本、弘晖基金跟投，洪泰基金、达晨财智、尚势资本、海棠基金、联想创投、君联资本、申万宏源、徐汇科创投、元智未来等追投",
+            "amtUSDm": 69.4,
+            "url": "https://m.cnstock.com/commonDetail/594813"
+          },
+          {
+            "date": "2026-05",
+            "round": "B轮",
+            "amt": "超¥7亿",
+            "investors": "杭州高新金投集团、惠远资本联合领投，国兴资本、秦淮数据、广发乾和、力合清瞳、中保投资、AEF NextGen、腾瑞资本、卡莱特、中信建投资本、宽德智能学习实验室等跟投，君联资本、上海国投孚腾、元智未来追加投资",
+            "amtUSDm": 97.2,
+            "url": "https://www.shobserver.com/staticsg/res/html/web/newsDetail.html?id=1108641&sid=300"
+          }
+        ]
+      },
+      {
+        "id": 36,
+        "co": "Infinimmune",
+        "date": "2026-08-11",
+        "round": "A轮",
+        "amt": "$7,500万",
+        "amtUSDm": 75,
+        "investors": "Regeneron Ventures、Playground Global、RA Capital、Merck全球健康创新基金、Pear VC等",
+        "progress": "AI驱动抗体发现；IFX-101（IL-22，全新靶点）与IFX-201（IL-13）两款湿疹候选药明年进入临床",
+        "links": [
+          {
+            "label": "Fierce Biotech 融资追踪 2026-08（英文源建议浏览器打开）",
+            "url": "https://www.fiercebiotech.com/biotech/fierce-biotech-fundraising-tracker-26"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2022-12",
+            "round": "种子轮",
+            "amt": "$1,200万",
+            "investors": "Playground Global领投，Pear VC、Civilization Ventures、Axial VC及Ron Alfa、Jacob Becraft、Paul Conley、Joshua Meier等参投",
+            "amtUSDm": 12,
+            "url": "https://www.genengnews.com/gen-edge/infinimmune-raises-12-million-seed-funding-to-design-drugs-using-human-sourced-antibodies/"
+          }
+        ]
+      },
+      {
+        "id": 488,
+        "co": "无问芯穹 Infinigence",
+        "date": "2025-11-01",
+        "round": "A+轮",
+        "amt": "近¥5亿",
+        "amtUSDm": 69.4,
+        "investors": "珠海科技集团、孚腾资本（元创未来基金）领投，惠远资本、尚颀资本、弘晖基金跟投，洪泰基金、达晨财智、尚势资本、海棠基金、联想创投、君联资本、申万宏源、徐汇科创投、元智未来等追投",
+        "progress": "无问芯穹2023年5月成立于上海，脱胎于清华电子系NICS-EFC实验室，定位AI原生基础设施，以异构算力与推理优化技术连接M种模型与N种芯片，客户含智谱、月之暗面。2026年完成23亿元C轮、累计融资43亿元，股东含腾讯、百度等，已递表港交所。",
+        "links": [
+          {
+            "label": "m.cnstock.com · 历史轮次来源",
+            "url": "https://m.cnstock.com/commonDetail/594813"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2023-09",
+            "round": "天使轮",
+            "amt": "未披露（成立16个月累计融资近¥10亿）",
+            "investors": "百度、智谱、经纬创投、真格基金、红杉中国等",
+            "url": "https://www.stcn.com/article/detail/4212949.html"
+          },
+          {
+            "date": "2024-09",
+            "round": "A轮",
+            "amt": "近¥5亿",
+            "investors": "社保基金中关村自主创新专项基金（君联资本担任管理人）、启明创投、洪泰基金联合领投，联想创投、小米、软通高科、国开科创、上海人工智能产业投资基金、徐汇科创投、顺为资本、达晨财智、德同资本等跟投",
+            "amtUSDm": 69.4,
+            "url": "https://finance.sina.cn/2024-09-02/detail-incmtwen0816494.d.html"
+          }
+        ]
+      },
+      {
+        "id": 651,
+        "co": "无问芯穹 Infinigence",
+        "date": "2026-05-01",
+        "round": "B轮",
+        "amt": "超¥7亿",
+        "amtUSDm": 97.2,
+        "investors": "杭州高新金投集团、惠远资本联合领投，国兴资本、秦淮数据、广发乾和、力合清瞳、中保投资、AEF NextGen、腾瑞资本、卡莱特、中信建投资本、宽德智能学习实验室等跟投，君联资本、上海国投孚腾、元智未来追加投资",
+        "progress": "无问芯穹2023年5月成立于上海，脱胎于清华电子系NICS-EFC实验室，定位AI原生基础设施，以异构算力与推理优化技术连接M种模型与N种芯片，客户含智谱、月之暗面。2026年完成23亿元C轮、累计融资43亿元，股东含腾讯、百度等，已递表港交所。",
+        "links": [
+          {
+            "label": "shobserver.com · 历史轮次来源",
+            "url": "https://www.shobserver.com/staticsg/res/html/web/newsDetail.html?id=1108641&sid=300"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2023-09",
+            "round": "天使轮",
+            "amt": "未披露（成立16个月累计融资近¥10亿）",
+            "investors": "百度、智谱、经纬创投、真格基金、红杉中国等",
+            "url": "https://www.stcn.com/article/detail/4212949.html"
+          },
+          {
+            "date": "2024-09",
+            "round": "A轮",
+            "amt": "近¥5亿",
+            "investors": "社保基金中关村自主创新专项基金（君联资本担任管理人）、启明创投、洪泰基金联合领投，联想创投、小米、软通高科、国开科创、上海人工智能产业投资基金、徐汇科创投、顺为资本、达晨财智、德同资本等跟投",
+            "amtUSDm": 69.4,
+            "url": "https://finance.sina.cn/2024-09-02/detail-incmtwen0816494.d.html"
+          },
+          {
+            "date": "2025-11",
+            "round": "A+轮",
+            "amt": "近¥5亿",
+            "investors": "珠海科技集团、孚腾资本（元创未来基金）领投，惠远资本、尚颀资本、弘晖基金跟投，洪泰基金、达晨财智、尚势资本、海棠基金、联想创投、君联资本、申万宏源、徐汇科创投、元智未来等追投",
+            "amtUSDm": 69.4,
+            "url": "https://m.cnstock.com/commonDetail/594813"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "Hugging Face",
+    "mkt": "US",
+    "date": "2026-09-03",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "AI4AI",
+    "amt": "$12,930,300,000",
+    "amtUSDm": 12930.3,
+    "status": "announced",
+    "counterparty": "NVIDIA",
+    "considerationUSDm": 12930.3,
+    "inv": [],
+    "investors": "NVIDIA收购AI开发者平台Hugging Face",
+    "progress": "NVIDIA同意以129.303亿美元收购Hugging Face，并承诺平台保持开放。",
+    "links": [
+      {
+        "label": "NVIDIA新闻室2026-09-03",
+        "url": "https://nvidianews.nvidia.com/news/latest?page=41"
+      }
+    ],
+    "hist": [],
+    "id": 1080,
+    "eventKey": "ma:huggingface:2026-09-03:definitiveagreement::nvidia",
+    "financingCandidates": []
+  }
+]

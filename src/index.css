@@ -286,9 +286,16 @@ body:has([role='dialog'], [role='alertdialog'], dialog[open], .responsive-select
 .event-distribution-empty, .event-analytics-note { color: var(--ink-50); font-family: var(--sans); font-size: 11px; }
 .event-analytics-note { padding-top: 10px; border-top: 1px solid var(--hairline-soft); text-align: right; }
 .event-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; margin-top: 8px; }
-.event-term { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--hairline-soft); font-family: var(--sans); font-size: 12px; }
-.event-term span { color: var(--ink-50); }
-.event-term strong { color: var(--ink); text-align: right; font-weight: 550; }
+.event-term { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--hairline-soft); font-family: var(--sans); font-size: var(--t-m); line-height: var(--lh-body); }
+.event-term-label { display: inline-flex; flex: 0 0 auto; padding-top: 3px; color: var(--gold-text); }
+.event-term strong { color: var(--ink-70); text-align: right; font-weight: 500; }
+.event-extra-terms { display: flex; flex-direction: column; gap: 5px; }
+.event-extra-row { display: flex; justify-content: space-between; gap: 14px; }
+.event-extra-row > span { color: var(--ink-50); }
+.event-extra-row > strong { color: var(--ink-70); text-align: right; font-weight: 500; }
+.detail-icon-link { display: inline-flex; align-items: center; }
+.detail-source-link { display: inline-flex; align-items: flex-start; gap: 6px; }
+.detail-source-link > svg { flex: 0 0 auto; margin-top: 4px; }
 .brand-text { display: contents; }
 .brand-mark { width: 30px; height: 30px; flex-shrink: 0; }
 .brand-mark path { fill: var(--gold); }
@@ -433,6 +440,9 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
 .week-trend-up { color: var(--trend-up); }
 .week-trend-down { color: var(--trend-down); }
 .week-sub { display: block; margin-top: 2px; color: var(--ink-50); font-family: var(--sans); font-size: 12.5px; line-height: 1.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.week-sub-link { width: fit-content; max-width: 100%; padding: 0; border: 0; border-bottom: 1px dotted var(--gold-dim); background: none; color: var(--gold-text); cursor: pointer; }
+.week-sub-link:hover { color: var(--ink); }
+.week-sub-link:disabled, .week-card-btn:disabled { cursor: default; opacity: .65; }
 
 /* ── SUMMARY · 热门板块（2026-12-21；2026-12-22 改为平色）
    一条横向融资带：有融资的大题材按本周金额占宽度；内部小题材同宽、按金额占高度。

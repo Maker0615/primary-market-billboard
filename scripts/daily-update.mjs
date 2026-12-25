@@ -242,7 +242,8 @@ const SYSTEM_PROMPT = `你是融资、IPO、收并购三轨交易数据采集员
 - **IPO**：eventType="ipo"，必须填 listingMarket="A_SHARE|HK|US"、status="announced|filed|hearing|offering|priced|listed"；round 写递表/聆讯/招股/定价/上市等原始事件标签。amtUSDm 仅填发行募资总额，不填上市市值；市值另写 listingMarketCap，发行价写 offerPrice。IPO 不适用 $10M 门槛，Pre-IPO 仍归 financing。
 - **ma**：eventType="ma"，eventSubtype 必填 company_acquisition/merger/asset_acquisition/pipeline_license/option_license，并填 counterparty、status；资产收购和 BD 填 targetAsset。公司收购/合并主金额为 considerationUSDm，cashUSDm/stockUSDm 只作明细，不得重复累加。资产收购与 BD 主金额仅为 upfrontUSDm + nearTermUSDm；milestoneUSDm 是或有里程碑，potentialTotalUSDm 是含或有付款的潜在总额，两者都不得充主金额或确定现金流。没有确定付款时 amt 写「未披露」并省略 amtUSDm，潜在总额只写 potentialTotalUSDm。IPO/MA 均不适用 $10M 门槛。
 - **排除**：传闻、仅洽谈/意向、纯研发或泛商业合作、少数股权投资、无明确权益转移的合作一律不收；可靠来源必须明确支持已发生或已正式公告的事实，不能只支持相关公司或行业背景。
-- **历史融资（financing 强制）**：每笔融资新增必须检索并补齐本轮之前所有公开融资轮次，写入 hist（从早到晚，每条含 date/round/amt/investors/url；本轮不重复写入）。确无公开历史融资写 hist: []。IPO/MA 可写 hist: []。不得编造无来源轮次。
+- **历史融资（全类型强制）**：每笔 financing、IPO、MA 新增都必须检索并补齐当前事件之前所有公开股权融资轮次，写入 hist（从早到晚，每条含 date/round/amt/investors/url；当前事件不重复写入）。确无公开历史融资写 hist: []，不得以未检索为由省略。IPO、定增、纯债权、并购与老股转让不得混入股权融资历史；不得编造无来源轮次。
+- **MA 被收购方业务**：progress 只写被收购方/标的方的业务、产品或管线及发展阶段，不得写收购方、交易过程、对价、首付、里程碑或许可条款。
 - **历史轮次估值（强制执行，老板 2026-12-20 令）**：有公开披露估值时写 val；该轮估值未披露但融资金额已披露时，必须同时把折算金额写入 amtUSDm（美元直接取百万，人民币按 /7.2 换算，模糊金额按库内既有口径取近似值），前端统一按 amtUSDm × 10 展示「≈」推算投后。该轮融资额本身未披露（或只有无法归属到单轮的累计金额）时，amt 写「未披露」并省略 amtUSDm，不得用累计融资额冒充单轮金额，也不得编造金额。
 - **活跃投资机构（financing 强制）**：融资新增必须把本轮公开披露的所有机构投资方逐名写入 inv；确实未披露才可 inv: [] 并在 investors 说明。对 newDeals 的 inv 中官网可核实的机构，在 investorLinks 填 name+官网首页 url。IPO/MA 无投资机构时 inv: []。
 - 每笔必须有可验证的公开报道/公告链接（中文交易优先 36氪/腾讯/新浪/网易/亿欧/微信公众号原文 mp.weixin.qq.com；海外交易用英文原始源；财新标注付费墙）
@@ -277,7 +278,7 @@ const SYSTEM_PROMPT = `你是融资、IPO、收并购三轨交易数据采集员
   "progressUpdates": [{ "id": 既有记录数字id, "eventKey": "既有稳定事件键", "co": "既有公司名", "progress": "更新后的进展全文" }],
   "corrections": [{ "id": 既有记录数字id, "eventKey": "既有稳定事件键", "co": "既有公司名", "field": "字段名", "value": "修正值", "reason": "依据与来源" }]
 }
-发现既有交易 inv 漏填或错填时，可在 corrections 中用 field="inv"、value=["机构名"] 修正。同一公司的 IPO/MA 进程变化不得新增重复事件，必须用 id 或 eventKey 精确更新 status 及发行价、代码、金额等字段；正式 priced/listed 必须同时补齐交易所、代码、发行价和募资。新增交易必须显式带 eventType、inv；financing 必须带 hist。没有新内容时 newDeals 为空数组。`;
+发现既有交易 inv 漏填或错填时，可在 corrections 中用 field="inv"、value=["机构名"] 修正。同一公司的 IPO/MA 进程变化不得新增重复事件，必须用 id 或 eventKey 精确更新 status 及发行价、代码、金额等字段；正式 priced/listed 必须同时补齐交易所、代码、发行价和募资。新增交易必须显式带 eventType、inv、hist。没有新内容时 newDeals 为空数组。`;
 
 async function callKimi(apiKey) {
   const messages = [
@@ -688,8 +689,7 @@ function validateDeal(d, from = CAPTURE_FROM, to = CAPTURE_TO) {
   if (!Array.isArray(d.links) || !d.links.length) return false;
   if (!d.links.every((l) => l && typeof l.label === 'string' && validUrl(l.url))) return false;
   if (d.links.every((l) => excludedEventLabel(l.label))) return false;
-  if (d.eventType === 'financing' && !Array.isArray(d.hist)) return false;
-  if (d.hist !== undefined && (!Array.isArray(d.hist) || !d.hist.every(validHistEntry))) return false;
+  if (!Array.isArray(d.hist) || !d.hist.every(validHistEntry)) return false;
   d.hist = d.hist ?? [];
   const dealMonth = d.date.slice(0, 7);
   if (d.hist.some((h) => h.date.length >= 7 && h.date.slice(0, 7) > dealMonth)) return false;

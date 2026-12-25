@@ -128,6 +128,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
   });
   const v = dealValuation(deal);
   const eventType = dealEventType(deal);
+  const displayRound = eventType === 'ipo' ? 'IPO' : deal.round;
   const amountDisplay = eventAmountDisplay(deal);
   const shareTarget = new URL(window.location.origin);
   shareTarget.searchParams.set('eventType', eventType);
@@ -352,7 +353,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
       const blob = isMobile && mobileShot ? mobileShot.blob : await renderPngBlob();
       const file = new File([blob], `astralseek-${deal.id}.png`, { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: `${deal.co} · ${deal.round}`, text: `${deal.co} ${deal.round} 融资 ${formatMoney(deal.amt)}`, url: shareUrl });
+        await navigator.share({ files: [file], title: `${deal.co} · ${displayRound}`, text: `${deal.co} ${displayRound} ${formatMoney(deal.amt)}`, url: shareUrl });
       }
     } catch (e) {
       if ((e as Error)?.name !== 'AbortError') setError(isMobile ? '系统分享已取消或不可用，可长按图片保存或复制链接' : '系统分享已取消或不可用，可复制链接或保存图片');
@@ -437,7 +438,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                 <div className="sp-co">{deal.co}</div>
                 <div className="sp-meta">
                   <span>{deal.mkt}</span><i>·</i><span>{themeLabel(deal)}</span><i>·</i>
-                  <span>{dealDateLabel(deal)}</span><i>·</i><span>{deal.round}</span>
+                  <span>{dealDateLabel(deal)}</span><i>·</i><span>{displayRound}</span>
                 </div>
                 <div className="sp-figs">
                   <div>

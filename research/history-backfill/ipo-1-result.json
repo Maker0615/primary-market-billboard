@@ -1,0 +1,512 @@
+[
+  {
+    "id": 1000,
+    "co": "Aktis Oncology, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020-08","round":"Series Seed","amt":"$5.0 million（净收益）","amtUSDm":5,"investors":"未完整披露","url":"https://content.edgar-online.com/ExternalLink/EDGAR/0001193125-25-326780.html?hash=f78fcca724048f59c0b637e0881d42340680510885799a82f3abefaac995d042&dest=d875386dex35_htm#d875386dex35_htm#56"},
+      {"date":"2021-03","round":"Series A","amt":"$72 million","amtUSDm":72,"investors":"MPM Capital、EcoR1 Capital、Novartis、Bristol Myers Squibb等","url":"https://cen.acs.org/pharmaceuticals/oncology/Aktis-raises-funds-strikes-deals/100/i30"},
+      {"date":"2022-08","round":"Series A Extension","amt":"$84 million","amtUSDm":84,"investors":"Novartis、Bristol Myers Squibb、Merck & Co.等","url":"https://cen.acs.org/pharmaceuticals/oncology/Aktis-raises-funds-strikes-deals/100/i30"},
+      {"date":"2024-05","round":"Series A-1","amt":"$10.0 million","amtUSDm":10,"investors":"Eli Lilly and Company","url":"https://investors.aktisoncology.com/node/6736/html#64"},
+      {"date":"2024-09","round":"Series B","amt":"$175.0 million","amtUSDm":175,"investors":"RA Capital Management、RTW Investments、Janus Henderson、EcoR1 Capital、MPM BioImpact、Vida Ventures、T. Rowe Price等","url":"https://investors.aktisoncology.com/node/6736/html#64"}
+    ],
+    "businessSources": [{"label":"Aktis招股书优先股融资披露","url":"https://investors.aktisoncology.com/node/6736/html#64"}],
+    "queries": ["Aktis Oncology pre-IPO financing Series A Series B funding","Aktis Oncology $84 million Series A $175 million Series B investors","Aktis Oncology $84.1 million Series A August 2022 investors","Aktis Oncology $10 million Series A-1 Lilly May 2024","Aktis Oncology Series Seed $5 million 2020"],
+    "notes": "SEC披露将2020年种子轮、2021年A轮、2022年扩展、2024年A-1及B轮区分；按各次实际发行列示，未把IPO计入。"
+  },
+  {
+    "id": 1001,
+    "co": "Veradermics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2021-09","round":"Series A-1/A-2/A-3","amt":"$22,238,328","amtUSDm":22.238328,"investors":"未完整披露","url":"https://nasaaefd.org/FormD/ViewFiling?EFDID=392398&Accession=0001827635-21-000003"},
+      {"date":"2023-04","round":"Series A-4","amt":"$15.0 million","amtUSDm":15,"investors":"未完整披露","url":"https://ir.veradermics.com/node/6511/html#48"},
+      {"date":"2024-11","round":"Series B（2024-11至2025-02多次交割）","amt":"$75.0 million","amtUSDm":75,"investors":"Connecticut Innovations、Longitude Capital、Osage University Partners、PhiFund Ventures、Surveyor Capital、Suvretta Capital Management等","url":"https://ir.veradermics.com/node/6511/html#48"},
+      {"date":"2025-10","round":"Series C","amt":"$150 million","amtUSDm":150,"investors":"SR One领投，Invus、Marshall Wace、Suvretta Capital Management、abrdn、LifeSci Venture Partners、Columbia Threadneedle、Viking Global Investors、Longitude Capital、Surveyor Capital等参与","url":"https://ir.veradermics.com/news-releases/news-release-details/veradermics-announces-oversubscribed-150-million-series-c"}
+    ],
+    "businessSources": [{"label":"Veradermics Series C官方公告","url":"https://ir.veradermics.com/news-releases/news-release-details/veradermics-announces-oversubscribed-150-million-series-c"}],
+    "queries": ["Veradermics pre-IPO financing funding Series A","Veradermics Series A Series B financing amount investors","Veradermics $150 million Series C October 2025 press release","Veradermics $75 million Series B 2024 investors"],
+    "notes": "A轮早期三次发行按Form D合计；B轮跨2024-11至2025-02交割，保留首轮月份并在轮次中注明。"
+  },
+  {
+    "id": 1002,
+    "co": "Eikon Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2021-05","round":"Series A","amt":"$148 million","amtUSDm":148,"investors":"The Column Group领投，Foresite Capital、Innovation Endeavors、Lux Capital等参投","url":"https://cendev.acs.org/biological-chemistry/biotechnology/Eikon-debuts-148-million-Perlmutter/99/i17"},
+      {"date":"2022-01","round":"Series B","amt":"$517.8 million","amtUSDm":517.8,"investors":"T. Rowe Price、UC Investments等新投资方及The Column Group等A轮老股东参与","url":"https://www.businesswire.com/news/home/20220106005390/en/Eikon-Therapeutics-Announces-%24517.8-Million-Series-B-Raise-and-Expansion-of-Executive-Leadership-Team"},
+      {"date":"2023-06","round":"Series C（首关）","amt":"近$106 million","amtUSDm":106,"investors":"现有投资者及多家新战略投资者参与（未披露领投方）","url":"https://investors.eikontx.com/node/6626/pdf"},
+      {"date":"2025-02","round":"Series D","amt":"$350.7 million","amtUSDm":350.7,"investors":"Lux Capital、Alexandria Venture Investments、AME Cloud Ventures、The Column Group、Foresite Capital、General Catalyst、StepStone、T. Rowe Price、UC Investments等","url":"https://www.pharmexec.com/view/eikon-therapeutics-raises-350-million-series-d-funding-advance-oncology-pipeline"}
+    ],
+    "businessSources": [{"label":"Eikon Series C公司公告","url":"https://investors.eikontx.com/node/6626/pdf"}],
+    "queries": ["Eikon Therapeutics pre-IPO financing Series A B C D","Eikon Therapeutics $106 million Series C 2023 $350.7 million Series D","Eikon Therapeutics $350.7 million Series D 2025 official"],
+    "notes": "确认financingCandidates为同一主体，保留既有A-C轮并合并D轮；C轮金额仅为首关。"
+  },
+  {
+    "id": 1003,
+    "co": "SpyGlass Pharma, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2019","round":"Seed（A轮前）","amt":"$0.7 million","amtUSDm":0.7,"investors":"未披露","url":"http://biobase.whitefordresearch.com/companies/spyglass-pharma"},
+      {"date":"2019-05","round":"Series A（多次交割完成）","amt":"$6,032,352","amtUSDm":6.032352,"investors":"未完整披露","url":"https://content.edgar-online.com/ExternalLink/EDGAR/0001628280-26-004091.html?hash=805e6688adc090b28dc6e92142d40545acf97d7cefa74865d2c6d19ccb115310&dest=exhibit102-sx1a_htm#exhibit102-sx1a_htm#48"},
+      {"date":"2021-01","round":"Series B","amt":"$27.5 million","amtUSDm":27.5,"investors":"未完整披露","url":"https://www.vcbeathealth.com/article/13467"},
+      {"date":"2023-07","round":"Series C-1","amt":"$40.0 million","amtUSDm":40,"investors":"未完整披露","url":"https://ir.spyglasspharma.com/node/6726/html#40"},
+      {"date":"2025-03","round":"Series C-2（里程碑交割）","amt":"$50.0 million","amtUSDm":50,"investors":"未完整披露","url":"https://ir.spyglasspharma.com/node/6726/html#40"},
+      {"date":"2025-05","round":"Series D（2025-05至2025-06交割）","amt":"约$77.3 million","amtUSDm":77.3,"investors":"Sands Capital领投，Gilde Healthcare及NEA、RA Capital、Vensana Capital、Samsara BioCapital、Vertex Ventures HC等现有投资方参与","url":"https://www.sec.gov/Archives/edgar/data/1778922/000177892226000020/sgp-20251231.htm#27"}
+    ],
+    "businessSources": [{"label":"SpyGlass招股书公司历史与融资","url":"https://www.sec.gov/Archives/edgar/data/1778922/000162828026004091/spyglass-sx1a.htm#25"}],
+    "queries": ["SpyGlass Pharma pre-IPO financing Series A B C funding","SpyGlass Pharma funding $ Series A Series B Series C investors","SpyGlass Pharma $75 million Series D investors","SpyGlass Pharma Series A $6 million May 2019","SpyGlass Pharma Series C-2 $50 million March 2025","SpyGlass Pharma $77.3 million Series D SEC"],
+    "notes": "按SEC将C轮拆为C-1/C-2，D轮采用SEC约77.3M总对价而非新闻稿75M标题口径；补入初始种子轮。"
+  },
+  {
+    "id": 1004,
+    "co": "AgomAb Therapeutics NV",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2019-04","round":"Series A","amt":"€21 million","amtUSDm":23.5,"investors":"V-Bio Ventures与Advent France Biotechnology共同领投，Boehringer Ingelheim Venture Fund、Omnes、Pontifax参投","url":"https://v-bio.ventures/wp-content/uploads/2019/04/190403_Press_release_Agomab_final.pdf"},
+      {"date":"2021-03","round":"Series B","amt":"$74 million","amtUSDm":74,"investors":"Redmile Group领投，Cormorant Asset Management及Advent France Biotechnology、Andera Partners、Boehringer Ingelheim Venture Fund、Omnes Capital、Pontifax、V-Bio Ventures等参与","url":"https://agomab.com/wp-content/uploads/2021/03/20210310_AgomAb_Series-B-Final.pdf"},
+      {"date":"2022-07","round":"Series B Extension","amt":"$40.5 million（€38.4 million）","amtUSDm":40.5,"investors":"未完整披露","url":"https://agomab.com/2022/07/"},
+      {"date":"2023-10","round":"Series C","amt":"$100 million（€94.9 million）","amtUSDm":100,"investors":"Fidelity Management & Research Company领投，EQT Life Sciences、Canaan、Dawn Biopharma（KKR）及现有投资方参与","url":"https://www.agomab.com/wp-content/uploads/2023/10/20231011_Agomab-Series-C_FINAL.pdf#new_tab"},
+      {"date":"2024-10","round":"Series D","amt":"$89 million（€82.1 million）","amtUSDm":89,"investors":"Sanofi、Invus等新投资方及现有投资方","url":"https://agomab01-a405198c5a-abf8c4eyf4e4gace.z02.azurefd.net/wp-content/uploads/2024/10/20241025_Agomab-Series-D_Final.pdf#new_tab"}
+    ],
+    "businessSources": [{"label":"AgomAb Series C官方公告","url":"https://www.agomab.com/wp-content/uploads/2023/10/20231011_Agomab-Series-C_FINAL.pdf#new_tab"}],
+    "queries": ["AgomAb Therapeutics pre-IPO financing Series A B C funding","AgomAb Therapeutics 2019 Series A 2021 Series B 2023 Series C 2024 Series D amounts","AgomAb $74 million Series B 2021 investors","AgomAb $100 million Series C October 2023 investors","AgomAb $89 million Series D October 2024 investors"],
+    "notes": "A轮美元折算仅有现有融资库支持，原始金额保留欧元；B轮扩展与原始B轮分开列示。"
+  },
+  {
+    "id": 1005,
+    "co": "Generate Biomedicines, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020-09","round":"创始股权融资","amt":"$50 million","amtUSDm":50,"investors":"Flagship Pioneering","url":"https://home.dartmouth.edu/news/2020/10/tech-transfer-helps-professor-launch-start"},
+      {"date":"2021-11","round":"Series B","amt":"$370 million","amtUSDm":370,"investors":"Flagship Pioneering、ADIA全资子公司及多家机构共同投资方","url":"https://generatebiomedicines.com/news-releases/generate-biomedicines-announces-first-external-equity-raise-of-370-million-to-advance-its-drug-generation-platform/"},
+      {"date":"2023-09","round":"Series C","amt":"$273 million","amtUSDm":273,"investors":"Amgen、NVentures、MAPS Capital、Pictet Alternative Advisors、Flagship Pioneering及B轮投资方等","url":"https://generatebiomedicines.com/news-releases/series-c-financing-announcement/?trk=article-ssr-frontend-pulse_little-text-block"}
+    ],
+    "businessSources": [{"label":"Generate Series C官方公告","url":"https://generatebiomedicines.com/news-releases/series-c-financing-announcement/?trk=article-ssr-frontend-pulse_little-text-block"}],
+    "queries": ["Generate Biomedicines pre-IPO financing Series A B C funding","Generate Biomedicines Series A $ Series B $370 million Series C $273 million","Generate Biomedicines $50 million Flagship 2020 launch"],
+    "notes": "公司称2021年B轮为首次外部股权融资，故2020年Flagship资金列为创始股权融资而非另造A轮；合作里程碑款未计入。"
+  },
+  {
+    "id": 1006,
+    "co": "MiniMed Group, Inc.",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessSources": [{"label":"MiniMed招股书（Medtronic分拆）","url":"https://www.sec.gov/Archives/edgar/data/2062583/000162828026010862/minimedgroupincs-1a2.htm"}],
+    "queries": ["MiniMed Group Medtronic pre-IPO equity financing funding","MiniMed Group Medtronic pre-IPO preferred stock equity investment","MiniMed Medtronic preferred stock financing before IPO","MiniMed pre-IPO private placement equity"],
+    "notes": "实际检索招股书及公司名+上市前融资；未发现独立公开股权融资公告。其为Medtronic糖尿病业务分拆，上市前Net parent investment及分拆安排不当作外部融资，IPO及后续exchange offer均排除。"
+  },
+  {
+    "id": 1007,
+    "co": "Swarmer, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2024-09","round":"Seed","amt":"$2.7 million","amtUSDm":2.7,"investors":"R-G.AI领投，Green Flag Ventures、Radius Capital、Network VC等参与","url":"https://seedtable.com/companies/swarmer/funding-rounds/seed-2024-09"},
+      {"date":"2025-09","round":"Series A","amt":"$15 million","amtUSDm":15,"investors":"Broadband Capital Investments领投，R-G.AI、D3 Ventures、Green Flag Ventures、Radius Capital、Network VC参与","url":"https://swarmer.com/news/swarmer-ukraines-leading-drone-autonomy-and-swarming-company-announces-15m-series-a-led-by-us-investors/"}
+    ],
+    "businessSources": [{"label":"Swarmer Series A官方公告","url":"https://swarmer.com/news/swarmer-ukraines-leading-drone-autonomy-and-swarming-company-announces-15m-series-a-led-by-us-investors/"}],
+    "queries": ["Swarmer Inc drone pre-IPO financing funding seed","Swarmer $2.7 million seed $15 million Series A funding","Swarmer raises $15M Series A September 2025 D3","Swarmer $2.7 million seed September 2024 R-G.AI"],
+    "notes": "仅采用与无人机集群软件公司Swarmer相同主体的种子轮和A轮。"
+  },
+  {
+    "id": 1008,
+    "co": "Alamar Biosciences, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020-05","round":"Series A-1至A-4（合并列示）","amt":"$30.3 million","amtUSDm":30.3,"investors":"Qiming Venture Partners、Illumina Ventures等","url":"https://forgeglobal.com/alamar-biosciences_stock/"},
+      {"date":"2021-09","round":"Series B","amt":"$80 million","amtUSDm":80,"investors":"Sherpa Healthcare Partners领投，Morningside Ventures、Samsara Biocapital、Qiming Venture Partners、Illumina Ventures参与","url":"https://alamarbio.com/wp-content/uploads/2021/09/Alamar-Bio-Press-Release-9-8-21.pdf"},
+      {"date":"2021-10","round":"Series B-Plus","amt":"$10 million","amtUSDm":10,"investors":"未披露","url":"https://forgeglobal.com/alamar-biosciences_stock/"},
+      {"date":"2024-02","round":"Series C","amt":"$128.27 million","amtUSDm":128.27,"val":"$453.99 million（投后）","investors":"Sands Capital、Terra Magnum Capital Partners等领投，Pura Vida Investments、Sherpa Healthcare Partners、ARCH Venture Partners、Qiming Venture Partners等参与","url":"https://forgeglobal.com/alamar-biosciences_stock/"}
+    ],
+    "businessSources": [{"label":"Alamar Series B官方公告","url":"https://alamarbio.com/wp-content/uploads/2021/09/Alamar-Bio-Press-Release-9-8-21.pdf"}],
+    "queries": ["Alamar Biosciences pre-IPO financing Series A B C funding","Alamar Biosciences Series A Series B Series C funding 2024 $128 million","Alamar Biosciences $80 million Series B 2021 investors","Alamar Biosciences $30 million Series A 2020 Qiming"],
+    "notes": "financingCandidates均为Science Corp.，与Alamar主体不符，全部拒绝。A轮各子系列按公开资本表合并，B-Plus单列。"
+  },
+  {
+    "id": 1009,
+    "co": "Kailera Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2024-10","round":"Series A","amt":"$400 million","amtUSDm":400,"investors":"Atlas Venture、Bain Capital Life Sciences、RTW Investments共同领投，Lyra Capital参投","url":"https://investors.kailera.com/news-releases/news-release-details/kailera-therapeutics-launches-400-million-series-financing"},
+      {"date":"2025-10","round":"Series B","amt":"$600 million","amtUSDm":600,"investors":"Bain Capital Private Equity领投，Adage Capital Management、CPP Investments、Invus、Janus Henderson、Perseverance Capital、QIA、Royalty Pharma、Surveyor Capital、T. Rowe Price及Atlas Venture、Bain Capital Life Sciences、RTW Investments、Sirona Capital等参与","url":"https://investors.kailera.com/news-releases/news-release-details/kailera-therapeutics-announces-600-million-series-b-financing"}
+    ],
+    "businessSources": [{"label":"Kailera Series B官方公告","url":"https://investors.kailera.com/news-releases/news-release-details/kailera-therapeutics-announces-600-million-series-b-financing"}],
+    "queries": ["Kailera Therapeutics pre-IPO financing Series A B funding","Kailera Therapeutics $600 million Series B October 2025 investors","Kailera Therapeutics $400 million Series A October 2024"],
+    "notes": "确认候选为同一主体，保留A轮并合并2025年B轮。"
+  },
+  {
+    "id": 1010,
+    "co": "Avalyn Pharma Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2017-05","round":"Series A","amt":"$62M","amtUSDm":62,"investors":"F-Prime Capital Partners与Edmond de Rothschild Investment Partners领投，Novo A/S、RiverVest Venture Partners、TPG Biotech参投（当时名为Genoa Pharmaceuticals）","url":"https://www.novoholdings.dk/wp-content/uploads/2019/09/genoa_press_release_final_may_15_2017.pdf"},
+      {"date":"2020-04","round":"Series B","amt":"$35.5M","amtUSDm":35.5,"investors":"Norwest Venture Partners领投，Pivotal bioVenture Partners、F-Prime Capital、Novo Holdings、RiverVest Venture Partners、TPG Biotech参与","url":"https://www.businesswire.com/news/home/20200427005818/en/Avalyn-Pharma-Secures-35.5-Million-Series-Financing"},
+      {"date":"2023-09","round":"Series C","amt":"$175M","amtUSDm":175,"investors":"Perceptive Xontogeny Venture Funds、SR One、Eventide Asset Management共同领投，Novo Holdings、Norwest、F-Prime、Pivotal、RiverVest等新老股东参投","url":"https://www.dlapiper.com/en/news/2023/11/dla-piper-advises-sr-one-in-co-leading-series-c-financing"},
+      {"date":"2025-07","round":"Series D","amt":"$100 million","amtUSDm":100,"investors":"Suvretta Capital Management与SR One共同领投，Novo Holdings、F-Prime、Perceptive、Norwest、Eventide、Wellington、Vida Ventures等参与","url":"https://investor.wedbush.com/wedbush/article/gnwcq-2025-7-22-avalyn-completes-oversubscribed-100-million-series-d-financing-to-further-advance-clinical-development-of-novel-inhaled-therapies-for-pulmonary-fibrosis"}
+    ],
+    "businessSources": [{"label":"Avalyn Series D公告","url":"https://investor.wedbush.com/wedbush/article/gnwcq-2025-7-22-avalyn-completes-oversubscribed-100-million-series-d-financing-to-further-advance-clinical-development-of-novel-inhaled-therapies-for-pulmonary-fibrosis"}],
+    "queries": ["Avalyn Pharma pre-IPO financing Series A B C D","Avalyn Pharma Series A $62 million 2017","Avalyn Pharma Series C $175 million 2023","Avalyn Pharma Series D $100 million 2025 investors"],
+    "notes": "确认候选为同一主体；Genoa Pharmaceuticals为Avalyn前身，A轮保留并注明名称变更。"
+  },
+  {
+    "id": 1011,
+    "co": "Hemab Therapeutics Holdings",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020-12","round":"创始/种子投资","amt":"未披露","investors":"Novo Seeds（Novo Holdings）","url":"https://www.hemab.com/news-items/novo-holdings-creates-new-rare-bleeding-disorder-company-hemab"},
+      {"date":"2021-07","round":"Series A","amt":"$55 million","amtUSDm":55,"investors":"Novo Holdings、HealthCap、RA Capital Management","url":"https://www.hemab.com/news-items/hemab-raises-us-55m-series-a-to-advance-next-generation-therapeutics-for-bleeding-and-thrombosis-disorders"},
+      {"date":"2023-02","round":"Series B","amt":"$135 million","amtUSDm":135,"investors":"Access Biotechnology领投，Deep Track Capital、Avoro Ventures、Invus、Rock Springs Capital、Maj Invest Equity及Novo Holdings、RA Capital、HealthCap参与","url":"https://www.hemab.com/news-items/hemab-therapeutics-announces-135m-series-b-financing-to-advance-first-prophylactic-treatments-for-underserved-bleeding-and-thrombotic-disorders"},
+      {"date":"2025-10","round":"Series C","amt":"$157 million","amtUSDm":157,"investors":"Sofinnova Partners、全球长线资产管理公司、全球主权财富基金、Avoro Capital Advisors等","url":"https://www.hemab.com/news-items/hemab-therapeutics-announces-157-million-series-c-financing-to-advance-next-generation-treatments-for-underserved-bleeding-disorders"}
+    ],
+    "businessSources": [{"label":"Hemab Series C官方公告","url":"https://www.hemab.com/news-items/hemab-therapeutics-announces-157-million-series-c-financing-to-advance-next-generation-treatments-for-underserved-bleeding-disorders"}],
+    "queries": ["Hemab Therapeutics pre-IPO financing Series A B C","Hemab Therapeutics Series A $50.9 million 2021","Hemab Therapeutics $135 million Series B 2023 investors","Hemab Therapeutics Series C financing"],
+    "notes": "Hemab ApS于2026年重组为Hemab Therapeutics Holdings，属于同一经营主体的上市前历史；A轮公告55M与SEC约定总额口径不同，采用公司公告口径。"
+  },
+  {
+    "id": 1012,
+    "co": "Seaport Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2024-04","round":"Series A","amt":"$100 million","amtUSDm":100,"investors":"ARCH Venture Partners、Sofinnova Investments、Third Rock Ventures等","url":"https://content-archive.fast-edgar.com/20240409/AQ22O22CZZ2RC2Z222ZK22YRSPG9OZ22326Q/d798323dex991.htm"},
+      {"date":"2024-10","round":"Series B","amt":"$225 million","amtUSDm":225,"investors":"General Atlantic领投，T. Rowe Price、Foresite Capital、Invus、Goldman Sachs Alternatives、CPP Investments等参与","url":"https://content-archive.fast-edgar.com/20241021/AB2ZO22EZZ2R49Z2229K2ZYMSRG9ZZ223S62/d891953dex991.htm"}
+    ],
+    "businessSources": [{"label":"PureTech公告：Seaport Series B","url":"https://content-archive.fast-edgar.com/20241021/AB2ZO22EZZ2R49Z2229K2ZYMSRG9ZZ223S62/d891953dex991.htm"}],
+    "queries": ["Seaport Therapeutics pre-IPO financing Series A B","Seaport Therapeutics $100 million Series A investors April 2024","Seaport Therapeutics $225 million Series B October 2024 investors"],
+    "notes": "financingCandidates均为T-Therapeutics，与Seaport主体不符，全部拒绝。"
+  },
+  {
+    "id": 1013,
+    "co": "Odyssey Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2021-12","round":"Series A","amt":"$218M","amtUSDm":218,"investors":"OrbiMed Advisors领投，SR One Capital Management联合领投，Foresite Capital等参与","url":"https://odysseytx.com/odyssey-therapeutics-announces-218-million-series-a-financing-to-advance-next-generation-inflammation-and-oncology-medicines/"},
+      {"date":"2022-10","round":"Series B","amt":"$168M","amtUSDm":168,"investors":"General Catalyst领投，现有投资者及部分新机构投资者和共同基金参与","url":"https://www.biospace.com/odyssey-therapeutics-announces-oversubscribed-168-million-series-b-financing"},
+      {"date":"2023-10","round":"Series C（2023-10至2024-08多次交割）","amt":"$117.2 million","amtUSDm":117.2,"investors":"未完整披露","url":"https://content-archive.fast-edgar.com/20260617/AJ22C22EZZ2R82ZA22ZD2MYSEU4D4Z22Z286/#item_6_exhibit#21"},
+      {"date":"2024-11","round":"Series C-1","amt":"$7.5 million","amtUSDm":7.5,"investors":"一家投资方（未披露）","url":"https://content-archive.fast-edgar.com/20260617/AJ22C22EZZ2R82ZA22ZD2MYSEU4D4Z22Z286/#item_6_exhibit#21"},
+      {"date":"2025-09","round":"Series D","amt":"$213 million","amtUSDm":213,"investors":"Affinity Asset Advisors、Dimension Capital、Jeito Capital、Lightspeed Ventures、TPG Life Sciences Innovations、Wedbush Healthcare Partners等新投资方及全部现有投资方","url":"https://odysseytx.com/odyssey-therapeutics-announces-oversubscribed-213-million-series-d-financing-to-advance-clinical-pipeline-for-autoimmune-diseases/"}
+    ],
+    "businessSources": [{"label":"Odyssey Series D官方公告","url":"https://odysseytx.com/odyssey-therapeutics-announces-oversubscribed-213-million-series-d-financing-to-advance-clinical-pipeline-for-autoimmune-diseases/"}],
+    "queries": ["Odyssey Therapeutics pre-IPO financing Series A B C D","Odyssey Therapeutics Series C financing","Odyssey Therapeutics $117.2 million Series C"],
+    "notes": "保留候选A/B/D轮，补入招股书披露的C及C-1；C轮跨期交割以首轮月份列示。"
+  },
+  {
+    "id": 1014,
+    "co": "Mobia Medical, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2013-03","round":"Seed","amt":"$3 million","amtUSDm":3,"investors":"未完整披露","url":"https://multiples.vc/private-comps/microtransponder"},
+      {"date":"2022-09","round":"Series E（含首关及追加）","amt":"$73 million","amtUSDm":73,"investors":"US Venture Partners领投，GPG Ventures、Exceller Hunt Ventures、Osage University Partners、Action Potential Venture Capital、The Vertical Group等参与","url":"https://biotech-insider.com/microtransponder-grabs-macro-funding-round-with-73m-for-stroke-rehab-neurostimulator/"},
+      {"date":"2025-03","round":"Series F（2025-03及2025-10交割）","amt":"$65.0 million","amtUSDm":65,"investors":"US Venture Partners、The Vertical Group、Osage University Partners、Longitude Capital、Exceller Hunt Ventures等","url":"https://fiercebiotech.dev.qtxquartz.com/medtech/microtransponder-nets-65m-stroke-rehabilitation-neurostimulator"}
+    ],
+    "businessSources": [{"label":"Mobia招股书：原MicroTransponder公司文件","url":"https://www.sec.gov/Archives/edgar/data/1489993/000162828026025811/exhibit31-sx1.htm"}],
+    "queries": ["Mobia Medical pre-IPO financing funding","MicroTransponder Mobia Medical Series E Series F financing","MicroTransponder $53 million Series E 2022 investors","Mobia Medical $65 million Series F 2025"],
+    "notes": "Mobia前身MicroTransponder, Inc.，名称由SEC公司文件确认。E轮首关53M后追加20M，按最终73M列示，避免重复。"
+  },
+  {
+    "id": 1015,
+    "co": "GMR Solutions, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2024-04","round":"Series B优先股及权证（重组融资）","amt":"$935 million","amtUSDm":935,"investors":"KKR Funds及部分现有贷款人/债券持有人（详见招股书）","url":"https://s4.biz.itc.cn/us/2026/0514/19442830.html#46"}
+    ],
+    "businessSources": [{"label":"GMR Solutions招股书Series B优先股披露","url":"https://s4.biz.itc.cn/us/2026/0514/19442830.html#46"}],
+    "queries": ["GMR Solutions Global Medical Response pre-IPO financing equity funding","GMR Solutions Series A preferred stock","GMR Solutions $134.6 million Series B preferred stock","GMR Solutions Series B Preferred KKR 2024"],
+    "notes": "该笔为优先股和权证购买，属于股权资本而非纯债权；总对价含用于偿还二 lien 贷款及交换其他证券的部分，未把IPO同步私募或IPO本身列入。"
+  },
+  {
+    "id": 1016,
+    "co": "Exyn Technologies, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2019","round":"Series A","amt":"$16.7 million","amtUSDm":16.7,"investors":"In-Q-Tel、Anzu Partners、Centricus、Ben Franklin Technology Center等","url":"https://www.exyn.com/about/company#board_and_advisors"},
+      {"date":"2022-12","round":"Series B","amt":"$35 million","amtUSDm":35,"investors":"Reliance Industries、IP Group、Anzu Partners、In-Q-Tel等","url":"https://pci.upenn.edu/exyn-technologies-secures-35m-in-series-b-funding/"},
+      {"date":"2024","round":"Series B追加发行","amt":"$5,000,000","amtUSDm":5,"investors":"未披露","url":"https://content.edgar-online.com/ExternalLink/EDGAR/0001104659-26-058285.html?hash=da487d127c07e08959c242dda25a6e5c10029e3a54c2e03714a1929c05e04fc7&dest=tm2525579d32_ex10-47_htm#tm2525579d32_ex10-47_htm#40"}
+    ],
+    "businessSources": [{"label":"Exyn公司历史","url":"https://www.exyn.com/about/company#board_and_advisors"}],
+    "queries": ["Exyn Technologies pre-IPO financing Series A B","Exyn Technologies $16 million Series A 2018","Exyn Technologies $35 million Series B","Exyn Technologies Series B $ funding"],
+    "notes": "公司历史写2019年16+M，具体16.7M由公开融资数据库交叉核对；2024年B轮追加按SEC实际总收益单列。"
+  },
+  {
+    "id": 1017,
+    "co": "Parabilis Medicines, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2016-06","round":"Series A","amt":"$11M","amtUSDm":11,"investors":"Deerfield Management领投","url":"https://multiples.vc/private-comps/fogpharma"},
+      {"date":"2018-05","round":"Series B","amt":"$66M","amtUSDm":66,"investors":"6 Dimensions Capital领投，GV、药明康德企业风投、Nan Fung Group、Blue Pool Capital、Horizons Ventures、Leerink Partners、Deerfield、博裕资本等参与","url":"https://globalventuring.com/blog/2018/05/17/fogpharma-advances-to-66m-series-b/"},
+      {"date":"2021-03","round":"Series C","amt":"$107M","amtUSDm":107,"investors":"venBio Partners领投，GV、HBM、Blue Pool、Casdin、Invus、T. Rowe Price、Farallon、Cormorant、Deerfield、6 Dimensions等参与","url":"http://parabilismed.com/press-release/fogpharma-announces-107-million-series-c-financing-to-advance-direct-%ce%b2-catenin-antagonist-and-universal-druggability-platform/#main"},
+      {"date":"2022-11","round":"Series D","amt":"$178M","amtUSDm":178,"val":"投后估值约3.98亿美元","investors":"ARCH Venture Partners、Invus领投，Fidelity、GV、HBM、Casdin、Cormorant、Deerfield、Farallon、Milky Way、PagsGroup、T. Rowe Price、venBio等参与","url":"https://www.goodwinlaw.com/en/news-and-events/news/2022/11/11_22-fogpharma-announces-178-million-series-d"},
+      {"date":"2024-03","round":"Series E","amt":"$145M","amtUSDm":145,"investors":"Nextech Invest领投，RA Capital、Rock Springs、General Catalyst、Marshall Wace、Samsara、Foresite、Symbiosis、Catalio等参与","url":"https://investors.parabilismed.com/news-releases/news-release-details/fogpharma-announces-145-million-financing-support-ongoing"},
+      {"date":"2026-01","round":"Series F","amt":"$305M","amtUSDm":305,"investors":"RA Capital、Fidelity与Janus Henderson共同领投，Frazier Life Sciences、Soleus Capital等新投资方及venBio、Cormorant、ARCH、GV等老股东参与","url":"https://investors.parabilismed.com/news-releases/news-release-details/parabilis-medicines-announces-oversubscribed-305-million"}
+    ],
+    "businessSources": [{"label":"Parabilis Series F官方公告","url":"https://investors.parabilismed.com/news-releases/news-release-details/parabilis-medicines-announces-oversubscribed-305-million"}],
+    "queries": ["Parabilis Medicines FogPharma pre-IPO financing Series A B C D E F","Parabilis FogPharma $145 million Series E 2024 investors","Parabilis Medicines $305 million Series F 2026","Parabilis Medicines FogPharma Series D valuation $398 million"],
+    "notes": "FogPharma为Parabilis前身，候选同一主体；保留全部既有历史并采用更新后的公司官方E/F轮链接。"
+  },
+  {
+    "id": 1018,
+    "co": "Kardigan, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2025-01","round":"Series A","amt":"$300 million","amtUSDm":300,"investors":"Perceptive Advisors、ARCH Venture Partners、Sequoia Heritage共同领投","url":"https://www.kardigan.bio/press-release/kardigan-launches-with-industry-leading-team-to-modernize-cardiovascular-drug-development-with-late-stage-portfolio-of-personalized-medicines/"},
+      {"date":"2025-10","round":"Series B","amt":"$254 million","amtUSDm":254,"investors":"Fidelity Management & Research Company、T. Rowe Price Investment Management、ARCH Venture Partners、Sequoia Heritage等","url":"https://www.kardigan.bio/wp-content/uploads/2025/10/Kardigan_Series_B_Financing_Press_Release_101425.pdf"}
+    ],
+    "businessSources": [{"label":"Kardigan Series B官方公告","url":"https://www.kardigan.bio/wp-content/uploads/2025/10/Kardigan_Series_B_Financing_Press_Release_101425.pdf"}],
+    "queries": ["Kardigan pre-IPO financing Series A B","Kardigan $254 million Series B October 2025 investors","Kardigan $300 million Series A January 2025 investors"],
+    "notes": "确认候选为同一主体，保留A轮并补入2025年B轮。"
+  },
+  {
+    "id": 1019,
+    "co": "Scribe Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020-10","round":"Series A","amt":"$20 million","amtUSDm":20,"investors":"Andreessen Horowitz","url":"https://cen.acs.org/articles/98/web/2020/10/Scribe-Therapeutics-launches-explore-next.html"},
+      {"date":"2021-03","round":"Series B","amt":"$100 million","amtUSDm":100,"investors":"未完整披露","url":"https://cen.acs.org/pharmaceuticals/gene-therapy/CasX-startScribe-Therapeutics-raises-100/99/i12?utm_campaign=CEN&utm_content=pos3&utm_medium=YMAL&utm_source=YMAL"}
+    ],
+    "businessSources": [{"label":"Scribe公司新闻室","url":"https://www.scribetx.com/newsroom/scribe-therapeutics-reports-second-quarter-2026-financial-results-and-recent-corporate-highlights"}],
+    "queries": ["Scribe Therapeutics pre-IPO financing Series A B","Scribe Therapeutics $20 million Series A $100 million Series B investors","Scribe Therapeutics funding 2024 2025","Scribe Therapeutics Series C financing 2025 2026"],
+    "notes": "检索未发现2021年B轮之后、IPO之前的独立公开股权融资；CIRM资助和IPO同步私募未混入。"
+  },
+  {
+    "id": 1020,
+    "co": "Apnimed, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2018-06","round":"Series A","amt":"$5.08 million","amtUSDm":5.08,"investors":"未披露","url":"https://www.nasdaqprivatemarket.com/company/apnimed/"},
+      {"date":"2018-08","round":"Series A追加","amt":"$4.50 million","amtUSDm":4.5,"investors":"未披露","url":"https://www.nasdaqprivatemarket.com/company/apnimed/"},
+      {"date":"2019-01","round":"Series A追加","amt":"$10.00 million","amtUSDm":10,"investors":"未披露","url":"https://www.nasdaqprivatemarket.com/company/apnimed/"},
+      {"date":"2019-08","round":"Series A追加","amt":"$6.00 million","amtUSDm":6,"investors":"未披露","url":"https://www.nasdaqprivatemarket.com/company/apnimed/"},
+      {"date":"2020-03","round":"Series B","amt":"$15.00 million","amtUSDm":15,"investors":"未披露","url":"https://www.nasdaqprivatemarket.com/company/apnimed/"},
+      {"date":"2021-03","round":"Series B追加","amt":"$25 million","amtUSDm":25,"investors":"Morningside Ventures领投，Seligman Investments、Tao Capital Partners参与","url":"https://apnimed.com/article/apnimed-closes-series-b-financing-to-advance-once-daily-oral-medication-for-obstructive-sleep-apnea-osa/#primary"},
+      {"date":"2022","round":"Series C（多次交割）","amt":"$142.25 million","amtUSDm":142.25,"investors":"Sectoral Asset Management领投，Alpha Wave Global等新老投资方参与","url":"https://www.nasdaqprivatemarket.com/company/apnimed/"},
+      {"date":"2025-04","round":"Series D","amt":"$16.50 million","amtUSDm":16.5,"investors":"未披露","url":"https://www.nasdaqprivatemarket.com/company/apnimed/"}
+    ],
+    "businessSources": [{"label":"Apnimed Series C官方公告","url":"https://apnimed.com/article/apnimed-announces-62-5-million-series-c-financing-to-advance-development-of-novel-pharmaceutical-treatments-for-obstructive-sleep-apnea-osa-and-related-sleep-disorders/"}],
+    "queries": ["Apnimed pre-IPO financing Series A B C D","Apnimed $62 million Series C 2022 financing","Apnimed $25 million Series B 2021 financing","Apnimed $79.75 million Series C","Apnimed Series D 2025 $16.5 million"],
+    "notes": "Nasdaq Private Market列示C轮37.5+25+79.75三次交割，合并为142.25M；公司公告的62.5M为其中已承诺部分，未重复相加。"
+  },
+  {
+    "id": 1021,
+    "co": "Attovia Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2023-06","round":"Series A","amt":"$60 million","amtUSDm":60,"investors":"Frazier Life Sciences领投，venBio、Illumina Ventures参投","url":"https://www.caplight.com/company/attovia"},
+      {"date":"2024-05","round":"Series B","amt":"$105 million","amtUSDm":105,"investors":"Goldman Sachs Alternatives领投，EcoR1 Capital、Redmile Group、Cormorant、Frazier、Logos、venBio、Nextech、Marshall Wace等参与","url":"https://www.caplight.com/company/attovia"},
+      {"date":"2025-04","round":"Series C","amt":"$90 million","amtUSDm":90,"val":"$379 million（投后）","investors":"Deep Track Capital领投，Vida Ventures、Sanofi Ventures、Mirae Asset Capital Life Science等参与","url":"https://multiples.vc/private-comps/attovia-therapeutics#public-comparables"}
+    ],
+    "businessSources": [{"label":"Attovia新闻与融资公告","url":"https://www.attovia.com/news-media/"}],
+    "queries": ["Attovia Therapeutics pre-IPO financing Series A B C","Attovia Therapeutics Series C $370 million post money valuation","Attovia Therapeutics $90 million Series C post money $379 million"],
+    "notes": "确认候选为同一主体；C轮估值采用公开融资数据库更新的约379M投后口径，替代候选中较粗略的370M。"
+  },
+  {
+    "id": 1022,
+    "co": "Braveheart Bio, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2025-11","round":"Series A","amt":"$185 million","amtUSDm":185,"investors":"Andreessen Horowitz、Forbion、OrbiMed领投，Enavate Sciences、Frazier Life Sciences参与","url":"https://ir.braveheart.bio/news-releases/news-release-details/braveheart-bio-launches-185m-series-aiming-transform-care"}
+    ],
+    "businessSources": [{"label":"Braveheart Bio Series A官方公告","url":"https://ir.braveheart.bio/news-releases/news-release-details/braveheart-bio-launches-185m-series-aiming-transform-care"}],
+    "queries": ["Braveheart Bio pre-IPO financing Series A","Braveheart Bio $185 million Series A November 2025 investors"],
+    "notes": "采用Braveheart Bio同名候选；ARTBIO为放射配体公司，主体不同，其候选及历史全部拒绝。"
+  },
+  {
+    "id": 1023,
+    "co": "Latigo Biotherapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2024-02","round":"Series A","amt":"$135 million","amtUSDm":135,"investors":"Westlake Village BioPartners领投，5AM Ventures、Foresite Capital共同领投，Corner Ventures参投","url":"https://investors.latigobio.com/news-releases/news-release-details/latigo-biotherapeutics-debuts-135-million-series-financing"},
+      {"date":"2025-03","round":"Series B","amt":"$150 million","amtUSDm":150,"investors":"Blue Owl Capital旗下基金领投，Deep Track Capital、Access Biotechnology、QIA、Sanofi Ventures、Rock Springs、UPMC Enterprises、Kern Capital等参与","url":"https://investors.latigobio.com/news-releases/news-release-details/latigo-biotherapeutics-closes-150-million-series-b-financing"}
+    ],
+    "businessSources": [{"label":"Latigo Series B官方公告","url":"https://investors.latigobio.com/news-releases/news-release-details/latigo-biotherapeutics-closes-150-million-series-b-financing"}],
+    "queries": ["Latigo Biotherapeutics pre-IPO financing Series A B","Latigo Biotherapeutics $150 million Series B March 2025 investors"],
+    "notes": "确认候选为同一主体，保留A轮并合并B轮。"
+  },
+  {
+    "id": 1024,
+    "co": "BlossomHill Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020-12","round":"Series Angel","amt":"$2.0 million","amtUSDm":2,"investors":"未披露","url":"https://ir.bhtherapeutics.com/node/6511/html#52"},
+      {"date":"2021-03","round":"Series A","amt":"$71 million","amtUSDm":71,"investors":"Cormorant Asset Management领投，Hercules BioVentures Partners、OrbiMed Advisors、Vivo Capital共同领投","url":"https://www.biospace.com/blossomhill-therapeutics-closes-71m-series-a-financing"},
+      {"date":"2023-12","round":"Series B（2023-12至2024-01交割）","amt":"$100 million","amtUSDm":100,"investors":"Colt Ventures、OrbiMed、Vivo Capital、Cormorant Asset Management等","url":"https://sec.gov/Archives/edgar/data/1839970/000119312526177693/0001193125-26-177693.txt#39"},
+      {"date":"2025-12","round":"Series B Extension","amt":"$84 million","amtUSDm":84,"investors":"Janus Henderson、Brahma Capital、Biotrack Capital、Cormorant、OrbiMed、Plaisance Capital Management、Vivo Capital等","url":"https://bhtherapeutics.com/press-releases/blossomhill-therapeutics-announces-84-million-financing-to-accelerate-clinical-stage-pipeline-of-intelligently-designed-cancer-medicines-including-first-in-class-macrocyclic-omni-egfrtm-inhibitor-for/"}
+    ],
+    "businessSources": [{"label":"BlossomHill Series A公告","url":"https://www.biospace.com/blossomhill-therapeutics-closes-71m-series-a-financing"}],
+    "queries": ["BlossomHill Therapeutics pre-IPO financing Series A B","BlossomHill Therapeutics $100 million Series B 2024 $55 million Series A","BlossomHill Therapeutics $71 million Series A","BlossomHill Angel financing","BlossomHill Therapeutics $84 million Series B extension"],
+    "notes": "补入SEC披露的2020年Angel轮及2025年84M B轮扩展；原B轮跨2023-12及2024-01交割，按首轮月份列示。"
+  },
+  {
+    "id": 1025,
+    "co": "Vogenx, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2022-02","round":"Series A","amt":"$11 million","amtUSDm":11,"investors":"未完整披露","url":"https://vogenx.com/category/news/"}
+    ],
+    "businessSources": [{"label":"Vogenx Series A及许可协议公告","url":"https://vogenx.com/category/news/"}],
+    "queries": ["Vogenx pre-IPO financing funding","Vogenx private placement Series A financing","Vogenx $11 million Series A","Vogenx Series B preferred stock financing"],
+    "notes": "公司公告确认2022年11M A轮；可转换债务和IPO不计入hist。"
+  },
+  {
+    "id": 1026,
+    "co": "Electra Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2018","round":"Series A","amt":"$16 million","amtUSDm":16,"investors":"未完整披露","url":"https://profiles.crustdata.com/company/electra-therapeutics"},
+      {"date":"2022-02","round":"Series B","amt":"$84 million","amtUSDm":84,"investors":"Westlake Village BioPartners与OrbiMed共同领投，Redmile Group、Cormorant、Cowen Healthcare Investments、RA Capital、New Leaf Venture Partners参投","url":"https://electra-therapeutics.com/electra-series-b/"},
+      {"date":"2025-10","round":"Series C","amt":"$183 million","amtUSDm":183,"investors":"Nextech与EQT Life Sciences共同领投，Sanofi、HBM、Mubadala Capital及OrbiMed、Redmile、New Leaf、Westlake、Cormorant、Blue Owl、RA Capital等参与","url":"https://electra-therapeutics.com/electra-therapeutics-announces-183-million-series-c-financing-to-advance-first-in-class-sirp-targeted-therapies-for-immune-disorders-and-cancer/"}
+    ],
+    "businessSources": [{"label":"Electra Series C官方公告","url":"https://electra-therapeutics.com/electra-therapeutics-announces-183-million-series-c-financing-to-advance-first-in-class-sirp-targeted-therapies-for-immune-disorders-and-cancer/"}],
+    "queries": ["Electra Therapeutics pre-IPO financing Series A B C","Electra Therapeutics Series A financing","Electra Therapeutics $16 million Series A"],
+    "notes": "保留候选B/C轮并补入A轮；公开融资总额283M与16+84+183一致。"
+  },
+  {
+    "id": 1027,
+    "co": "ADARx Pharmaceuticals, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020","round":"Series A","amt":"$10.5 million","amtUSDm":10.5,"investors":"OrbiMed、Lilly Asia Ventures","url":"https://www.caplight.com/company/adarx-pharmaceuticals"},
+      {"date":"2021-09","round":"Series B","amt":"$75 million","amtUSDm":75,"investors":"SR One Capital Management与OrbiMed Advisors共同领投，Sirona Capital、Lilly Asia Ventures参与","url":"https://www.adarx.com/adarx-raises-75-million-to-advance-growing-pipeline/?trk=article-ssr-frontend-pulse_little-text-block"},
+      {"date":"2023-01","round":"Series B Extension / B-1","amt":"$46 million","amtUSDm":46,"investors":"Ascenta Capital领投，Sirona Capital、OrbiMed、Lilly Asia Ventures、SR One等参与","url":"https://www.crunchbase.com/funding_round/adarx-pharmaceuticals-series-b--dcb42fba"},
+      {"date":"2023-08","round":"Series C","amt":"$200 million","amtUSDm":200,"investors":"Bain Capital Life Sciences与TCGX共同领投，BlackRock、Commodore、Cormorant、HBM、Invus、Marshall Wace、Redmile、T. Rowe Price、Venrock、Vivo及现有投资方参与","url":"https://www.adarx.com/adarx-pharmaceuticals-a-leader-in-next-generation-rna-therapeutics-announces-oversubscribed-200-million-series-c-financing/"}
+    ],
+    "businessSources": [{"label":"ADARx Series C官方公告","url":"https://www.adarx.com/adarx-pharmaceuticals-a-leader-in-next-generation-rna-therapeutics-announces-oversubscribed-200-million-series-c-financing/"}],
+    "queries": ["ADARx Pharmaceuticals pre-IPO financing Series A B C","ADARx Pharmaceuticals Series A financing","ADARx $75 million Series B financing","ADARx Pharmaceuticals $200 million Series C"],
+    "notes": "AbbVie 335M为研发合作首付款，不属于股权融资，未纳入；IPO同步私募亦排除。"
+  },
+  {
+    "id": 1028,
+    "co": "TRex Bio, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2021-06","round":"Series A","amt":"$59 million","amtUSDm":59,"investors":"Eli Lilly、SV Health Investors、Johnson & Johnson Innovation、Pfizer Ventures、Alexandria Venture Investments","url":"https://svhealthinvestors.com/news/trexbio-closes-the-final-tranche-of-59-million-series-a-financing-to-advance-innovation-in-tissue-immunobiology-for-the-treatment-of-cancer-and-inflammatory-diseases/"},
+      {"date":"2024-11","round":"Series B","amt":"$84 million","amtUSDm":84,"investors":"Delos Capital领投，Eli Lilly、SV Health、Polaris Partners、Alexandria Venture Investments等参与","url":"https://investors.trex.bio/node/6611/html#42"},
+      {"date":"2026-01","round":"Series B Extension","amt":"$50 million","amtUSDm":50,"investors":"Janus Henderson、Balyasny、Affinity Asset Advisors及Alexandria、Avego、Delos、Eli Lilly、JJDC、Pfizer Ventures、Polaris、SV Health等","url":"https://www.ropesgray.com/en/news-and-events/news/2026/01/ropes-gray-represents-trex-bio-in-financing"}
+    ],
+    "businessSources": [{"label":"TRex Bio Series B Extension法律事务公告","url":"https://www.ropesgray.com/en/news-and-events/news/2026/01/ropes-gray-represents-trex-bio-in-financing"}],
+    "queries": ["TRex Bio pre-IPO financing Series A B","TRex Bio Series A $59 million Series B","TRex Bio $84 million Series B investors","TRex Bio $50 million 2026 financing"],
+    "notes": "2026年50M明确为B轮扩展，未与2024年84M合并或重复。"
+  },
+  {
+    "id": 1029,
+    "co": "Retension Pharmaceuticals, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2023","round":"Series A（首批交割）","amt":"$7.25 million","amtUSDm":7.25,"investors":"未完整披露","url":"https://ir.retensionpharmaceuticals.com/static-files/83e4b6dd-110a-466a-a7b3-6a5c0e2da63e#38"},
+      {"date":"2024","round":"Series A追加","amt":"$3.75 million","amtUSDm":3.75,"investors":"未完整披露","url":"https://ir.retensionpharmaceuticals.com/static-files/83e4b6dd-110a-466a-a7b3-6a5c0e2da63e#38"},
+      {"date":"2025-04","round":"Series B","amt":"$20.0 million","amtUSDm":20,"investors":"未完整披露","url":"https://ir.retensionpharmaceuticals.com/node/6706/html#49"}
+    ],
+    "businessSources": [{"label":"Retension招股书Series B披露","url":"https://ir.retensionpharmaceuticals.com/node/6706/html#49"}],
+    "queries": ["Retension Pharmaceuticals pre-IPO financing funding","Retension Pharmaceuticals Series A Series B financing amounts","Retension Pharmaceuticals $11 million Series A","Retension Pharmaceuticals $20 million Series B"],
+    "notes": "A轮2023及2024年发行股数对应7.25M与3.75M，合计清算优先额11M；B轮20M为扣费后净收益口径。"
+  },
+  {
+    "id": 1030,
+    "co": "Iambic Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020-04","round":"种子轮","amt":"$300万","amtUSDm":3,"investors":"未披露","url":"https://pitchbook.com/profiles/company/435942-28#overview"},
+      {"date":"2021-07","round":"Series A","amt":"$5,300万","amtUSDm":53,"investors":"Nexus Venture Partners领投，红杉资本、Coatue、OrbiMed、Catalio Capital Management等跟投","url":"https://www.vcbeathealth.com/article/63332"},
+      {"date":"2023-10","round":"Series B","amt":"$1亿","amtUSDm":100,"investors":"Ascenta Capital与Abingworth共同领投，NVIDIA、Illumina Ventures、Gradiant、Shanda及Nexus、红杉、Coatue、OrbiMed等跟投","url":"https://www.iambic.ai/post/series-b"},
+      {"date":"2024-06","round":"Series B Extension","amt":"$5,000万","amtUSDm":50,"investors":"Mubadala Capital与Exor Ventures领投，QIA等参与","url":"https://www.iambic.ai/news"},
+      {"date":"2025-11","round":"新一轮（超额认购）","amt":"超$1亿","amtUSDm":100,"investors":"Abingworth、光大控股全球医疗健康产业基金、Illumina Ventures、Pegasus Tech Ventures、QIA、Regeneron Ventures、红杉资本等新老股东","url":"https://www.wsgr.com/print/v2/content/49062974/AI-in-Healthcare.pdf"},
+      {"date":"2026-01","round":"新一轮追加","amt":"$2,000万","amtUSDm":20,"investors":"爱尔兰战略投资基金（ISIF）","url":"https://isif.ie/search/portfolio#1"}
+    ],
+    "businessSources": [{"label":"Iambic新闻与公告","url":"https://www.iambic.ai/news"}],
+    "queries": ["Iambic Therapeutics pre-IPO financing seed Series A B","Iambic Therapeutics $50 million Series B extension 2024","Iambic Therapeutics $100 million November 2025","Iambic Therapeutics $20 million ISIF January 2026"],
+    "notes": "两份候选为同一主体，合并去重；2025年超100M采用保守amtUSDm=100，2026年ISIF追加另列。"
+  },
+  {
+    "id": 1031,
+    "co": "City Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2023-09","round":"Series Seed（2023-09至2024-03）","amt":"$4.5 million","amtUSDm":4.5,"investors":"未完整披露","url":"https://investors.citytx.com/static-files/82eabd5b-aa6f-47d4-9759-e406f839392f#22"},
+      {"date":"2024-10","round":"Series A","amt":"$135 million","amtUSDm":135,"investors":"ARCH Venture Partners领投，Fidelity、Invus、Rock Springs Capital、Slate Path Capital、AN Ventures等参与","url":"https://www.citytx.com/news/city-therapeutics-launches-with-135-million-series-a-financing-to-lead-the-future-of-rnai-based-medicine"},
+      {"date":"2026-06","round":"Series B","amt":"$99.5 million","amtUSDm":99.5,"investors":"Viking Global Investors、Sofinnova Investments、Casdin Capital、NYBC Ventures及Regeneron Ventures、ARCH、Fidelity等","url":"https://www.citytx.com/press-releases/city-therapeutics-announces-995-million-series-b-financing-to-advance-next-generation-rnai-therapeutics#page"}
+    ],
+    "businessSources": [{"label":"City Therapeutics Series A官方公告","url":"https://www.citytx.com/news/city-therapeutics-launches-with-135-million-series-a-financing-to-lead-the-future-of-rnai-based-medicine"}],
+    "queries": ["City Therapeutics pre-IPO financing Series A","City Therapeutics $135 million Series A investors","City Therapeutics seed financing $4.5 million","City Therapeutics $100 million Series B June 2026 investors"],
+    "notes": "A轮SEC实际总收益134.7M，采用公司公告135M；B轮采用精确99.5M而非媒体约数100M。"
+  },
+  {
+    "id": 1032,
+    "co": "Lycia Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020-06","round":"创始融资","amt":"$50 million","amtUSDm":50,"investors":"Versant Ventures","url":"https://lyciatx.com/versant-ventures-launches-lycia/"},
+      {"date":"2021-09","round":"Series B","amt":"$70 million","amtUSDm":70,"investors":"Redmile Group领投，Versant Ventures、Cowen Healthcare Investments、Invus、RTW Investments、Eli Lilly、Alexandria Venture Investments等参与","url":"https://lyciatx.com/wp-content/uploads/2021/09/Lycia_Series_B_Announcement_Final_9.10.21.pdf"},
+      {"date":"2024-05","round":"Series C","amt":"$106.6 million","amtUSDm":106.6,"investors":"Venrock Healthcare Capital Partners领投，Janus Henderson、Marshall Wace、Franklin Templeton及Redmile、RTW、Blue Owl等参与","url":"https://lyciatx.com/lycia-therapeutics-completes-106-6-million-series-c-financing-to-advance-pipeline-of-lytac-extracellular-protein-degraders-to-the-clinic/"},
+      {"date":"2026-06","round":"新一轮（超额认购）","amt":"$75 million","amtUSDm":75,"investors":"Janus Henderson与Balyasny共同领投，Adage Capital、HBM、OrbiMed及现有投资方参与","url":"https://ir.lyciatx.com/news-releases/news-release-details/lycia-therapeutics-raises-75-million-oversubscribed-financing"}
+    ],
+    "businessSources": [{"label":"Lycia新闻中心","url":"https://lyciatx.com/news/"}],
+    "queries": ["Lycia Therapeutics pre-IPO financing Series A B C","Lycia Therapeutics $50 million Series A","Lycia Therapeutics $106.6 million Series C","Lycia Therapeutics $75 million June 2026 financing"],
+    "notes": "2020年公司公告仅称Versant 50M commitment，列作创始融资； Lilly合作首付款未计入股权融资。"
+  },
+  {
+    "id": 1033,
+    "co": "Aspen Neuroscience, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2019-12","round":"Seed","amt":"$6.5 million","amtUSDm":6.5,"investors":"Domain Associates与Axon Ventures共同领投，Alexandria、ARCH、OrbiMed、Section 32参投","url":"https://www.biospace.com/aspen-neuroscience-launches-with-6-5-million-seed-funding-to-advance-first-of-its-kind-personalized-cell-therapy-for-parkinson-s-disease"},
+      {"date":"2020-04","round":"Series A","amt":"$70 million","amtUSDm":70,"investors":"OrbiMed领投，ARCH、Frazier、Domain、Section 32及Sam Altman参投","url":"https://www.biospace.com/aspen-neuroscience-announces-70-million-series-a-financing-led-by-orbimed-to-advance-development-of-the-first-autologous-neuron-replacement-therapy-to-treat-parkinson-disease"},
+      {"date":"2022-05","round":"Series B","amt":"$147.5 million","amtUSDm":147.5,"investors":"GV、LYFE Capital、Revelation Partners共同领投，ADIA、EDBI、LifeForce、Medical Excellence、Mirae、NS Investment及OrbiMed、ARCH、Frazier、Section 32等参与","url":"https://www.biospace.com/aspen-neuroscience-announces-147-5-million-series-b-financing-led-by-gv-lyfe-capital-and-revelation-partners"},
+      {"date":"2025-11","round":"Series C","amt":"$115 million","amtUSDm":115,"investors":"OrbiMed、ARCH、Frazier、Revelation共同领投，Kite、Balyasny、Cormorant、Prebys及Medical Excellence、S32、Axon等参与","url":"https://aspenneuroscience.com/investor-relations/overview/"}
+    ],
+    "businessSources": [{"label":"Aspen Neuroscience投资者关系与融资历史","url":"https://aspenneuroscience.com/investor-relations/overview/"}],
+    "queries": ["Aspen Neuroscience pre-IPO financing seed Series A B C","Aspen Neuroscience $115 million Series C 2025"],
+    "notes": "采用Aspen同名候选并保留全部历史；两份Science Corp.候选主体不符，全部拒绝。"
+  },
+  {
+    "id": 1034,
+    "co": "Bambusa Therapeutics, Inc.",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2024-09","round":"Series Seed","amt":"约$15 million","amtUSDm":15,"investors":"BVF Partners与Dawn Biopharma（KKR控股平台）共同领投，Salvia GmbH、INCE Capital参投","url":"https://bambusatx.com/bambusa-therapeutics-inc-announces-successful-series-seed-funding-to-advance-innovative-bispecific-antibodies-for-immunology-and-inflammation/"},
+      {"date":"2025-02","round":"Series A","amt":"约$90 million","amtUSDm":90,"val":"$239 million（投后）","investors":"RA Capital Management领投，Janus Henderson、Redmile、Invus、ADAR1等参与","url":"https://bambusatx.com/bambusa-therapeutics-raises-approximately-90-million-in-series-a-financing-to-advance-next-generation-bispecific-antibodies-for-immunology-and-inflammation-diseases/"},
+      {"date":"2025-11","round":"Series A-2","amt":"$40 million","amtUSDm":40,"val":"$539.54 million（投后）","investors":"Athos KG、RA Capital、INCE Capital、Redmile、BVF Partners、Salvia、Janus Henderson、Invus、ADAR1、Dawn Biopharma等","url":"https://ir.bambusatx.com/node/6581/pdf"}
+    ],
+    "businessSources": [{"label":"Bambusa新闻中心","url":"https://bambusatx.com/category/news/"}],
+    "queries": ["Bambusa Therapeutics pre-IPO financing seed Series A","Bambusa Therapeutics $15 million seed","Bambusa Therapeutics $90 million Series A","Bambusa Therapeutics Series A $239 million post money valuation","Bambusa Therapeutics $40 million Series A-2 November 2025"],
+    "notes": "确认候选为同一主体，修正原种子轮标签拼写并补入A-2；初始A轮估值保留现有库口径，A-2估值来自公开资本表。"
+  },
+  {
+    "id": 1035,
+    "co": "Windward Bio Group",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2025-01","round":"Series A","amt":"$200 million","amtUSDm":200,"investors":"OrbiMed领投，Novo Holdings、Blue Owl、SR One、RTW Investments、Quan Capital等参与","url":"https://seedtable.com/companies/windward-bio/funding-rounds/series-a-2025-01"},
+      {"date":"2026-05","round":"Series B / Crossover","amt":"$165 million","amtUSDm":165,"investors":"OrbiMed领投，RA Capital、Janus Henderson、Sanofi Ventures、Harbour BioMed及现有投资方参与","url":"https://investors.windwardbio.com/news-releases/news-release-details/windward-bio-announces-165m-crossover-financing-advance-pipeline"}
+    ],
+    "businessSources": [{"label":"Windward Bio官网及Series A介绍","url":"http://windwardbio.com/"}],
+    "queries": ["Windward Bio Group pre-IPO financing Series A","Windward Bio $200 million Series A","Windward Bio $165 million Series B May 2026 official"],
+    "notes": "补入2026年5月IPO前crossover股权融资；IPO同步Sanofi私募未计入。"
+  },
+  {
+    "id": 1036,
+    "co": "vVardis Holding",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2021-11","round":"私募股权发行（Form D）","amt":"$1,769,500","amtUSDm":1.7695,"investors":"7名投资者（未披露姓名）","url":"https://www.sec.gov/Archives/edgar/data/1907709/000190770922000001/xslFormDX01/primary_doc.xml"},
+      {"date":"2026-04","round":"战略股权投资","amt":"未披露","investors":"Apollo","url":"https://www.finsmes.com/2026/04/vvardis-receives-investment-from-apollo.html"}
+    ],
+    "businessSources": [{"label":"vVardis新闻中心","url":"https://www.vvardis.com/en-us/press-releases"}],
+    "queries": ["vVardis Holding pre-IPO financing funding equity","vVardis $50 million OrbiMed 2025","vVardis Apollo investment equity unicorn 2026","vVardis Form D $1,769,500 2022"],
+    "notes": "OrbiMed 35M及新增50M合计85M实为信贷协议，排除；Henry Schein定期贷款亦排除。Form D首次销售为2021-11，申报于2022-10。"
+  },
+  {
+    "id": 1037,
+    "co": "Anthropic PBC",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2021-05","round":"Series A","amt":"$124M","amtUSDm":124,"investors":"Jaan Tallinn领投，James McClave、Dustin Moskovitz、Center for Emerging Risk Research、Eric Schmidt等参与","url":"https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems"},
+      {"date":"2022-04","round":"Series B","amt":"$580M","amtUSDm":580,"val":"$3B","investors":"Sam Bankman-Fried（FTX）领投，现有及新投资方参与","url":"https://www.anthropic.com/news/anthropic-raises-series-b-to-build-safe-reliable-ai"},
+      {"date":"2023-05","round":"Series C","amt":"$450M","amtUSDm":450,"val":"$4.5B","investors":"Spark Capital领投，Google、Salesforce Ventures、Sound Ventures、Zoom Ventures等参与","url":"https://www.anthropic.com/news/anthropic-series-c"},
+      {"date":"2024","round":"Series D","amt":"$750M","amtUSDm":750,"val":"$18.4B","investors":"Menlo Ventures领投","url":"https://finance.yahoo.com/technology/ai/articles/betting-firm-anthropic-menlo-ventures-194955774.html"},
+      {"date":"2025-03","round":"Series E","amt":"$3.5B","amtUSDm":3500,"val":"$61.5B post-money","investors":"Lightspeed Venture Partners领投，Bessemer、Cisco Investments、D1、Fidelity、General Catalyst、Jane Street、Menlo、Salesforce Ventures等参与","url":"https://www.anthropic.com/news/anthropic-raises-series-e-at-usd61-5b-post-money-valuation"},
+      {"date":"2025-09","round":"Series F","amt":"$13B","amtUSDm":13000,"val":"$183B post-money","investors":"ICONIQ领投，Fidelity Management & Research与Lightspeed Venture Partners联合领投","url":"https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation"},
+      {"date":"2026-02","round":"Series G","amt":"$30B","amtUSDm":30000,"val":"$380B post-money","investors":"GIC与Coatue领投，D. E. Shaw Ventures、Dragoneer、Founders Fund、ICONIQ、MGX共同领投，Accel、BlackRock、Blackstone、Fidelity等参与","url":"https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation"},
+      {"date":"2026-05","round":"Series H","amt":"$65B","amtUSDm":65000,"val":"$965B post-money","investors":"Altimeter Capital、Dragoneer、Greenoaks、Sequoia Capital领投","url":"https://www.anthropic.com/news/series-h"}
+    ],
+    "businessSources": [{"label":"Anthropic Series H官方公告","url":"https://www.anthropic.com/news/series-h"}],
+    "queries": ["Anthropic pre-IPO financing Series A B C D E F funding","Anthropic Series F $13 billion September 2025","Anthropic Series G funding 2026","Anthropic Series H funding May 2026"],
+    "notes": "两份候选重复，合并A-F并补入G/H；未将IPO同步私募计入，也未把可转换票据等纯债权安排当作股权轮次。"
+  }
+]

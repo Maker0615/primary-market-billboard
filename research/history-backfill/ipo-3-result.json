@@ -1,0 +1,587 @@
+[
+  {
+    "id": 925,
+    "co": "卧安机器人（深圳）股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2017-10","round":"天使轮","amt":"¥400万","val":"¥2000万（投后）","investors":"启赋资本、朗科投资等","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/11969896/sehk25121601503_c.pdf"},
+      {"date":"2018-12","round":"Pre-A轮","amt":"¥500万","investors":"吴曦、松山湖机器人研究院","url":"https://www.guandian.cn/article/20250609/490646.html"},
+      {"date":"2020","round":"A轮","amt":"¥1200万","investors":"吴曦、松山湖机器人研究院、盈湖智能、东莞蕴和、天津云泰等","url":"https://www.guandian.cn/article/20250609/490646.html"},
+      {"date":"2021-02","round":"A+轮","amt":"约¥3500万","investors":"Ventech、南京清科乐钛、苏州源明等","url":"https://www.guandian.cn/article/20250609/490646.html"},
+      {"date":"2021-11","round":"B轮","amt":"约¥6102万","investors":"上海辰钧、苏州源明、天津云泰、盈湖智能、东莞蕴和等","url":"https://www.guandian.cn/article/20250609/490646.html"},
+      {"date":"2022-03","round":"B+轮","amt":"¥2亿元","val":"¥18亿元（投后）","investors":"深圳达晨私募、达晨财智、国调创新、珠海安胜等","url":"https://www.guandian.cn/article/20250609/490646.html"},
+      {"date":"2025-04","round":"C轮","amt":"¥6000万","val":"¥40.48亿元（投后）","investors":"Brizan Ventures V等","url":"https://news.qq.com/rain/a/20250613A04ZCO00"}
+    ],
+    "businessSources": [{"label":"港交所招股章程（历史及公司架构）","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/11969896/sehk25121601503_c.pdf"},{"label":"观点网：卧安机器人多轮融资","url":"https://www.guandian.cn/article/20250609/490646.html"}],
+    "queries": ["卧安机器人 上市前融资 招股书","卧安机器人 融资历程 天使轮 A轮 B轮"],
+    "notes": "C轮采用招股书及媒体所载6000万元；剔除2025年12月IPO基石投资，不将员工持股及单纯老股转让列作新融资。"
+  },
+  {
+    "id": 926,
+    "co": "江苏爱舍伦医疗科技集团股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2021-12","round":"股权融资（第五次增资）","amt":"未披露（增资价21.51元/股）","investors":"苏州鸿锦、上海赛星、相城创投、蠡溪创投、苏州元和塘创投","url":"https://www.bse.cn//disclosure/2024/2024-06-26/1719402379_384215.pdf"}
+    ],
+    "businessSources": [{"label":"北交所招股说明书（申报稿）","url":"https://www.bse.cn//disclosure/2025/2025-10-17/1760706136_563421.pdf"}],
+    "queries": ["江苏爱舍伦医疗 上市前融资 招股书","爱舍伦医疗 融资 增资 投资方","爱舍伦 2021 增资 2022 相城创投 蠡溪创投"],
+    "notes": "2021年12月新增426.95万股、每股21.51元；amt未自行折算为融资总额。未纳入股改、缩股及2026年IPO。"
+  },
+  {
+    "id": 927,
+    "co": "深圳北芯生命科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2016-05","round":"天使轮","amt":"数百万元人民币","investors":"聂国明、泰格医药/泰煜投资相关主体","url":"http://static.sse.com.cn/stock/disclosure/announcement/c/202406/001783_20240629_5AVE.pdf"},
+      {"date":"2017-06","round":"A轮","amt":"数千万元人民币","investors":"德诚资本、石河子泰誉","url":"http://notice.10jqka.com.cn/api/pdf/100d7b3707bb7c12.pdf"},
+      {"date":"2018-11","round":"B轮","amt":"¥7000万","investors":"红杉中国领投等","url":"https://36kr.com/p/3669900125283204"},
+      {"date":"2020-04","round":"B+轮","amt":"¥1.44亿元","investors":"国投创合、荷塘创投、松禾资本、倚锋投资、夏尔巴投资、红杉中国等","url":"https://36kr.com/p/3669900125283204"},
+      {"date":"2020-12","round":"C轮","amt":"¥1.8亿元","investors":"启明创投领投，高远瑞研、红杉中国、国投创合、泰煜投资等跟投","url":"https://36kr.com/p/3669900125283204"},
+      {"date":"2021-06","round":"D轮","amt":"$85 million","amtUSDm":85,"investors":"博裕资本、德诚资本、红杉中国、启明创投等","url":"https://36kr.com/p/3669900125283204"},
+      {"date":"2022-09","round":"D+轮","amt":"未披露","val":"约¥53亿元","investors":"夏尔巴投资、红杉中国、太平医疗等","url":"https://www.itiger.com/hans/news/2609500377"}
+    ],
+    "businessSources": [{"label":"上交所问询回复：历次股权变动","url":"http://static.sse.com.cn/stock/disclosure/announcement/c/202406/001783_20240629_5AVE.pdf"},{"label":"36氪：北芯生命上市及融资历史","url":"https://36kr.com/p/3669900125283204"}],
+    "queries": ["深圳北芯生命 上市前融资 招股书","北芯生命 融资历程 A轮 B轮 C轮 D轮","北芯生命 Pre-A轮 A轮 融资 投资方 2016 2017"],
+    "notes": "B至D轮金额采用上市报道对招股书的汇总；D+轮未披露金额，不自行估算。"
+  },
+  {
+    "id": 928,
+    "co": "苏州爱得科技发展股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2019-04","round":"A轮","amt":"¥1.2亿元","investors":"江苏毅达、上海国药、圣祁投资、南通嘉乐、南通嘉盛","url":"https://www.sohu.com/a/956274400_324659"},
+      {"date":"2020-03","round":"B轮","amt":"未披露","investors":"未披露","url":"https://www.pharnexcloud.com/trz/trz_3cf6eef302bdd90a1e1a9661025f5c96"},
+      {"date":"2024-01","round":"股权融资","amt":"未披露","investors":"济峰资本人民币四期基金","url":"http://en.jifengventures.com/pages/179/"}
+    ],
+    "businessSources": [{"label":"济峰资本：爱得科技上市","url":"http://en.jifengventures.com/pages/179/"},{"label":"北交所发行文件","url":"https://www.bse.cn/disclosure/2025/2025-11-14/1763120779_028252.pdf"}],
+    "queries": ["苏州爱得科技 上市前融资 招股书","爱得科技 融资 增资 投资方 苏州"],
+    "notes": "2019年增资金额以招股书报道的1.2亿元为准；未把IPO战略配售计入。"
+  },
+  {
+    "id": 929,
+    "co": "浙江海圣医疗器械股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2016-04","round":"股权融资（增资）","amt":"未披露（新增注册资本1250万元，增资价5.2元/单位注册资本）","investors":"新海医疗","url":"https://www.bse.cn/disclosure/2025/2025-10-20/1760952378_813408.pdf"}
+    ],
+    "businessSources": [{"label":"北交所第一轮问询回复：新海医疗增资","url":"https://www.bse.cn/disclosure/2025/2025-10-20/1760952378_813408.pdf"},{"label":"北交所招股说明书（申报稿）","url":"https://www.bse.cn/disclosure/2025/2025-10-31/1761911412_722666.pdf"}],
+    "queries": ["浙江海圣医疗 上市前融资 招股书","海圣医疗 融资 增资 投资方","海圣医疗 历史沿革 增资 股东 外部投资"],
+    "notes": "新海医疗后于2018—2019年退出，但历史增资仍属公开股权融资；amt保留监管文件原始单价及新增注册资本信息，不自行换算融资总额。"
+  },
+  {
+    "id": 930,
+    "co": "普昂（杭州）医疗科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2015-08","round":"股权融资（第二次增资）","amt":"未披露","investors":"华立暾澜、杭州置澜、杭州润石及创始股东","url":"https://www.bse.cn/disclosure/2025/2025-12-19/1766143577_067467.pdf"},
+      {"date":"2016-12","round":"Pre-A轮（第四次增资）","amt":"未披露（新增注册资本合计104.12万元，增资价19.21元/出资额）","investors":"绩优悦泉、上海国鸿","url":"https://www.bse.cn/disclosure/2025/2025-09-26/1758874459_138241.pdf"},
+      {"date":"2018-05","round":"A轮（第五次增资）","amt":"未披露（新增注册资本合计108.29万元，增资价24.01元/出资额）","investors":"上海国鸿、杭州巨灵神","url":"https://www.bse.cn/disclosure/2025/2025-12-19/1766143577_067467.pdf"}
+    ],
+    "businessSources": [{"label":"北交所法律意见书：历次增资","url":"https://www.bse.cn/disclosure/2025/2025-12-19/1766143577_067467.pdf"},{"label":"上海市创业投资引导基金：投资普昂医疗","url":"http://mp.weixin.qq.com/s?__biz=Mzg5MjU3NDU4OA==&mid=2247484203&idx=1&sn=d41ad869068bad9092702c1c6167c310"}],
+    "queries": ["普昂杭州医疗 上市前融资 招股书","普昂医疗 融资 增资 投资方","普昂医疗 2015 2016 2018 增资 金额 国鸿智言"],
+    "notes": "2016及2018年amt保留监管文件原始单价及新增注册资本信息，不自行换算融资总额；纯老股转让未列入。"
+  },
+  {
+    "id": 931,
+    "co": "广州科莱瑞迪医疗器材股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2010-03","round":"股权融资","amt":"未披露","investors":"广州基金","url":"https://vc.pedaily.cn/invest/425677.html"},
+      {"date":"2015-12","round":"股权融资","amt":"未披露","investors":"时代伯乐","url":"https://vc.pedaily.cn/invest/425677.html"},
+      {"date":"2016-05","round":"股权融资","amt":"未披露","investors":"平安创投","url":"https://vc.pedaily.cn/invest/425677.html"},
+      {"date":"2019-01","round":"股权融资","amt":"未披露","investors":"诚信创投","url":"https://vc.pedaily.cn/invest/425677.html"},
+      {"date":"2020-09","round":"股权融资","amt":"未披露","investors":"德福资本","url":"https://vc.pedaily.cn/invest/425677.html"},
+      {"date":"2023","round":"股权融资","amt":"¥1.2亿元","investors":"德福资本相关基金（济南生技医疗产业发展母基金旗下德福子基金）","url":"http://mp.weixin.qq.com/s?__biz=Mzg4Nzk3ODUwMA==&mid=2247512914&idx=1&sn=1bc682360e78670a9fdcc4eaee08a6db"}],
+    "businessSources": [{"label":"济南财投：2023年投资科莱瑞迪1.2亿元","url":"http://mp.weixin.qq.com/s?__biz=Mzg4Nzk3ODUwMA==&mid=2247512914&idx=1&sn=1bc682360e78670a9fdcc4eaee08a6db"},{"label":"科莱瑞迪招股说明书（注册稿）","url":"http://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12368187&stockid=920072"}],
+    "queries": ["广州科莱瑞迪 上市前融资 招股书","科莱瑞迪 融资 增资 投资方","科莱瑞迪 融资历程 投资界"],
+    "notes": "早期轮次使用投资界公开融资档案；2023年1.2亿元使用投资方政府平台披露，IPO战略配售不计入。"
+  },
+  {
+    "id": 932,
+    "co": "珠海泰诺麦博制药股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2018-09","round":"Pre-A轮","amt":"¥2亿元","investors":"未披露","url":"https://www.trinomab.com/list/81.html"},
+      {"date":"2021-04","round":"A轮","amt":"近¥4.5亿元","investors":"高瓴辰钧、康哲致远等","url":"https://www.trinomab.com/list/81.html"},
+      {"date":"2021-08","round":"A+轮","amt":"近¥7亿元","investors":"厦门融汇、西安国中、中金启德、平潭尚信、宜商投资、生科二号、SPO基金、SCM基金、甄远叁号、招银共赢、连云港医药、珠海华金、珠海玖菲特等","url":"http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=688806&id=11273880"},
+      {"date":"2022-11","round":"B轮","amt":"约¥7.5亿元","investors":"格金八号、新动力、金航投资、倚锋投资、申宏格金、无锡联信泰、海创安达、沁湾一号、新太格、嘉兴维龙、紫杏共盈、康哲创投等","url":"https://www.trinomab.com/list/81.html"},
+      {"date":"2024-10","round":"B+轮","amt":"未披露","investors":"康君仲元、康君承季、宁波璞沣等","url":"https://www.trinomab.com/list/81.html"},
+      {"date":"2025-03","round":"C轮","amt":"未披露","investors":"宁波康凯、安达瑞景","url":"https://www.9fzt.com/detail/sh_688806_9_2a973c0874854c53e54f31ad548f7609.html"}
+    ],
+    "businessSources": [{"label":"泰诺麦博官网：公司历程","url":"https://www.trinomab.com/list/81.html"},{"label":"招股说明书：历轮投资协议","url":"http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=688806&id=11273880"}],
+    "queries": ["珠海泰诺麦博 上市前融资 招股书","泰诺麦博 融资历程 A轮 B轮 C轮","泰诺麦博 B轮 7.5亿 投资方 B+轮 C轮 2025"],
+    "notes": "日期和金额以公司官网历程为主，投资方以招股说明书协议签署方补充；未将股改、老股转让或IPO列入。"
+  },
+  {
+    "id": 933,
+    "co": "宇树科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2017-01","round":"天使轮","amt":"¥200万","amtUSDm":0.28,"investors":"尹方鸣","url":"https://m.pedaily.cn/vc/company/177926.html"},
+      {"date":"2018-05","round":"天使+轮","amt":"未披露","investors":"安创科技投资、变量资本","url":"https://m.pedaily.cn/vc/company/177926.html"},
+      {"date":"2020-01","round":"Pre-A轮","amt":"数千万人民币","amtUSDm":5,"investors":"红杉中国种子基金领投，德迅投资跟投","url":"https://m.pedaily.cn/vc/company/177926.html"},
+      {"date":"2020-05","round":"Pre-A+轮","amt":"未披露","investors":"红杉中国种子基金领投，初心资本、祥峰投资中国基金跟投","url":"https://m.pedaily.cn/vc/company/177926.html"},
+      {"date":"2021-07","round":"A轮","amt":"千万级美元","amtUSDm":10,"investors":"顺为资本领投","url":"https://m.pedaily.cn/vc/company/177926.html"},
+      {"date":"2022-01","round":"B轮","amt":"未披露","investors":"经纬创投领投，青岛海克斯康参投","url":"https://m.pedaily.cn/vc/company/177926.html"},
+      {"date":"2022-04","round":"B+轮","amt":"数亿人民币","amtUSDm":41.7,"investors":"敦鸿资产、顺为资本、容亿投资、深创投、中网投","url":"https://m.pedaily.cn/vc/company/177926.html"},
+      {"date":"2024-02","round":"B++轮（B2轮）","amt":"近10亿人民币","amtUSDm":138.9,"investors":"深创投、经纬创投、美团战略投资部、中信金石、源码资本、博睿智联、钧石创投、米达投资、中网投、容亿投资","url":"https://m.pedaily.cn/vc/company/177926.html"},
+      {"date":"2024-09","round":"B+++轮","amt":"数亿人民币","amtUSDm":41.7,"investors":"北京机器人产业投资基金、深创投、美团龙珠、中关村科学城、琥珀资本、红杉中国、上海科创基金、中信证券、祥峰投资中国基金、源码资本、美团战略投资部、米达投资、钧石创投、经纬创投、光合创投","url":"https://m.pedaily.cn/vc/company/177926.html"},
+      {"date":"2025-06","round":"C轮","amt":"约¥7亿","amtUSDm":97.2,"val":"约¥120亿（投后）","investors":"中国移动旗下基金、腾讯、锦秋、阿里、蚂蚁、吉利资本共同领投，绝大部分老股东跟投","url":"https://stcn.com/article/detail/2132275.html"}
+    ],
+    "businessSources": [{"label":"投资界：宇树科技融资档案","url":"https://m.pedaily.cn/vc/company/177926.html"},{"label":"证券时报：宇树科技C轮融资","url":"https://www.stcn.com/article/detail/3328500.html"}],
+    "queries": ["宇树科技 上市前融资 融资历史","宇树科技 C轮 2025 7亿元 投后120亿"],
+    "notes": "已确认financingCandidates中的宇树科技（Unitree Robotics）与发行人为同一主体；保留原有9条历史及amtUSDm并合并2025年C轮，无重复。"
+  },
+  {
+    "id": 934,
+    "co": "海南百迈科医疗科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2023-01","round":"股权融资（股份公司第一次增资）","amt":"¥2100万","investors":"王新炜、张继跃、林真伟等","url":"http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10660217&stockid=920268"},
+      {"date":"2024-01","round":"股权融资（股份公司第二次增资）","amt":"¥7985.1731万","investors":"南通招华、深圳达晨、杭州达晨、深圳财智、海南泰达、丽水巧达","url":"http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=920268&id=12402643"}
+    ],
+    "businessSources": [{"label":"百迈科招股说明书（注册稿）","url":"http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=920268&id=12402643"}],
+    "queries": ["海南百迈科医疗 上市前融资 招股书","百迈科 融资 达晨 增资"],
+    "notes": "两次均为货币增资；金额采用招股说明书验资口径。"
+  },
+  {
+    "id": 935,
+    "co": "苏州信诺维医药科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2017","round":"天使轮","amt":"未披露","investors":"源本基金","url":"https://www.lieyuncapital.com/archives/497723"},
+      {"date":"2018-05","round":"A轮","amt":"未披露","investors":"正心谷资本、乐普医疗、杏泽资本","url":"https://vc.pedaily.cn/invest/111117.html"},
+      {"date":"2019-06","round":"B轮","amt":"未披露","investors":"苏州国发创投、月溢投资、聚明创投","url":"https://vc.pedaily.cn/invest/111117.html"},
+      {"date":"2020-08","round":"C轮","amt":"¥10亿元","investors":"正心谷资本、国际知名长线基金、海松资本、中金资本、芯云资本、久友资本、德观资本、中金前海、玥冠投资","url":"https://vc.pedaily.cn/invest/111117.html"},
+      {"date":"2020-12","round":"Pre-IPO轮（D轮系列）","amt":"数亿元人民币","investors":"海松资本领投，中华开发资本、久友资本、峰毅远达基金、农银国际、德观资本等","url":"https://www.lieyuncapital.com/archives/485418"},
+      {"date":"2024","round":"E轮系列","amt":"¥7亿元","investors":"腾讯投资、国鑫投资联合领投，济南产发、华控投资、粤开资本、辰海资本、浦东创投、卓璞资本等，正心谷资本跟投","url":"https://stock.jrj.com.cn/2026/09/16110958454591.shtml"}
+    ],
+    "businessSources": [{"label":"信诺维官网：大事记","url":"https://www.evopointbio.com/about"},{"label":"投资界：信诺维融资历史","url":"https://vc.pedaily.cn/invest/111117.html"}],
+    "queries": ["苏州信诺维医药 上市前融资 招股书","信诺维 融资历程 A轮 B轮 C轮"],
+    "notes": "Pre-IPO轮为上市前一级市场股权融资，并非公开发行，故保留；2026年9月IPO不列入。"
+  },
+  {
+    "id": 936,
+    "co": "常州百瑞吉生物医药股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2008-11","round":"A轮","amt":"¥2000万","investors":"九洲创投","url":"https://m.pedaily.cn/vc/company/44273.html"},
+      {"date":"2010-12","round":"B轮","amt":"$7 million","amtUSDm":7,"investors":"斯道资本、九洲创投","url":"https://m.pedaily.cn/vc/company/44273.html"},
+      {"date":"2013-04","round":"C轮","amt":"未披露","investors":"三江资本、龙城英才创业投资引导基金、千骥资本","url":"https://m.pedaily.cn/vc/company/44273.html"},
+      {"date":"2016-06","round":"D轮","amt":"未披露","investors":"谱润投资、协立投资、先临投资、金财投资","url":"https://m.pedaily.cn/vc/company/44273.html"},
+      {"date":"2017-04","round":"E轮","amt":"未披露","investors":"协立投资、九洲创投","url":"https://aiqicha.baidu.com/project?pid=64407281156653&projectId=8b61de77884c28dc925cfc654f2611743cf0515f"},
+      {"date":"2021-02","round":"战略融资","amt":"未披露","investors":"启泰创投、东方证券、道杰资本、高正投资、东证资本、鸿富资产、特银资本、常州市政府投资基金等","url":"https://m.pedaily.cn/vc/company/44273.html"},
+      {"date":"2023-01","round":"E+轮","amt":"未披露","investors":"今晟投资、常高新创投、匀升投资等","url":"https://m.pedaily.cn/vc/company/44273.html"}
+    ],
+    "businessSources": [{"label":"百瑞吉官网：公司大事记","url":"http://m.bioregenmed.com/guanyuwomen/"},{"label":"投资界：百瑞吉融资档案","url":"https://m.pedaily.cn/vc/company/44273.html"}],
+    "queries": ["常州百瑞吉生物医药 上市前融资 招股书","百瑞吉 融资 增资 投资方","百瑞吉 融资历程 A轮 B轮 C轮 投资界"],
+    "notes": "不同数据库对2021年轮次命名不一，统一记为战略融资；只记录增资，不纳入新三板发行及IPO。"
+  },
+  {
+    "id": 937,
+    "co": "南通联亚药业股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020-05","round":"B轮","amt":"近¥10亿元","investors":"君联资本领投，拾玉资本、厦门建发、服贸基金、弘晖资本、Highsino共同投资","url":"https://vc.pedaily.cn/company/655863.html"},
+      {"date":"2021-01","round":"战略融资","amt":"近¥4亿元","investors":"弘晖资本领投，拾玉资本跟投","url":"https://www.pharnexcloud.com/trz/trz_323d97f931ad109b303ea958572b2d6f"},
+      {"date":"2021-12","round":"B+轮","amt":"未披露","investors":"君联资本、建发新兴投资、建鑫投资","url":"https://www.pharnexcloud.com/trz/trz_323d97f931ad109b303ea958572b2d6f"}
+    ],
+    "businessSources": [{"label":"投资界：联亚药业融资档案","url":"https://vc.pedaily.cn/company/655863.html"},{"label":"联亚药业创业板招股说明书","url":"https://wap.stockstar.com/detail/SN2026100800034366"}],
+    "queries": ["南通联亚药业 上市前融资 招股书","联亚药业 融资 增资 投资方","联亚药业 2020 近10亿 融资 投资方 2021 4亿"],
+    "notes": "2020年5月9日及11日数据库条目为同一交易，已去重；未纳入IPO战略配售。"
+  },
+  {
+    "id": 938,
+    "co": "北京天广实生物技术股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2016-05","round":"A轮","amt":"超¥1亿元","investors":"幂方健康基金","url":"https://m.lieyunpro.com/archives/465147"},
+      {"date":"2017-01","round":"B轮","amt":"¥2.7亿元","investors":"高特佳投资领投，嘉实投资、幂方健康基金、亦庄国投、赛盈资本等","url":"https://m.lieyunpro.com/archives/465147"},
+      {"date":"2020-04","round":"C1/C2轮","amt":"¥11.3亿元","investors":"中金启德基金领投，国投创合、越秀产业基金、交银国际、中信证券投资、清池资本、亦庄国投、中科院创投等","url":"https://m.lieyunpro.com/archives/465147"},
+      {"date":"2021","round":"战略融资","amt":"¥1.31亿元","val":"约¥50亿元（投后）","investors":"药明生物产业基金、镇江国有投资、联塑资本、泰格医药","url":"https://m.lieyunpro.com/archives/495387"}
+    ],
+    "businessSources": [{"label":"天广实招股说明书（注册稿）","url":"https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202608241828373107&pageIndex=1"},{"label":"猎云网：天广实C轮融资及历史","url":"https://m.lieyunpro.com/archives/465147"}],
+    "queries": ["北京天广实生物 上市前融资 招股书","天广实 融资历程 A轮 B轮 C轮"],
+    "notes": "按要求明确剔除2023年1.5亿元及2024年2.18亿元定向增发；2019年若仅有股权转让而无公司增资，不另列。"
+  },
+  {
+    "id": 939,
+    "co": "深圳市精锋医疗科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2017-09","round":"天使轮","amt":"¥500万","val":"¥4300万（投后）","investors":"成都明晟","url":"https://www.163.com/dy/article/KIP6LDG005119C3G.html"},
+      {"date":"2019-01","round":"A轮","amt":"数千万人民币","investors":"广发信德、繸子财富、北辰资产","url":"https://vc.pedaily.cn/invest/198299.html"},
+      {"date":"2020-04","round":"A+轮","amt":"数千万人民币","investors":"联想之星、保利资本、三正健康、联想控股、奥牛资本","url":"https://vc.pedaily.cn/invest/198299.html"},
+      {"date":"2020-09","round":"Pre-B轮","amt":"过亿人民币","investors":"三正健康、国策投资、联想之星、保利资本、红杉中国","url":"https://vc.pedaily.cn/invest/198299.html"},
+      {"date":"2021-01","round":"B轮","amt":"近¥6亿元","investors":"康基医疗、洲嶺资本、祥峰投资中国基金、中金浦成、博远资本、雅惠投资、保利资本、国策投资、三正健康","url":"https://vc.pedaily.cn/invest/198299.html"},
+      {"date":"2021-11","round":"C轮","amt":"超过$200 million","amtUSDm":200,"investors":"博裕资本、淡马锡、红杉中国、三正健康、洲嶺资本、国策投资、混改基金、奥博资本、晨壹投资、大湾区共同家园发展基金、Octagon Capital、Sage Partners、临港蓝湾资本、未来资产、羿凯创投","url":"https://vc.pedaily.cn/invest/198299.html"}
+    ],
+    "businessSources": [{"label":"港交所精锋医疗招股章程","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000030_c.pdf"},{"label":"投资界：精锋医疗融资历史","url":"https://vc.pedaily.cn/invest/198299.html"}],
+    "queries": ["深圳精锋医疗 上市前融资 招股书","精锋医疗 融资历程 A轮 B轮 C轮"],
+    "notes": "amtUSDm对“超2亿美元”仅记录来源支持的200百万美元下限；剔除2025年12月IPO基石投资。"
+  },
+  {
+    "id": 940,
+    "co": "苏州瑞博生物技术股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2016-09","round":"A轮","amt":"¥1.24亿元","val":"约¥4.57亿元（投后）","investors":"智魄、纪源源星、磐霖仟源、联想之星、小核酸研究所","url":"https://www1.hkexnews.hk/app/sehk/2025/107314/documents/sehk25042504213_c.pdf"},
+      {"date":"2018-02","round":"B轮","amt":"¥3.54亿元","investors":"先进制造基金、福通投资、华润生命科学、启迪融创一期、智魄、纪源源星、磐霖仟源等","url":"https://www1.hkexnews.hk/app/sehk/2025/107314/documents/sehk25042504213_c.pdf"},
+      {"date":"2020-01","round":"C1轮","amt":"¥2.03亿元","investors":"未披露","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100038_c.pdf"},
+      {"date":"2020-04","round":"C2轮","amt":"¥4.54亿元","val":"约¥31.5亿元（投后）","investors":"先进制造产业投资基金、高瓴资本、华润医药产业基金等","url":"https://m.chinastarmarket.cn/detail/2020085"},
+      {"date":"2020-09","round":"C+轮","amt":"¥2.5亿元","val":"约¥35.5亿元（投后）","investors":"未披露","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100038_c.pdf"},
+      {"date":"2020-09","round":"D轮","amt":"¥6078.1352万","val":"约¥36.1亿元（投后）","investors":"上海泽鸿、昆山工研、昆山高新创业","url":"https://www1.hkexnews.hk/app/sehk/2025/107314/documents/sehk25042504213_c.pdf"},
+      {"date":"2022-09","round":"E1轮","amt":"¥2.54亿元","val":"约¥45.5亿元（投后）","investors":"未披露","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100038_c.pdf"},
+      {"date":"2024-08","round":"E2轮","amt":"¥6578万","val":"约¥48.7亿元（投后）","investors":"未披露","url":"https://www.itiger.com/hant/news/2579162134"},
+      {"date":"2025-06","round":"股权融资","amt":"¥1.52亿元","investors":"未披露","url":"https://www.itiger.com/hant/news/2579162134"}
+    ],
+    "businessSources": [{"label":"港交所瑞博生物招股章程","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100038_c.pdf"},{"label":"科创板日报：瑞博生物融资估值","url":"https://m.chinastarmarket.cn/detail/2020085"}],
+    "queries": ["苏州瑞博生物 上市前融资 招股书","瑞博生物 融资历程 A轮 B轮 C轮 D轮 E轮","瑞博生物 D轮 6078万元 2021 E2轮 6578万元 2024"],
+    "notes": "A轮协议签于2015年、2016年9月完成，采用完成月份；2025年6月融资早于2026年1月IPO，纳入。老股转让不另列。"
+  },
+  {
+    "id": 941,
+    "co": "北京智谱华章科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2021-04","round":"天使轮","amt":"¥2037万","val":"约¥4.0739亿元（投后）","investors":"未披露","url":"https://www.lieyunpro.com/archives/500000"},
+      {"date":"2021-04","round":"A轮","amt":"¥1.52亿元","val":"约¥8.52亿元（投后）","investors":"未披露","url":"https://www.lieyunpro.com/archives/500000"},
+      {"date":"2022-01","round":"B1轮","amt":"¥2.08亿元","val":"约¥21.08亿元（投后）","investors":"君联资本、启明创投联合领投","url":"https://www.lieyunpro.com/archives/500000"},
+      {"date":"2023-03","round":"B2轮","amt":"¥4.1011亿元","val":"约¥32.1011亿元（投后）","investors":"美团旗下天津三快等","url":"https://www.lieyunpro.com/archives/500000"},
+      {"date":"2023-05","round":"B3轮","amt":"¥6.09亿元","val":"约¥45.7亿元（投后）","investors":"全德美嘉、上海云玢、君联资本、杭州光合、天津合远、星连肇基、青岛华控等","url":"https://imgs-b2b.100ec.cn/Public/Upload/file/20260805/1785893148403819.pdf"},
+      {"date":"2023-08","round":"B4轮","amt":"约¥12.29亿元","val":"约¥72.3亿元（投后）","investors":"腾讯投资、顺为资本等","url":"https://www.lieyunpro.com/archives/500000"},
+      {"date":"2023-11","round":"B5轮","amt":"约¥13.59亿元","val":"约¥133.6亿元（投后）","investors":"上海飞玢、无锡云晖、Prosperity7、人工智能基金等","url":"https://www.lieyunpro.com/archives/500000"},
+      {"date":"2024-08","round":"B6轮","amt":"约¥43.77亿元","val":"约¥243.77亿元（投后）","investors":"中关村科学城、大兴产业基金、海河富新优达基金、杭州城投产业基金、高新策源、珠海华发等","url":"https://www.lieyunpro.com/archives/500000"}
+    ],
+    "businessSources": [{"label":"证券时报：智谱资本版图","url":"https://www.stcn.com/article/detail/3577828.html"},{"label":"猎云网：智谱8轮融资及招股书数据","url":"https://www.lieyunpro.com/archives/500000"}],
+    "queries": ["北京智谱华章 上市前融资 招股书","智谱AI 融资历程 2023 2024 2025","智谱 B1轮 融资 金额 2022 B6轮 83.63亿","智谱 B3轮 融资金额 2023 招股书"],
+    "notes": "B5、B6均为跨月分次交割，date取首次协议月份；金额取招股书汇总报道。上市后融资一律未纳入。"
+  },
+  {
+    "id": 942,
+    "co": "上海稀宇科技有限公司（MiniMax）",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2022-01","round":"天使轮","amt":"$31 million","amtUSDm":31,"val":"$200 million（投后）","investors":"高瓴、米哈游、IDG、云启资本","url":"https://www.sohu.com/a/974224008_122014422"},
+      {"date":"2022-03","round":"Pre-A轮","amt":"$50 million","amtUSDm":50,"val":"$550 million（投后）","investors":"明势创投及老股东","url":"https://www.sohu.com/a/974224008_122014422"},
+      {"date":"2023-05","round":"A轮","amt":"$257 million","amtUSDm":257,"val":"约$1.157 billion（投后）","investors":"腾讯、顺为、小米、小红书、绿洲等及老股东","url":"https://www.sohu.com/a/974224008_122014422"},
+      {"date":"2023-07","round":"A+轮","amt":"$50 million","amtUSDm":50,"val":"$1.6 billion（投后）","investors":"红杉中国等","url":"https://www.sohu.com/a/974224008_122014422"},
+      {"date":"2024-03","round":"Pre-B轮","amt":"$654 million","amtUSDm":654,"val":"约$2.554 billion（投后）","investors":"阿里巴巴、经纬、中国人寿、盈科拓展、柏睿资本等及老股东","url":"https://www.sohu.com/a/974224008_122014422"},
+      {"date":"2024-12","round":"Pre-B+轮","amt":"$123.5 million","amtUSDm":123.5,"val":"约$3.1235 billion（投后）","investors":"中金资本、基石资本等及老股东","url":"https://news.qq.com/rain/a/20260109A065H200"},
+      {"date":"2025-08","round":"Pre-B++轮","amt":"约$390.4 million","amtUSDm":390.4,"val":"约$4.2404 billion（投后）","investors":"Aspex、Janchor、正大社保基金等及老股东","url":"https://news.qq.com/rain/a/20260109A065H200"}
+    ],
+    "businessSources": [{"label":"新华财经：稀宇科技招股","url":"https://m.cnfin.com/wx/share?url=//m.cnfin.com/gs-lb//zixun/20251231/4358810_1.html"},{"label":"时代财经：MiniMax招股书融资表","url":"https://news.qq.com/rain/a/20260109A065H200"}],
+    "queries": ["上海稀宇科技 MiniMax 上市前融资 招股书","MiniMax 融资历程 天使轮 A轮 B轮 2024 2025"],
+    "notes": "七轮金额和估值以招股书整理表为准；2025年12月基石投资属于IPO，不纳入。"
+  },
+  {
+    "id": 943,
+    "co": "卓正医疗控股有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2014-04","round":"A轮","amt":"约$3.0 million","amtUSDm":3,"val":"$15.6 million（投后）","investors":"经纬创投","url":"https://www.chinaventure.com.cn/news/111-20240604-381371.html"},
+      {"date":"2015-03","round":"B轮","amt":"$17.5 million","amtUSDm":17.5,"val":"$57.1 million（投后）","investors":"水木基金、经纬创投、久邦数码等","url":"https://www.chinaventure.com.cn/news/111-20240604-381371.html"},
+      {"date":"2017-07","round":"C轮","amt":"约$35.294 million","amtUSDm":35.294,"val":"$145.6 million（投后）","investors":"经纬创投、天图投资、中金公司、前海母基金、水木资本等","url":"https://www.chinaventure.com.cn/news/111-20240604-381371.html"},
+      {"date":"2019-09","round":"D轮","amt":"约$50.0 million","amtUSDm":50,"val":"$290 million（投后）","investors":"多家知名投资机构","url":"https://www.chinaventure.com.cn/news/111-20240604-381371.html"},
+      {"date":"2021-08","round":"E轮","amt":"$60 million","amtUSDm":60,"val":"约$510 million（投后）","investors":"国内头部科技企业、香港大型商业集团等","url":"https://www.taihecap.com/e_transaction_show-35-615-2.html"}
+    ],
+    "businessSources": [{"label":"卓正医疗招股章程","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900008_c.pdf"},{"label":"投中网：卓正医疗Pre-IPO投资条款","url":"https://www.chinaventure.com.cn/news/111-20240604-381371.html"}],
+    "queries": ["卓正医疗 上市前融资 招股书","卓正医疗 融资历程 A轮 B轮 C轮 D轮 E轮"],
+    "notes": "C轮采用招股书实际支付集团约3529.4万美元口径，媒体常概括为4000万美元；A至E轮协议日期而非新闻披露日。"
+  },
+  {
+    "id": 944,
+    "co": "杭州德适生物科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2016-12","round":"天使轮","amt":"未披露","investors":"紫金港资本、海愿资本等","url":"https://vc.pedaily.cn/company/16559.html"},
+      {"date":"2018-04","round":"A轮","amt":"¥2000万","investors":"紫金港资本、德清科技、东海聚合等","url":"https://www.cyzone.cn/article/721776.html"},
+      {"date":"2019-04","round":"A+轮","amt":"未披露","investors":"余杭基金","url":"https://www.cyzone.cn/article/721776.html"},
+      {"date":"2020-08","round":"A++轮","amt":"未披露","investors":"华旦天使投资","url":"https://vc.pedaily.cn/company/16559.html"},
+      {"date":"2021-08","round":"Pre-B轮","amt":"未披露","investors":"嘉缘创投","url":"https://www.cyzone.cn/article/721776.html"},
+      {"date":"2021-12","round":"B轮","amt":"约¥1亿元","investors":"国中创投、江苏华睿投资、湘江力远投资、物明投资等","url":"https://m.caixin.com/m/2023-04-12/102018107.html"},
+      {"date":"2022-08","round":"B+轮/战略融资","amt":"未披露","investors":"英伯力投资、滕华投资、华旦天使投资等","url":"https://www.cyzone.cn/article/721776.html"},
+      {"date":"2023-04","round":"C轮","amt":"超¥1亿元","investors":"远翼投资领投，美鸿投资、余经开股权基金、湘江力远等跟投","url":"https://m.caixin.com/m/2023-04-12/102018107.html"},
+      {"date":"2023-12","round":"C+轮","amt":"亿级人民币","investors":"美鸿投资、蓝山投资","url":"https://vc.pedaily.cn/company/16559.html"}
+    ],
+    "businessSources": [{"label":"财新：德适生物C轮及此前融资","url":"https://m.caixin.com/m/2023-04-12/102018107.html"},{"label":"投资界：德适生物融资档案","url":"https://vc.pedaily.cn/company/16559.html"}],
+    "queries": ["杭州德适生物 上市前融资 招股书","德适生物 融资历程 A轮 B轮 C轮"],
+    "notes": "不同数据库对2022年轮次称B+或战略投资，合并为一条避免重复。"
+  },
+  {
+    "id": 945,
+    "co": "广东华沿机器人股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2017","round":"天使轮","amt":"¥4675万","investors":"大族激光","url":"https://4g.stockstar.com/detail/IG2026033000013988"},
+      {"date":"2020-10","round":"A轮","amt":"¥1.65亿元","investors":"中小担创投、Huge Capital、博儒资本、深圳市人才创新创业基金、四海新材基金、招商资本等","url":"https://m.pedaily.cn/vc/company/123247.html"},
+      {"date":"2021-06","round":"B轮","amt":"¥3.95亿元","investors":"优山资本、招商资本、中油资产、投控东海、昆仑信元基金、画琪投资、方正证券投资等","url":"https://m.pedaily.cn/vc/company/123247.html"},
+      {"date":"2022-04","round":"B+轮","amt":"¥2亿元","investors":"无锡高新区投控集团、广东粤财产业投资基金、锲镂投资、粤财创投","url":"https://m.pedaily.cn/vc/company/123247.html"}
+    ],
+    "businessSources": [{"label":"港交所华沿机器人招股章程","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000035.pdf"},{"label":"投资界：大族机器人/华沿机器人融资档案","url":"https://m.pedaily.cn/vc/company/123247.html"}],
+    "queries": ["广东华沿机器人 上市前融资 招股书","大族机器人 华沿机器人 融资历程 A轮 B轮"],
+    "notes": "已核对发行人前身为深圳市大族机器人有限公司；剔除MBO老股转让和IPO基石投资。"
+  },
+  {
+    "id": 946,
+    "co": "南京埃斯顿自动化股份有限公司",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessSources": [{"label":"港交所H股法律意见书：发行人历史沿革","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/12031239/2026022700117_c.pdf"},{"label":"埃斯顿A股招股说明书","url":"https://vip.stock.finance.sina.com.cn/corp/view/vISSUE_RaiseExplanationDetail.php?stockid=002747&id=1648216"}],
+    "queries": ["南京埃斯顿自动化 上市前融资 历史","埃斯顿 上市前 融资 增资 2010 2011"],
+    "notes": "实际检索招股书及H股法律意见书：2011年股改至2015年A股IPO前股本未变，股东为创始及员工持股相关主体，未找到可单列的公开市场化股权融资。A股IPO、上市后定增及2026年H股IPO均排除。"
+  },
+  {
+    "id": 947,
+    "co": "凯乐士科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2014","round":"A轮","amt":"¥2200万","investors":"悦达泰和、马力创投、策正资本、张顺等","url":"https://www1.hkexnews.hk/app/sehk/2025/107475/a124118/sehk25062501857_c.pdf"},
+      {"date":"2017","round":"B轮","amt":"¥6750万","investors":"武岳峰资本","url":"https://www.cyzone.cn/article/828161.html"},
+      {"date":"2018","round":"C轮","amt":"¥2.2亿元","val":"约¥12.5亿元（投后）","investors":"顺丰控股、元禾重元、方广投资、旭村投资等","url":"https://www.cyzone.cn/article/828161.html"},
+      {"date":"2020-05","round":"D轮","amt":"¥3亿元","val":"约¥20亿元（投后）","investors":"一村资本、兴业国信资管、元禾重元、华盖资本等","url":"https://www.cyzone.cn/article/828161.html"},
+      {"date":"2021-05","round":"D+轮","amt":"¥2.31亿元","val":"约¥23.3亿元（投后）","investors":"古玉资本、中金资本、苏民投、华盖资本等","url":"https://www.cyzone.cn/article/828161.html"},
+      {"date":"2022-11","round":"E轮","amt":"¥2.782亿元","val":"约¥35亿元（投后）","investors":"建晟资本、扬子江药业集团、南湖金控、兴链投资、招商局投资发展、广东三阶投资等","url":"https://www.cyzone.cn/article/828161.html"}
+    ],
+    "businessSources": [{"label":"港交所凯乐士历史及融资章节","url":"https://www1.hkexnews.hk/app/sehk/2025/107475/a124118/sehk25062501857_c.pdf"},{"label":"创业邦：凯乐士融资历程","url":"https://www.cyzone.cn/article/828161.html"}],
+    "queries": ["凯乐士科技 上市前融资 招股书","凯乐士科技 融资历程 A轮 B轮 C轮 D轮"],
+    "notes": "D及D+合计5.31亿元与招股书里程碑一致；顺丰单纯受让老股未另列融资。"
+  },
+  {
+    "id": 948,
+    "co": "迈威（上海）生物科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020-04","round":"A轮","amt":"¥19.7亿元","investors":"拾玉资本领投，东方富海、正心谷创新资本、海通资本、方正和生、赣州发投、华融融德、华金投资、信熹资本、宁波高灵基金、苏州瑞华、南山国家基金等","url":"http://www.ofcapital.com/ofcweb/jx/comNews/20200430/1773.html"}
+    ],
+    "businessSources": [{"label":"东方富海：迈威生物A轮融资","url":"http://www.ofcapital.com/ofcweb/jx/comNews/20200430/1773.html"},{"label":"港交所迈威生物历史章节","url":"https://www1.hkexnews.hk/app/sehk/2025/107665/a125344/sehk25082903981_c.pdf"}],
+    "queries": ["迈威上海生物 上市前融资 历史","迈威生物 2020 融资 19.737亿 投资方"],
+    "notes": "2022年A股IPO及2026年H股IPO均排除；招股书所载2020年Pre-IPO融资总额与公开A轮报道为同一阶段，未重复添加。"
+  },
+  {
+    "id": 949,
+    "co": "北京天星医疗股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020-03","round":"天使轮","amt":"未披露","investors":"君联资本","url":"https://m.chinastarmarket.cn/detail/2363096"},
+      {"date":"2020-07","round":"A轮","amt":"¥1亿元","val":"约¥7.99亿元","investors":"BESTALIVE、苏州君联等","url":"https://m.chinaventure.com.cn/news/111-20250911-387971.html"},
+      {"date":"2021-12","round":"B轮","amt":"¥1.28亿元（公司增资部分）","val":"约¥21.28亿元（投后）","investors":"奥博亚洲四期等","url":"https://www.donews.com/news/detail/4/6530460.html"},
+      {"date":"2022-12","round":"B+轮","amt":"¥3000万","investors":"苏州君联、厦门德福、宁波乾怡等","url":"https://m.163.com/dy/article/KS717N0J05568W0A.html"},
+      {"date":"2023-01","round":"C轮","amt":"¥4500万（公司增资部分）","val":"约¥35亿元（投后）","investors":"雅惠锦霖、建兴医疗、银河源汇、朗玛六十一号、朗玛六十二号、苏州君联、宁波先达、台州思达、霍尔果斯达到等","url":"https://www.donews.com/news/detail/4/6530460.html"}
+    ],
+    "businessSources": [{"label":"港交所天星医疗招股文件","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400018_c.pdf"},{"label":"投中网：天星医疗融资与股权转让","url":"https://m.chinaventure.com.cn/news/111-20250911-387971.html"}],
+    "queries": ["北京天星医疗 上市前融资 招股书","天星医疗 融资历程 A轮 B轮 C轮"],
+    "notes": "B轮、C轮amt仅计公司新增注册资本对应金额，明确不把同期老股转让款混入融资额。"
+  },
+  {
+    "id": 950,
+    "co": "可孚医疗科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2017-09","round":"股权融资（增资）","amt":"¥8000万","investors":"宁波怀格","url":"https://disc.static.szse.cn/disc/disk02/finalpage/2021-09-28/fb72e715-353c-4331-b547-283862471dbd.PDF"},
+      {"date":"2019-01","round":"股权融资（第四次增资）","amt":"¥5015.12万","val":"约¥13亿元（定价基础）","investors":"湘潭鼎信","url":"https://disc.static.szse.cn/disc/disk02/finalpage/2021-09-28/fb72e715-353c-4331-b547-283862471dbd.PDF"},
+      {"date":"2019-07","round":"股权融资（第五次增资）","amt":"¥18984.506万","investors":"胡红霞、广州丹麓、湖南泊富、湖南文旅、长沙鼎信、盐津控股","url":"https://disc.static.szse.cn/disc/disk02/finalpage/2021-09-28/c8baf1d8-a9e9-45d3-8c6b-1c5939bb1d0a.PDF"}
+    ],
+    "businessSources": [{"label":"可孚医疗A股招股说明书","url":"https://reportdocs.static.szse.cn/UpFiles/rasinfodisc/RAS_00017347C7B59E3FE2E77BD1117C913F.pdf"},{"label":"深交所审核问询回复：历次增资","url":"https://disc.static.szse.cn/disc/disk02/finalpage/2021-09-28/fb72e715-353c-4331-b547-283862471dbd.PDF"}],
+    "queries": ["可孚医疗 上市前融资 历史","可孚医疗 2019 2020 增资 投资方 招股书"],
+    "notes": "仅列外部投资增资，创始人及员工持股平台出资不列；2021年A股IPO和2026年H股IPO均排除。"
+  },
+  {
+    "id": 951,
+    "co": "深圳乐动机器人股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2018-05","round":"天使轮","amt":"未披露","investors":"九宇资本、铭石投资","url":"http://stock.10jqka.com.cn/20251202/c672890950.shtml"},
+      {"date":"2021-06","round":"A轮","amt":"¥3000万","investors":"华业天成、世纪金源等","url":"http://www.163.com/dy/article/KSVFRV0305199NHJ.html"},
+      {"date":"2021-07","round":"A+轮","amt":"¥6800万","investors":"华业天成、世纪金源等","url":"http://www.163.com/dy/article/KSVFRV0305199NHJ.html"},
+      {"date":"2021-10","round":"B轮","amt":"¥7500万","investors":"深高新投、源码资本、元璟资本、联通中金等","url":"http://www.163.com/dy/article/KSVFRV0305199NHJ.html"},
+      {"date":"2022-01","round":"C轮","amt":"¥3亿元","investors":"厚普资本、温氏投资、联通中金、华业天成、元璟资本、源码资本等","url":"http://www.163.com/dy/article/KSVFRV0305199NHJ.html"}
+    ],
+    "businessSources": [{"label":"中国经营报：乐动机器人四轮融资","url":"http://www.163.com/dy/article/KSVFRV0305199NHJ.html"},{"label":"深高新投：股权投资乐动机器人","url":"https://www.szhti.com.cn/gaoxt/gaoxt-news/media/20260706/e950afd2-429c-45fd-9014-52a3f9be7b3f.html"}],
+    "queries": ["深圳乐动机器人 上市前融资 招股书","乐动机器人 融资历程 A轮 B轮 C轮"],
+    "notes": "采用招股书报道所载2021—2022年四轮对价；投资界旧档案的工商日期与此不同，未重复列同轮。基石投资排除。"
+  },
+  {
+    "id": 952,
+    "co": "南京英派药业股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2014-07","round":"A轮","amt":"未披露","val":"$7.9 million（完全摊薄）","investors":"礼来亚洲基金、药明康德、千骥资本","url":"https://vc.pedaily.cn/invest/24572.html"},
+      {"date":"2015-12","round":"B轮","amt":"$10 million","amtUSDm":10,"val":"$33.9 million（完全摊薄）","investors":"礼来亚洲基金、海邦投资、元生创投、越秀产业基金、华岭资本","url":"https://vc.pedaily.cn/invest/24572.html"},
+      {"date":"2018-08","round":"C轮","amt":"$30 million","amtUSDm":30,"val":"$110 million（完全摊薄）","investors":"德诚资本、礼来亚洲基金","url":"https://vc.pedaily.cn/invest/24572.html"},
+      {"date":"2020-12","round":"C+轮","amt":"$50 million","amtUSDm":50,"val":"$200 million（完全摊薄）","investors":"君实生物、安捷投资、贞吉资本、深创投、奥翔药业、礼来亚洲基金、华岭资本","url":"https://vc.pedaily.cn/invest/24572.html"},
+      {"date":"2022-03","round":"D轮","amt":"未披露","val":"$440 million（完全摊薄）","investors":"鼎心资本、建信信托、建发新兴投资、Bestride、Exome、礼来亚洲基金、华岭资本、越秀产业基金","url":"https://vc.pedaily.cn/invest/24572.html"},
+      {"date":"2024-04","round":"D+轮","amt":"¥4亿元","val":"¥28.22亿元（完全摊薄）","investors":"高特佳投资、熙诚金睿、扬州国金集团、顾屿南歌、礼来亚洲基金、建发新兴投资、国扬基金","url":"https://vc.pedaily.cn/invest/24572.html"},
+      {"date":"2024-11","round":"D++轮","amt":"¥2.5亿元","val":"¥32.98亿元（完全摊薄）","investors":"腾讯投资、太保资本","url":"https://vc.pedaily.cn/invest/24572.html"}
+    ],
+    "businessSources": [{"label":"英派药业官网：企业历程","url":"http://www.impacttherapeutics.com/about/guanlituandui"},{"label":"经济参考网：七轮融资估值","url":"https://www.jjckb.cn/20260410/465e9f02b1d44f9b9a698c0fc3ae44a8/c.html"}],
+    "queries": ["南京英派药业 上市前融资 招股书","英派药业 融资历程 A轮 B轮 C轮 D轮"],
+    "notes": "七轮融资与公司官网及经济参考报一致；IPO基石认购不纳入。"
+  },
+  {
+    "id": 953,
+    "co": "剂泰科技（北京）股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020-02","round":"天使轮","amt":"$4 million","amtUSDm":4,"investors":"峰瑞资本领投","url":"https://www.163.com/dy/article/KSREJM5805198CJN.html"},
+      {"date":"2020-04","round":"天使+轮","amt":"约$3.58 million","amtUSDm":3.58,"investors":"红杉种子基金领投等","url":"https://www.163.com/dy/article/KSREJM5805198CJN.html"},
+      {"date":"2020-12","round":"Pre-A轮","amt":"$13.5 million","amtUSDm":13.5,"investors":"光速中国领投，五源资本、晶泰科技等跟投","url":"https://www.163.com/dy/article/KSREJM5805198CJN.html"},
+      {"date":"2021-07","round":"Pre-A+轮","amt":"$11 million","amtUSDm":11,"investors":"未披露","url":"https://www.163.com/dy/article/KSREJM5805198CJN.html"},
+      {"date":"2021-11","round":"A轮","amt":"$86.5 million","amtUSDm":86.5,"val":"约$337 million（投后）","investors":"人保资本旗下基金、红杉中国、光速、五源资本、峰瑞资本、招银国际、中金资本等","url":"https://www.163.com/dy/article/KSREJM5805198CJN.html"},
+      {"date":"2022-02","round":"B轮","amt":"$61 million","amtUSDm":61,"val":"约$561 million（投后）","investors":"人保资本领投，国寿股权、五源资本、红杉中国、峰瑞资本、招银国际等","url":"https://www.163.com/dy/article/KSREJM5805198CJN.html"},
+      {"date":"2024-06","round":"C轮","amt":"$73.6 million","amtUSDm":73.6,"val":"约$823.6 million（投后）","investors":"CICC Healthcare领投，五源资本、红杉中国等","url":"https://www.163.com/dy/article/KSREJM5805198CJN.html"},
+      {"date":"2025-07","round":"D轮","amt":"¥3.5亿元","val":"超过$1 billion（投后）","investors":"北京市医药健康产业投资基金、大兴区产业基金联合领投","url":"https://www.163.com/dy/article/KSREJM5805198CJN.html"}
+    ],
+    "businessSources": [{"label":"港交所剂泰科技招股章程","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500020_c.pdf"},{"label":"财联社：剂泰科技八轮上市前融资","url":"https://www.163.com/dy/article/KSREJM5805198CJN.html"}],
+    "queries": ["剂泰科技 北京 上市前融资 招股书","剂泰科技 融资历程 天使轮 A轮 B轮 C轮"],
+    "notes": "采用财联社按招股书整理的八轮口径；其他数据库把披露日或后续交割日作为日期，未重复添加。"
+  },
+  {
+    "id": 954,
+    "co": "浙江翼菲智能科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2014","round":"天使轮","amt":"¥600万","val":"¥2000万（投后）","investors":"佳士科技/佳士机器人","url":"https://m.163.com/dy/article/KT7GE09005119C3G.html"},
+      {"date":"2015","round":"Pre-A轮","amt":"¥1800万","investors":"上海东数、常春藤资本、星之文华等","url":"https://m.163.com/dy/article/KT7GE09005119C3G.html"},
+      {"date":"2017-06","round":"A轮","amt":"数千万人民币","investors":"华旦天使投资、凯玛资产、润浙资本、峰瑞资本、启迪之星创投、初心资本","url":"https://vc.pedaily.cn/company/34213.html"},
+      {"date":"2017-11","round":"B轮","amt":"未披露","investors":"蓝图创投、信中利资本、易一天使、豪迈资本、可可资本、常春藤资本","url":"https://vc.pedaily.cn/company/34213.html"},
+      {"date":"2019-11","round":"B+轮","amt":"近¥1亿元","investors":"宽带资本、豪迈资本、七晟资本","url":"https://vc.pedaily.cn/company/34213.html"},
+      {"date":"2020-09","round":"C轮","amt":"未披露","investors":"易一股权投资、山东财金集团、清控银杏、源渡创投、飞图创投、钧源资本、允泰资本","url":"https://vc.pedaily.cn/company/34213.html"},
+      {"date":"2022-03","round":"D轮","amt":"数亿人民币","investors":"春华资本、清控银杏、宽带资本","url":"https://vc.pedaily.cn/company/34213.html"},
+      {"date":"2025-03","round":"E轮","amt":"¥1.4亿元","investors":"玉环市财政局","url":"https://www.yemacaijing.com/Index/view/id/87240.html"},
+      {"date":"2025-04","round":"Pre-IPO轮","amt":"未披露","val":"约¥36.04亿元（投后）","investors":"玉环市财政局相关主体等","url":"https://www.yemacaijing.com/Index/view/id/87240.html"}
+    ],
+    "businessSources": [{"label":"港交所翼菲智能招股文件","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0508/2026050800002_c.pdf"},{"label":"投资界：翼菲自动化融资档案","url":"https://vc.pedaily.cn/company/34213.html"}],
+    "queries": ["浙江翼菲智能 上市前融资 招股书","翼菲智能 融资历程 A轮 B轮 C轮 D轮"],
+    "notes": "2025年玉环市财政局1.1亿元老股收购不计入hist；Pre-IPO为一级市场增资而非IPO发行。"
+  },
+  {
+    "id": 955,
+    "co": "丹诺医药（苏州）股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2013","round":"A轮","amt":"未披露（以专利及商业协议等非现金资产入股）","investors":"Cumbre","url":"https://finance.eastmoney.com/a/202508053476803922.html"},
+      {"date":"2013-10","round":"B轮","amt":"约¥4309万（多期合计）","val":"约¥7834万（投后）","investors":"药明康德旗下基金等","url":"https://finance.eastmoney.com/a/202508053476803922.html"},
+      {"date":"2016-09","round":"C轮","amt":"约¥10033万","val":"约¥47007万（投后）","investors":"未披露","url":"https://finance.eastmoney.com/a/202508053476803922.html"},
+      {"date":"2020-06","round":"C+轮","amt":"约¥7622万（两期合计）","val":"约¥59241万（投后）","investors":"未披露","url":"https://finance.eastmoney.com/a/202508053476803922.html"},
+      {"date":"2021-12","round":"D轮","amt":"约¥14825万","val":"约¥16.4825亿元（投后）","investors":"未披露","url":"https://finance.eastmoney.com/a/202508053476803922.html"},
+      {"date":"2022-11","round":"D+轮","amt":"约¥6360万","val":"约¥17.1185亿元（投后）","investors":"未披露","url":"https://finance.eastmoney.com/a/202508053476803922.html"},
+      {"date":"2024-09","round":"E轮","amt":"约¥30193万（多期合计）","val":"约¥20.1318亿元（投后）","investors":"未披露","url":"https://finance.eastmoney.com/a/202508053476803922.html"}
+    ],
+    "businessSources": [{"label":"科创板日报：丹诺医药招股书融资表","url":"https://finance.eastmoney.com/a/202508053476803922.html"},{"label":"上证报：丹诺医药业务与管线","url":"https://www.sohu.com/a/983603903_120988576"}],
+    "queries": ["丹诺医药 苏州 上市前融资 招股书","丹诺医药 融资历程 A轮 B轮 C轮"],
+    "notes": "多期融资date取首份投资协议月份；A轮为非现金股权出资，未编造金额。附赎回权仍属股权融资，不按纯债权排除。"
+  },
+  {
+    "id": 956,
+    "co": "天辰生物医药（苏州）股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2021-01","round":"A轮","amt":"超亿人民币","amtUSDm":13.9,"investors":"东方富海、仙瞳资本、常熟高新创投、永石资本、新华创资本","url":"https://m.pedaily.cn/vc/company/21768.html"},
+      {"date":"2021-06","round":"股权融资","amt":"未披露","investors":"创丰资本、仙瞳资本","url":"https://m.pedaily.cn/vc/company/21768.html"},
+      {"date":"2022-08","round":"A+轮","amt":"数千万人民币","amtUSDm":5,"investors":"通锐投资、东方富海、仙瞳资本、石丰昕汇、永石资本、常熟科技投资、建安投资基金","url":"https://m.pedaily.cn/vc/company/21768.html"},
+      {"date":"2022-09","round":"A++轮","amt":"未披露","investors":"永石资本","url":"https://m.pedaily.cn/vc/company/21768.html"},
+      {"date":"2023-10","round":"B轮","amt":"超亿人民币","amtUSDm":13.9,"investors":"通锐投资、东方富海、山证创新、常熟国发创投、启迪控股","url":"https://m.pedaily.cn/vc/company/21768.html"},
+      {"date":"2024-09","round":"B+轮","amt":"近亿人民币","amtUSDm":13.9,"investors":"启明创投","url":"https://m.pedaily.cn/vc/company/21768.html"},
+      {"date":"2025-04","round":"B++轮","amt":"未披露","investors":"通锐投资、三奕资本、贝利创投、弘晖基金","url":"https://m.pedaily.cn/vc/company/21768.html"},
+      {"date":"2025-06","round":"C轮","amt":"超过¥2亿元","amtUSDm":27.8,"val":"约¥20.08亿元（投后）","investors":"由弘晖基金和原有股东启明创投共同领投，临创蓝湾基金、贝达基金、真脉基金跟投，原有股东三奕资本、山证创新持续加码。","url":"https://www.cnstock.com/commonDetail/449894"}
+    ],
+    "businessSources": [{"label":"上海证券报：天辰生物C轮融资","url":"https://www.cnstock.com/commonDetail/449894"},{"label":"投资界：天辰生物融资档案","url":"https://m.pedaily.cn/vc/company/21768.html"}],
+    "queries": ["天辰生物医药 苏州 上市前融资 招股书","天辰生物 C轮 2025 超2亿元 弘晖 启明"],
+    "notes": "已确认候选库天辰生物（LongBio Pharma）与发行人同一主体；保留原有7条并合并C轮，估值来自招股书聆讯报道。"
+  },
+  {
+    "id": 957,
+    "co": "华健未来（成都）科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2017-12","round":"A轮","amt":"¥4200万","val":"约¥3.5亿元","investors":"国投（上海）科技成果转化创业投资基金","url":"https://m.163.com/dy/article/L0459BNR05119C3G.html"},
+      {"date":"2019-12","round":"B轮","amt":"¥8000万","val":"约¥7.8亿元（投后）","investors":"君联欣康、苏州帆茂","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/12200081/2026061200117_c.pdf"},
+      {"date":"2020-12","round":"B+轮","amt":"¥1.57亿元（多批次合计）","val":"约¥16.6亿元（投后）","investors":"君实生物、怀格锐信、瑞吉三期、沛坤菁蓉、沛坤宋富、怀格健康、科转基金等","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/12200080/2026061200103.pdf"},
+      {"date":"2021-08","round":"B++轮","amt":"¥4000万","val":"约¥20.2亿元（投后）","investors":"厦门建发、盛宇黑科","url":"https://caifuhao.eastmoney.com/news/20260613112647306099440"},
+      {"date":"2023-12","round":"C1轮","amt":"¥2.3亿元","val":"约¥26.3亿元（投后）","investors":"成渝团结湖基金、江津基金、无锡润元、慧科基金","url":"https://caifuhao.eastmoney.com/news/20260613112647306099440"},
+      {"date":"2025-06","round":"C2轮","amt":"¥7000万","val":"约¥27亿元（投后）","investors":"瑞吉十期、华策新明、包河领航","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0922/2026092200506.pdf"}
+    ],
+    "businessSources": [{"label":"港交所华健未来申请版本","url":"https://www1.hkexnews.hk/app/sehk/2026/108528/documents/sehk26051101024_c.pdf"},{"label":"港交所文件：B轮及B+轮投资","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/12200081/2026061200117_c.pdf"},{"label":"36氪：华健未来六轮融资","url":"https://m.36kr.com/p/3865070004212994"}],
+    "queries": ["华健未来 成都 上市前融资 招股书","华健未来 融资历程 A轮 B轮 C轮 成都","华健未来 C轮 融资金额 2024 C+轮 7000万","华健未来 B轮 B+轮 B++轮 融资 日期 金额 招股书"],
+    "notes": "按招股书六轮A/B/B+/B++/C1/C2口径整理，避免采用数据库把工商变更误标为A+或重复战略融资的条目。"
+  },
+  {
+    "id": 958,
+    "co": "陕西麦科奥特医药科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2019-10","round":"A轮","amt":"¥1.15亿元","investors":"北极光创投、天士力控股集团、陕投成长、德同资本等","url":"https://m.pedaily.cn/vc/company/25784.html"},
+      {"date":"2021-05","round":"B轮","amt":"¥3.6亿元","investors":"纽尔利资本、苏高新金控、丰川投资、善金资本等","url":"https://m.pedaily.cn/vc/company/25784.html"},
+      {"date":"2021-09","round":"B+轮/B1轮","amt":"未披露","investors":"唐兴资本等","url":"https://m.pedaily.cn/vc/company/25784.html"},
+      {"date":"2023-02","round":"C轮/C1轮","amt":"超¥1亿元","investors":"长安汇通、西安汇誉、上市后备基金等","url":"https://m.pedaily.cn/vc/company/25784.html"},
+      {"date":"2024-03","round":"C+轮","amt":"¥2000万","investors":"陕投成长","url":"https://www.medvalley.cn/yiliaojiankang/77515.html"},
+      {"date":"2025-09","round":"D轮","amt":"¥2.36亿元","val":"约¥26.36亿元（投后）","investors":"临海启泽、陕西创新接力、陕西金港等","url":"https://www.stcn.com/article/detail/3952525.html"}
+    ],
+    "businessSources": [{"label":"麦科奥特官网：投资机构","url":"https://www.micot.cn/tzzgx"},{"label":"港交所中国法律意见书：历轮增资协议","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/12201861/2026061500023.pdf"}],
+    "queries": ["陕西麦科奥特 上市前融资 招股书","麦科奥特 融资历程 A轮 B轮 C轮 D轮","麦科奥特 C+轮 2024 融资金额 投资方"],
+    "notes": "D轮分次交割合并为一条，采用招股书报道的2.36亿元及26.36亿元投后估值。"
+  },
+  {
+    "id": 959,
+    "co": "上海仙工智能科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020-11","round":"A轮","amt":"¥6398.7339万","val":"¥3亿元（投后）","investors":"普洛斯隐山、科沃斯等","url":"https://eu.36kr.com/zh/p/3857011810112521"},
+      {"date":"2021-04","round":"A+轮","amt":"¥3200万","val":"¥6亿元（投后）","investors":"IDG资本","url":"https://eu.36kr.com/zh/p/3857011810112521"},
+      {"date":"2022-01","round":"B轮","amt":"¥11666.6667万","val":"¥24亿元（投后）","investors":"赛富基金、浩澜资本、IDG资本","url":"https://eu.36kr.com/zh/p/3857011810112521"},
+      {"date":"2025-04","round":"C轮","amt":"¥7000万","val":"¥32.7亿元（投后）","investors":"洪泰投资、南京赛富","url":"https://www1.hkexnews.hk/app/sehk/2025/107898/documents/sehk25112800103_c.pdf"}
+    ],
+    "businessSources": [{"label":"36氪：仙工智能招股书融资数据","url":"https://eu.36kr.com/zh/p/3857011810112521"},{"label":"港交所仙工智能历史及公司架构","url":"https://www1.hkexnews.hk/app/sehk/2026/108589/a133446/sehk26052802670_c.pdf"}],
+    "queries": ["上海仙工智能 上市前融资 招股书","仙工智能 融资历程 A轮 B轮 C轮","仙工智能 A轮 6398.7339万 投资方 A+ 3200万 B 1.166亿"],
+    "notes": "A轮总额含可换股贷款转为股权部分，因最终已完成转股而保留；不将初始纯债权单列。基石投资排除。"
+  },
+  {
+    "id": 960,
+    "co": "礼邦医药（江苏）股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2018-05","round":"天使轮","amt":"$3 million","amtUSDm":3,"val":"$6 million（投后）","investors":"礼来亚洲基金（LAV USD）相关主体等初始财务投资者","url":"https://caifuhao.eastmoney.com/news/20260621105925130936530"},
+      {"date":"2019-11","round":"A轮","amt":"$8.67 million","amtUSDm":8.67,"val":"$12.2 million（投后）","investors":"礼来亚洲基金（LAV）等参与","url":"https://caifuhao.eastmoney.com/news/20260621105925130936530"},
+      {"date":"2020-12","round":"A+轮","amt":"未披露","investors":"华盖资本、幂方资本共同领投，礼来亚洲基金参与","url":"https://globalventuring.com/blog/2021/05/10/alebund-aligns-with-60m/"},
+      {"date":"2021-05","round":"B轮","amt":"$60 million","amtUSDm":60,"investors":"泉创资本领投，某主权财富基金、夏尔巴投资等跟投，礼来亚洲基金等参与","url":"http://www.alebund.com/release/alebund-pharmaceuticals-raises-60-million-in-series-b-financing-round/"},
+      {"date":"2021-09","round":"B+轮","amt":"$54.5 million","amtUSDm":54.5,"investors":"三正健康投资、正心谷资本、晨兴创投领投，元生创投、Octagon Capital、Verition、HT资本等跟投","url":"https://www.donews.com/news/detail/2/3172401.html"},
+      {"date":"2023-04","round":"Pre-C轮","amt":"近¥2亿元","amtUSDm":27.8,"investors":"扬州国金投资、江苏鼎信资本、扬州龙川控股、某国际知名主权基金、礼来亚洲基金、泉创资本、三正健康投资、Octagon Capital、Verition Fund等参与","url":"https://news.pedaily.cn/202304/511866.shtml"},
+      {"date":"2025-01","round":"C轮（首次交割）","amt":"¥5.5亿元","amtUSDm":76.4,"investors":"由某知名产业基金、扬州国金集团、熙诚金睿等共同投资。","url":"http://www.alebund.com/release/alebund-announced-the-first-closing-of-series-c-financing/"}
+    ],
+    "businessSources": [{"label":"礼邦医药官网：C轮首次交割","url":"http://www.alebund.com/release/alebund-announced-the-first-closing-of-series-c-financing/"},{"label":"礼邦医药官网：B轮融资","url":"http://www.alebund.com/release/alebund-pharmaceuticals-raises-60-million-in-series-b-financing-round/"}],
+    "queries": ["礼邦医药 江苏 上市前融资 招股书","礼邦医药 C轮 2025 融资 5.5亿元"],
+    "notes": "已确认候选库礼邦医药（Alebund Pharmaceuticals）与发行人同一主体；原6条历史完整保留并合并C轮首次交割，无重复。"
+  },
+  {
+    "id": 961,
+    "co": "广东真健康医疗科技开发股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2021-01","round":"Pre-A轮","amt":"¥800万","val":"约¥1亿元（投后）","investors":"水木东方、汇泰东方、金科君联、雅瑞和宜、北京京安泰、立德共创","url":"https://www1.hkexnews.hk/app/sehk/2026/108624/a133822/sehk26060801987_c.pdf"},
+      {"date":"2021-03","round":"A轮","amt":"¥3000万","val":"约¥2.3亿元（投后）","investors":"君和鸿瑞、X Technology、诺威机器人、高榕等","url":"https://www1.hkexnews.hk/app/sehk/2026/108624/a133822/sehk26060801987_c.pdf"},
+      {"date":"2021-06","round":"A+轮","amt":"未披露","investors":"景得（广州）、韩投（张家港）等","url":"https://www1.hkexnews.hk/app/sehk/2026/108624/a133822/sehk26060801987_c.pdf"},
+      {"date":"2021-08","round":"A+后轮","amt":"¥3000万","val":"约¥6.5亿元（投后）","investors":"横琴金投等","url":"https://www.jiemian.com/article/14636162.html"},
+      {"date":"2021-12","round":"B轮","amt":"¥9800万","val":"约¥11.98亿元（投后）","investors":"华金资本、东升博展集团、理工创动、横琴金投等","url":"https://www.jiemian.com/article/14636162.html"},
+      {"date":"2023-10","round":"B+轮","amt":"¥1.5亿元","val":"约¥19.5亿元（投后）","investors":"中金启合、横琴产业、东融壹号、金科汇钰","url":"https://www1.hkexnews.hk/app/sehk/2026/108608/a133614/sehk26053100086_c.pdf"},
+      {"date":"2024-06","round":"B+后首轮","amt":"¥8000万","val":"约¥20.3亿元（投后）","investors":"太平医疗投资基金、横琴深合产业投资","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200041.pdf"},
+      {"date":"2025-01","round":"B+后第二轮","amt":"¥2亿元","val":"约¥22.3亿元（投后）","investors":"粤澳投资","url":"https://www1.hkexnews.hk/app/sehk/2026/108608/a133614/sehk26053100086_c.pdf"}
+    ],
+    "businessSources": [{"label":"港交所真健康医疗招股章程","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200041.pdf"},{"label":"界面新闻：真健康医疗融资表","url":"https://www.jiemian.com/article/14636162.html"}],
+    "queries": ["广东真健康医疗 上市前融资 招股书","真健康医疗 融资历程 A轮 B轮 C轮","真健康医疗 Pre-A A轮 B轮 B+轮 融资金额 招股书","真健康医疗 B+轮 2023 融资金额 1亿元 2025 2亿元"],
+    "notes": "采用招股书B+及B+后轮融资命名，未采用数据库把后续轮次误称C轮的标签；2021年1月另有100万元低价增资，因偏员工/战略合作安排未混入Pre-A的800万元。"
+  },
+  {
+    "id": 962,
+    "co": "江西生物制品研究所股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {"date":"2020-06","round":"A轮","amt":"¥2400万","investors":"赤峰博恩晶天科技有限公司","url":"http://jjckb.xinhuanet.com/20260512/96ad1a2b89e344b4add6577361d1db44/c.html"},
+      {"date":"2020-12","round":"B轮","amt":"¥4385.10万","investors":"华枫茗投资、海南瑞庆祥、罡沅澔投资、重庆汉鑫医药、江苏海雷医药","url":"http://jjckb.xinhuanet.com/20260512/96ad1a2b89e344b4add6577361d1db44/c.html"},
+      {"date":"2022-06","round":"B+轮","amt":"¥4740万","investors":"未披露","url":"http://jjckb.xinhuanet.com/20260512/96ad1a2b89e344b4add6577361d1db44/c.html"}
+    ],
+    "businessSources": [{"label":"经济参考报：江西生物三轮融资","url":"http://jjckb.xinhuanet.com/20260512/96ad1a2b89e344b4add6577361d1db44/c.html"},{"label":"江西生物官网：招股文件","url":"https://www.jxswzp.cn/disclosure_detail_1/1960609011180576768-0-6.html"}],
+    "queries": ["江西生物制品研究所 上市前融资 招股书"],
+    "notes": "三轮金额合计约1.15亿元，与经济参考报对招股书的披露一致；员工持股平台参与的B轮按原披露保留。"
+  }
+]

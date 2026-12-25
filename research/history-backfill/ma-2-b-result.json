@@ -1,0 +1,472 @@
+[
+  {
+    "id": 1092,
+    "co": "Vayu Robotics",
+    "targetName": "Vayu Robotics",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2023-10",
+        "round": "Seed",
+        "amt": "$12.7 million",
+        "amtUSDm": 12.7,
+        "investors": "Khosla Ventures领投，Lockheed Martin Ventures、ReMY Investors等参与",
+        "url": "https://vayurobotics.com/press-releases/vayu-robotics-emerges-from-stealth-with-12-7-million-in-seed-funding-from-khosla-ventures-and-lockheed-martin-ventures"
+      }
+    ],
+    "businessProgress": "Vayu Robotics 开发面向末端配送的低成本自主移动机器人，采用AI基础模型与类生物感知（不使用激光雷达）的导航方案，并自建仿真数据引擎。其Vayu One配送机器人提供“机器人即服务”，2024年发布并签下首个主要客户，处于早期商业化阶段。",
+    "businessSources": [
+      {
+        "label": "Vayu Robotics技术与解决方案（Vayu One）",
+        "url": "https://www.vayurobotics.com/solutions/technology"
+      },
+      {
+        "label": "Forbes：Vayu签下首个主要客户（2024-07-23）",
+        "url": "https://www.forbes.com/sites/davidprosser/2024/07/23/vayu-signs-up-first-major-customer-for-its-robotic-delivery-service/"
+      }
+    ],
+    "queries": [
+      "Vayu Robotics funding seed Series A raised investors 2023 2024",
+      "Vayu Robotics \"Series A\" OR \"Series B\" funding before Serve Robotics acquisition",
+      "\"Vayu Robotics\" raises 2024 funding",
+      "Vayu Robotics valuation seed Khosla Lockheed Martin ReMY Investors October 2023",
+      "\"Vayu One\" delivery robot Vayu Robotics"
+    ],
+    "notes": "公司收购，标的方=被收购方co。仅检索到2023-10种子轮（$12.7M，Khosla Ventures领投）；2024年7月报道称公司拟再融资约$25M，但截至2025-08被收购未见完成公告，未计入。Dealroom/Tracxn均仅列该一轮；未见IPO、定增、纯债权或老股转让记录。"
+  },
+  {
+    "id": 1093,
+    "co": "Mentee Robotics",
+    "targetName": "Mentee Robotics",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2024-04",
+        "round": "Seed（早期轮）",
+        "amt": "$17 million",
+        "amtUSDm": 17,
+        "investors": "Ahren Innovation Capital领投，Samsung NEXT、Hookipa等参与（Crunchbase/Crustdata口径）",
+        "url": "https://techcrunch.com/2024/04/17/a-humanoid-robot-is-on-its-way-from-mobileye-founder/"
+      },
+      {
+        "date": "2025-03",
+        "round": "Series A（PitchBook口径）",
+        "amt": "约$21 million（PitchBook数据）",
+        "amtUSDm": 21,
+        "val": "约$162 million（投后，PitchBook数据）",
+        "investors": "本轮投资方未完整披露；Reuters称Cisco、Samsung旗下风投为现有股东",
+        "url": "https://www.reuters.com/5f374b32b07b/world/asia-pacific/mobileye-acquire-humanoid-robotics-startup-mentee-900-million-2026-01-06/"
+      }
+    ],
+    "businessProgress": "Mentee Robotics 开发人形机器人Menteebot，面向仓储、物流、制造及家庭等场景，采用基于人类示教、少样本学习和仿真优先训练的AI架构。公司2022年成立，2024年4月发布Menteebot原型，处于样机研发与早期商业化前阶段。",
+    "businessSources": [
+      {
+        "label": "Menteebot官方：AI技术路径",
+        "url": "https://menteebot.com/blog/menteebot-ai-approach/"
+      },
+      {
+        "label": "TechCrunch：Mentee人形机器人原型发布（2024-04-17）",
+        "url": "https://techcrunch.com/2024/04/17/a-humanoid-robot-is-on-its-way-from-mobileye-founder/"
+      }
+    ],
+    "queries": [
+      "Mentee Robotics funding round raised investors seed Series A",
+      "Mentee Robotics \"Series A\" $21 million March 2025 funding",
+      "Mentee Robotics seed $17 million April 2024 Ahren Innovation Capital",
+      "Mentee Robotics raises funding 2024 2025 press release million",
+      "Mentee Robotics Mobileye acquisition $900 million funding raised total"
+    ],
+    "notes": "仅计2024-04早期轮（$17M，TechCrunch/CTech）与2025-03轮（约$21M、投后约$162M，PitchBook数据经Reuters/Globes转引）。2024轮轮次名称公开口径不一（Seed/Series A/Series B），此处取Seed；2025轮SetterVC称Series A，PitchBook仅列Early Stage VC。累计融资额报道超$40M。2026-01 Mobileye收购不计入。"
+  },
+  {
+    "id": 1094,
+    "co": "Agility Robotics",
+    "targetName": "Agility Robotics",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2016-10",
+        "round": "Seed",
+        "amt": "$792,000",
+        "amtUSDm": 0.792,
+        "investors": "The Robotics Hub领投",
+        "url": "https://www.caplight.com/company/agilityrobotics"
+      },
+      {
+        "date": "2018-03",
+        "round": "Series A",
+        "amt": "$8 million",
+        "amtUSDm": 8,
+        "investors": "Playground Global领投，Sony Innovation Fund、The Robotics Hub等参与",
+        "url": "https://www.caplight.com/company/agilityrobotics"
+      },
+      {
+        "date": "2020-10",
+        "round": "Series A-4（风险投资轮）",
+        "amt": "$20 million",
+        "amtUSDm": 20,
+        "investors": "DCVC与Playground Global共同领投，MFV Partners、TDK Ventures、ITIC、Sony Innovation Fund、Safar Partners等参与",
+        "url": "https://www.caplight.com/company/agilityrobotics"
+      },
+      {
+        "date": "2022-04",
+        "round": "Series B（含B-X）",
+        "amt": "$150 million",
+        "amtUSDm": 150,
+        "investors": "DCVC、Playground Global领投，Amazon、Sony Innovation Fund、TDK Ventures、Safar Partners、MFV Partners、The Robotics Hub等参与",
+        "url": "https://www.caplight.com/company/agilityrobotics"
+      },
+      {
+        "date": "2024-11",
+        "round": "Series C-1（Schaeffler战略投资）",
+        "amt": "未披露",
+        "investors": "Schaeffler AG",
+        "url": "https://www.agilityrobotics.com/content/agility-robotics-announces-strategic-investment-and-agreement-with-motion-technology-company-schaeffler-group"
+      },
+      {
+        "date": "2025-06",
+        "round": "Series C-3",
+        "amt": "$400 million",
+        "amtUSDm": 400,
+        "val": "$2.12 billion post-money（Forge口径；公司委托书口径约$1.985B）",
+        "investors": "Humanoid Global、NVIDIA领投，Manhattan Venture Partners、Palo Alto Growth Capital等参与",
+        "url": "https://forgeglobal.com/agility-robotics_ipo/"
+      }
+    ],
+    "businessProgress": "Agility Robotics 开发双足人形机器人Digit，面向物流仓储、制造和零售场景执行料箱搬运、分拣等任务，并配套Agility Arc云端机队管理平台。Digit已在GXO、Schaeffler等客户场景开展商业部署，公司处于商业化早期阶段。",
+    "businessSources": [
+      {
+        "label": "Agility Robotics：Digit与商业化进展（2026-06-24公告）",
+        "url": "https://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi"
+      },
+      {
+        "label": "Forge：Agility公司业务与融资概要",
+        "url": "https://forgeglobal.com/agility-robotics_ipo/"
+      }
+    ],
+    "queries": [
+      "Agility Robotics raises $400 million June 2025 Series C-3 investors valuation",
+      "Agility Robotics funding history seed 2016 2018 Series A 2020 2022 Series B 150 million",
+      "Agility Robotics Series C-3 $400M humanoid Digit 2025",
+      "Agility Robotics Series A 2018 $8 million Playground Global 2020 DCVC $20 million",
+      "Agility Robotics Schaeffler $62 million Series C-1 C-2 November 2024"
+    ],
+    "notes": "financingCandidates（id 379）与co为同一主体，已合并其hist，并补入候选自身的2025-06-25 Series C-3轮。Forge另列2024-11 Series C-1 $51.07M、C-2 $11.11M（其中C-2含$11.1M可转债转股），公司公告口径为未披露的战略投资，为免口径混用仍保留“未披露”。C-3按公开披露的整轮$400M列示（Forge另列2025-09-10后续交割$157.95M，未重复计列）；投后估值Forge口径$2.12B、公司委托书口径约$1.985B。SPAC合并本身不计为股权融资。"
+  },
+  {
+    "id": 1095,
+    "co": "Evoke Neuroscience",
+    "targetName": "Evoke Neuroscience",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2011",
+        "round": "Seed",
+        "amt": "$2.5 million（PitchBook/Dealroom数据库口径）",
+        "amtUSDm": 2.5,
+        "investors": "该轮投资方未公开逐一披露（PitchBook仅列示曾投资方Octane、Endless Frontier Labs等）",
+        "url": "https://pitchbook.com/profiles/company/229734-10"
+      }
+    ],
+    "businessProgress": "Evoke Neuroscience 开发用于脑健康评估的EEG/ERP采集硬件与云分析平台Evoke System，通过脑电和事件相关电位数据为认知障碍、脑震荡、ADHD等提供客观评估。该已获FDA 510(k)批准的产品在美国临床机构商业化使用，累计收入约3,000万美元。",
+    "businessSources": [
+      {
+        "label": "Firefly Neuroscience：Evoke业务、收入与临床布局公告",
+        "url": "https://www.nasdaq.com/press-release/firefly-neuroscience-achieves-multi-fold-database-ip-portfolio-and-commercial"
+      },
+      {
+        "label": "Firefly Neuroscience 2025年报（Evoke System产品说明）",
+        "url": "https://www.sec.gov/Archives/edgar/data/803578/000143774926010500/aiff20251231_10k.htm"
+      }
+    ],
+    "queries": [
+      "Evoke Neuroscience funding investors venture round",
+      "Evoke Neuroscience seed round $2.5 million 2011 investors",
+      "Evoke Neuroscience raises funding 2011 angel $2.5 million",
+      "Evoke Neuroscience Firefly acquisition EEG brain health products Evoke Wave",
+      "Evoke Neuroscience Evoke System FDA 510(k) clinical sites revenue 2025"
+    ],
+    "notes": "financingCandidates中的Science Corp./Science Corp.（id 333、601）与Evoke Neuroscience非同一主体，全部排除。仅PitchBook/Dealroom等数据库记录2011年Seed约$2.5M，未见公司公告或权威媒体报道，具体投资方未公开逐一披露，故investors仅作概括并标注口径。PitchBook另列2019年美国政府Grant，非股权融资，不计。"
+  },
+  {
+    "id": 1096,
+    "co": "Cortigent",
+    "targetName": "Cortigent",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessProgress": "Cortigent（原Second Sight神经调控业务）开发植入式神经调控医疗器械，其Orion视觉皮层假体系统面向重度失明患者，通过刺激视觉皮层恢复有限视觉感知，2025年3月完成六年期早期可行性研究。公司另在研用于卒中后上肢运动恢复的Stroke Recovery System。",
+    "businessSources": [
+      {
+        "label": "Vivani/Cortigent：Orion六年期早期可行性研究结果（2026-01-29）",
+        "url": "https://www.globenewswire.com/news-release/2026/01/29/3228474/0/en/Vivani-Subsidiary-Cortigent-Presents-Promising-6-Year-Early-Feasibility-Study-Results-for-the-Orion-System-at-NANS-2026.html"
+      },
+      {
+        "label": "Cortigent/Vivani 2025年报（业务与管线）",
+        "url": "https://www.sec.gov/Archives/edgar/data/840715/000175392626001203/MainDocument.htm"
+      }
+    ],
+    "queries": [
+      "Cortigent funding financing history Vivani Medical spinout investors",
+      "Cortigent Orion visual cortical prosthesis axon therapy pipeline 2025 Second Sight"
+    ],
+    "notes": "未检索到Cortigent独立对外股权融资。Cortigent为Vivani Medical神经调控子公司（承接原Second Sight神经调控业务），运营资金主要来自Vivani的过渡资金支持，分拆/IPO尝试已暂停；Second Sight历史IPO及上市后融资不属于Cortigent的私募轮次，且按IPO/定增口径排除。"
+  },
+  {
+    "id": 821,
+    "co": "信达生物制药集团",
+    "targetName": "信达生物制药集团（Innovent Biologics）",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2011-10",
+        "round": "Series A",
+        "amt": "$5 million",
+        "amtUSDm": 5,
+        "investors": "F-Prime Capital Partners（Fidelity）、Eight Roads（斯道资本）",
+        "url": "https://investor.innoventbio.com/en/investors/current-key-investors/"
+      },
+      {
+        "date": "2012-06",
+        "round": "Series B",
+        "amt": "$30 million",
+        "amtUSDm": 30,
+        "investors": "Lilly Asia Ventures（礼来亚洲基金）、F-Prime Capital Partners、Eight Roads（斯道资本）",
+        "url": "https://investor.innoventbio.com/en/investors/current-key-investors/"
+      },
+      {
+        "date": "2015-01",
+        "round": "Series C",
+        "amt": "$115 million",
+        "amtUSDm": 115,
+        "investors": "Temasek（淡马锡）、Hillhouse Capital（高瓴资本）、Legend Capital（君联资本）、Fidelity（F-Prime/Eight Roads）、Lilly Asia Ventures等",
+        "url": "https://investor.innoventbio.com/en/investors/current-key-investors/"
+      },
+      {
+        "date": "2016-11",
+        "round": "Series D",
+        "amt": "$260 million",
+        "amtUSDm": 260,
+        "investors": "SDIC Fund Management（国投创新）、Temasek（淡马锡）、Hillhouse Capital（高瓴资本）、Legend Capital（君联资本）等",
+        "url": "https://investor.innoventbio.com/en/investors/current-key-investors/"
+      },
+      {
+        "date": "2018-04",
+        "round": "Series E",
+        "amt": "$150 million",
+        "amtUSDm": 150,
+        "investors": "泰康保险（Taikang）、君联资本（Legend Capital）领投，淡马锡、高瓴资本、Cormorant Asset Management、Rock Springs Capital、Ally Bridge Group等参与",
+        "url": "https://investor.innoventbio.com/en/investors/current-key-investors/"
+      }
+    ],
+    "businessProgress": "信达生物制药集团（Innovent Biologics）是专注肿瘤、代谢、自身免疫等疾病领域的生物制药企业，已有信迪利单抗、贝伐珠单抗、阿达木单抗等多款产品获批上市。其靶向DLL3的抗体偶联药物IBI3009正在进行多区域I期临床，用于小细胞肺癌等实体瘤，2024年12月完成首例患者给药。",
+    "businessSources": [
+      {
+        "label": "信达生物2024年度业绩公告（IBI3009及管线进展）",
+        "url": "https://investor.innoventbio.com/media/1306/annual-results-announcement-for-the-year-ended-31-december-2024.pdf"
+      },
+      {
+        "label": "信达生物官网：Pipeline & Product Development",
+        "url": "https://en.innoventbio.com/ScienceAndProducts/Pipeline"
+      }
+    ],
+    "queries": [
+      "信达生物 融资历史 A轮 B轮 C轮 D轮 E轮 上市前",
+      "信达生物 招股书 2011 A轮 500万美元 2012 B轮 3000万美元 2015 C轮 2016 D轮 2018 E轮 1.5亿美元",
+      "Innovent Biologics financing history Series A B C D E investors prospectus",
+      "信达生物 IBI3009 DLL3 ADC 临床 I期 2024 2025",
+      "site:investor.innoventbio.com \"Series E\" \"$150 million\""
+    ],
+    "notes": "License-out，co为授权方，标的方=co。五轮均为2018-10港交所IPO前私募股权融资：A $5M（2011-10）、B $30M（2012-06）、C $115M（2015-01）、D $260M（2016-11）、E $150M（2018-04），合计$560M；金额与日期以公司官网“Current Key Investors”页为准（C轮招股书口径为2015年1月至12月合计$115M）。2018-10 IPO及上市后配售/定增不计。"
+  },
+  {
+    "id": 822,
+    "co": "晶泰控股有限公司（Ailux Biologics）",
+    "targetName": "晶泰控股有限公司（XtalPi）",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2015-09",
+        "round": "Series Pre-A",
+        "amt": "RMB2,000,000",
+        "val": "投后人民币1,030万元",
+        "investors": "思达资本、方圆资本、雅亿资本、IMO Ventures、TPFG Crystal等",
+        "url": "https://ir.xtalpi.com/media/hmtn0mw1/2024060400065.pdf"
+      },
+      {
+        "date": "2015-11",
+        "round": "Series A-1",
+        "amt": "RMB24,469,600",
+        "val": "投后人民币9,790万元",
+        "investors": "腾讯（Image Frame）独家认购（招股书资本化表：A-1优先股250,001,000股全部由Image Frame持有）",
+        "url": "https://ir.xtalpi.com/media/hmtn0mw1/2024060400065.pdf"
+      },
+      {
+        "date": "2016-06",
+        "round": "Series A-2",
+        "amt": "US$1,066,666",
+        "amtUSDm": 1.067,
+        "val": "投后US$20.0 million",
+        "investors": "腾讯（Image Frame）等；其他投资方未完整披露",
+        "url": "https://ir.xtalpi.com/media/hmtn0mw1/2024060400065.pdf"
+      },
+      {
+        "date": "2017-09",
+        "round": "Series B",
+        "amt": "US$14,285,714",
+        "amtUSDm": 14.286,
+        "val": "投后US$64.3 million",
+        "investors": "红杉中国（HSG）领投，Google、腾讯跟投",
+        "url": "https://ir.xtalpi.com/media/hmtn0mw1/2024060400065.pdf"
+      },
+      {
+        "date": "2018-09",
+        "round": "Series B+",
+        "amt": "US$38,000,000",
+        "amtUSDm": 38,
+        "val": "投后US$244.1 million",
+        "investors": "国寿大健康基金领投（出资约3,000万美元），其他投资方未完整披露",
+        "url": "https://ir.xtalpi.com/media/hmtn0mw1/2024060400065.pdf"
+      },
+      {
+        "date": "2019-08",
+        "round": "Series B++",
+        "amt": "US$6,550,000",
+        "amtUSDm": 6.55,
+        "val": "投后US$386.6 million",
+        "investors": "五源资本（5Y Capital）等；其他投资方未完整披露",
+        "url": "https://ir.xtalpi.com/media/hmtn0mw1/2024060400065.pdf"
+      },
+      {
+        "date": "2020-09",
+        "round": "Series C",
+        "amt": "US$288,800,000",
+        "amtUSDm": 288.8,
+        "val": "投后US$938.8 million",
+        "investors": "软银愿景基金2期、人保资本、五源资本领投，腾讯、中国人寿等追加投资",
+        "url": "https://ir.xtalpi.com/media/hmtn0mw1/2024060400065.pdf"
+      },
+      {
+        "date": "2021-07",
+        "round": "Series D",
+        "amt": "US$380,000,000",
+        "amtUSDm": 380,
+        "val": "投后US$1,968.0 million",
+        "investors": "腾讯（Image Frame）、厚朴投资等参与；其他投资方未完整披露",
+        "url": "https://ir.xtalpi.com/media/hmtn0mw1/2024060400065.pdf"
+      }
+    ],
+    "businessProgress": "晶泰控股有限公司（XtalPi）是以量子物理、人工智能和机器人自动化驱动的药物及材料科学研发平台，业务包括药物发现解决方案与智能自动化解决方案。公司已实现AI药物发现服务和自动化实验室方案的商业化，XtalFold平台用于大分子结构预测并支持抗体发现与工程化设计。",
+    "businessSources": [
+      {
+        "label": "晶泰科技与UCB合作新闻稿（XtalFold平台说明，2025-01-10）",
+        "url": "https://en.xtalpi.com/xtalpi-partners-with-ucb-to-accelerate-next-gen-biologic-development-via-ai-powered-xtalfold-platform/"
+      },
+      {
+        "label": "晶泰科技官网：关于我们（业务与历程）",
+        "url": "https://www.xtalpi.com/about"
+      }
+    ],
+    "queries": [
+      "晶泰科技 XtalPi 融资历史 A轮 B轮 C轮 D轮 上市前 投资方",
+      "晶泰科技 招股书 八轮 Pre-A A-1 A-2 B B+ B++ C D 融资金额 投资方 日期",
+      "晶泰科技 Pre-A轮 A-1轮 A-2轮 融资 2015 2016 2017 2018 2019 2020 2021 D轮 4000万美元 3亿美元",
+      "晶泰科技 D轮 融资 投资方 腾讯 红杉 软银 谷歌 2021",
+      "晶泰科技 Pre-A轮 真格基金 峰瑞资本 2015",
+      "晶泰科技 Pre-A轮 \"思达资本\" \"方圆资本\""
+    ],
+    "notes": "平台非独家许可，co为授权方，标的方=co。八轮均为2024-06港股IPO前“首次公开发售前投资”，金额与投后估值取自招股书；日期采用招股书协议日期（B轮2017-09-16、B+轮2018-09-05/10-26、C轮2020-09-16/09-28、D轮2021-07-29，对应结算较晚；B轮媒体披露为2018-01）。Pre-A/A-1为人民币，不强行折算美元。招股书资本化表显示A-1的250,001,000股全部由腾讯Image Frame持有，故列腾讯独家认购；部分媒体将2015年投资统称A轮并称真格基金、峰瑞资本跟投，未据此改写轮次归属。IPO及上市后融资不计。"
+  },
+  {
+    "id": 823,
+    "co": "北京天诺健成医药科技有限公司（诺诚健华/康诺亚合资）",
+    "targetName": "北京天诺健成医药科技有限公司",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessProgress": "北京天诺健成医药科技有限公司是诺诚健华与康诺亚各持股50%的合资企业，专注CD20×CD3双特异性抗体ICP-B02（CM355）的发现、开发与商业化。ICP-B02正在中国开展针对复发/难治性非霍奇金淋巴瘤的I/II期临床试验，并探索自免疾病等适应症。",
+    "businessSources": [
+      {
+        "label": "诺诚健华港交所公告：ICP-B02（CM355）许可协议及标的基本情况（2025-01-20）",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0120/2025012000917_c.pdf"
+      },
+      {
+        "label": "上海证券报：诺诚健华许可协议公告（ICP-B02 I/II期临床）",
+        "url": "https://paper.cnstock.com/html/2025-01/21/content_2020631.htm"
+      }
+    ],
+    "queries": [
+      "北京天诺健成医药科技 融资 股东 康诺亚 诺诚健华 设立",
+      "ICP-B02 CM355 CD20 CD3 双特异性抗体 临床 I期 2024 诺诚健华 康诺亚",
+      "天诺健成 CM355 ICP-B02 临床 进展 2025 Prolium"
+    ],
+    "notes": "License-out，co为授权方（合资公司），标的方=co。北京天诺健成为诺诚健华与康诺亚各持股50%的合资企业，公开信息未见其独立对外股权融资，故hist=[]。本轮为授权许可，不属于股权融资。"
+  },
+  {
+    "id": 824,
+    "co": "江苏恒瑞医药股份有限公司",
+    "targetName": "江苏恒瑞医药股份有限公司",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessProgress": "江苏恒瑞医药股份有限公司是覆盖肿瘤、代谢和心血管疾病、免疫和呼吸系统疾病及神经科学等领域的创新型制药企业，已在中国获批上市多款1类创新药。其在研口服小分子Lp(a)抑制剂HRS-5346正在中国开展II期临床试验，用于降低心血管事件高风险患者的脂蛋白(a)水平。",
+    "businessSources": [
+      {
+        "label": "恒瑞医药新闻稿：HRS-5346及公司业务概况（2025-03-26）",
+        "url": "https://www.hengrui.com/media/detail-743.html"
+      }
+    ],
+    "queries": [
+      "恒瑞医药 上市前 股权融资 历史 增发 融资 2000年上市",
+      "恒瑞医药 HRS-5346 Lp(a) 口服小分子 临床 阶段 2025",
+      "恒瑞医药 HRS-5346 2亿美元 默沙东 公告 II期临床"
+    ],
+    "notes": "License-out，co为授权方，标的方=co。恒瑞医药于2000-10在上交所上市；公开检索未见上市前私募股权融资，上市后融资为增发/定增等，按排除口径不计，故无符合条件的交易前公开股权融资记录（hist=[]）。"
+  },
+  {
+    "id": 825,
+    "co": "Earendil Labs（华深智药/Helixon关联）",
+    "targetName": "Earendil Labs",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessProgress": "Earendil Labs是2024年12月在美国特拉华州设立的AI生物药公司，依托关联公司华深智药的AI平台开展抗体发现与蛋白工程。核心管线HXN-1002（α4β7×TL1A）与HXN-1003（TL1A×IL-23）为潜在同类首创双特异性抗体，面向溃疡性结肠炎、克罗恩病及皮肤炎症等自免疾病，2025年4月时处于临床前开发阶段。",
+    "businessSources": [
+      {
+        "label": "VCBeat：Earendil Labs授权交易及HXN-1002/HXN-1003管线说明（2025-04-17）",
+        "url": "https://www.vcbeathealth.com/article/8427"
+      },
+      {
+        "label": "钛媒体：Earendil Labs为2024年底设立的华深智药海外实体（2026-03-17）",
+        "url": "https://m.tmtpost.com/7916747.html"
+      }
+    ],
+    "queries": [
+      "Earendil Labs funding history 2023 2024 investors Helixon 华深智药 融资 2024",
+      "Earendil Labs funding 2024 2025 Series A investors official",
+      "Earendil Labs founded Delaware 2023 Helixon affiliate Sanofi April 2025",
+      "Earendil Labs HXN-1002 HXN-1003 bispecific antibodies preclinical IND stage Sanofi April 2025",
+      "Earendil Labs pipeline HXN-1002 HXN-1003 preclinical phase 1 2025"
+    ],
+    "notes": "License-out，co为授权方，标的方=co。Earendil Labs于2024-12在美国特拉华州设立；本次事件（2025-04-17）前无公开对外股权融资，2026-03约$787M的B轮晚于事件不计。financingCandidates（id 42）中的2021天使轮、2022 A轮实为关联公司华深智药（Helixon）的融资，二者非同一法律主体（Earendil为海外关联实体），未并入；候选所载2026-03 B轮亦排除。"
+  },
+  {
+    "id": 826,
+    "co": "TCTM Kids IT Education Inc.（脑机接口无形资产）",
+    "targetName": "Jeethen International Co., Limited",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessProgress": "Jeethen International Co., Limited的核心资产为脑机接口核心算法及相关软硬件系统，可实时采集脑电波、面部表情和头部动作，并通过AI算法解码以控制外部设备。相关技术面向主动康复、视力检测、脑状态监测等产品方向，2025年初尚处于早期开发阶段。",
+    "businessSources": [
+      {
+        "label": "TCTM公告：与Jeethen的无形资产购买协议（2025-04-07）",
+        "url": "https://ir.tctm.cn/2025-04-07-TCTM-Announces-Entering-into-an-Intangible-Asset-Purchase-Agreement?asPDF=1"
+      },
+      {
+        "label": "TCTM 2025年20-F：脑机接口系统说明",
+        "url": "https://content-archive.fast-edgar.com/20250616/A3BY622C8Z22CTZZ2RJ92ZZZHPWBZ2Z2Z272/index.html"
+      }
+    ],
+    "queries": [
+      "TCTM Jeethen International brain-computer interface asset acquisition April 2025",
+      "TCTM brain-computer interface System collect brainwaves facial expressions head movements"
+    ],
+    "notes": "本项为无形资产购买：co TCTM为买方，按交易实质标的方为卖方Jeethen International Co., Limited（脑机接口核心算法及软硬件系统），targetName=Jeethen，businessProgress已明确公司名。未检索到Jeethen的公开股权融资历史，故hist=[]；TCTM自身为纳斯达克上市公司，其IPO/上市后融资不属于标的方历史，且IPO/定增在排除口径内。"
+  }
+]

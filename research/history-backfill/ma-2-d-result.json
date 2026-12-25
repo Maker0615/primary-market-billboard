@@ -1,0 +1,536 @@
+[
+  {
+    "id": 838,
+    "co": "智元创新（上海）科技股份有限公司",
+    "targetName": "智元创新（上海）科技股份有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2023-03",
+        "round": "天使轮",
+        "amt": "未披露",
+        "investors": "高瓴创投、奇绩创坛",
+        "url": "https://www.stcn.com/article/detail/1069053.html"
+      },
+      {
+        "date": "2023-04",
+        "round": "A轮",
+        "amt": "未披露",
+        "investors": "高瓴创投、鼎晖投资、高榕资本、临港新片区基金",
+        "url": "https://www.stcn.com/article/detail/1069053.html"
+      },
+      {
+        "date": "2023-04",
+        "round": "A+轮",
+        "amt": "未披露",
+        "investors": "BV百度风投、经纬创投、司南园科",
+        "url": "https://www.stcn.com/article/detail/1069053.html"
+      },
+      {
+        "date": "2023-08",
+        "round": "A++轮",
+        "amt": "未披露",
+        "investors": "比亚迪、沃赋创投、蓝驰创投",
+        "url": "https://www.stcn.com/article/detail/1069053.html"
+      },
+      {
+        "date": "2023-12",
+        "round": "A+++轮",
+        "amt": "超6亿元",
+        "amtUSDm": 8.3,
+        "val": "投前约35亿元",
+        "investors": "蓝驰创投、中科创星、鼎晖投资、长飞基金、C资本、高瓴创投、立景创新、三花控股集团、基石资本、临港新片区基金、银杏谷资本、道禾长期投资、鼎晖百孚",
+        "url": "https://www.stcn.com/article/detail/1069053.html"
+      },
+      {
+        "date": "2024-03",
+        "round": "A++++轮",
+        "amt": "未披露",
+        "val": "约70亿元（投后）",
+        "investors": "红杉中国、M31资本、上汽投资",
+        "url": "https://www.chinastarmarket.cn/detail/1630155"
+      },
+      {
+        "date": "2024-07",
+        "round": "A+++++轮",
+        "amt": "未披露",
+        "investors": "北汽产投（通过青岛安鹏具身智车创业投资基金）等",
+        "url": "https://stcn.com/article/detail/1315592.html"
+      },
+      {
+        "date": "2024-09",
+        "round": "A++++++轮",
+        "amt": "未披露",
+        "val": "超70亿元（投后）",
+        "investors": "中科创星、慕华资本、软通动力、LCVPF Holdco Limited、安徽国控慕华基金等5家",
+        "url": "https://stcn.com/article/detail/1315592.html"
+      },
+      {
+        "date": "2025-03",
+        "round": "B轮",
+        "amt": "未披露",
+        "val": "约150亿元（投后）",
+        "investors": "腾讯领投；龙旗科技、卧龙电驱、华发集团、蓝驰创投等参与",
+        "url": "https://eu.36kr.com/zh/p/4093559665033732"
+      },
+      {
+        "date": "2025-05",
+        "round": "B+轮",
+        "amt": "未披露",
+        "investors": "京东、上海具身智能基金（新股东）；红杉中国、上汽投资、TCL创投（老股东追投）",
+        "url": "https://www.21jingji.com/article/20250524/herald/b36f22fc4c3e1637f016d978eba18f95.html"
+      },
+      {
+        "date": "2025-07",
+        "round": "战略融资",
+        "amt": "未披露",
+        "investors": "正大机器人（正大集团旗下）",
+        "url": "https://stcn.com/article/detail/2594809.html"
+      },
+      {
+        "date": "2025-08",
+        "round": "B+轮（战略入股）",
+        "amt": "未披露",
+        "investors": "LG电子、未来资产集团（Mirae Asset）联合领投",
+        "url": "https://finance.cnr.cn/ycbd/20250801/t20250801_527295845.shtml"
+      }
+    ],
+    "businessProgress": "智元创新（智元机器人/AGIBOT）专注于具身智能与人形机器人研发，已推出远征、灵犀、精灵等系列产品，覆盖交互服务、工业制造、商业物流及科研教育等场景。公司已进入规模化量产与商业化阶段，2025年营收约10.5亿元，产品在3C制造、文旅、公共服务等真实场景落地。",
+    "businessSources": [
+      {
+        "label": "36氪/融中财经：600亿，智元又融资了（2026-12-01，产品、出货与营收）",
+        "url": "https://eu.36kr.com/zh/p/4093559665033732"
+      },
+      {
+        "label": "证券时报：第“A++++++轮”！（2024-09-10，产品与商业化进展）",
+        "url": "https://stcn.com/article/detail/1315592.html"
+      }
+    ],
+    "queries": [
+      "智元机器人 融资历史 天使轮 A轮",
+      "智元创新（上海）科技股份有限公司 融资",
+      "智元机器人 B轮 腾讯 融资 2025年3月 金额",
+      "智元机器人 A++轮 A+++轮 融资金额 投资方 2023",
+      "智元机器人 A++++轮 A+++++轮 A++++++轮 融资 2024 投资方",
+      "智元机器人 2025 B+轮 京东 战略融资 正大集团 LG电子",
+      "智元机器人 B+轮 2025年5月 京东 红杉中国 上汽创投 TCL创投",
+      "智元机器人 2025年8月 B+轮 LG电子 未来资产 融资金额",
+      "智元机器人 正大机器人 战略融资 2025年7月",
+      "智元机器人 红杉中国 A++++轮 2024年3月 上汽创投"
+    ],
+    "notes": "targetSubject=co（许可方）。据2025-12-05公告，智元创新将其拥有的ARM嵌入式软件及通信中间件软件代码授权上纬新材使用，标的方为co而非counterparty。事件（2025-12-05）前共列12轮公开股权融资（2023-03至2025-08）；A+++轮投前估值35亿元，A++++轮投后约70亿元，B轮后约150亿元；A+++轮“超6亿元”按7.2汇率折算约8.3百万美元（仅下限）。各数据库对轮次数口径不一（天眼查/媒体称成立以来11–12轮），本表按公开披露逐轮列示；轮次/金额未披露处如实标注；未含2025-12之后融资。"
+  },
+  {
+    "id": 839,
+    "co": "Earendil Labs（华深智药/Helixon关联）",
+    "targetName": "Earendil Labs",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessProgress": "Earendil Labs（华深智药海外关联公司）是一家AI驱动的生物技术公司，结合机器学习、生成式蛋白工程与高通量实验，研发自身免疫/炎症、肿瘤等领域的下一代抗体与生物药。官网披露在研管线约19项（覆盖哮喘、慢阻肺、特应性皮炎及结直肠癌、小细胞肺癌等），其中15项处于PCC至IND启用阶段，整体处于临床前/IND准备阶段，并与关联公司Helixon Therapeutics共享发现平台。",
+    "businessSources": [
+      {
+        "label": "21世纪商业评论：北京计算机教授，拿下180亿医药大单（2026-01-08，Earendil管线与阶段）",
+        "url": "https://m.sfccn.com/2026/1-8/xNMDE0NjVfMjA5NTAxNQ.html"
+      },
+      {
+        "label": "WuXi XDC新闻稿：About Earendil Labs（2026-02-27）",
+        "url": "https://wuxixdc.com/wuxi-xdc-enters-strategic-collaboration-with-earendil-labs-on-wuxitecan-2-payload-linker-technology-platform/"
+      }
+    ],
+    "queries": [
+      "Earendil Labs 融资 华深智药",
+      "Earendil Labs funding Series A Helixon",
+      "Earendil Labs Series A 2024 2025 funding",
+      "Earendil Labs 2025 融资 华深智药 海外 轮次"
+    ],
+    "notes": "targetSubject=Earendil Labs（co，许可方）。Earendil Labs于2024年12月在美国特拉华州新设，与关联公司华深智药/Helixon Therapeutics为不同法律主体：financingCandidates中的2021-10天使轮（千万级美元，襄禾资本、高瓴创投、清智资本等）与2022-06 A轮（近5亿元，五源资本领投）实为华深智药（Helixon）融资，不合并计入；2026-03-20公告的7.87亿美元为多轮融资合计（含事件后轮次，且未披露各轮具体日期/金额），晚于当前事件2026-01-05，整体排除；2025-04赛诺菲首笔合作亦非股权融资。另据韩媒，Earendil Labs于2024-12以约1,000万美元资本成立（未披露投资方及轮次，未作为融资轮计入）。故事件前Earendil Labs无公开股权融资记录，hist=[]。"
+  },
+  {
+    "id": 840,
+    "co": "信达生物制药集团",
+    "targetName": "信达生物制药集团",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2011-10",
+        "round": "A轮",
+        "amt": "500万美元",
+        "amtUSDm": 5,
+        "investors": "F-Prime Capital、Eight Roads（富达系）等",
+        "url": "https://investor.innoventbio.com/en/investors/current-key-investors/"
+      },
+      {
+        "date": "2012-06",
+        "round": "B轮",
+        "amt": "3,000万美元",
+        "amtUSDm": 30,
+        "investors": "礼来亚洲基金（Lilly Asia Ventures）领投；F-Prime Capital、Eight Roads（富达系）跟投",
+        "url": "https://investor.innoventbio.com/en/investors/current-key-investors/"
+      },
+      {
+        "date": "2015-01",
+        "round": "C轮",
+        "amt": "1.15亿美元",
+        "amtUSDm": 115,
+        "investors": "富达系（F-Prime Capital、Eight Roads）、淡马锡、高瓴资本、礼来亚洲基金、君联资本等",
+        "url": "https://investor.innoventbio.com/en/investors/current-key-investors/"
+      },
+      {
+        "date": "2016-11",
+        "round": "D轮",
+        "amt": "2.6亿美元",
+        "amtUSDm": 260,
+        "investors": "国投创新（先进制造产业投资基金）领投；国寿大健康基金、理成资产、中国平安、泰康保险集团等新投资人，君联资本、淡马锡、高瓴资本等老股东跟投",
+        "url": "https://investor.innoventbio.com/en/investors/current-key-investors/"
+      },
+      {
+        "date": "2018-04",
+        "round": "E轮",
+        "amt": "1.5亿美元",
+        "amtUSDm": 150,
+        "investors": "Capital Group Private Markets（CGPM）领投9,000万美元；Cormorant Asset Management、Rock Spring、理成资产等参与",
+        "url": "https://www.lieyunpro.com/archives/435907"
+      }
+    ],
+    "businessProgress": "信达生物制药集团（01801.HK）是一家覆盖肿瘤、代谢及心血管、自身免疫、眼科等领域的创新生物药企，已有20款产品获批上市、其中13款进入国家医保目录，核心产品包括PD-1抑制剂达伯舒（信迪利单抗）及玛仕度肽（信尔美）、匹康奇拜单抗（信美悦）等。2025年公司总收入130.42亿元、产品收入118.96亿元，首次实现年度盈利，处于规模化商业化与全球化临床开发并重阶段。",
+    "businessSources": [
+      {
+        "label": "证券时报：信达生物首现年度盈利（2025年营收与产品线）",
+        "url": "https://stcn.com/article/detail/3709586.html"
+      },
+      {
+        "label": "新浪财经：信达生物从“三十定律”到“信达速度”的全球化跃迁（2026-10-08，产品与管线）",
+        "url": "https://finance.sina.cn/tech/2026-10-08/detail-iniunmin5251962.d.html"
+      }
+    ],
+    "queries": [
+      "信达生物 上市前 融资 历史 A轮 B轮 C轮 D轮 投资方",
+      "Innovent Biologics pre-IPO funding rounds Series A B C D investors",
+      "信达生物 E轮 1.7亿美元 2018 投资方",
+      "信达生物 上市前 五轮融资 E轮",
+      "信达生物 2025年 业绩 营收 产品 管线 商业化 达伯舒",
+      "信达生物 公司简介 创新药 管线 肿瘤 自身免疫 代谢"
+    ],
+    "notes": "targetSubject=co（许可方）。仅计入2018-10-31港股IPO前的5轮私募股权融资（A–E轮，合计约5.6亿美元）；2018年IPO、上市后多轮配售/定增按口径排除。A–D轮主要依据公司官网“Current Key Investors”页面，E轮依据猎云网报道；D轮前累计融资4.1亿美元。金额均为美元原币。"
+  },
+  {
+    "id": 841,
+    "co": "药明合联生物技术有限公司",
+    "targetName": "药明合联生物技术有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2021-05",
+        "round": "战略融资（合资设立注资，上市前唯一一轮）",
+        "amt": "2,000万美元（药明生物1,200万美元+合全药业800万美元）",
+        "amtUSDm": 20,
+        "investors": "药明生物（60%）、药明康德子公司合全药业（40%）",
+        "url": "https://news.qq.com/rain/a/20230724A02HFV00"
+      }
+    ],
+    "businessProgress": "药明合联（WuXi XDC，2268.HK）是全球领先的ADC及生物偶联药物CRDMO，提供从抗体中间体、载荷与连接子到偶联原液/制剂的端到端研发和生产服务，覆盖临床前至商业化阶段。按2022年底项目数计为全球最大生物偶联药物CRDMO，2023年营收约9.9亿元、净利润约1.56亿元，已实现规模化盈利。",
+    "businessSources": [
+      {
+        "label": "WuXi XDC新闻稿：About WuXi XDC（2026-02-27）",
+        "url": "https://wuxixdc.com/wuxi-xdc-enters-strategic-collaboration-with-earendil-labs-on-wuxitecan-2-payload-linker-technology-platform/"
+      },
+      {
+        "label": "中国网财经：药明合联递表港交所（2023-07-24，业务与业绩）",
+        "url": "https://news.qq.com/rain/a/20230724A02HFV00"
+      }
+    ],
+    "queries": [
+      "药明合联 上市前 融资 股东 2020 2023 IPO 投资方",
+      "WuXi XDC pre-IPO investors funding history Series A"
+    ],
+    "notes": "targetSubject=co（许可方）。公司2020-12于开曼设立、2021-05由药明生物与合全药业合资运营，2021年双方合计注资2,000万美元（药明生物1,200万/60%、合全药业800万/40%），为上市前唯一一轮股权融资，按战略融资/设立注资列示（如按严格外部VC口径可视为无外部融资）。2023-11-17港股IPO（含7名基石投资者合计认购约23.47亿港元）及上市后配售/定增均按口径排除。"
+  },
+  {
+    "id": 842,
+    "co": "德琪医药有限公司",
+    "targetName": "德琪医药有限公司",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2017-08",
+        "round": "A轮",
+        "amt": "2,100万美元",
+        "amtUSDm": 21,
+        "val": "约1.09亿美元（投后）",
+        "investors": "启明创投领投；泰福资本、华盖资本、泰格医药跟投",
+        "url": "https://globalventuring.com/blog/2020/11/23/antengene-accelerates-to-360m-flotation/"
+      },
+      {
+        "date": "2019-01",
+        "round": "B轮",
+        "amt": "1.2亿美元",
+        "amtUSDm": 120,
+        "val": "约3.70亿美元（投后）",
+        "investors": "博裕资本、方源资本共同领投；新基（Celgene）、药明康德风险投资基金、泰康、启明创投、泰福资本跟投",
+        "url": "https://finance.sina.cn/hkstock/gggd/2020-11-02/detail-iiznctkc9100659.d.html?from=wap"
+      },
+      {
+        "date": "2020-07",
+        "round": "C轮",
+        "amt": "9,700万美元",
+        "amtUSDm": 97,
+        "val": "约7.26亿美元（投后）",
+        "investors": "Fidelity领投；高瓴创投（GL Ventures）、GIC、启明创投、博裕资本等参投",
+        "url": "https://finance.sina.cn/hkstock/gggd/2020-11-02/detail-iiznctkc9100659.d.html?from=wap"
+      }
+    ],
+    "businessProgress": "德琪医药（6996.HK）是一家研发驱动、商业化阶段的生物科技公司，聚焦肿瘤等重大未满足医疗需求，核心商业化产品XPOVIO（塞利尼索）已在中国大陆、港澳台、韩国、新加坡、马来西亚、泰国、印尼、澳大利亚等10个亚太市场获批，并纳入其中5地医保。管线覆盖临床前至商业化阶段，重点包括ATG-022（CLDN18.2 ADC）、ATG-037（口服CD73抑制剂）、ATG-101（PD-L1×4-1BB双抗）、ATG-125（B7-H3×PD-L1双抗ADC）及基于AnTenGager平台的TCE管线（含ATG-201 CD19×CD3）。",
+    "businessSources": [
+      {
+        "label": "德琪医药官网：About Antengene（商业化阶段、XPOVIO与TCE管线）",
+        "url": "https://antengene.com/about"
+      },
+      {
+        "label": "新浪财经：德琪医药通过聆讯：上半年亏损超5亿 启明与高瓴是股东（2020-11-02，临床阶段管线）",
+        "url": "https://finance.sina.cn/hkstock/gggd/2020-11-02/detail-iiznctkc9100659.d.html?from=wap"
+      }
+    ],
+    "queries": [
+      "德琪医药 上市前 融资 A轮 B轮 C轮 投资方 金额",
+      "Antengene pre-IPO financing Series A B C investors"
+    ],
+    "notes": "targetSubject=co（许可方）。仅计入2020-11-20港股IPO前A/B/C三轮；IPO及上市后配售/定增按口径排除。A/B/C轮投后估值分别约1.09/3.70/7.26亿美元，取自港交所招股书“历史、重组及公司架构”章节（本表url为媒体报道，估值出处为招股书）。C轮金额港交所口径为97,382,896美元，媒体约9,700万美元。"
+  },
+  {
+    "id": 843,
+    "co": "中国生物制药有限公司（正大天晴）",
+    "targetName": "中国生物制药有限公司（正大天晴）",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessProgress": "中国生物制药（1177.HK）是国内领先的创新与研发驱动型制药集团，业务覆盖药物研发、智能制造与商业销售全产业链，产品涵盖生物药与化学药，在肿瘤、肝病/代谢、呼吸/自免、外科/镇痛四大治疗领域具领先优势。其附属公司正大天晴研发的口服JAK/ROCK抑制剂罗伐昔替尼（Rovadicitinib，商品名安煦）已于2026年2月获NMPA批准用于骨髓纤维化一线治疗，并推进cGVHD的III期临床，集团整体处于规模化商业销售与创新管线同步推进阶段。",
+    "businessSources": [
+      {
+        "label": "中国生物制药新闻稿：About Sino Biopharmaceutical（2026-03-04）",
+        "url": "https://www.en.sbpgroup.com/news-center/dynamic/24953.html"
+      }
+    ],
+    "queries": [
+      "中国生物制药 01177 配售 可转债 融资 历史 上市"
+    ],
+    "notes": "targetSubject=co（许可方为附属公司正大天晴）。中国生物制药为港交所主板上市公司（1177.HK），未见Pre-IPO/私募股权融资；公开股权融资以IPO、配售/供股及可转换债券（含2024年发行的强制性可转换债券）为主，按“排除IPO、定增、纯债权”口径均不计入，故hist=[]。业务描述以集团及正大天晴口径撰写。"
+  },
+  {
+    "id": 844,
+    "co": "英矽智能（Insilico Medicine）",
+    "targetName": "英矽智能（Insilico Medicine）",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2015-11",
+        "round": "种子轮",
+        "amt": "未披露",
+        "investors": "Deep Knowledge Ventures",
+        "url": "https://vc.pedaily.cn/company/195467.html"
+      },
+      {
+        "date": "2016-04",
+        "round": "天使轮",
+        "amt": "未披露",
+        "investors": "Deep Knowledge Ventures",
+        "url": "https://vc.pedaily.cn/company/195467.html"
+      },
+      {
+        "date": "2017-02",
+        "round": "A轮",
+        "amt": "1,000万美元",
+        "amtUSDm": 10,
+        "investors": "未披露",
+        "url": "https://vc.pedaily.cn/company/195467.html"
+      },
+      {
+        "date": "2017-07",
+        "round": "A+轮",
+        "amt": "400万美元",
+        "amtUSDm": 4,
+        "investors": "未披露",
+        "url": "https://vc.pedaily.cn/company/195467.html"
+      },
+      {
+        "date": "2018-06",
+        "round": "A++轮",
+        "amt": "未披露",
+        "investors": "Bold Capital Partners、药明康德、Pavilion Capital、Juvenescence",
+        "url": "https://vc.pedaily.cn/company/195467.html"
+      },
+      {
+        "date": "2019-09",
+        "round": "B轮",
+        "amt": "3,700万美元",
+        "amtUSDm": 37,
+        "investors": "启明创投、Bold Capital Partners、淡马锡、百度风投、创新工场、礼来亚洲基金、F-Prime Capital、斯道资本",
+        "url": "https://vc.pedaily.cn/company/195467.html"
+      },
+      {
+        "date": "2021-06",
+        "round": "C轮",
+        "amt": "2.55亿美元",
+        "amtUSDm": 255,
+        "investors": "华平投资、启明创投、Pavilion Capital、斯道资本、礼来亚洲基金、创新工场、Bold Capital Partners、Formic Ventures、百度风投、CPE源峰、奥博资本、未来资产、波士顿投资、Deerfield Management、麦星投资、清池资本、红杉中国、Sage Partners、President International Development Corporation等",
+        "url": "https://vc.pedaily.cn/company/195467.html"
+      },
+      {
+        "date": "2022-01",
+        "round": "战略融资",
+        "amt": "1,300万美元",
+        "amtUSDm": 13,
+        "investors": "复星医药",
+        "url": "https://vc.pedaily.cn/company/195467.html"
+      },
+      {
+        "date": "2022-06",
+        "round": "D轮",
+        "amt": "6,000万美元",
+        "amtUSDm": 60,
+        "investors": "华平投资、渤海华美（晟荣资本）、波士顿投资、启明创投、Bold Capital Partners、Deerfield Management、Pavilion Capital、Alex Zhavoronkov等",
+        "url": "https://vc.pedaily.cn/company/195467.html"
+      },
+      {
+        "date": "2022-08",
+        "round": "D+轮",
+        "amt": "3,500万美元",
+        "amtUSDm": 35,
+        "investors": "Prosperity7 Ventures、渤海华美、华平投资、波士顿投资、启明创投、Bold Capital Partners、Deerfield Management、Pavilion Capital、WS Investment、Alex Zhavoronkov等",
+        "url": "https://vc.pedaily.cn/company/195467.html"
+      },
+      {
+        "date": "2025-06",
+        "round": "E轮",
+        "amt": "1.23亿美元",
+        "amtUSDm": 123,
+        "investors": "惠理集团、浦东创投、浦发集团、锡创投、宜兴国控联合领投；达宏投资、Prosperity7 Ventures、华平投资、浦东资本、奥博资本、Lilly Ventures、港投公司等参与",
+        "url": "https://www.sohu.com/a/953646882_115433"
+      }
+    ],
+    "businessProgress": "英矽智能（Insilico Medicine，3696.HK）是一家生成式AI驱动的临床阶段生物科技公司，自研Pharma.AI平台已产生20余项临床或IND阶段资产，其中3项已授权国际药企。核心管线包括用于特发性肺纤维化的TNIK抑制剂Rentosertib（ISM001-055，已完成中国IIa期并获FDA孤儿药资格）、口服NLRP3抑制剂ISM8969等，覆盖纤维化、肿瘤、免疫及神经退行性疾病；2024年营收约8,583万美元，仍处研发投入期。",
+    "businessSources": [
+      {
+        "label": "证券时报：融资11轮！英矽智能，四度冲刺港股IPO（2025-11-12，业务与管线）",
+        "url": "https://www.sohu.com/a/953646882_115433"
+      },
+      {
+        "label": "Insilico Medicine新闻稿：Global R&D Collaboration with Lilly（2026-03-29，公司定位）",
+        "url": "https://insilico.com/news/uiy12zcjg1-insilico-medicine-announces-global-rampd"
+      }
+    ],
+    "queries": [
+      "英矽智能 融资历史 A轮 B轮 C轮 D轮 E轮 投资方",
+      "Insilico Medicine funding rounds Series A B C D E pre-IPO"
+    ],
+    "notes": "targetSubject=co（许可方）。计入2025-12-30港股IPO前全部11轮融资（种子轮至E轮，已披露金额合计约5.4亿美元，另有3轮金额未披露）；2025-12-18基石投资（1.15亿美元，属IPO发行）与2025-12-30 IPO（22.77亿港元）及任何上市后配售均排除。轮次、金额与投资方主要依据投资界（清科）企业融资时间轴，并与证券时报/中国经济网报道交叉核对；种子轮、天使轮、A++轮金额未披露。"
+  },
+  {
+    "id": 845,
+    "co": "上海复星医药（集团）股份有限公司",
+    "targetName": "AriBio Co., Ltd.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2022-08",
+        "round": "战略融资（股权互换）",
+        "amt": "约300亿韩元",
+        "amtUSDm": 22.2,
+        "investors": "Samjin Pharm（삼진제약，韩国KOSPI上市）",
+        "url": "https://kr.investing.com/news/stock-market-news/article-1129466"
+      },
+      {
+        "date": "2024-01",
+        "round": "定向增发（第三方配股）",
+        "amt": "111.5亿韩元",
+        "amtUSDm": 8.3,
+        "investors": "소룩스（SOLUX，韩国KOSDAQ上市）",
+        "url": "https://www.hitnews.co.kr/news/articleView.html?idxno=51573"
+      }
+    ],
+    "businessProgress": "AriBio是一家总部位于韩国城南市的临床阶段生物制药公司，专注神经退行性疾病，核心候选药AR1001（mirodenafil）为口服PDE-5抑制剂，正开展针对早期阿尔茨海默病的全球III期临床POLARIS-AD（覆盖11国约200个中心），并布局帕金森病、血管性痴呆及淀粉样蛋白疫苗等后续管线。公司尚无产品上市，处于临床开发阶段。",
+    "businessSources": [
+      {
+        "label": "Dealroom：AriBio公司档案（AR1001、POLARIS-AD III期与管线）",
+        "url": "https://dealroom.co/companies/aribio/"
+      },
+      {
+        "label": "AriBio合并申报文件（2026-03-16，AR1001全球III期与管线）",
+        "url": "https://samara.kr/disclosure/20260316001529"
+      }
+    ],
+    "queries": [
+      "AriBio 融资 上市 KOSDAQ AR1001 投资方",
+      "아리바이오 투자유치 시리즈 라운드 누적 투자 삼진제약",
+      "AriBio AR1001 investors funding round Samjin Pharm",
+      "아리바이오 시리즈B 시리즈C 투자유치 금액",
+      "아리바이오 삼진제약 2021 지분투자 2022 지분교환 300억 소록스 420억"
+    ],
+    "notes": "targetSubject=AriBio Co., Ltd.（counterparty；co复星医药为被许可方/期权方，标的方为授权方AriBio）。AriBio为韩国非上市生物药企（2010年成立），融资多通过可转债（CB）及认股权证债（SBW）：据2026-03合并申报文件及韩媒报道，2021-12 Samjin Pharm认购约7亿韩元CB转股取得0.52%；2023年以来通过第1回次SBW（Meritz Securities/Lambda Asset Management，约486亿韩元）及第12–25回次CB补充临床与运营资金（2024年111亿、2025年378亿、2026年至申报日301亿韩元），均按债权口径未计入；2023年SOLUX受让老股/增持按老股转让排除。计入的2笔为：2022-08与Samjin Pharm约300亿韩元交叉持股（新股发行）、2024-01向SOLUX第三方配股111.5亿韩元。2026-07复星医药约3,600万美元入股晚于事件（2026-05-13）排除。韩元按约1,350韩元/美元折算。"
+  },
+  {
+    "id": 846,
+    "co": "云顶新耀医药科技有限公司",
+    "targetName": "Dimerix Limited",
+    "researchStatus": "no-public-history",
+    "hist": [],
+    "businessProgress": "Dimerix（ASX:DXB）是一家临床阶段生物制药公司，基于Receptor-HIT受体异聚体技术平台开发炎症相关疾病疗法。核心管线DMX-200为CCR2拮抗剂，用于局灶节段性肾小球硬化（FSGS）的III期临床（ACTION3），已获FDA和EMA孤儿药资格；另有DMX-652用于急性肾损伤。公司尚无产品上市，处于临床开发阶段。",
+    "businessSources": [
+      {
+        "label": "Dimerix官网：About / Corporate History",
+        "url": "https://dimerix.com/about/"
+      },
+      {
+        "label": "Dimerix官网：DMX-200 for FSGS（Phase 3）",
+        "url": "https://dimerix.com/products/dmx-200/"
+      }
+    ],
+    "queries": [
+      "Dimerix 融资 ASX 配售 IPO 历史",
+      "Dimerix Bioscience pre-IPO funding investors 2014 IPO DMX-200 history"
+    ],
+    "notes": "targetSubject=Dimerix Limited（counterparty；co云顶新耀为被许可方，标的方为授权方Dimerix）。Dimerix为ASX上市公司（DXB），2004年成立；官网仅称2014年前完成多轮融资，未公开轮次、金额、投资方，无法核验；2014-06 ASX IPO、2015年借壳Sun Biomedical（反向收购）及此后配售/供股/可转债均按“IPO、定增、并购、纯债权”口径排除，故事件前无公开股权融资明细，hist=[]。"
+  },
+  {
+    "id": 847,
+    "co": "SciBrunch Therapeutics Co., Ltd.",
+    "targetName": "SciBrunch Therapeutics Co., Ltd.",
+    "researchStatus": "verified",
+    "hist": [
+      {
+        "date": "2025-06",
+        "round": "天使轮",
+        "amt": "超2亿元人民币",
+        "amtUSDm": 27.8,
+        "investors": "博远资本、汉康资本联合领投；骊宸投资、LongRiver江远投资跟投",
+        "url": "https://scibrunch.com/zh/news/1/"
+      },
+      {
+        "date": "2026-01",
+        "round": "Pre-A轮",
+        "amt": "超3,500万美元",
+        "amtUSDm": 35,
+        "investors": "弘晖基金（HLC）领投；InnoPinnacle Fund跟投；老股东汉康资本、博远资本、LongRiver江远投资、骊宸投资加码",
+        "url": "https://scibrunch.com/zh/news/4/"
+      }
+    ],
+    "businessProgress": "思璞锐（SciBrunch）是一家临床阶段的小分子抗肿瘤新药研发公司，聚焦RAS驱动肿瘤及合成致死等方向，管线包括高选择性PARP1抑制剂SPR1020（2026年1月完成首例患者给药，处于I期临床）和新型分子胶型KRAS G12D（ON）抑制剂SPR2015（临床前阶段）等。公司由连续创业者胡滔博士与药物化学专家张杨博士创立，目前处于早期临床开发阶段。",
+    "businessSources": [
+      {
+        "label": "思璞锐官网：完成超2亿元天使轮融资（2025-06-05，公司定位与团队）",
+        "url": "https://scibrunch.com/zh/news/1/"
+      },
+      {
+        "label": "思璞锐官网：完成超3,500万美元Pre-A轮融资（2026-01-30，SPR1020/SPR2015进展）",
+        "url": "https://scibrunch.com/zh/news/4/"
+      },
+      {
+        "label": "Merck新闻稿：SPR2015授权（2026-09-28，SPR2015临床前阶段）",
+        "url": "https://www.merck.com/news/merck-enters-into-exclusive-global-license-agreement-with-scibrunch-therapeutics-for-spr2015-an-investigational-oral-kras-g12d-on-inhibitor/"
+      }
+    ],
+    "queries": [
+      "SciBrunch Therapeutics 融资 SPR2015 KRAS G12D",
+      "SciBrunch Therapeutics funding Series"
+    ],
+    "notes": "targetSubject=co（许可方）。计入事件（2026-09-28）前2轮：2025-06-05天使轮（超2亿元人民币，博远资本/汉康资本联合领投）与2026-01-30 Pre-A轮（超3,500万美元，弘晖基金领投），两轮合计6,500万美元；2026-01后至事件前无其他公开轮次。当前默沙东授权为BD交易，非股权融资，不计入。天使轮人民币按约7.2汇率折算约2,780万美元（“超”字金额仅下限）。"
+  }
+]

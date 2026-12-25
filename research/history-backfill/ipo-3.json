@@ -1,0 +1,1396 @@
+[
+  {
+    "co": "卧安机器人（深圳）股份有限公司",
+    "mkt": "CN",
+    "date": "2025-12-30",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "16.4001亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "06600.HK",
+    "offerPrice": "73.80港元/股",
+    "progress": "AI具身家庭机器人企业在港上市。",
+    "links": [
+      {
+        "label": "中国经济网 2025-12-30",
+        "url": "https://finance.sina.cn/2025-12-30/detail-inheqixq4276879.d.html?vt=4"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 210.3,
+    "id": 925,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:卧安机器人(深圳)股份有限公司:2025-12-30:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "江苏爱舍伦医疗科技集团股份有限公司",
+    "mkt": "CN",
+    "date": "2026-01-21",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "2.7038亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "北京证券交易所",
+    "ticker": "920050.BJ",
+    "offerPrice": "15.98元/股",
+    "progress": "医疗耗材企业在北交所上市。",
+    "links": [
+      {
+        "label": "公司募集资金公告 2026-02-10",
+        "url": "http://static.cninfo.com.cn/finalpage/2026-02-10/1224975653.PDF"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 37.6,
+    "id": 926,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:江苏爱舍伦医疗科技集团股份有限公司:2026-01-21:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "深圳北芯生命科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-02-05",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "9.9864亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "上海证券交易所科创板",
+    "ticker": "688712.SH",
+    "offerPrice": "17.52元/股",
+    "progress": "心血管精准介入器械企业在科创板上市。",
+    "links": [
+      {
+        "label": "上交所上市公告 2026-02-04",
+        "url": "http://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20260204_10808364.shtml"
+      },
+      {
+        "label": "公司募集资金报告 2026-08-25",
+        "url": "http://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-25/688712_20260825_JIWO.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 138.7,
+    "id": 927,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:深圳北芯生命科技股份有限公司:2026-02-05:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "苏州爱得科技发展股份有限公司",
+    "mkt": "CN",
+    "date": "2026-02-10",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "2.27亿元人民币（新股募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "北京证券交易所",
+    "ticker": "920180.BJ",
+    "offerPrice": "7.67元/股",
+    "progress": "骨科医疗器械企业在北交所上市。",
+    "links": [
+      {
+        "label": "北交所上市报道 2026-02-10",
+        "url": "https://www.bse.cn/issue_report_meeting/200027754.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 31.5,
+    "id": 928,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:苏州爱得科技发展股份有限公司:2026-02-10:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "浙江海圣医疗器械股份有限公司",
+    "mkt": "CN",
+    "date": "2026-02-12",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "1.43亿元人民币（新股募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "北京证券交易所",
+    "ticker": "920166.BJ",
+    "offerPrice": "12.64元/股",
+    "progress": "麻醉及监护类医疗器械企业在北交所上市。",
+    "links": [
+      {
+        "label": "北交所上市报道 2026-02-12",
+        "url": "https://www.bse.cn/issue_report_meeting/200027828.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 19.9,
+    "id": 929,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:浙江海圣医疗器械股份有限公司:2026-02-12:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "普昂（杭州）医疗科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-03-27",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "1.9451亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "北京证券交易所",
+    "ticker": "920069.BJ",
+    "offerPrice": "18.38元/股",
+    "progress": "糖尿病医疗器械企业在北交所上市。",
+    "links": [
+      {
+        "label": "北交所募集资金核查 2026-04-23",
+        "url": "https://www.bse.cn/disclosure/2026/2026-04-23/9c70ed5d02194edc928eb85ff06e9010.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 27,
+    "id": 930,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:普昂(杭州)医疗科技股份有限公司:2026-03-27:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "广州科莱瑞迪医疗器材股份有限公司",
+    "mkt": "CN",
+    "date": "2026-06-29",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "2.31亿元人民币（新股募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "北京证券交易所",
+    "ticker": "920072.BJ",
+    "offerPrice": "15.62元/股",
+    "progress": "放疗定位及康复辅助器械企业在北交所上市。",
+    "links": [
+      {
+        "label": "北交所上市报道 2026-06-29",
+        "url": "https://www.bse.cn/issue_report_meeting/200028651.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 32.1,
+    "id": 931,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:广州科莱瑞迪医疗器材股份有限公司:2026-06-29:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "珠海泰诺麦博制药股份有限公司",
+    "mkt": "CN",
+    "date": "2026-07-21",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "9.9892亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "上海证券交易所科创板",
+    "ticker": "688806.SH",
+    "offerPrice": "14.46元/股",
+    "progress": "全人源单抗创新药企业在科创板上市。",
+    "links": [
+      {
+        "label": "南方都市报 2026-07-21",
+        "url": "https://www.sohu.com/a/1052701353_161795"
+      },
+      {
+        "label": "中国证券报募集资金公告 2026-07-29",
+        "url": "http://app.cnstock.com/zzb/zgzqb/html/2026-07/29/nw.D110000zgzqb_20260729_1-B047.htm"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 138.7,
+    "id": 932,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:珠海泰诺麦博制药股份有限公司:2026-07-21:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "宇树科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-08-19",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "60.9932亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "上海证券交易所科创板",
+    "ticker": "688836.SH",
+    "offerPrice": "150.80元/股",
+    "progress": "人形及四足机器人企业在科创板上市。",
+    "links": [
+      {
+        "label": "上交所公司概况",
+        "url": "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=688836"
+      },
+      {
+        "label": "上市报道 2026-08-19",
+        "url": "http://news.sohu.com/a/1064702256_120988533"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 847.1,
+    "id": 933,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:宇树科技股份有限公司:2026-08-19:ipo::",
+    "financingCandidates": [
+      {
+        "id": 373,
+        "co": "宇树科技（Unitree Robotics）",
+        "date": "2025-06-19",
+        "round": "C轮",
+        "amt": "约¥7亿",
+        "amtUSDm": 97.2,
+        "val": "约¥120亿（投后）",
+        "investors": "中国移动旗下基金、腾讯、锦秋、阿里、蚂蚁、吉利资本共同领投，绝大部分老股东跟投",
+        "progress": "四足机器人与人形机器人公司，产品包括面向科研、工业与消费场景的机器人；2025年6月19日确认完成始于2024年底的C轮融资交割，募资约7亿元人民币，投后估值约120亿元。",
+        "links": [
+          {
+            "label": "证券时报 2025-06-19",
+            "url": "https://stcn.com/article/detail/2132275.html"
+          },
+          {
+            "label": "金融界 2025-06-26（金额与估值）",
+            "url": "https://m.jrj.com.cn/madapter/stock/2025/06/26091751314550.shtml?to=m"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2017-01",
+            "round": "天使轮",
+            "amt": "¥200万",
+            "amtUSDm": 0.28,
+            "investors": "尹方鸣",
+            "url": "https://m.pedaily.cn/vc/company/177926.html"
+          },
+          {
+            "date": "2018-05",
+            "round": "天使+轮",
+            "amt": "未披露",
+            "investors": "安创科技投资、变量资本",
+            "url": "https://m.pedaily.cn/vc/company/177926.html"
+          },
+          {
+            "date": "2020-01",
+            "round": "Pre-A轮",
+            "amt": "数千万人民币",
+            "amtUSDm": 5,
+            "investors": "红杉中国种子基金领投，德迅投资跟投",
+            "url": "https://m.pedaily.cn/vc/company/177926.html"
+          },
+          {
+            "date": "2020-05",
+            "round": "Pre-A+轮",
+            "amt": "未披露",
+            "investors": "红杉中国种子基金领投，初心资本、祥峰投资中国基金跟投",
+            "url": "https://m.pedaily.cn/vc/company/177926.html"
+          },
+          {
+            "date": "2021-07",
+            "round": "A轮",
+            "amt": "千万级美元",
+            "amtUSDm": 10,
+            "investors": "顺为资本领投",
+            "url": "https://m.pedaily.cn/vc/company/177926.html"
+          },
+          {
+            "date": "2022-01",
+            "round": "B轮",
+            "amt": "未披露",
+            "investors": "经纬创投领投，青岛海克斯康参投",
+            "url": "https://m.pedaily.cn/vc/company/177926.html"
+          },
+          {
+            "date": "2022-04",
+            "round": "B+轮",
+            "amt": "数亿人民币",
+            "amtUSDm": 41.7,
+            "investors": "敦鸿资产、顺为资本、容亿投资、深创投、中网投",
+            "url": "https://m.pedaily.cn/vc/company/177926.html"
+          },
+          {
+            "date": "2024-02",
+            "round": "B++轮（B2轮）",
+            "amt": "近10亿人民币",
+            "amtUSDm": 138.9,
+            "investors": "深创投、经纬创投、美团战略投资部、中信金石、源码资本、博睿智联、钧石创投、米达投资、中网投、容亿投资",
+            "url": "https://m.pedaily.cn/vc/company/177926.html"
+          },
+          {
+            "date": "2024-09",
+            "round": "B+++轮",
+            "amt": "数亿人民币",
+            "amtUSDm": 41.7,
+            "investors": "北京机器人产业投资基金、深创投、美团龙珠、中关村科学城、琥珀资本、红杉中国、上海科创基金、中信证券、祥峰投资中国基金、源码资本、美团战略投资部、米达投资、钧石创投、经纬创投、光合创投",
+            "url": "https://m.pedaily.cn/vc/company/177926.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "海南百迈科医疗科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-09-09",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "2.3171亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "北京证券交易所",
+    "ticker": "920268.BJ",
+    "offerPrice": "17.10元/股",
+    "progress": "医疗器械企业在北交所上市。",
+    "links": [
+      {
+        "label": "公司募集资金公告 2026-09-11",
+        "url": "https://data.eastmoney.com/notices/detail/920268/AN202609111829278770,JUU3JTk5JUJFJUU4JUJGJTg4JUU3JUE3JTkx.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 32.2,
+    "id": 934,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:海南百迈科医疗科技股份有限公司:2026-09-09:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "苏州信诺维医药科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-09-16",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "18.03亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "上海证券交易所科创板",
+    "ticker": "688837.SH",
+    "offerPrice": "27.60元/股",
+    "progress": "创新药企业在科创板上市。",
+    "links": [
+      {
+        "label": "中国资本市场法定信息披露平台",
+        "url": "http://ggt.cnstock.com/m/xg/detail/688837"
+      },
+      {
+        "label": "上海证券报 2026-09-16",
+        "url": "https://www.sohu.com/a/1076643142_120988576"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 250.4,
+    "id": 935,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:苏州信诺维医药科技股份有限公司:2026-09-16:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "常州百瑞吉生物医药股份有限公司",
+    "mkt": "CN",
+    "date": "2026-09-24",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "1.3795亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "北京证券交易所",
+    "ticker": "920201.BJ",
+    "offerPrice": "16.77元/股",
+    "progress": "新型生物医用材料及药物缓释制剂企业在北交所上市。",
+    "links": [
+      {
+        "label": "北交所发行详情",
+        "url": "https://www.bse.cn/newshare/listofissues_detail.html?id=350"
+      },
+      {
+        "label": "公司募集资金公告转载 2026-11-23",
+        "url": "https://wt.cfi.cn/p20261123002664.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 19.2,
+    "id": 936,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:常州百瑞吉生物医药股份有限公司:2026-09-24:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "南通联亚药业股份有限公司",
+    "mkt": "CN",
+    "date": "2026-10-15",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "9.36亿元人民币（新股募资）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "深圳证券交易所创业板",
+    "ticker": "301569.SZ",
+    "offerPrice": "7.00元/股",
+    "progress": "复杂药物制剂企业在创业板上市。",
+    "links": [
+      {
+        "label": "深交所上市报道 2026-10-26",
+        "url": "http://www.szse.cn/marketServices/listing/report/t20261026_623480.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 130,
+    "id": 937,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:南通联亚药业股份有限公司:2026-10-15:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "北京天广实生物技术股份有限公司",
+    "mkt": "CN",
+    "date": "2026-12-03",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "2.62亿元人民币（新股募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "北京证券交易所",
+    "ticker": "920319.BJ",
+    "offerPrice": "55.65元/股",
+    "progress": "创新抗体药企业在北交所上市。",
+    "links": [
+      {
+        "label": "北交所上市信息 2026-12-03",
+        "url": "https://mp.weixin.qq.com/s?__biz=Mzg3OTY3NzQ5OQ==&chksm=ce54455c901e36573da9684e19d589be6cdcfc7400dc09cecdc546bf9c75a27ff26afc9b5579&idx=1&mid=2247497009&sn=835e68f09ee76e2c92785eb578578fdb"
+      },
+      {
+        "label": "上市提示公告 2026-12-02",
+        "url": "http://dataclouds.cninfo.com.cn/sjother2/bse_onmarket/2026/2026-12-01/ff6ee2de5edcb2d6b9f32bb3db08ee6a.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 36.4,
+    "id": 938,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:北京天广实生物技术股份有限公司:2026-12-03:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "深圳市精锋医疗科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-01-08",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "11.987亿港元（基础全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02675.HK",
+    "offerPrice": "43.24港元/股",
+    "progress": "腔镜及自然腔道手术机器人企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2026-01-07",
+        "url": "http://www.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701900.pdf"
+      },
+      {
+        "label": "民银资本项目公告 2026-01-08",
+        "url": "https://www.cmbccap.com/newDetail.html?id=2026010800000126815"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 153.7,
+    "id": 939,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:深圳市精锋医疗科技股份有限公司:2026-01-08:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "苏州瑞博生物技术股份有限公司",
+    "mkt": "CN",
+    "date": "2026-01-09",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "18.3245亿港元（基础全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "06938.HK",
+    "offerPrice": "57.97港元/股",
+    "progress": "小核酸药物企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2026-01-08",
+        "url": "http://www.hkexnews.hk/listedco/listconews/sehk/2026/0108/2026010801352.pdf"
+      },
+      {
+        "label": "21世纪经济报道 2026-01-27",
+        "url": "https://m.21jingji.com/article/20260127/e6f106f2d2a3b48b832b7943a37b123a.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 234.9,
+    "id": 940,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:苏州瑞博生物技术股份有限公司:2026-01-09:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "北京智谱华章科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-01-08",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "AI4AI",
+    "amt": "43.49亿港元（基础发行总额，按发售价及股数）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02513.HK",
+    "offerPrice": "116.20港元/股",
+    "progress": "通用大模型企业在港上市。",
+    "links": [
+      {
+        "label": "上海证券报 2026-01-08",
+        "url": "https://m.cnstock.com/commonDetail/615653"
+      },
+      {
+        "label": "港交所AI上市综述 2026-02-03",
+        "url": "https://sc.hkex.com.hk/TuniS/www.HKExgroup.com/Media-Centre/Insight/Insight/2026/Johnson-Chui/AI-IPOs-Drive-a-Strong-Start-to-2026?sc_lang=zh-CN"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 557.6,
+    "id": 941,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:北京智谱华章科技股份有限公司:2026-01-08:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "上海稀宇科技有限公司（MiniMax）",
+    "mkt": "CN",
+    "date": "2026-01-09",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "AI4AI",
+    "amt": "41.89亿港元（IPO募资）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "00100.HK",
+    "offerPrice": "165.00港元/股",
+    "progress": "通用大模型企业在港上市。",
+    "links": [
+      {
+        "label": "新华财经 2026-01-09",
+        "url": "https://m.cnfin.com/wx/share?url=//m.cnfin.com/gs-lb//zixun/20260109/4362913_1.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 537.1,
+    "id": 942,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:上海稀宇科技有限公司(minimax):2026-01-09:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "卓正医疗控股有限公司",
+    "mkt": "CN",
+    "date": "2026-02-06",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "2.8465亿港元（全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02677.HK",
+    "offerPrice": "59.90港元/股",
+    "progress": "数字化医疗服务企业在港上市，募资用途包括医疗AI应用人才库。",
+    "links": [
+      {
+        "label": "招银国际项目公告 2026-02-06",
+        "url": "https://www.cmbi.com.hk/article/12934.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 36.5,
+    "id": 943,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:卓正医疗控股有限公司:2026-02-06:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "杭州德适生物科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-03-30",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "Physical AI",
+    "amt": "7.919亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02526.HK",
+    "offerPrice": "99.00港元/股",
+    "progress": "智能医学影像及医学影像基座模型企业在港上市。",
+    "links": [
+      {
+        "label": "配发结果公告 2026-03-27",
+        "url": "https://data.eastmoney.com/notices/detail/02526/AN202603271820809535.html"
+      },
+      {
+        "label": "国家中小企业发展基金 2026-03-31",
+        "url": "http://www.csmedf.com/?article/716.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 101.5,
+    "id": 944,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:杭州德适生物科技股份有限公司:2026-03-30:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "广东华沿机器人股份有限公司",
+    "mkt": "CN",
+    "date": "2026-03-30",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "13.733亿港元（基础全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "01021.HK",
+    "offerPrice": "17.00港元/股",
+    "progress": "协作机器人企业在港上市。",
+    "links": [
+      {
+        "label": "南方财经 2026-03-30",
+        "url": "https://stcn.com/article/detail/3709853.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 176.1,
+    "id": 945,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:广东华沿机器人股份有限公司:2026-03-30:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "南京埃斯顿自动化股份有限公司",
+    "mkt": "CN",
+    "date": "2026-03-09",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "14.86亿港元（H股募资总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02715.HK",
+    "offerPrice": "15.36港元/股",
+    "progress": "工业机器人企业完成H股IPO及A+H布局。",
+    "links": [
+      {
+        "label": "上市报道 2026-03-10",
+        "url": "https://www.cei.cn/defaultsite/s/article/2026/03/10/4b4ff607-9cd210e8-019c-d5e6fdcf-0c56_2026.html"
+      },
+      {
+        "label": "证券时报配发结果 2026-03-09",
+        "url": "https://stcn.com/article/detail/3666758.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 190.5,
+    "id": 946,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:南京埃斯顿自动化股份有限公司:2026-03-09:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "凯乐士科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-03-24",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "6.13亿港元（募资总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02729.HK",
+    "offerPrice": "16.66港元/股",
+    "progress": "智能场内物流机器人企业在港上市。",
+    "links": [
+      {
+        "label": "上海证券报 2026-03-24",
+        "url": "https://www.cnstock.com/commonDetail/655251"
+      },
+      {
+        "label": "证券时报 2026-03-24",
+        "url": "https://stcn.com/article/detail/3696014.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 78.6,
+    "id": 947,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:凯乐士科技股份有限公司:2026-03-24:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "迈威（上海）生物科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-04-28",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "13.027亿港元（基础全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02493.HK",
+    "offerPrice": "27.64港元/股",
+    "progress": "生物药企业完成H股IPO。",
+    "links": [
+      {
+        "label": "港交所配发结果 2026-04-27",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703128.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 167,
+    "id": 948,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:迈威(上海)生物科技股份有限公司:2026-04-28:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "北京天星医疗股份有限公司",
+    "mkt": "CN",
+    "date": "2026-05-05",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "8.2955亿港元（基础全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "01609.HK",
+    "offerPrice": "98.50港元/股",
+    "progress": "运动医学植入物及器械企业在港上市。",
+    "links": [
+      {
+        "label": "港交所招股文件 2026-04-24",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400018_c.pdf"
+      },
+      {
+        "label": "经济通新股资料",
+        "url": "https://202.62.215.9/www/tc/stocks/ipo-info.php?code=01609"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 106.4,
+    "id": 949,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:北京天星医疗股份有限公司:2026-05-05:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "可孚医疗科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-05-06",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "10.62亿港元（H股募资总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "01187.HK",
+    "offerPrice": "39.33港元/股",
+    "progress": "家用医疗器械企业完成H股IPO。",
+    "links": [
+      {
+        "label": "证券时报 2026-05-06",
+        "url": "https://stcn.com/article/detail/3896732.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 136.2,
+    "id": 950,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:可孚医疗科技股份有限公司:2026-05-06:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "深圳乐动机器人股份有限公司",
+    "mkt": "CN",
+    "date": "2026-05-11",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "8.787亿港元（基础发行所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "01236.HK",
+    "offerPrice": "26.36港元/股",
+    "progress": "视觉感知机器人及割草机器人企业在港上市。",
+    "links": [
+      {
+        "label": "上海证券报 2026-05-11",
+        "url": "https://www.cnstock.com/commonDetail/712923"
+      },
+      {
+        "label": "中国经济网 2026-05-11",
+        "url": "https://finance.sina.com.cn/jjxw/2026-05-11/doc-inhxphzp0554113.shtml"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 112.7,
+    "id": 951,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:深圳乐动机器人股份有限公司:2026-05-11:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "南京英派药业股份有限公司",
+    "mkt": "CN",
+    "date": "2026-05-13",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "8.437亿港元（基础全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "07630.HK",
+    "offerPrice": "20.10港元/股",
+    "progress": "肿瘤创新药企业在港上市。",
+    "links": [
+      {
+        "label": "配发结果公告 2026-05-12",
+        "url": "https://data.eastmoney.com/notices/detail/07630/AN202605121822226451.html"
+      },
+      {
+        "label": "新时空2026H1 18A统计",
+        "url": "https://m.newtimespace.com/zh-hk/research/1420999.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 108.2,
+    "id": 952,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:南京英派药业股份有限公司:2026-05-13:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "剂泰科技（北京）股份有限公司",
+    "mkt": "CN",
+    "date": "2026-05-13",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "21.12亿港元（IPO募资总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "07666.HK",
+    "offerPrice": "10.50港元/股",
+    "progress": "AI纳米递送及AI大分子平台企业在港上市。",
+    "links": [
+      {
+        "label": "财联社 2026-05-13",
+        "url": "https://www.163.com/dy/article/KSREJM5805198CJN.html"
+      },
+      {
+        "label": "证券时报 2026-05-13",
+        "url": "https://stcn.com/article/detail/3907847.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 270.8,
+    "id": 953,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:剂泰科技(北京)股份有限公司:2026-05-13:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "浙江翼菲智能科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-05-18",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "7.503亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "06871.HK",
+    "offerPrice": "30.50港元/股",
+    "progress": "轻工业机器人及解决方案企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2026-05-15",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0515/2026051502142_c.pdf"
+      },
+      {
+        "label": "新华财经 2026-05-18",
+        "url": "https://www.cnfin.com/gs-lb/detail/20260518/4413855_1.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 96.2,
+    "id": 954,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:浙江翼菲智能科技股份有限公司:2026-05-18:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "丹诺医药（苏州）股份有限公司",
+    "mkt": "CN",
+    "date": "2026-05-22",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "6.704亿港元（基础全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "06872.HK",
+    "offerPrice": "75.70港元/股",
+    "progress": "抗感染创新药企业在港上市。",
+    "links": [
+      {
+        "label": "证券时报配发结果 2026-05-22",
+        "url": "https://stcn.com/article/detail/3921419.html"
+      },
+      {
+        "label": "公司中期报告 2026-08-26",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600499_c.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 85.9,
+    "id": 955,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:丹诺医药(苏州)股份有限公司:2026-05-22:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "天辰生物医药（苏州）股份有限公司",
+    "mkt": "CN",
+    "date": "2026-06-05",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "13.634亿港元（基础全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "01779.HK",
+    "offerPrice": "96.06港元/股",
+    "progress": "生物创新药企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2026-06-04",
+        "url": "http://www.hkexnews.hk/listedco/listconews/sehk/2026/0604/2026060402923.pdf"
+      },
+      {
+        "label": "配发结果报道 2026-06-04",
+        "url": "https://hk.stockstar.com/RB2026060400041529.shtml"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 174.8,
+    "id": 956,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:天辰生物医药(苏州)股份有限公司:2026-06-05:ipo::",
+    "financingCandidates": [
+      {
+        "id": 358,
+        "co": "天辰生物（LongBio Pharma）",
+        "date": "2025-06-01",
+        "round": "C轮",
+        "amt": "超过¥2亿元",
+        "amtUSDm": 27.8,
+        "investors": "由弘晖基金和原有股东启明创投共同领投，临创蓝湾基金、贝达基金、真脉基金跟投，原有股东三奕资本、山证创新持续加码。",
+        "progress": "位于上海和苏州常熟，专注过敏与自身免疫病生物药；核心抗IgE抗体LP-003处于III期，补体双功能抗体LP-005处于II期。C轮用于LP-003的III期和商业化准备以及LP-005的II期开发。",
+        "links": [
+          {
+            "label": "上海证券报 2025-06-05",
+            "url": "https://www.cnstock.com/commonDetail/449894"
+          },
+          {
+            "label": "医药魔方Invest 2025-07-23",
+            "url": "https://www.phirda.com/artilce_39657.html"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-01",
+            "round": "A轮",
+            "amt": "超亿人民币",
+            "amtUSDm": 13.9,
+            "investors": "东方富海、仙瞳资本、常熟高新创投、永石资本、新华创资本",
+            "url": "https://m.pedaily.cn/vc/company/21768.html"
+          },
+          {
+            "date": "2021-06",
+            "round": "股权融资",
+            "amt": "未披露",
+            "investors": "创丰资本、仙瞳资本",
+            "url": "https://m.pedaily.cn/vc/company/21768.html"
+          },
+          {
+            "date": "2022-08",
+            "round": "A+轮",
+            "amt": "数千万人民币",
+            "amtUSDm": 5,
+            "investors": "通锐投资、东方富海、仙瞳资本、石丰昕汇、永石资本、常熟科技投资、建安投资基金",
+            "url": "https://m.pedaily.cn/vc/company/21768.html"
+          },
+          {
+            "date": "2022-09",
+            "round": "A++轮",
+            "amt": "未披露",
+            "investors": "永石资本",
+            "url": "https://m.pedaily.cn/vc/company/21768.html"
+          },
+          {
+            "date": "2023-10",
+            "round": "B轮",
+            "amt": "超亿人民币",
+            "amtUSDm": 13.9,
+            "investors": "通锐投资、东方富海、山证创新、常熟国发创投、启迪控股",
+            "url": "https://m.pedaily.cn/vc/company/21768.html"
+          },
+          {
+            "date": "2024-09",
+            "round": "B+轮",
+            "amt": "近亿人民币",
+            "amtUSDm": 13.9,
+            "investors": "启明创投",
+            "url": "https://m.pedaily.cn/vc/company/21768.html"
+          },
+          {
+            "date": "2025-04",
+            "round": "B++轮",
+            "amt": "未披露",
+            "investors": "通锐投资、三奕资本、贝利创投、弘晖基金",
+            "url": "https://m.pedaily.cn/vc/company/21768.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "华健未来（成都）科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-06-23",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "11.125亿港元（基础全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "06132.HK",
+    "offerPrice": "81.80港元/股",
+    "progress": "创新药企业在港上市。",
+    "links": [
+      {
+        "label": "配发结果公告 2026-06-22",
+        "url": "https://data.eastmoney.com/notices/detail/06132/AN202606221823748721.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 142.6,
+    "id": 957,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:华健未来(成都)科技股份有限公司:2026-06-23:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "陕西麦科奥特医药科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-06-24",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "10.566亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02335.HK",
+    "offerPrice": "18.20港元/股",
+    "progress": "创新药企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2026-06-23",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0623/2026062301228_c.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 135.5,
+    "id": 958,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:陕西麦科奥特医药科技股份有限公司:2026-06-24:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "上海仙工智能科技股份有限公司",
+    "mkt": "CN",
+    "date": "2026-06-24",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "10.665亿港元（基础全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "06106.HK",
+    "offerPrice": "101.60港元/股",
+    "progress": "移动机器人控制器及机器人企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2026-06-23",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0623/2026062302144_c.pdf"
+      },
+      {
+        "label": "证券时报 2026-06-24",
+        "url": "https://stcn.com/article/detail/3975742.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 136.7,
+    "id": 959,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:上海仙工智能科技股份有限公司:2026-06-24:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "礼邦医药（江苏）股份有限公司",
+    "mkt": "CN",
+    "date": "2026-06-29",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "12.827亿港元（基础全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "09637.HK",
+    "offerPrice": "22.60港元/股",
+    "progress": "肾脏疾病创新药企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2026-06-26",
+        "url": "http://www.hkexnews.hk/listedco/listconews/sehk/2026/0626/2026062603033.pdf"
+      },
+      {
+        "label": "瑞恩资本2026H1统计 2026-07-01",
+        "url": "http://mp.weixin.qq.com/s?__biz=MzA5OTk4MjcyNQ==&mid=2247665718&idx=2&sn=3e91179a4c8fe3bcf1db0659d5c3ce4c"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 164.4,
+    "id": 960,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:礼邦医药(江苏)股份有限公司:2026-06-29:ipo::",
+    "financingCandidates": [
+      {
+        "id": 241,
+        "co": "礼邦医药（Alebund Pharmaceuticals）",
+        "date": "2025-01-07",
+        "round": "C轮（首次交割）",
+        "amt": "¥5.5亿元",
+        "amtUSDm": 76.4,
+        "investors": "由某知名产业基金、扬州国金集团、熙诚金睿等共同投资。",
+        "progress": "专注肾脏疾病及相关慢性病创新药，管线包括铁基磷结合剂AP301、AP306等；C轮首次交割5.5亿元用于支持AP301中国NDA、全球关键研究及AP306二期等。",
+        "links": [
+          {
+            "label": "礼邦医药 新闻稿 2025-01-07",
+            "url": "http://www.alebund.com/release/alebund-announced-the-first-closing-of-series-c-financing/"
+          },
+          {
+            "label": "医药魔方Invest 2025-02-06",
+            "url": "https://www.phirda.com/artilce_37775.html"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2018-05",
+            "round": "天使轮",
+            "amt": "$3 million",
+            "amtUSDm": 3,
+            "val": "$6 million（投后）",
+            "investors": "礼来亚洲基金（LAV USD）相关主体等初始财务投资者",
+            "url": "https://caifuhao.eastmoney.com/news/20260621105925130936530"
+          },
+          {
+            "date": "2019-11",
+            "round": "A轮",
+            "amt": "$8.67 million",
+            "amtUSDm": 8.67,
+            "val": "$12.2 million（投后）",
+            "investors": "礼来亚洲基金（LAV）等参与",
+            "url": "https://caifuhao.eastmoney.com/news/20260621105925130936530"
+          },
+          {
+            "date": "2020-12",
+            "round": "A+轮",
+            "amt": "未披露",
+            "investors": "华盖资本、幂方资本共同领投，礼来亚洲基金参与",
+            "url": "https://globalventuring.com/blog/2021/05/10/alebund-aligns-with-60m/"
+          },
+          {
+            "date": "2021-05",
+            "round": "B轮",
+            "amt": "$60 million",
+            "amtUSDm": 60,
+            "investors": "泉创资本领投，某主权财富基金、夏尔巴投资等跟投，礼来亚洲基金等参与",
+            "url": "http://www.alebund.com/release/alebund-pharmaceuticals-raises-60-million-in-series-b-financing-round/"
+          },
+          {
+            "date": "2021-09",
+            "round": "B+轮",
+            "amt": "$54.5 million",
+            "amtUSDm": 54.5,
+            "investors": "三正健康投资、正心谷资本、晨兴创投领投，元生创投、Octagon Capital、Verition、HT资本等跟投",
+            "url": "https://www.donews.com/news/detail/2/3172401.html"
+          },
+          {
+            "date": "2023-04",
+            "round": "Pre-C轮",
+            "amt": "近¥2亿元",
+            "amtUSDm": 27.8,
+            "investors": "扬州国金投资、江苏鼎信资本、扬州龙川控股、某国际知名主权基金、礼来亚洲基金、泉创资本、三正健康投资、Octagon Capital、Verition Fund等参与",
+            "url": "https://news.pedaily.cn/202304/511866.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "广东真健康医疗科技开发股份有限公司",
+    "mkt": "CN",
+    "date": "2026-06-30",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "4.499亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02697.HK",
+    "offerPrice": "126.20港元/股",
+    "progress": "经皮穿刺及消融手术机器人企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2026-06-29",
+        "url": "http://www.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062901959.pdf"
+      },
+      {
+        "label": "经济通医疗新股统计",
+        "url": "https://202.62.215.17/www/tc/stocks/ipo-industry-review.php?id=HNP&period=12&sortcolumn=-5"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 57.7,
+    "id": 961,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:广东真健康医疗科技开发股份有限公司:2026-06-30:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "江西生物制品研究所股份有限公司",
+    "mkt": "CN",
+    "date": "2026-06-30",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "4.058亿港元（基础全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "06915.HK",
+    "offerPrice": "11.20港元/股",
+    "progress": "生物制品企业在港上市。",
+    "links": [
+      {
+        "label": "招商证券国际项目公告 2026-06-30",
+        "url": "https://www.cmschina.com.hk/gb/AboutUs/Company-News?id=128&page=1"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 52,
+    "id": 962,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:江西生物制品研究所股份有限公司:2026-06-30:ipo::",
+    "financingCandidates": []
+  }
+]

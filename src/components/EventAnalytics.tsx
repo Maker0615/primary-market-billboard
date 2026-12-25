@@ -1,7 +1,23 @@
 import { useMemo } from 'react';
 import { DATA_ASOF, dealTheme, formatMoney, type Deal } from '../lib/universe';
 import { certainPaymentUSDm, eventAmountUSDm, ipoDeals, maDeals } from '../lib/stats';
-import { IPO_MARKET_LABELS, IPO_STATUS_LABELS, MA_STATUS_LABELS, MA_TYPE_LABELS } from '../lib/workbench';
+import { IPO_STATUS_LABELS, MA_STATUS_LABELS, MA_TYPE_LABELS } from '../lib/workbench';
+import type { ResearchPeriod } from '../lib/research';
+import ResponsiveSelect from './ResponsiveSelect';
+import EventRhythmChart from './EventRhythmChart';
+import './eventAnalytics.css';
+
+const PERIOD_OPTIONS: ReadonlyArray<readonly [ResearchPeriod, string]> = [
+  ['all', '全部时间'],
+  ['1m', '近1月'],
+  ['3m', '近3月'],
+  ['6m', '近6月'],
+  ['1y', '近1年'],
+];
+
+function isResearchPeriod(value: string): value is ResearchPeriod {
+  return PERIOD_OPTIONS.some(([period]) => period === value);
+}
 
 function Distribution({ title, rows }: { title: string; rows: Array<{ key: string; label: string; count: number }> }) {
   const max = Math.max(1, ...rows.map((row) => row.count));
@@ -27,7 +43,12 @@ function grouped(rows: Deal[], key: (deal: Deal) => string, labels: Record<strin
     .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
 }
 
-export default function EventAnalytics({ view, rows }: { view: 'ipo' | 'ma'; rows: Deal[] }) {
+export default function EventAnalytics({ view, rows, period, onPeriodChange }: {
+  view: 'ipo' | 'ma';
+  rows: Deal[];
+  period: ResearchPeriod;
+  onPeriodChange: (period: ResearchPeriod) => void;
+}) {
   const data = useMemo(() => {
     if (view === 'ipo') {
       const all = ipoDeals(rows);
@@ -39,10 +60,10 @@ export default function EventAnalytics({ view, rows }: { view: 'ipo' | 'ma'; row
           ['正式 IPO', `${formal.length} 笔`],
           ['发行募资', formatMoney(`$${gross.toFixed(1)}M`)],
           ['进程中', `${all.filter((deal) => !['priced', 'listed', 'terminated'].includes(deal.status ?? '')).length} 笔`],
-          ['上市市场', `${new Set(all.map((deal) => deal.listingMarket).filter(Boolean)).size} 个`],
+          ['覆盖交易所', `${new Set(all.map((deal) => deal.exchange).filter(Boolean)).size} 个`],
         ],
         distributions: [
-          { title: '上市市场', rows: grouped(all, (deal) => deal.listingMarket ?? '未披露', { ...IPO_MARKET_LABELS, 未披露: '未披露' }) },
+          { title: '交易所分布', rows: grouped(all, (deal) => deal.exchange ?? '未披露') },
           { title: 'IPO 进程', rows: grouped(all, (deal) => deal.status ?? 'announced', IPO_STATUS_LABELS) },
           { title: '题材分布', rows: grouped(all, dealTheme) },
         ],
@@ -66,21 +87,43 @@ export default function EventAnalytics({ view, rows }: { view: 'ipo' | 'ma'; row
         ['BD 潜在总额（另列）', formatMoney(`$${potential.toFixed(1)}M`)],
       ],
       distributions: [
-          { title: '事件子类型', rows: grouped(all, (deal) => deal.eventSubtype ?? '未披露', { ...MA_TYPE_LABELS, 未披露: '未披露' }) },
-          { title: '交易进程', rows: grouped(all, (deal) => deal.status ?? 'announced', MA_STATUS_LABELS) },
+        { title: '事件子类型', rows: grouped(all, (deal) => deal.eventSubtype ?? '未披露', { ...MA_TYPE_LABELS, 未披露: '未披露' }) },
+        { title: '交易进程', rows: grouped(all, (deal) => deal.status ?? 'announced', MA_STATUS_LABELS) },
         { title: '题材分布', rows: grouped(all, dealTheme) },
       ],
     };
   }, [rows, view]);
   return (
     <div className="event-analytics">
+      <div className="event-analytics-toolbar">
+        <div className="event-analytics-scope">
+          <strong>{view === 'ipo' ? 'IPO 交易统计' : '收并购交易统计'}</strong>
+          <span>与 DEAL FLOW 筛选同步 · 截至 {DATA_ASOF}</span>
+        </div>
+        <div className="event-period-control">
+          <span>统计日期区间</span>
+          <ResponsiveSelect
+            label="统计日期区间"
+            value={period}
+            options={PERIOD_OPTIONS}
+            onChange={(value) => { if (isResearchPeriod(value)) onPeriodChange(value); }}
+            desktopVariant="range"
+            className="event-period-select"
+          />
+        </div>
+      </div>
       <div className="event-kpis">
         {data.kpis.map(([label, value]) => <div className="event-kpi" key={label}><span>{label}</span><strong>{value}</strong></div>)}
       </div>
+      <EventRhythmChart view={view} rows={rows} period={period} />
       <div className="event-distribution-grid">
         {data.distributions.map((distribution) => <Distribution key={distribution.title} {...distribution} />)}
       </div>
-      <div className="event-analytics-note">截至 {DATA_ASOF} · 未披露金额只计笔数 · 潜在总额不计入确定付款</div>
+      <div className="event-analytics-note">
+        {view === 'ipo'
+          ? `截至 ${DATA_ASOF} · 笔数含全部进程 · 仅已定价 / 已上市计入发行募资 · 未披露金额只计笔数`
+          : `截至 ${DATA_ASOF} · 笔数含全部事件 · 已终止不计金额 · 未披露金额只计笔数 · 潜在总额不计入确定付款`}
+      </div>
     </div>
   );
 }

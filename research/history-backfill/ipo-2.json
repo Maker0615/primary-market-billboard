@@ -1,0 +1,1394 @@
+[
+  {
+    "id": 14,
+    "co": "圆心科技",
+    "mkt": "CN",
+    "date": "2026-04-22",
+    "round": "港股递表",
+    "theme": "大健康",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "inv": [
+      "腾讯",
+      "红杉"
+    ],
+    "investors": "历史11轮融资（腾讯、红杉等），第六次递表港交所",
+    "progress": "201家院边药房+妙手医生；2025年经营现金流转正，亏损大幅收窄；历史F轮估值口径：F轮估值¥195亿（招股书口径，已下调）",
+    "links": [
+      {
+        "label": "DoNews 2026-07-14",
+        "url": "https://www.donews.com/news/detail/1/6632148.html"
+      }
+    ],
+    "hist": [
+      {
+        "date": "2015-06",
+        "round": "A-1轮",
+        "amt": "¥3,150万",
+        "investors": "腾讯旗下深圳利通、红杉中国投资",
+        "amtUSDm": 4.4,
+        "val": "¥1.58亿",
+        "url": "https://www.tmtpost.com/6892241.html"
+      },
+      {
+        "date": "2016-01",
+        "round": "A-2轮",
+        "amt": "¥1,500万",
+        "investors": "腾讯、红杉中国等老股东加注",
+        "amtUSDm": 2.1,
+        "val": "¥2.5亿",
+        "url": "https://www.tmtpost.com/6892241.html"
+      },
+      {
+        "date": "2017-01",
+        "round": "B-1轮",
+        "amt": "¥4,800万",
+        "investors": "腾讯、红杉中国等老股东加注",
+        "amtUSDm": 6.7,
+        "val": "¥4.8亿",
+        "url": "https://www.tmtpost.com/6892241.html"
+      },
+      {
+        "date": "2017-05",
+        "round": "B-2轮",
+        "amt": "¥6,667万",
+        "investors": "启明创投、腾讯、红杉中国等投资",
+        "amtUSDm": 9.3,
+        "val": "¥6.67亿",
+        "url": "https://www.tmtpost.com/6892241.html"
+      },
+      {
+        "date": "2018-03",
+        "round": "C-1轮",
+        "amt": "¥2.24亿",
+        "investors": "腾讯产业共赢基金领投，鲲翎资本、红杉中国、启明创投跟投",
+        "amtUSDm": 31.1,
+        "val": "¥30亿",
+        "url": "https://www.lieyunpro.com/archives/466890"
+      },
+      {
+        "date": "2018-09",
+        "round": "C-2轮",
+        "amt": "¥3,158万",
+        "investors": "红杉中国等老股东加注",
+        "amtUSDm": 4.4,
+        "val": "¥45亿",
+        "url": "https://www.tmtpost.com/6892241.html"
+      },
+      {
+        "date": "2018-11",
+        "round": "C-3轮",
+        "amt": "¥3亿",
+        "investors": "星界资本领投，红杉中国等跟投（2019年1月对外宣布C+轮累计5亿元）",
+        "amtUSDm": 41.7,
+        "val": "¥48亿",
+        "url": "https://www.lieyunpro.com/archives/466890"
+      },
+      {
+        "date": "2019-06",
+        "round": "C-4轮",
+        "amt": "¥3,000万",
+        "investors": "未披露",
+        "amtUSDm": 4.2,
+        "val": "¥60亿",
+        "url": "https://www.tmtpost.com/6892241.html"
+      },
+      {
+        "date": "2020-06",
+        "round": "D轮",
+        "amt": "¥3.3亿及$3,100万",
+        "investors": "启明创投、渶策资本、红杉中国、中信证券、指数资本等共同投资（对外宣布D1轮6亿元）",
+        "amtUSDm": 76.8,
+        "val": "¥65.4亿",
+        "url": "https://www.lieyunpro.com/archives/466890"
+      },
+      {
+        "date": "2021-02",
+        "round": "E轮",
+        "amt": "¥11.02亿及$1.815亿",
+        "investors": "红杉资本中国基金、腾讯联合领投，中信证券、中金资本、OrbiMed、启明创投、鲲翎资本、歌斐资产、易方达等跟投（对外宣布30亿元）",
+        "amtUSDm": 334.6,
+        "val": "¥152.4亿",
+        "url": "https://www.sohu.com/a/1015880156_250147"
+      },
+      {
+        "date": "2021-07",
+        "round": "F轮",
+        "amt": "¥4.05亿及$1.8亿",
+        "investors": "红杉资本中国基金、Springhill、B Capital Group、Hel Ved、OrbiMed、UOB、易方达、ABI资本、中银国际、渶策资本、中信证券、鲲翎资本、未来启创、指数资本等联合投资（对外宣布超15亿元）",
+        "amtUSDm": 236.3,
+        "val": "¥275.33亿",
+        "url": "https://m.pedaily.cn/news/475427"
+      },
+      {
+        "date": "2026-04",
+        "round": "Pre-IPO递表",
+        "amt": "未披露",
+        "investors": "不适用（港交所IPO申报，非新增股权融资）",
+        "val": "¥195亿（招股书估值）",
+        "url": "https://www.donews.com/news/detail/1/6632148.html"
+      }
+    ],
+    "eventType": "ipo",
+    "status": "filed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所",
+    "eventKey": "ipo:圆心科技:2026-04-22:港股递表::",
+    "financingCandidates": []
+  },
+  {
+    "id": 15,
+    "co": "微医控股",
+    "mkt": "CN",
+    "date": "2025-09-29",
+    "round": "港股递表",
+    "theme": "Physical AI",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "inv": [
+      "腾讯"
+    ],
+    "investors": "腾讯等（历史股东）",
+    "progress": "2025H1营收30.8亿（+69.4%），AI服务收入占比92%，经营现金流转正",
+    "links": [
+      {
+        "label": "中国经济网 2025-11-11",
+        "url": "http://finance.ce.cn/stock/gsgdbd/202511/t20251111_2572945.shtml"
+      }
+    ],
+    "site": "https://www.wedoctor.com",
+    "hist": [
+      {
+        "date": "2006-06",
+        "round": "天使轮",
+        "amt": "$300万",
+        "investors": "红杉中国",
+        "amtUSDm": 3,
+        "val": "$1,000万",
+        "url": "https://www.chinastarmarket.cn/detail/2160679"
+      },
+      {
+        "date": "2007-08",
+        "round": "早期轮（招股书B轮）",
+        "amt": "$1,200万",
+        "investors": "未披露",
+        "amtUSDm": 12,
+        "val": "$4,200万",
+        "url": "https://www.guancha.cn/economy/2025_01_04_761085.shtml"
+      },
+      {
+        "date": "2012-01",
+        "round": "A轮",
+        "amt": "$2,200万",
+        "investors": "晨兴创投（五源资本）、风和投资共同投资",
+        "amtUSDm": 22,
+        "url": "http://www.cybernaut.com.cn/s/news/getNewsById.html?id=345&columnId=5"
+      },
+      {
+        "date": "2014-10",
+        "round": "B轮",
+        "amt": "$1.06亿",
+        "investors": "腾讯领投，复星资本、晨兴创投、启明创投共同投资",
+        "amtUSDm": 106,
+        "url": "http://www.cybernaut.com.cn/s/news/getNewsById.html?id=345&columnId=5"
+      },
+      {
+        "date": "2015-09",
+        "round": "C轮",
+        "amt": "$3.94亿",
+        "investors": "高瓴资本、高盛集团领投，国开金融、腾讯、复星医药等共同投资",
+        "amtUSDm": 394,
+        "val": "$15亿",
+        "url": "http://www.cybernaut.com.cn/s/news/getNewsById.html?id=345&columnId=5"
+      },
+      {
+        "date": "2018-05",
+        "round": "D轮",
+        "amt": "$5亿",
+        "investors": "友邦保险（AIA）、新创建集团战略领投，中投中财等参投",
+        "amtUSDm": 500,
+        "val": "$55亿",
+        "url": "http://www.cybernaut.com.cn/s/news/getNewsById.html?id=345&columnId=5"
+      },
+      {
+        "date": "2020-06",
+        "round": "E轮",
+        "amt": "数千万人民币",
+        "investors": "隽赐投资",
+        "amtUSDm": 5,
+        "url": "https://vc.pedaily.cn/company/38171.html"
+      },
+      {
+        "date": "2020-10",
+        "round": "F轮",
+        "amt": "未披露",
+        "investors": "Investcorp",
+        "url": "https://vc.pedaily.cn/company/38171.html"
+      },
+      {
+        "date": "2020-12",
+        "round": "F+轮",
+        "amt": "$3.5亿",
+        "investors": "未披露",
+        "amtUSDm": 350,
+        "val": "投前超$60亿",
+        "url": "https://finance.sina.com.cn/roll/2020-12-17/doc-iiznctke6977265.shtml"
+      },
+      {
+        "date": "2021-02",
+        "round": "Pre-IPO轮",
+        "amt": "$4亿",
+        "investors": "红杉中国、千禧投资（Millennium）",
+        "amtUSDm": 400,
+        "val": "近$70亿",
+        "url": "https://finance.china.com/stock/13003071/20220307/37270219.html"
+      },
+      {
+        "date": "2022-07",
+        "round": "G轮",
+        "amt": "超¥10亿",
+        "investors": "山东省国有产业投资基金领投",
+        "amtUSDm": 138.9,
+        "url": "https://www.cnpre.com/special/weixinp.php?id=15460"
+      },
+      {
+        "date": "2022-09",
+        "round": "G轮（追加交割）",
+        "amt": "$6,688.2万",
+        "investors": "未披露",
+        "amtUSDm": 66.9,
+        "val": "$67亿",
+        "url": "https://www.chinastarmarket.cn/detail/2160679"
+      },
+      {
+        "date": "2025-09",
+        "round": "Pre-IPO递表",
+        "amt": "未披露",
+        "investors": "未披露",
+        "url": "http://finance.ce.cn/stock/gsgdbd/202511/t20251111_2572945.shtml"
+      }
+    ],
+    "eventType": "ipo",
+    "status": "filed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所",
+    "eventKey": "ipo:微医控股:2025-09-29:港股递表::",
+    "financingCandidates": []
+  },
+  {
+    "id": 29,
+    "co": "Metsera",
+    "mkt": "US",
+    "date": "2025-01-31",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "$3.162亿（含超额配售，最终总募资）",
+    "amtUSDm": 316.2,
+    "inv": [],
+    "investors": "纳斯达克IPO（超额认购），Population Health/Arch孵化",
+    "progress": "MET-097i IIa数据读出；2025-09辉瑞宣布收购（公开报道）",
+    "links": [
+      {
+        "label": "Fierce Biotech 2025-01-11（IPO申报）",
+        "url": "https://www.fiercebiotech.com/biotech/obesity-focused-metsera-files-ipo-nine-months-after-emerging"
+      },
+      {
+        "label": "Metsera / SEC 2025-03-26（最终IPO总募资，含超额配售）",
+        "url": "https://www.sec.gov/Archives/edgar/data/2040807/000119312525063157/d947474dex991.htm"
+      }
+    ],
+    "site": "https://www.metsera.com",
+    "hist": [
+      {
+        "date": "2024-04",
+        "round": "A轮",
+        "amt": "$2.9亿",
+        "investors": "Population Health Partners、ARCH Venture Partners等",
+        "amtUSDm": 290,
+        "url": "https://www.sec.gov/Archives/edgar/data/2040807/000119312525004504/d900229ds1.htm"
+      },
+      {
+        "date": "2024-11",
+        "round": "B轮",
+        "amt": "$2.15亿",
+        "investors": "Wellington Management、Venrock领投，Fidelity Management & Research、T. Rowe Price、Janus Henderson、ARCH Venture Partners、GV、RA Capital Management等跟投",
+        "amtUSDm": 215,
+        "url": "https://www.sec.gov/Archives/edgar/data/2040807/000119312525004504/d900229ds1.htm"
+      }
+    ],
+    "eventType": "ipo",
+    "status": "listed",
+    "listingMarket": "US",
+    "exchange": "Nasdaq",
+    "ticker": "MTSR",
+    "offerPrice": "$18.00/share",
+    "listingMarketCap": "首日收盘市值约$27亿",
+    "eventKey": "ipo:metsera:2025-01-31:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "苏州赛分科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-01-10",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "2.1589亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "上海证券交易所科创板",
+    "ticker": "688758.SH",
+    "offerPrice": "4.32元/股",
+    "progress": "生物大分子分离纯化液相色谱材料企业完成科创板IPO。",
+    "links": [
+      {
+        "label": "上交所发行结果公告 2025-01-06",
+        "url": "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-01-06/688758_20250106_0SS6.pdf"
+      },
+      {
+        "label": "公司上市公告书 2025-01-09",
+        "url": "https://sepax-tech.com.cn/skin/default/investorpdf/%E8%B5%9B%E5%88%86%E7%A7%91%E6%8A%80%E9%A6%96%E6%AC%A1%E5%85%AC%E5%BC%80%E5%8F%91%E8%A1%8C%E8%82%A1%E7%A5%A8%E7%A7%91%E5%88%9B%E6%9D%BF%E4%B8%8A%E5%B8%82%E5%85%AC%E5%91%8A%E4%B9%A6.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 30,
+    "id": 890,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:苏州赛分科技股份有限公司:2025-01-10:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "汕头市超声仪器研究所股份有限公司（超研股份）",
+    "mkt": "CN",
+    "date": "2025-01-22",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "4.30亿元人民币（新股募资）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "深圳证券交易所创业板",
+    "ticker": "301602.SZ",
+    "offerPrice": "6.70元/股",
+    "progress": "医学影像设备企业登陆创业板。",
+    "links": [
+      {
+        "label": "深交所上市报道 2025-01-22",
+        "url": "http://www.szse.cn/www/aboutus/trends/news/t20250122_611681.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 59.7,
+    "id": 891,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:汕头市超声仪器研究所股份有限公司(超研股份):2025-01-22:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "江苏汉邦科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-05-16",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "5.0094亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "上海证券交易所科创板",
+    "ticker": "688755.SH",
+    "offerPrice": "22.77元/股",
+    "progress": "制药及生命科学分离纯化装备企业完成科创板IPO。",
+    "links": [
+      {
+        "label": "证券时报 2025-05-16",
+        "url": "https://stcn.com/article/detail/1833634.html"
+      },
+      {
+        "label": "上交所募集资金核查 2026-05-28",
+        "url": "http://big5.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-05-28/688755_20260528_DD0A.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 69.6,
+    "id": 892,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:江苏汉邦科技股份有限公司:2025-05-16:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "山东威高血液净化制品股份有限公司",
+    "mkt": "CN",
+    "date": "2025-05-19",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "10.9019亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "上海证券交易所主板",
+    "ticker": "603014.SH",
+    "offerPrice": "26.50元/股",
+    "progress": "血液净化医用制品企业登陆上交所主板。",
+    "links": [
+      {
+        "label": "上交所募集资金公告 2025-05-28",
+        "url": "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-05-28/603014_20250528_C1XH.pdf"
+      },
+      {
+        "label": "中国经济网转载 2025-05-19",
+        "url": "https://www.163.com/dy/article/JVUBQO9Q0514CQIE.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 151.4,
+    "id": 893,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:山东威高血液净化制品股份有限公司:2025-05-19:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "技源集团股份有限公司",
+    "mkt": "CN",
+    "date": "2025-07-23",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "5.4411亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "上海证券交易所主板",
+    "ticker": "603262.SH",
+    "offerPrice": "10.88元/股",
+    "progress": "膳食营养补充产品原料及制剂企业完成主板IPO。",
+    "links": [
+      {
+        "label": "上交所上市仪式 2025-07-23",
+        "url": "http://mp.weixin.qq.com/s?__biz=MzAxMDA1ODU1MQ==&mid=2655587003&idx=1&sn=cd259afdc02301ca5ce95c47ea01ffeb"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 75.6,
+    "id": 894,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:技源集团股份有限公司:2025-07-23:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "上海建发致新医疗科技集团股份有限公司",
+    "mkt": "CN",
+    "date": "2025-09-25",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "4.46亿元人民币（新股募资）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "深圳证券交易所创业板",
+    "ticker": "301584.SZ",
+    "offerPrice": "7.05元/股",
+    "progress": "医疗器械流通及SPD企业登陆创业板。",
+    "links": [
+      {
+        "label": "深交所上市报道 2025-09-25",
+        "url": "https://investor.szse.cn/marketServices/listing/report/t20250930_616404.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 61.9,
+    "id": 895,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:上海建发致新医疗科技集团股份有限公司:2025-09-25:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "广州必贝特医药股份有限公司",
+    "mkt": "CN",
+    "date": "2025-10-28",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "16.002亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "上海证券交易所科创板",
+    "ticker": "688759.SH",
+    "offerPrice": "17.78元/股",
+    "progress": "创新药企业完成科创板IPO。",
+    "links": [
+      {
+        "label": "中国资本市场法定信息披露平台",
+        "url": "http://ggt.cnstock.com/m/xg/detail/688759"
+      },
+      {
+        "label": "上交所募集资金公告 2025-11-13",
+        "url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-11-13/688759_20251113_1MRO.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 222.2,
+    "id": 896,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:广州必贝特医药股份有限公司:2025-10-28:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "武汉禾元生物科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-10-28",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "25.9946亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "上海证券交易所科创板",
+    "ticker": "688765.SH",
+    "offerPrice": "29.06元/股",
+    "progress": "重组蛋白及植物源生物技术企业完成科创板IPO。",
+    "links": [
+      {
+        "label": "上交所募集资金核查 2025-11-24",
+        "url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-11-24/688765_20251124_1LIK.pdf"
+      },
+      {
+        "label": "上交所招股说明书提示 2025-10-20",
+        "url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-10-20/688765_20251020_9NLP.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 361,
+    "id": 897,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:武汉禾元生物科技股份有限公司:2025-10-28:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "丹娜（天津）生物科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-11-03",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "1.368亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "北京证券交易所",
+    "ticker": "920009.BJ",
+    "offerPrice": "17.10元/股",
+    "progress": "病原微生物早期快速体外诊断企业登陆北交所。",
+    "links": [
+      {
+        "label": "北交所发行结果公告 2025-10-24",
+        "url": "http://www.bse.cn/disclosure/2025/2025-10-24/1761298451_397112.pdf"
+      },
+      {
+        "label": "中国资本市场法定信息披露平台",
+        "url": "https://xinpi.hgt.cnstock.com/p/xg/detail/920009"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 19,
+    "id": 898,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:丹娜(天津)生物科技股份有限公司:2025-11-03:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "百奥赛图（北京）医药科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-12-10",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "12.673亿元人民币（A股募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "上海证券交易所科创板",
+    "ticker": "688796.SH",
+    "offerPrice": "26.68元/股",
+    "progress": "模式动物及抗体研发企业完成A股IPO，形成A+H布局。",
+    "links": [
+      {
+        "label": "中国资本市场法定信息披露平台",
+        "url": "https://xinpi.cnstock.com/m/xg/detail/688796"
+      },
+      {
+        "label": "上交所发行结果公告 2025-12-04",
+        "url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-12-04/688796_20251204_A7YP.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 176,
+    "id": 899,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:百奥赛图(北京)医药科技股份有限公司:2025-12-10:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "宁波健信超导科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-12-24",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "7.7887亿元人民币（募资总额）",
+    "status": "listed",
+    "listingMarket": "A_SHARE",
+    "exchange": "上海证券交易所科创板",
+    "ticker": "688805.SH",
+    "offerPrice": "18.58元/股",
+    "progress": "医用磁共振成像超导磁体企业完成科创板IPO。",
+    "links": [
+      {
+        "label": "中国资本市场法定信息披露平台",
+        "url": "https://xinpi.cnstock.com/p/xg/detail/688805"
+      },
+      {
+        "label": "上交所上市公告书 2025-12-23",
+        "url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-12-23/688805_20251223_3UVG.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 108.2,
+    "id": 900,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:宁波健信超导科技股份有限公司:2025-12-24:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "脑动极光医疗科技有限公司",
+    "mkt": "CN",
+    "date": "2025-01-08",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "5.8318亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "06681.HK",
+    "offerPrice": "3.22港元/股",
+    "progress": "认知障碍数字疗法及脑功能信息平台企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2025-01-07",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0107/2025010701661_c.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 74.8,
+    "id": 901,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:脑动极光医疗科技有限公司:2025-01-08:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "维昇药业（VISEN Pharmaceuticals）",
+    "mkt": "CN",
+    "date": "2025-03-21",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "7.8329亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02561.HK",
+    "offerPrice": "68.80港元/股",
+    "progress": "内分泌创新药企业在港上市。",
+    "links": [
+      {
+        "label": "港交所最终发售价及配发结果 2025-03-20",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0320/2025032001491_c.pdf"
+      },
+      {
+        "label": "公司2026年中期报告摘录",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800039.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 100.4,
+    "id": 902,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:维昇药业(visenpharmaceuticals):2025-03-21:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "映恩生物（Duality Biotherapeutics）",
+    "mkt": "CN",
+    "date": "2025-04-15",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "16.3964亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "09606.HK",
+    "offerPrice": "94.60港元/股",
+    "progress": "ADC创新药企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2025-04-14",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0414/2025041401385_c.pdf"
+      },
+      {
+        "label": "中国经济网 2025-04-15",
+        "url": "https://www.sohu.com/a/884486928_120702"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 210.2,
+    "id": 903,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:映恩生物(dualitybiotherapeutics):2025-04-15:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "江苏恒瑞医药股份有限公司",
+    "mkt": "CN",
+    "date": "2025-05-23",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "98.901亿港元（基础H股全球发售总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "01276.HK",
+    "offerPrice": "44.05港元/股",
+    "progress": "创新药龙头完成H股IPO；后续超额配售未在本候选重复计算。",
+    "links": [
+      {
+        "label": "公司H股上市公告 2025-05-23",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-05-24/1223644390.PDF"
+      },
+      {
+        "label": "中国经济网 2025-05-23",
+        "url": "https://m.sohu.com/a/898067098_120702"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 1268,
+    "id": 904,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:江苏恒瑞医药股份有限公司:2025-05-23:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "Mirxes Holding Company Limited",
+    "mkt": "CN",
+    "date": "2025-05-23",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "10.862亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02629.HK",
+    "offerPrice": "23.30港元/股",
+    "progress": "RNA检测及癌症早筛企业在港上市。",
+    "links": [
+      {
+        "label": "公司上市新闻稿 2025-05-23",
+        "url": "https://www.mirxes.com/media-releases/mirxes-soars-as-southeast-asias-first-biotech-unicorn-following-blistering-hkex-debut/"
+      },
+      {
+        "label": "新时空18A统计 2026-01-04",
+        "url": "https://m.newtimespace.com/zh-cn/research/1362159.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 139.3,
+    "id": 905,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:mirxesholdingcompany:2025-05-23:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "派格生物医药（杭州）股份有限公司",
+    "mkt": "CN",
+    "date": "2025-05-27",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "3.008亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02565.HK",
+    "offerPrice": "15.60港元/股",
+    "progress": "代谢疾病创新药企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2025-05-26",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-05-26/1223684464.PDF"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 38.6,
+    "id": 906,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:派格生物医药(杭州)股份有限公司:2025-05-27:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "药捷安康（南京）科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-06-23",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "2.0095亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02617.HK",
+    "offerPrice": "13.15港元/股",
+    "progress": "小分子创新药企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2025-06-20",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0620/2025062002275_c.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 25.8,
+    "id": 907,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:药捷安康(南京)科技股份有限公司:2025-06-23:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "泰德医药（浙江）股份有限公司",
+    "mkt": "CN",
+    "date": "2025-06-30",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "5.1408亿港元（募资总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "03880.HK",
+    "offerPrice": "30.60港元/股",
+    "progress": "多肽CRDMO企业在港上市。",
+    "links": [
+      {
+        "label": "环球网财经 2025-06-30",
+        "url": "https://www.163.com/dy/article/K3AI3T370514R9OJ.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 65.9,
+    "id": 908,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:泰德医药(浙江)股份有限公司:2025-06-30:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "拨康视云制药有限公司",
+    "mkt": "CN",
+    "date": "2025-07-03",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "6.1188亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02592.HK",
+    "offerPrice": "10.10港元/股",
+    "progress": "临床阶段眼科生物科技公司在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2025-07-02",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0702/2025070203783.pdf"
+      },
+      {
+        "label": "中国经济网 2025-07-03",
+        "url": "https://www.sohu.com/a/910361166_120702"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 78.4,
+    "id": 909,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:拨康视云制药有限公司:2025-07-03:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "北京极智嘉科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-07-09",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "27.1162亿港元（基础发行所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02590.HK",
+    "offerPrice": "16.80港元/股",
+    "progress": "仓储履约及工业搬运AMR机器人企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2025-07-08",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0708/2025070801127_c.pdf"
+      },
+      {
+        "label": "中国经济网 2025-07-09",
+        "url": "http://finance.ce.cn/stock/gsgdbd/202507/t20250709_2400658.shtml"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 347.6,
+    "id": 910,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:北京极智嘉科技股份有限公司:2025-07-09:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "南京维立志博生物科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-07-25",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "12.902亿港元（基础发行总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "09887.HK",
+    "offerPrice": "35.00港元/股",
+    "progress": "肿瘤及自身免疫创新疗法企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2025-07-24",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0724/2025072401812.pdf"
+      },
+      {
+        "label": "新时空18A统计 2026-01-04",
+        "url": "https://m.newtimespace.com/zh-cn/research/1362159.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 165.4,
+    "id": 911,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:南京维立志博生物科技股份有限公司:2025-07-25:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "江苏中慧元通生物科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-08-11",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "4.314亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02627.HK",
+    "offerPrice": "12.90港元/股",
+    "progress": "人用疫苗企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2025-08-08",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0808/2025080801369_c.pdf"
+      },
+      {
+        "label": "上海证券报 2025-08-11",
+        "url": "https://m.cnstock.com/commonDetail/484513"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 55.3,
+    "id": 912,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:江苏中慧元通生物科技股份有限公司:2025-08-11:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "广州银诺医药集团股份有限公司",
+    "mkt": "CN",
+    "date": "2025-08-15",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "6.829亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02591.HK",
+    "offerPrice": "18.68港元/股",
+    "progress": "代谢疾病创新药企业在港上市。",
+    "links": [
+      {
+        "label": "中国经济网 2025-08-15",
+        "url": "https://www.sohu.com/a/924420192_120702"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 87.6,
+    "id": 913,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:广州银诺医药集团股份有限公司:2025-08-15:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "健康160国际有限公司",
+    "mkt": "CN",
+    "date": "2025-09-17",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "大健康",
+    "amt": "4.00亿港元（募集资金）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02656.HK",
+    "offerPrice": "11.89港元/股",
+    "progress": "数字医疗综合服务平台在港上市。",
+    "links": [
+      {
+        "label": "上海证券报 2025-09-17",
+        "url": "https://m.cnstock.com/commonDetail/521826"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 51.3,
+    "id": 914,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:健康160国际有限公司:2025-09-17:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "劲方医药科技（上海）股份有限公司",
+    "mkt": "CN",
+    "date": "2025-09-19",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "18.196亿港元（基础发行所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02595.HK",
+    "offerPrice": "20.39港元/股",
+    "progress": "肿瘤及免疫创新药企业在港上市。",
+    "links": [
+      {
+        "label": "证券日报 2025-09-19",
+        "url": "https://www.sohu.com/a/936679055_121857546"
+      },
+      {
+        "label": "新时空18A统计 2026-01-04",
+        "url": "https://m.newtimespace.com/zh-cn/research/1362159.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 233.3,
+    "id": 915,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:劲方医药科技(上海)股份有限公司:2025-09-19:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "轩竹生物科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-10-15",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "7.811亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02575.HK",
+    "offerPrice": "11.60港元/股",
+    "progress": "创新药企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2025-10-14",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1014/2025101401223_c.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 100.1,
+    "id": 916,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:轩竹生物科技股份有限公司:2025-10-15:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "北京云迹科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-10-16",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "具身智能",
+    "amt": "6.5964亿港元（基础发行总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02670.HK",
+    "offerPrice": "95.60港元/股",
+    "progress": "酒店等场景机器人服务智能体企业在港上市。",
+    "links": [
+      {
+        "label": "公司转载中国经营网 2025-10-16",
+        "url": "https://www.yunjichina.com.cn/news/256.html"
+      },
+      {
+        "label": "中国经营网 2025-10-16",
+        "url": "https://news.qq.com/rain/a/20251016A04QMX00"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 84.6,
+    "id": 917,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:北京云迹科技股份有限公司:2025-10-16:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "福建海西新药创制股份有限公司",
+    "mkt": "CN",
+    "date": "2025-10-20",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "9.936亿港元（全球发行总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02637.HK",
+    "offerPrice": "86.40港元/股",
+    "progress": "仿创结合医药企业在港上市。",
+    "links": [
+      {
+        "label": "公司上市公告 2025-10-20",
+        "url": "https://www.hxpharma.com/article/222.html?lang=zh-tw"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 127.4,
+    "id": 918,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:福建海西新药创制股份有限公司:2025-10-20:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "滴普科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-10-28",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "AI4AI",
+    "amt": "7.1001亿港元（募资总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "01384.HK",
+    "offerPrice": "26.66港元/股",
+    "progress": "企业级大模型及数据智能解决方案企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2025-10-27",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/1027/2025102701435_c.pdf"
+      },
+      {
+        "label": "交银国际项目公告 2025-10-28",
+        "url": "https://www.95559.com.cn/BankCommSite/upload//infos/202510/28/7044113/TC/index.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 91,
+    "id": 919,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:滴普科技股份有限公司:2025-10-28:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "苏州旺山旺水生物医药股份有限公司",
+    "mkt": "CN",
+    "date": "2025-11-06",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "5.8724亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02630.HK",
+    "offerPrice": "33.37港元/股",
+    "progress": "创新药企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2025-11-05",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/1105/2025110502007_c.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 75.3,
+    "id": 920,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:苏州旺山旺水生物医药股份有限公司:2025-11-06:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "宝济药业股份有限公司",
+    "mkt": "CN",
+    "date": "2025-12-10",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "10.001亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02659.HK",
+    "offerPrice": "26.38港元/股",
+    "progress": "生物药企业在港上市。",
+    "links": [
+      {
+        "label": "公司配发结果公告 2025-12-09",
+        "url": "https://ircn.baopharma.com.cn/upload/listedco/listconews/sehk/2025/1209/2025120901445_c.pdf"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 128.2,
+    "id": 921,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:宝济药业股份有限公司:2025-12-10:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "华芢生物科技（青岛）股份有限公司",
+    "mkt": "CN",
+    "date": "2025-12-22",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "6.7418亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "02396.HK",
+    "offerPrice": "38.20港元/股",
+    "progress": "创新药企业在港上市。",
+    "links": [
+      {
+        "label": "民银资本项目公告 2025-12-22",
+        "url": "https://www.cmbccap.com/newDetail.html?id=2025122400000125909&lang=zh-HK"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 86.4,
+    "id": 922,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:华芢生物科技(青岛)股份有限公司:2025-12-22:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "翰思艾泰生物医药科技（武汉）股份有限公司",
+    "mkt": "CN",
+    "date": "2025-12-23",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "生物科技",
+    "amt": "5.863亿港元（所得款项总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "03378.HK",
+    "offerPrice": "32.00港元/股",
+    "progress": "创新药企业在港上市。",
+    "links": [
+      {
+        "label": "港交所配发结果 2025-12-22",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1222/2025122201726.pdf"
+      },
+      {
+        "label": "公告转载 2025-12-22",
+        "url": "https://data.eastmoney.com/notices/detail/03378/AN202512221806007018.html"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 75.2,
+    "id": 923,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:翰思艾泰生物医药科技(武汉)股份有限公司:2025-12-23:ipo::",
+    "financingCandidates": []
+  },
+  {
+    "co": "英矽智能（Insilico Medicine）",
+    "mkt": "CN",
+    "date": "2025-12-30",
+    "eventType": "ipo",
+    "round": "IPO",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "22.77亿港元（IPO募集资金总额）",
+    "status": "listed",
+    "listingMarket": "HK",
+    "exchange": "香港交易所主板",
+    "ticker": "03696.HK",
+    "offerPrice": "24.05港元/股",
+    "progress": "生成式AI药物发现企业在港上市。",
+    "links": [
+      {
+        "label": "上海证券报 2025-12-30",
+        "url": "https://m.cnstock.com/commonDetail/611708"
+      },
+      {
+        "label": "配发结果摘要 2025-12-30",
+        "url": "https://wap.stockstar.com/detail/AN2025123000011168"
+      }
+    ],
+    "hist": [],
+    "amtUSDm": 291.9,
+    "id": 924,
+    "inv": [],
+    "investors": "未披露",
+    "eventKey": "ipo:英矽智能(insilicomedicine):2025-12-30:ipo::",
+    "financingCandidates": []
+  }
+]

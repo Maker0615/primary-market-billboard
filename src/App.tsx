@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { ChartColumn, Database, Eye, Handshake, Moon, Share2, Sun } from 'lucide-react';
+import { ArrowLeft, ChartColumn, Database, Eye, Handshake, Moon, Share2, Sun } from 'lucide-react';
 import { StatsPanel, DetailPanel, DataSourcePanel, WeekGlanceCard } from './components/panels';
 import DealsPanel from './components/DealsPanel';
 import ExportDialog from './components/ExportDialog';
@@ -11,11 +11,12 @@ import BrandMark from './components/BrandMark';
 import EventAnalytics from './components/EventAnalytics';
 import PullToRefresh from './components/PullToRefresh';
 import ShareDialog from './components/ShareDialog';
+import TransactionListDialog from './components/TransactionListDialog';
 import { DEALS, type Deal } from './lib/universe';
 import { weekGlance } from './lib/stats';
 import { weeklyArchiveArticles } from './lib/weekly';
 import { getTheme, setTheme, type Theme } from './lib/theme';
-import { parseResearchFilters, researchSearch, type ResearchFilters } from './lib/research';
+import { parseResearchFilters, researchSearch, type ResearchFilters, type ResearchPeriod } from './lib/research';
 import { parseWorkbenchView, setWorkbenchViewParam, type WorkbenchView } from './lib/workbench';
 import { shieldNextClick } from './lib/overlayDismiss';
 import { useIsMobile } from './lib/useIsMobile';
@@ -88,6 +89,9 @@ export default function App() {
   });
   const [articleShareOpen, setArticleShareOpen] = useState(false);
   const [dealList, setDealList] = useState<Deal[]>(DEALS);
+  const [processListOpen, setProcessListOpen] = useState(false);
+  const [processRows, setProcessRows] = useState<Deal[]>([]);
+  const [customDealRows, setCustomDealRows] = useState<Deal[] | null>(null);
   const [visitors, setVisitors] = useState<VisitStats | null>(null);
   // 访客明细：眼睛图标 + 数字，点按展开近 7 天明细
   const [visOpen, setVisOpen] = useState(false);
@@ -114,6 +118,7 @@ export default function App() {
   };
   // 移动端手势返回：弹窗入栈历史，滑动返回/系统返回键只关弹窗不退出站点
   const pushedRef = useRef(false);
+  const processPushedRef = useRef(false);
   const shareClosingRef = useRef(false);
   const touchX = useRef<number | null>(null);
   const titleTapRef = useRef(0);
@@ -280,10 +285,12 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function openDeal(d: Deal) {
+  function openDeal(d: Deal, rows?: Deal[]) {
     setShareOpen(false);
     setArticleCenter(null);
     setArticleShareOpen(false);
+    setProcessListOpen(false);
+    setCustomDealRows(rows ?? null);
     setSelDeal(d);
     if (!pushedRef.current) {
       window.history.pushState({ pmb: 'deal' }, '');
@@ -293,10 +300,44 @@ export default function App() {
   const closeDeal = (viaPop = false) => {
     setShareOpen(false);
     setSelDeal(null);
+    setCustomDealRows(null);
+    setProcessListOpen(false);
     if (pushedRef.current) {
       pushedRef.current = false;
-      if (!viaPop) window.history.back();
+      if (!viaPop) {
+        if (processPushedRef.current) {
+          processPushedRef.current = false;
+          window.history.go(-2);
+        } else window.history.back();
+      }
     }
+  };
+  const openProcessList = () => {
+    const rows = dealList.filter((deal) => deal.eventType === 'ipo'
+      && ['announced', 'filed', 'hearing', 'offering'].includes(deal.status ?? 'announced')
+      && deal.date >= weekSnapshot.weekStart && deal.date <= weekSnapshot.weekEnd);
+    setProcessRows(rows);
+    if (!processPushedRef.current) {
+      window.history.pushState({ pmb: 'process-list' }, '');
+      processPushedRef.current = true;
+    }
+    if (rows.length > 0) openDeal(rows[0], rows);
+    else setProcessListOpen(true);
+  };
+  const closeProcessList = () => {
+    setProcessListOpen(false);
+    if (processPushedRef.current) {
+      processPushedRef.current = false;
+      window.history.back();
+    }
+  };
+  const backToProcessList = () => {
+    setShareOpen(false);
+    setCustomDealRows(null);
+    setSelDeal(null);
+    pushedRef.current = false;
+    if (processPushedRef.current) window.history.back();
+    else setProcessListOpen(true);
   };
   // 分享层也单独入栈：手势返回/系统返回先回到交易详情，再次返回才关闭详情
   const openShare = () => {
@@ -318,6 +359,8 @@ export default function App() {
   const showArticleCenter = (next: ArticleCenterState) => {
     setShareOpen(false);
     setSelDeal(null);
+    setCustomDealRows(null);
+    setProcessListOpen(false);
     setArticleShareOpen(false);
     const state = { pmb: 'articles', ...next };
     if (articleCenter) window.history.replaceState(state, '');
@@ -383,16 +426,17 @@ export default function App() {
     return () => document.removeEventListener('click', onBlankClick, true);
   }, [dealFilter]);
   // 详情弹窗内左右切换（按当前列表顺序循环）
+  const modalDealList = customDealRows ?? dealList;
   const navDeal = (dir: 1 | -1) => {
     setShareOpen(false);
     setSelDeal((cur) => {
-      if (!cur || dealList.length < 2) return cur;
-      const i = dealList.findIndex((d) => d.id === cur.id);
+      if (!cur || modalDealList.length < 2) return cur;
+      const i = modalDealList.findIndex((d) => d.id === cur.id);
       if (i < 0) return cur;
-      return dealList[(i + dir + dealList.length) % dealList.length];
+      return modalDealList[(i + dir + modalDealList.length) % modalDealList.length];
     });
   };
-  const selIdx = selDeal ? dealList.findIndex((d) => d.id === selDeal.id) : -1;
+  const selIdx = selDeal ? modalDealList.findIndex((d) => d.id === selDeal.id) : -1;
 
   // 系统返回（含 iOS 边缘滑动手势）按历史层逐级关闭：分享 → 文章/列表 → 交易详情 → 主页
   useEffect(() => {
@@ -412,9 +456,23 @@ export default function App() {
           : { view: 'list' });
         return;
       }
+      if (layer === 'process-list') {
+        setShareOpen(false);
+        setArticleCenter(null);
+        setArticleShareOpen(false);
+        setSelDeal(null);
+        setCustomDealRows(null);
+        pushedRef.current = false;
+        processPushedRef.current = true;
+        setProcessListOpen(true);
+        return;
+      }
       setShareOpen(false);
       setArticleCenter(null);
       setArticleShareOpen(false);
+      setProcessListOpen(false);
+      processPushedRef.current = false;
+      setCustomDealRows(null);
       if (layer !== 'deal') {
         setSelDeal(null);
         pushedRef.current = false;
@@ -431,6 +489,7 @@ export default function App() {
         if (shareOpen) closeShare();
         else if (articleShareOpen) setArticleShareOpen(false);
         else if (articleCenter) closeArticleCenter();
+        else if (processListOpen) closeProcessList();
         else closeDeal();
         return;
       }
@@ -449,22 +508,22 @@ export default function App() {
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       const dir = e.key === 'ArrowRight' ? 1 : -1;
       setSelDeal((cur) => {
-        if (!cur || dealList.length < 2) return cur;
-        const i = dealList.findIndex((d) => d.id === cur.id);
+        if (!cur || modalDealList.length < 2) return cur;
+        const i = modalDealList.findIndex((d) => d.id === cur.id);
         if (i < 0) return cur;
-        return dealList[(i + dir + dealList.length) % dealList.length];
+        return modalDealList[(i + dir + modalDealList.length) % modalDealList.length];
       });
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dealList, shareOpen, articleCenter, articleShareOpen]);
+  }, [modalDealList, shareOpen, articleCenter, articleShareOpen, processListOpen]);
 
   // 弹窗打开时锁定背景滚动
   useEffect(() => {
-    document.body.style.overflow = selDeal || articleCenter ? 'hidden' : '';
+    document.body.style.overflow = selDeal || articleCenter || processListOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
-  }, [selDeal, articleCenter]);
+  }, [selDeal, articleCenter, processListOpen]);
 
   // 交易详情：打开后聚焦关闭按钮，Tab 不离开弹窗，关闭后回到触发交易行。
   const detailOpen = selDeal !== null;
@@ -491,7 +550,7 @@ export default function App() {
 
   return (
     <div className="term">
-      <AmbientField disabled={!ambientPreviewEnabled || Boolean(selDeal || articleCenter || exportOpen || shareOpen || articleShareOpen)} />
+      <AmbientField disabled={!ambientPreviewEnabled || Boolean(selDeal || articleCenter || processListOpen || exportOpen || shareOpen || articleShareOpen)} />
       <PullToRefresh />
       {/* ── 品牌栏 ── */}
       <header ref={headerRef} className="brandbar">
@@ -580,6 +639,7 @@ export default function App() {
         rows={dealList}
         view={workbenchView}
         onViewChange={selectWorkbenchView}
+        onOpenProcess={openProcessList}
         onTheme={selectWeekTheme}
         onOpenArticle={openArticle}
         onOpenArticles={openArticleList}
@@ -608,7 +668,7 @@ export default function App() {
           <span className="section-title">ANALYTICS</span>
         </header>
         {(workbenchView === 'overview' || workbenchView === 'financing') && <StatsPanel rows={dealList} filters={researchFilters} setFilters={updateResearchFilters} />}
-        {(workbenchView === 'ipo' || workbenchView === 'ma') && <EventAnalytics view={workbenchView} rows={dealList} />}
+        {(workbenchView === 'ipo' || workbenchView === 'ma') && <EventAnalytics view={workbenchView} rows={dealList} period={researchFilters.period} onPeriodChange={(period: ResearchPeriod) => updateResearchFilters({ ...researchFilters, period })} />}
       </section>
 
       {/* ── 03 数据源（默认折叠） ── */}
@@ -684,10 +744,14 @@ export default function App() {
         );
       })()}
 
+      {processListOpen && (
+        <TransactionListDialog title="IPO 进程中" deals={processRows} onSelect={(deal) => openDeal(deal, processRows)} onClose={closeProcessList} />
+      )}
+
       {/* ── 交易详情弹窗 ── */}
       {selDeal && (
         <div className="modal-mask" role="dialog" aria-modal="true" aria-label="交易详情" onClick={() => closeDeal()}>
-          {dealList.length > 1 && (
+          {modalDealList.length > 1 && (
             <button className="modal-nav modal-nav-l" aria-label="上一笔"
               onClick={(e) => { e.stopPropagation(); navDeal(-1); }}>‹</button>
           )}
@@ -704,9 +768,10 @@ export default function App() {
             }}
           >
             <div className="modal-head">
+              {customDealRows && <button type="button" className="modal-back" onClick={backToProcessList} aria-label="返回 IPO 进程中列表"><ArrowLeft size={16} /></button>}
               <span className="modal-title">交易详情</span>
-              {selIdx >= 0 && dealList.length > 1 && (
-                <span className="modal-idx">{selIdx + 1} / {dealList.length}</span>
+              {selIdx >= 0 && modalDealList.length > 1 && (
+                <span className="modal-idx">{selIdx + 1} / {modalDealList.length}</span>
               )}
               <button className="modal-share" onClick={openShare} aria-label="分享这张交易卡片">
                 <Share2 size={14} strokeWidth={1.7} aria-hidden="true" />
@@ -717,7 +782,7 @@ export default function App() {
               <DetailPanel deal={selDeal} />
             </div>
           </div>
-          {dealList.length > 1 && (
+          {modalDealList.length > 1 && (
             <button className="modal-nav modal-nav-r" aria-label="下一笔"
               onClick={(e) => { e.stopPropagation(); navDeal(1); }}>›</button>
           )}

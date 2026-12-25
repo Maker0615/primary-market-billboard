@@ -71,3 +71,13 @@ npm run build
 - 四图与 DEAL FLOW 共用当前 `DEALS`，统一经 `src/lib/stats.ts` 实时聚合，不另存静态统计数字。`daily-update.mjs` 每次写回后执行 `auditAnalytics()`；CI 构建前及 `ops.ps1 build/publish` 均执行 `npm run check:analytics`，失败不发布。
 - `npm run check:analytics` 校验四图笔数/金额守恒、最新周/月/季节奏，以及删除交易和修正金额的传导。发布后通过 `CDP_ENDPOINT` 指向无头浏览器并运行 `npm run verify:analytics`，逐字段比对线上全库与 AI4S 筛选结果。
 - 当前数据：793 笔原始交易、749 笔统计主样本、asOf 2026-12-24；这些数字仅作本次状态记录，程序与验收不得写死。
+
+## v0.1.1 统一事件看板（2026-12-25）
+
+- 现为 **1069 笔原始事件**：股权融资 790、IPO 151、收并购/BD 128；融资统计样本 745，asOf=2026-12-25。按事件类型分别统计，不跨类型汇总金额。
+- 不再有独立 Transaction Universe。交易类型按钮内嵌 SUMMARY，并与 DEAL FLOW 的“交易类型”共用 `researchFilters.eventType`；类型、搜索、市场、时间、金额等筛选同步驱动 SUMMARY、列表、ANALYTICS、DATA SOURCE 当前视图、分享与导出。旧 `?view=` 链接首次加载后迁移到 `?eventType=`。
+- IPO“进程中”点击直接打开当前过滤集合的第一笔详情；左右浏览仅在该集合内，左上返回同构列表。IPO/MA 详情与融资详情统一字体、字阶、颜色与历史融资时间轴；字段标签能图标化就图标化，MA 次要条款收进说明气泡。
+- IPO 详情只保留发行募资/价格、交易所代码、进程、二级市场、项目进展、历史融资与来源；不展示“上市市值/上市市场/全球发售”。已上市项目给二级市场行情链接。MA 的进展统一是被收购方/标的方业务，不是交易条款。
+- IPO/MA ANALYTICS 提供与 DEAL FLOW 同步的日期区间和交易节奏图（周/月/季；IPO 金额只算正式发行募资，MA 公司对价与资产/BD 确定付款分线）。IPO KPI/分布用“覆盖交易所/交易所分布”。
+- 全部 279 个 IPO/MA 均有显式 `hist`：235 个项目共 1046 条交易前公开股权融资，44 个逐项检索后暂未发现公开股权融资；全库 hist 3169 条。台账在 `research/history-backfill/`，写回脚本 `scripts/apply-history-backfill.mjs` 统一校验后原子提交。
+- 每日新增三类事件均强制 `hist`，MA `progress` 写标的方业务；三类周报新稿均覆盖本周 IPO/MA 核心信息并使用独立覆盖校验，历史归档不重写。详细契约见 `docs/transaction-workbenches.md`，角色规则见 `../CFO.md` 7.4H 与 `../RESEARCHER.md` 第六节。

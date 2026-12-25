@@ -1,7 +1,7 @@
 // ── 面板组件：四维统计 / 一级市场交易 / 详情 / 数据源 ───────────────────────
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, DollarSign, Filter, Landmark, Megaphone, Search } from 'lucide-react';
+import { Activity, ArrowDown, ArrowUp, Building2, ChartLine, ChevronDown, ChevronRight, ChevronUp, DollarSign, Filter, Globe2, Handshake, Landmark, Link2, Megaphone, Package, Search } from 'lucide-react';
 import { DEALS, DATA_ASOF, dealDateLabel, dealEventType, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, dealDir, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
 import {
   quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance,
@@ -15,7 +15,7 @@ import { useIsMobile } from '../lib/useIsMobile';
 import { shieldNextClick } from '../lib/overlayDismiss';
 import { InfoTip } from './InfoTip';
 import ResponsiveSelect from './ResponsiveSelect';
-import { eventStatusLabel, listingMarketLabel, maSubtypeLabel, WORKBENCH_LABELS, type WorkbenchView } from '../lib/workbench';
+import { eventStatusLabel, maSubtypeLabel, secondaryMarketUrl, WORKBENCH_LABELS, type WorkbenchView } from '../lib/workbench';
 import { eventAmountDisplay } from '../lib/eventDisplay';
 import { WorkbenchNav } from './WorkbenchNav';
 
@@ -293,12 +293,13 @@ function ThemeHeatStrip({ themes, active, counts, onSelect }: {
   );
 }
 
-export function WeekGlanceCard({ onSelect, filter, rows = DEALS, view, onViewChange, onTheme, onOpenArticle, onOpenArticles }: {
+export function WeekGlanceCard({ onSelect, filter, rows = DEALS, view, onViewChange, onOpenProcess, onTheme, onOpenArticle, onOpenArticles }: {
   onSelect: (d: Deal) => void;
   filter: string;
   rows?: Deal[];
   view: WorkbenchView;
   onViewChange: (view: WorkbenchView) => void;
+  onOpenProcess: () => void;
   onTheme: (t: string) => void;
   onOpenArticle: (id: string) => void;
   onOpenArticles: () => void;
@@ -399,7 +400,6 @@ export function WeekGlanceCard({ onSelect, filter, rows = DEALS, view, onViewCha
             <span className="week-value-txt">{g.count} 笔</span>
             <TrendArrow dir={trendDir(g.count, g.prevCount)} pct={weekChangePct(g.count, g.prevCount)} />
           </span>
-          {view === 'overview' && <span className="week-sub">融资统计样本 + IPO + 收并购</span>}
         </div>
         {view === 'overview' && (
           <>
@@ -417,7 +417,8 @@ export function WeekGlanceCard({ onSelect, filter, rows = DEALS, view, onViewCha
                 <span className="week-value-txt">≈{moneyShort(g.ipoUsdM)}</span>
                 <TrendArrow dir={trendDir(g.ipoUsdM, g.prevIpoUsdM)} pct={weekChangePct(g.ipoUsdM, g.prevIpoUsdM)} />
               </span>
-              <span className="week-sub">{g.inProgressCount} 笔进程中</span>
+              <button type="button" className="week-sub week-sub-link" onClick={onOpenProcess} disabled={g.inProgressCount === 0}
+                aria-label={`查看本周 ${g.inProgressCount} 笔 IPO 进程中项目`}>{g.inProgressCount} 笔进程中</button>
             </div>
             <div className="week-card">
               <span className="week-label">公司并购公告对价</span>
@@ -456,14 +457,15 @@ export function WeekGlanceCard({ onSelect, filter, rows = DEALS, view, onViewCha
               </span>
               <span className="week-sub">仅已定价 / 已上市计入</span>
             </div>
-            <div className="week-card">
+            <button type="button" className="week-card week-card-btn" onClick={onOpenProcess} disabled={g.inProgressCount === 0}
+              aria-label={`查看本周 ${g.inProgressCount} 笔 IPO 进程中项目`}>
               <span className="week-label">进程中</span>
               <span className="week-value week-value-trend">
                 <span className="week-value-txt">{g.inProgressCount} 笔</span>
                 <TrendArrow dir={trendDir(g.inProgressCount, g.prevInProgressCount)} pct={weekChangePct(g.inProgressCount, g.prevInProgressCount)} />
               </span>
               <span className="week-sub">递表 / 聆讯 / 招股等</span>
-            </div>
+            </button>
           </>
         )}
         {view === 'ma' && (
@@ -786,31 +788,32 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
   const amountLabel = eventType === 'ipo' ? 'IPO 发行募资' : eventType === 'ma' ? '公告对价 / 确定付款' : '融资金额';
   const usdDetail = (value?: number) => value === undefined ? '未披露' : formatMoney(`$${value.toFixed(1)}M`);
   const eventTerms = eventType === 'ipo' ? [
-    ['上市市场', listingMarketLabel(deal.listingMarket)],
-    ['交易所 / 代码', `${deal.exchange ?? '未披露'}${deal.ticker ? ` / ${deal.ticker}` : ''}`],
-    ['交易进程', eventStatusLabel(deal)],
-    ['上市市值', deal.listingMarketCap ?? '未披露'],
+    { label: '交易所 / 代码', value: `${deal.exchange ?? '未披露'}${deal.ticker ? ` / ${deal.ticker}` : ''}`, Icon: Landmark },
+    { label: '交易进程', value: eventStatusLabel(deal), Icon: Activity },
   ] : eventType === 'ma' ? [
-    ['事件子类型', maSubtypeLabel(deal.eventSubtype)],
-    ['交易进程', eventStatusLabel(deal)],
-    ['交易对手方', deal.counterparty ?? '未披露'],
-    ['标的资产 / 管线', deal.targetAsset ?? '公司股权 / 控制权'],
+    { label: '事件子类型', value: maSubtypeLabel(deal.eventSubtype), Icon: Building2 },
+    { label: '交易进程', value: eventStatusLabel(deal), Icon: Activity },
+    { label: '交易对手方', value: deal.counterparty ?? '未披露', Icon: Handshake },
+    { label: '标的资产 / 管线', value: deal.targetAsset ?? '公司股权 / 控制权', Icon: Package },
+  ] : [];
+  const extraMaTerms = eventType === 'ma' ? [
     ['首付款', usdDetail(deal.upfrontUSDm)],
     ['确定近期付款', usdDetail(deal.nearTermUSDm)],
     ['或有里程碑', usdDetail(deal.milestoneUSDm)],
-    ['潜在总额（另列）', usdDetail(deal.potentialTotalUSDm)],
     ['现金 / 股票对价', `${usdDetail(deal.cashUSDm)} / ${usdDetail(deal.stockUSDm)}`],
     ['销售分成', deal.royalties ?? '未披露'],
     ['权益地区', deal.territories?.join('、') || '未披露'],
   ] : [];
+  const secondaryUrl = eventType === 'ipo' ? secondaryMarketUrl(deal) : null;
   return (
     <div className="panel detail">
       <div className="detail-co">{deal.co}</div>
       <div className="detail-meta">
         <span>{deal.mkt}</span><i>·</i><span>{themeLabel(deal)}</span><i>·</i><span>{dealDateLabel(deal)}</span><i>·</i>
         <span className="detail-round">
-          {roundParts.main}
-          {roundParts.note && <InfoTip small label="轮次补充说明">{roundParts.note}</InfoTip>}
+          {eventType === 'ipo' ? 'IPO' : roundParts.main}
+          {eventType !== 'ipo' && roundParts.note && <InfoTip small label="轮次补充说明">{roundParts.note}</InfoTip>}
+          {eventType === 'ma' && <InfoTip small label="完整收并购条款"><span className="event-extra-terms">{extraMaTerms.map(([label, value]) => <span className="event-extra-row" key={label}><span>{label}</span><strong>{value}</strong></span>)}</span></InfoTip>}
         </span>
       </div>
       <div className="detail-figures">
@@ -841,31 +844,31 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
       </div>
       {eventTerms.length > 0 && (
         <div className="event-terms" aria-label="事件条款">
-          {eventTerms.map(([label, value]) => <div className="event-term" key={label}><span>{label}</span><strong>{value}</strong></div>)}
+          {eventTerms.map(({ label, value, Icon }) => <div className="event-term" key={label}><span className="event-term-label" aria-label={label}><Icon size={15} strokeWidth={1.8} /><span className="sr-only">{label}</span></span><strong>{value}</strong></div>)}
+          {eventType === 'ipo' && (
+            <div className="event-term"><span className="event-term-label" aria-label="二级市场"><ChartLine size={15} strokeWidth={1.8} /><span className="sr-only">二级市场</span></span>{secondaryUrl
+              ? <a className="newslink" href={secondaryUrl} target="_blank" rel="noopener noreferrer">查看二级市场交易 ↗</a>
+              : <strong>{deal.status === 'listed' ? '行情链接未披露' : '尚未上市，暂无二级市场交易'}</strong>}</div>
+          )}
         </div>
       )}
+      {eventType === 'financing' && <div className="dsec"><div className="dsec-label">本轮参与机构</div><div className="dsec-body">{deal.investors}</div></div>}
       <div className="dsec">
-        <div className="dsec-label">{eventType === 'financing' ? '本轮参与机构' : eventType === 'ipo' ? '发行与上市说明' : '交易方与条款说明'}</div>
-        <div className="dsec-body">{eventType === 'ma' ? [deal.counterparty, deal.investors].filter(Boolean).join(' · ') : deal.investors}</div>
-      </div>
-      <div className="dsec">
-        <div className="dsec-label">项目发展情况</div>
+        <div className="dsec-label">{eventType === 'ma' ? '被收购方业务发展情况' : '项目发展情况'}</div>
         <div className="dsec-body project-progress-full">{deal.progress}</div>
         {deal.site && (
           <div className="dsec-body" style={{ marginTop: 6 }}>
-            <span style={{ color: GOLD }}>▸ </span>
-            <a href={deal.site} target="_blank" rel="noreferrer" className="newslink">公司官网 ↗</a>
+            <a href={deal.site} target="_blank" rel="noreferrer" className="newslink detail-icon-link" aria-label="公司官网（新窗口打开）"><Globe2 size={15} aria-hidden="true" /></a>
           </div>
         )}
       </div>
-      {(eventType !== 'ma' || (deal.hist?.length ?? 0) > 0) && <HistorySection deal={deal} />}
+      <HistorySection deal={deal} />
       <div className="dsec">
         <div className="dsec-label">数据来源链接</div>
         {deal.links.length === 0 && <div className="dsec-body" style={{ color: GRAY }}>暂无公开链接（统计口径样本）</div>}
         {deal.links.map((l) => (
           <div key={l.url} className="dsec-body">
-            <span style={{ color: GOLD }}>▸ </span>
-            <a href={l.url} target="_blank" rel="noreferrer" className="newslink">{l.label}</a>
+            <a href={l.url} target="_blank" rel="noreferrer" className="newslink detail-source-link"><Link2 size={13} aria-hidden="true" /><span>{l.label}</span></a>
           </div>
         ))}
       </div>

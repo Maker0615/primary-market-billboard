@@ -1,0 +1,402 @@
+[
+  {
+    "co": "DiagnosTear Technologies",
+    "mkt": "US",
+    "date": "2026-05-12",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "definitive exclusive global license",
+    "theme": "大健康",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Sheba Impact and Ramot at Tel Aviv University",
+    "targetAsset": "CLARIFY眼部成像及AI驱动无针血液分析平台",
+    "royalties": "未披露",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "DiagnosTear从Sheba Medical Center及Tel Aviv University技术转移机构取得许可",
+    "progress": "2025年12月非约束条款单在2026年5月转为正式全球独家许可，仅收录正式协议。",
+    "links": [
+      {
+        "label": "DiagnosTear/Newsfile正式许可公告 2026-05-12",
+        "url": "https://www.newsfilecorp.com/release/297199/"
+      },
+      {
+        "label": "DiagnosTear/Newsfile重发公告 2026-05-13",
+        "url": "https://www.newsfilecorp.com/release/297243"
+      }
+    ],
+    "hist": [],
+    "id": 880,
+    "eventKey": "ma:diagnosteartechnologies:2026-05-12:definitiveexclusivegloballicense:clarify眼部成像及ai驱动无针血液分析平台:shebaimpactandramotattelavivuniversity",
+    "financingCandidates": []
+  },
+  {
+    "co": "Dizal Pharmaceutical",
+    "mkt": "CN/US",
+    "date": "2026-07-14",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive global license",
+    "theme": "生物科技",
+    "amt": "一次性不可退还首付款$600m；临床开发里程碑$400m + 销售里程碑$500m",
+    "amtUSDm": 600,
+    "status": "completed",
+    "counterparty": "AstraZeneca UK Limited",
+    "targetAsset": "Zegfrovy / sunvozertinib（舒沃哲、舒沃替尼）",
+    "upfrontUSDm": 600,
+    "milestoneUSDm": 900,
+    "potentialTotalUSDm": 1500,
+    "royalties": "全球销售额阶梯式特许权使用费，最高低双位数",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "迪哲医药授权AstraZeneca",
+    "progress": "协议2026-08-31生效，AstraZeneca于9月宣布完成；迪哲9月公告已收到6亿美元。",
+    "links": [
+      {
+        "label": "AstraZeneca签约公告 2026-07-14",
+        "url": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-licenses-novel-egfr-inhibitor.html"
+      },
+      {
+        "label": "迪哲首付款公告 2026-09-30",
+        "url": "https://www.cnfin.com/announ/detail/index.html?id=844018100296&code=688192&dannoun=stibdetail&announ=stib"
+      }
+    ],
+    "hist": [],
+    "id": 881,
+    "eventKey": "ma:dizalpharmaceutical:2026-07-14:exclusivegloballicense:zegfrovysunvozertinib(舒沃哲、舒沃替尼):astrazenecauk",
+    "financingCandidates": []
+  },
+  {
+    "co": "Alphamab Oncology",
+    "mkt": "CN/US",
+    "date": "2026-08-03",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive ex-Greater China license",
+    "theme": "生物科技",
+    "amt": "不可退还首付款$125m；含额外里程碑总额最高$2.093bn",
+    "amtUSDm": 125,
+    "status": "announced",
+    "counterparty": "Pathos AI",
+    "targetAsset": "JSKN016（三阴性乳腺癌ADC）",
+    "upfrontUSDm": 125,
+    "milestoneUSDm": 1968,
+    "potentialTotalUSDm": 2093,
+    "royalties": "许可地区年度净销售额高个位数至低双位数分级特许权使用费",
+    "territories": [
+      "中国内地、香港、澳门、台湾以外"
+    ],
+    "inv": [],
+    "investors": "康宁杰瑞授权Pathos AI；另有Pathos认股权证，不计入主金额",
+    "progress": "以8月3日正式许可公告为准，未采用早前行业媒体所写7月3日；里程碑为披露总额减首付款。",
+    "links": [
+      {
+        "label": "Alphamab公告转载 2026-08-04",
+        "url": "https://data.eastmoney.com/notices/detail/09966/AN202608041827605973.html"
+      }
+    ],
+    "hist": [],
+    "id": 882,
+    "eventKey": "ma:alphamaboncology:2026-08-03:exclusiveex-greaterchinalicense:jskn016(三阴性乳腺癌adc):pathosai",
+    "financingCandidates": []
+  },
+  {
+    "co": "Kira Pharmaceuticals",
+    "mkt": "US",
+    "date": "2026-07-16",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive worldwide antibody license",
+    "theme": "生物科技",
+    "amt": "签约付款$12m；开发及销售里程碑未披露",
+    "amtUSDm": 12,
+    "status": "announced",
+    "counterparty": "Mirador Therapeutics",
+    "targetAsset": "KP-301抗体",
+    "upfrontUSDm": 12,
+    "royalties": "未披露",
+    "territories": [
+      "全球；所有适应症"
+    ],
+    "inv": [],
+    "investors": "Kira授权Mirador",
+    "progress": "Mirador获得KP-301全球独家开发、生产及商业化权。",
+    "links": [
+      {
+        "label": "交易法律顾问条款 2026-07-17",
+        "url": "https://www.ropesgray.com/en/news-and-events/news/2026/07/mirador-therapeutics-expands-precision-immunology-portfolio-with-kira-pharmaceuticals"
+      }
+    ],
+    "hist": [],
+    "id": 883,
+    "eventKey": "ma:kira:2026-07-16:exclusiveworldwideantibodylicense:kp301抗体:mirador",
+    "financingCandidates": []
+  },
+  {
+    "co": "Haisco Pharmaceutical Group",
+    "mkt": "CN/US",
+    "date": "2026-08-25",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive ex-Greater China license",
+    "theme": "生物科技",
+    "amt": "首付款约$75.89m（现金$40m + 17.5%股权约$35.89m）；额外里程碑最高$1.46bn",
+    "amtUSDm": 75.89,
+    "status": "announced",
+    "counterparty": "Sentivera Therapeutics",
+    "targetAsset": "一项临床前自免小分子资产",
+    "upfrontUSDm": 75.89,
+    "cashUSDm": 40,
+    "stockUSDm": 35.89,
+    "milestoneUSDm": 1460,
+    "potentialTotalUSDm": 1535.89,
+    "royalties": "特许权使用费及再许可收入分成（比例未披露）",
+    "territories": [
+      "全球，不含中国大陆、香港、澳门、台湾"
+    ],
+    "inv": [],
+    "investors": "海思科授权Sentivera；17.5%股权为明确许可对价而非独立股权投资",
+    "progress": "主金额仅含明确现金及股权首付款，不含14.6亿美元或有里程碑。",
+    "links": [
+      {
+        "label": "海思科公告摘要 2026-08-26",
+        "url": "https://wap.stockstar.com/detail/AN2026082600012492"
+      }
+    ],
+    "hist": [],
+    "id": 884,
+    "eventKey": "ma:haiscopharmaceuticalgroup:2026-08-25:exclusiveex-greaterchinalicense:一项临床前自免小分子资产:sentivera",
+    "financingCandidates": []
+  },
+  {
+    "co": "GC Biopharma and Hanmi Pharm",
+    "mkt": "US",
+    "date": "2026-10-29",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive worldwide ex-Korea license",
+    "theme": "生物科技",
+    "amt": "首付款$70m；开发及商业里程碑最高$405m",
+    "amtUSDm": 70,
+    "status": "announced",
+    "counterparty": "BioMarin Pharmaceutical",
+    "targetAsset": "HM15421/GC1134A / BMN 450（长效Fabry病酶替代疗法）",
+    "upfrontUSDm": 70,
+    "milestoneUSDm": 405,
+    "potentialTotalUSDm": 475,
+    "royalties": "净销售额分级特许权使用费",
+    "territories": [
+      "全球，不含韩国"
+    ],
+    "inv": [],
+    "investors": "GC Biopharma与Hanmi共同授权BioMarin",
+    "progress": "BioMarin取得BMN 450全球（韩国除外）权益。",
+    "links": [
+      {
+        "label": "BioMarin新闻稿 2026-10-29",
+        "url": "https://investors.biomarin.com/news/news-details/2026/BioMarin-Enters-Into-Exclusive-Worldwide-License-Agreement-With-GC-Biopharma-and-Hanmi-Pharm-for-Investigational-Next-Generation-Enzyme-Replacement-Therapy-Adding-a-Second-Potential-Treatment-for-Fabry-Disease/default.aspx"
+      },
+      {
+        "label": "BioMarin SEC条款摘要",
+        "url": "http://archive.fast-edgar.com/20261103/AWZ6L22CZ222S2Z2222Q22ZZEACAZD8I2282/R21.htm"
+      }
+    ],
+    "hist": [],
+    "id": 885,
+    "eventKey": "ma:gcbiopharmaandhanmipharm:2026-10-29:exclusiveworldwideex-korealicense:hm15421gc1134abmn450(长效fabry病酶替代疗法):biomarinpharmaceutical",
+    "financingCandidates": []
+  },
+  {
+    "co": "Biohaven",
+    "mkt": "US",
+    "date": "2026-10-08",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "regional collaboration and exclusive royalty-bearing license",
+    "theme": "生物科技",
+    "amt": "首付款$80m；预计一年内里程碑$20m",
+    "amtUSDm": 80,
+    "status": "announced",
+    "counterparty": "Ono Pharmaceutical",
+    "targetAsset": "BHV-1300、BHV-1310、BHV-1320等MoDE pan-IgG degrader组合",
+    "upfrontUSDm": 80,
+    "milestoneUSDm": 20,
+    "potentialTotalUSDm": 100,
+    "royalties": "许可区域净销售额约20%",
+    "territories": [
+      "日本、韩国、台湾及东盟国家"
+    ],
+    "inv": [],
+    "investors": "Biohaven授权Ono",
+    "progress": "2000万美元为或有近期里程碑，未计入确定主金额；Biohaven保留其他地区权利。",
+    "links": [
+      {
+        "label": "Biohaven新闻稿 2026-10-08",
+        "url": "https://ir.biohaven.com/news-releases/news-release-details/biohaven-enters-strategic-licensing-agreement-ono-pharma"
+      },
+      {
+        "label": "Biohaven 8-K 2026-10-15",
+        "url": "http://archive.fast-edgar.com/20261015/AML2M22CZ222B2Z2222S22ZZCSKJ98Y2B282/"
+      }
+    ],
+    "hist": [],
+    "id": 886,
+    "eventKey": "ma:biohaven:2026-10-08:regionalcollaborationandexclusiveroyalty-bearinglicense:bhv1300、bhv1310、bhv1320等modepaniggdegrader组合:onopharmaceutical",
+    "financingCandidates": []
+  },
+  {
+    "co": "Starna Therapeutics",
+    "mkt": "CN/US",
+    "date": "2026-11-18",
+    "eventType": "ma",
+    "eventSubtype": "option_license",
+    "round": "exclusive license with technology and territory options",
+    "theme": "生物科技",
+    "amt": "首付款$330m；开发及商业里程碑最高$2.3bn",
+    "amtUSDm": 330,
+    "status": "announced",
+    "counterparty": "Pfizer",
+    "targetAsset": "三个pre-IND体内CAR-T项目及靶向LNP/RNA技术",
+    "upfrontUSDm": 330,
+    "milestoneUSDm": 2300,
+    "potentialTotalUSDm": 2630,
+    "royalties": "获批产品净销售额特许权使用费",
+    "territories": [
+      "三个先导项目：大中华区以外",
+      "另有大中华区扩展选择权及后续研发化合物选择权"
+    ],
+    "inv": [],
+    "investors": "Starna授权Pfizer",
+    "progress": "三项明确资产许可加技术使用权和选择权，潜在总额约26.3亿美元。",
+    "links": [
+      {
+        "label": "Pfizer新闻稿 2026-11-18",
+        "url": "https://investors.pfizer.com/Investors/news-events/News/news-details/2026/Pfizer-Enters-into-Exclusive-Licensing-Agreement-with-Starna-Therapeutics-for-Autoimmune-Diseases/default.aspx"
+      }
+    ],
+    "hist": [],
+    "id": 887,
+    "eventKey": "ma:starna:2026-11-18:exclusivelicensewithtechnologyandterritoryoptions:三个preind体内cart项目及靶向lnprna技术:pfizer",
+    "financingCandidates": [
+      {
+        "id": 660,
+        "co": "Starna Therapeutics",
+        "date": "2026-05-11",
+        "round": "Series B+",
+        "amt": "近$40M",
+        "amtUSDm": 40,
+        "investors": "一家未具名大型产业基金与Hillhouse Ventures、LYFE Capital、礼来亚洲基金、Sherpa Healthcare Partners、源码资本、春华资本等共同参与。",
+        "progress": "总部苏州的临床阶段mRNA药物公司，拥有肝外递送技术，管线覆盖预防性传染病疫苗、治疗性肿瘤疫苗、蛋白替代及体内CAR-T。本轮近4,000万美元将加速多个体内CAR-T管线临床、肺/肠/神经肝外递送平台建设和mRNA研发。",
+        "links": [
+          {
+            "label": "Starna Therapeutics新闻稿 2026-05-11",
+            "url": "https://en.starnatx.com/news/53"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-12",
+            "round": "天使轮",
+            "amt": "近千万美元",
+            "amtUSDm": 10,
+            "investors": "高瓴创投、夏尔巴投资共同领投",
+            "url": "https://www.drugtimes.cn/2021/12/13/xingruiyiyaowanchengjinqianwanmeiyuantianshilunrongzituijinz/"
+          },
+          {
+            "date": "2022-05",
+            "round": "Series A",
+            "amt": "人民币1.5亿元",
+            "amtUSDm": 20.8,
+            "investors": "LYFE Capital（洲嶺资本）领投，源码资本、弘毅投资、春华创投跟投，高瓴创投、夏尔巴投资持续加码",
+            "url": "https://www.starnatx.com/news/21"
+          },
+          {
+            "date": "2025-10",
+            "round": "Series B",
+            "amt": "逾人民币3亿元",
+            "amtUSDm": 41.7,
+            "investors": "LYFE Capital（洲嶺资本）、高瓴创投、礼来亚洲基金共同领投，老股东源码资本、夏尔巴投资、春华资本持续加码",
+            "url": "https://www.starnatx.com/news/22.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "AC Immune",
+    "mkt": "US",
+    "date": "2026-12-10",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive global license for NLRP3 portfolio",
+    "theme": "生物科技",
+    "amt": "CHF48m（约$56.4m）首付；CHF10.5m（约$12.3m）近期里程碑；后续里程碑CHF638.5m（约$749.6m）",
+    "amtUSDm": 56.4,
+    "status": "announced",
+    "counterparty": "Kiniksa Pharmaceuticals",
+    "targetAsset": "KPL-630 / ACI-19764及其他NLRP3临床前化合物",
+    "upfrontUSDm": 56.4,
+    "milestoneUSDm": 761.9,
+    "potentialTotalUSDm": 818.3,
+    "royalties": "按产品和国家，年度净销售额最高10%",
+    "territories": [
+      "全球；所有适应症"
+    ],
+    "inv": [],
+    "investors": "AC Immune授权Kiniksa",
+    "progress": "近期里程碑仍为或有款，计入milestoneUSDm；美元数值完全采用公司约算。",
+    "links": [
+      {
+        "label": "AC Immune 6-K附件新闻稿 2026-12-10",
+        "url": "http://archive.fast-edgar.com/20261210/AM29D222ZC22B2ZZ2Z2Q22468NBDZK22Z282/dp258407_ex9901.htm"
+      }
+    ],
+    "hist": [],
+    "id": 888,
+    "eventKey": "ma:acimmune:2026-12-10:exclusivegloballicensefornlrp3portfolio:kpl630aci19764及其他nlrp3临床前化合物:kiniksa",
+    "financingCandidates": []
+  },
+  {
+    "co": "Corellia AI / Champions Oncology",
+    "mkt": "US",
+    "date": "2026-12-21",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive global license",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "未披露（首付款未披露；含里程碑潜在总额$880m）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Ipsen",
+    "targetAsset": "AI及多组学发现的新靶点临床前ADC",
+    "potentialTotalUSDm": 880,
+    "royalties": "净销售额分级个位数特许权使用费",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "Champions Oncology子公司Corellia授权Ipsen",
+    "progress": "Corellia利用AI、患者来源数据和lab-in-the-loop发现明确ADC资产。",
+    "links": [
+      {
+        "label": "Ipsen新闻稿 2026-12-21",
+        "url": "https://www.ipsen.com/press-release/ipsen-strengthens-oncology-pipeline-through-exclusive-licensing-agreement-with-corellia-to-advance-differentiated-antibody-drug-conjugate-3424868/"
+      },
+      {
+        "label": "Champions Oncology新闻稿 2026-12-21",
+        "url": "https://press.championsoncology.com/880-million-deal-with-ipsen"
+      }
+    ],
+    "hist": [],
+    "id": 889,
+    "eventKey": "ma:corelliaaichampionsoncology:2026-12-21:exclusivegloballicense:ai及多组学发现的新靶点临床前adc:ipsen",
+    "financingCandidates": []
+  }
+]

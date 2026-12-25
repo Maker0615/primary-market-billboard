@@ -1,0 +1,549 @@
+[
+  {
+    "co": "Vayu Robotics",
+    "mkt": "US",
+    "date": "2025-08-18",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "acquisition completed",
+    "theme": "具身智能",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "completed",
+    "counterparty": "Serve Robotics",
+    "inv": [],
+    "investors": "Serve Robotics收购Vayu Robotics",
+    "progress": "Serve收购Vayu，将AI基础模型和仿真能力用于末端配送机器人自主导航。",
+    "links": [
+      {
+        "label": "Serve Robotics 2025-08-18",
+        "url": "https://investors.serverobotics.com/news-releases/news-release-details/serve-robotics-acquires-vayu-robotics-pioneer-ai-foundation"
+      }
+    ],
+    "hist": [],
+    "id": 1092,
+    "eventKey": "ma:vayurobotics:2025-08-18:acquisitioncompleted::serverobotics",
+    "financingCandidates": []
+  },
+  {
+    "co": "Mentee Robotics",
+    "mkt": "US",
+    "date": "2026-01-05",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "share purchase agreement",
+    "theme": "具身智能",
+    "amt": "$900 million",
+    "amtUSDm": 900,
+    "status": "completed",
+    "counterparty": "Mobileye",
+    "considerationUSDm": 900,
+    "cashUSDm": 612,
+    "stockUSDm": 288,
+    "inv": [],
+    "investors": "美国上市Mobileye跨境收购以色列Mentee Robotics",
+    "progress": "Mobileye于2026年2月3日完成Mentee Robotics全部股权收购，总对价9亿美元，其中约6.12亿美元现金，其余为Mobileye股票。",
+    "links": [
+      {
+        "label": "Mobileye SEC 8-K 2026-02-03",
+        "url": "https://ir.mobileye.com/static-files/4763ce55-d7a5-4174-bc1c-a38300dd9117"
+      },
+      {
+        "label": "Mobileye财报收购附注2026-10-29",
+        "url": "http://archive.fast-edgar.com/20261029/APBY522D8M2272Z2222A2MZZ9RKNZ2S23282/R19.htm"
+      }
+    ],
+    "hist": [],
+    "id": 1093,
+    "eventKey": "ma:menteerobotics:2026-01-05:sharepurchaseagreement::mobileye",
+    "financingCandidates": []
+  },
+  {
+    "co": "Agility Robotics",
+    "mkt": "US",
+    "date": "2026-06-24",
+    "eventType": "ma",
+    "eventSubtype": "merger",
+    "round": "SPAC business combination",
+    "theme": "具身智能",
+    "amt": "未披露（总对价未披露；$2.5 billion pre-money equity value）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Churchill Capital Corp XI",
+    "inv": [],
+    "investors": "Agility Robotics与Churchill Capital Corp XI合并上市",
+    "progress": "Agility与Churchill XI签署业务合并协议，披露25亿美元交易前股权价值及预计总收益；该估值不冒充并购总对价。",
+    "links": [
+      {
+        "label": "Agility Robotics 2026-06-24",
+        "url": "https://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi"
+      },
+      {
+        "label": "Agility股东批准进展2026-11-02",
+        "url": "https://www.agilityrobotics.com/content/churchill-capital-corp-xi-shareholders-approve-business-combination-with-agility-robotics"
+      }
+    ],
+    "hist": [],
+    "id": 1094,
+    "eventKey": "ma:agilityrobotics:2026-06-24:spacbusinesscombination::churchillcapitalcorpxi",
+    "financingCandidates": [
+      {
+        "id": 379,
+        "co": "Agility Robotics",
+        "date": "2025-06-25",
+        "round": "Series C-3",
+        "amt": "$400M",
+        "amtUSDm": 400,
+        "investors": "由Humanoid Global与NVIDIA等参与投资",
+        "progress": "人形机器人Digit的开发商，面向物流仓储与制造场景；2025年6月25日完成Series C-3，融资$4亿（Forge/Yahoo口径投后约$21.2亿；公司后续委托书口径约$19.85亿）。",
+        "links": [
+          {
+            "label": "Forge（Agility融资记录）",
+            "url": "https://forgeglobal.com/agility-robotics_ipo/"
+          },
+          {
+            "label": "Yahoo Finance（AGRO.PVT）",
+            "url": "https://beta.finance.yahoo.com/quote/AGRO.PVT/"
+          },
+          {
+            "label": "Dealroom News（引WSJ）",
+            "url": "https://dealroom.co/news/135750-agility-robotics-to-go-public-via-2-5bn-spac-merger/"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2016-10",
+            "round": "种子轮",
+            "amt": "$792,000",
+            "amtUSDm": 0.792,
+            "investors": "The Robotics Hub领投",
+            "url": "https://www.caplight.com/company/agilityrobotics"
+          },
+          {
+            "date": "2018-03",
+            "round": "Series A",
+            "amt": "$8 million",
+            "amtUSDm": 8,
+            "investors": "Playground Global领投，Sony Innovation Fund、The Robotics Hub等参与",
+            "url": "https://www.caplight.com/company/agilityrobotics"
+          },
+          {
+            "date": "2020-10",
+            "round": "风险投资轮",
+            "amt": "$20 million",
+            "amtUSDm": 20,
+            "investors": "DCVC与Playground Global领投，Sony Innovation Fund、Safar Partners、MFV Partners、TDK Ventures等参与",
+            "url": "https://www.caplight.com/company/agilityrobotics"
+          },
+          {
+            "date": "2022-04",
+            "round": "Series B",
+            "amt": "$150 million",
+            "amtUSDm": 150,
+            "investors": "DCVC与Playground Global领投，Sony Innovation Fund、Safar Partners、MFV Partners、TDK Ventures等参与",
+            "url": "https://www.caplight.com/company/agilityrobotics"
+          },
+          {
+            "date": "2024-11",
+            "round": "战略投资（Series C-1）",
+            "amt": "未披露",
+            "investors": "Schaeffler（舍弗勒）少数股权投资",
+            "url": "https://www.agilityrobotics.com/content/agility-robotics-announces-strategic-investment-and-agreement-with-motion-technology-company-schaeffler-group"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "Evoke Neuroscience",
+    "mkt": "US",
+    "date": "2025-04-30",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "securities purchase agreement",
+    "theme": "脑机接口",
+    "amt": "up to $6.5 million",
+    "amtUSDm": 6.5,
+    "status": "completed",
+    "counterparty": "Firefly Neuroscience",
+    "considerationUSDm": 6.5,
+    "cashUSDm": 3,
+    "stockUSDm": 3,
+    "milestoneUSDm": 0.5,
+    "potentialTotalUSDm": 6.5,
+    "inv": [],
+    "investors": "Firefly Neuroscience现金、股票及 earn-out 收购Evoke全部股份",
+    "progress": "Firefly收购Evoke全部已发行股份，现金300万美元、股票300万美元，另有最高50万美元earn-out股票。",
+    "links": [
+      {
+        "label": "Firefly Neuroscience SEC 8-K 2025-05-02",
+        "url": "https://www.sec.gov/Archives/edgar/data/803578/000143774925014384/wavd20250502_8k.htm"
+      }
+    ],
+    "hist": [],
+    "id": 1095,
+    "eventKey": "ma:evokeneuroscience:2025-04-30:securitiespurchaseagreement::fireflyneuroscience",
+    "financingCandidates": [
+      {
+        "id": 333,
+        "co": "Science Corp.",
+        "date": "2025-04-14",
+        "round": "Series B",
+        "amt": "$104 million",
+        "amtUSDm": 104,
+        "investors": "由Khosla Ventures领投，其他投资者未在报道中完整披露。",
+        "progress": "由Neuralink联合创始人Max Hodak创办的脑技术公司，专注人脑相关神经接口技术；本轮完成超过1亿美元的Series B融资。",
+        "links": [
+          {
+            "label": "Bloomberg 2025-04-14",
+            "url": "https://www.bloomberg.com/news/articles/2025-04-14/neuralink-rival-science-corp-raises-104-million-led-by-khosla"
+          },
+          {
+            "label": "SetterVC 2025-04-14",
+            "url": "https://settervc.com/company/science-theraeutic-devices"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-07",
+            "round": "Series A",
+            "amt": "$47.3 million",
+            "amtUSDm": 47.3,
+            "investors": "Serafund领投，Protocol Labs、Avalanche VC、Artis Ventures等参与",
+            "url": "https://www.caplight.com/company/science-therapeutic-devices"
+          },
+          {
+            "date": "2022-11",
+            "round": "Series B",
+            "amt": "$113 million",
+            "amtUSDm": 113,
+            "investors": "投资方未完整披露",
+            "url": "https://www.caplight.com/company/science-therapeutic-devices"
+          }
+        ]
+      },
+      {
+        "id": 601,
+        "co": "Science Corp",
+        "date": "2026-03-05",
+        "round": "Series C",
+        "amt": "$230M",
+        "amtUSDm": 230,
+        "investors": "本轮全部由现有股东参与，包括Khosla Ventures、Lightspeed Venture Partners、Y Combinator、IQT、Quiet Capital等。",
+        "progress": "美国神经工程公司，PRIMA为视网膜下植入式脑机接口，用于晚期干性年龄相关性黄斑变性等致盲眼病，临床已显示可恢复部分功能性中心视力。本轮2.3亿美元用于PRIMA欧洲商业化、扩展视网膜疾病临床试验，并推进其他管线与制造基础设施。",
+        "links": [
+          {
+            "label": "Science Corporation 2026-03-05",
+            "url": "https://science.xyz/news/series-c/"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-07",
+            "round": "Series A",
+            "amt": "$47.3M",
+            "amtUSDm": 47.3,
+            "investors": "Artis Ventures、Olive Capital、PL Capital、Rsquared、The Longevity Fund",
+            "url": "https://forgeglobal.com/science-corporation_stock/"
+          },
+          {
+            "date": "2022-11",
+            "round": "Series B",
+            "amt": "$113M",
+            "amtUSDm": 113,
+            "investors": "Khosla Ventures、Artis Ventures、Conversion Capital、Y Combinator、In-Q-Tel、Quiet Capital、Lightspeed Venture Partners等",
+            "url": "https://www.caplight.dev/company/science-therapeutic-devices"
+          },
+          {
+            "date": "2025-04",
+            "round": "可转换票据（Convertible Note）",
+            "amt": "$104M",
+            "amtUSDm": 104,
+            "investors": "Khosla Ventures领投，Unbound Ventures等参投",
+            "url": "https://profiles.crustdata.com/company/science-1049298"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "Cortigent",
+    "mkt": "US",
+    "date": "2026-07-01",
+    "eventType": "ma",
+    "eventSubtype": "merger",
+    "round": "merger agreement",
+    "theme": "脑机接口",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "ClearOne",
+    "inv": [],
+    "investors": "ClearOne与Vivani Medical子公司Cortigent合并",
+    "progress": "Cortigent将并入ClearOne成为全资子公司，合并后拟更名Cortigent Neurotech；截至12月17日仍待完成。",
+    "links": [
+      {
+        "label": "ClearOne进展公告2026-12-17",
+        "url": "http://archive.fast-edgar.com/20261217/AN22B22CZ222D9Z2222G2ZYXLBACOS22T282/ex991_1.htm"
+      },
+      {
+        "label": "合并文件2026-11-23",
+        "url": "http://archive.fast-edgar.com/20261124/A82BG22CZ222L2Z2222M2MYWLACPZS22T282/"
+      }
+    ],
+    "hist": [],
+    "id": 1096,
+    "eventKey": "ma:cortigent:2026-07-01:mergeragreement::clearone",
+    "financingCandidates": []
+  },
+  {
+    "co": "信达生物制药集团",
+    "mkt": "CN",
+    "date": "2025-01-02",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "8,000万美元首付款",
+    "amtUSDm": 80,
+    "status": "announced",
+    "counterparty": "Roche",
+    "targetAsset": "IBI3009（DLL3 ADC）",
+    "upfrontUSDm": 80,
+    "milestoneUSDm": 1000,
+    "potentialTotalUSDm": 1080,
+    "royalties": "按净销售额支付分级特许权使用费，比例未披露",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；Roche获得全球独家开发、生产和商业化权利",
+    "progress": "双方共同推进早期开发，之后由Roche接手全面开发。",
+    "links": [
+      {
+        "label": "信达生物2024年度业绩公告（2025年）",
+        "url": "https://investor.innoventbio.com/media/1306/annual-results-announcement-for-the-year-ended-31-december-2024.pdf"
+      }
+    ],
+    "hist": [],
+    "id": 821,
+    "eventKey": "ma:信达生物制药集团:2025-01-02:license-out:ibi3009(dll3adc):roche",
+    "financingCandidates": []
+  },
+  {
+    "co": "晶泰控股有限公司（Ailux Biologics）",
+    "mkt": "CN",
+    "date": "2025-01-10",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "平台非独家许可",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "UCB",
+    "targetAsset": "XtalFold™大分子药物发现AI平台",
+    "royalties": "未披露",
+    "inv": [],
+    "investors": "非股权融资；软件平台商业授权",
+    "progress": "UCB获得XtalFold平台用于大分子药物发现和工程化设计的非独家使用许可，财务条款未披露。",
+    "links": [
+      {
+        "label": "晶泰科技公司新闻稿，2025-01-10",
+        "url": "https://en.xtalpi.com/xtalpi-partners-with-ucb-to-accelerate-next-gen-biologic-development-via-ai-powered-xtalfold-platform/"
+      },
+      {
+        "label": "中国证券网，2025-01-13",
+        "url": "https://www.cei.cn/defaultsite/s/article/2025/01/13/4b4ff607-94262437-0194-5d319cf6-57c1_2025.html"
+      }
+    ],
+    "hist": [],
+    "id": 822,
+    "eventKey": "ma:晶泰控股有限公司(ailuxbiologics):2025-01-10:平台非独家许可:xtalfoldtm大分子药物发现ai平台:ucb",
+    "financingCandidates": []
+  },
+  {
+    "co": "北京天诺健成医药科技有限公司（诺诚健华/康诺亚合资）",
+    "mkt": "CN",
+    "date": "2025-01-20",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "首期及近期付款合计1,750万美元（未拆分）",
+    "amtUSDm": 17.5,
+    "status": "announced",
+    "counterparty": "Prolium Bioscience Inc.",
+    "targetAsset": "ICP-B02 / CM355（CD20×CD3双特异性抗体）",
+    "milestoneUSDm": 502.5,
+    "potentialTotalUSDm": 520,
+    "royalties": "未来产品净销售额的分层特许权使用费，比例未披露",
+    "territories": [
+      "全球非肿瘤领域",
+      "除亚洲以外的全球肿瘤领域"
+    ],
+    "inv": [],
+    "investors": "北京诺诚健华和成都康诺亚各拥有50%权利并平分合作收益",
+    "progress": "首期及近期付款合并披露，未强行拆为upfront和nearTerm。",
+    "links": [
+      {
+        "label": "诺诚健华港交所公告，2025-01-20",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0120/2025012000917_c.pdf"
+      }
+    ],
+    "hist": [],
+    "id": 823,
+    "eventKey": "ma:北京天诺健成医药科技有限公司(诺诚健华康诺亚合资):2025-01-20:license-out:icpb02cm355(cd20×cd3双特异性抗体):proliumbioscience",
+    "financingCandidates": []
+  },
+  {
+    "co": "江苏恒瑞医药股份有限公司",
+    "mkt": "CN",
+    "date": "2025-03-25",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "2亿美元首付款",
+    "amtUSDm": 200,
+    "status": "announced",
+    "counterparty": "Merck & Co.（默沙东）",
+    "targetAsset": "HRS-5346及Lp(a)口服小分子项目",
+    "upfrontUSDm": 200,
+    "milestoneUSDm": 1770,
+    "potentialTotalUSDm": 1970,
+    "royalties": "产品获批后按HRS-5346净销售额支付销售提成，比例未披露",
+    "territories": [
+      "全球（不含大中华区）"
+    ],
+    "inv": [],
+    "investors": "非股权融资；默沙东获得独家开发、生产和商业化权利",
+    "progress": "公告时预计2025Q2交割，须满足HSR等惯常条件。",
+    "links": [
+      {
+        "label": "恒瑞医药公司新闻稿，2025-03-26",
+        "url": "https://www.hengrui.com/media/detail-743.html"
+      }
+    ],
+    "hist": [],
+    "id": 824,
+    "eventKey": "ma:江苏恒瑞医药股份有限公司:2025-03-25:license-out:hrs5346及lp(a)口服小分子项目:merck&co(默沙东)",
+    "financingCandidates": []
+  },
+  {
+    "co": "Earendil Labs（华深智药/Helixon关联）",
+    "mkt": "CN/US",
+    "date": "2025-04-17",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "1.75亿美元确定付款（1.25亿美元首付款+5,000万美元近期付款）",
+    "amtUSDm": 175,
+    "status": "announced",
+    "counterparty": "Sanofi",
+    "targetAsset": "HXN-1002与HXN-1003双特异性抗体",
+    "upfrontUSDm": 125,
+    "nearTermUSDm": 50,
+    "potentialTotalUSDm": 1845,
+    "royalties": "高个位数至低双位数分级特许权使用费",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；Sanofi获得两款AI平台发现抗体的全球独家权利",
+    "progress": "另有5,000万美元近期付款；披露的17.2亿美元开发及商业里程碑包包含该近期款，故milestoneUSDm不另填，避免重复计算。",
+    "links": [
+      {
+        "label": "Fierce Biotech，2025-04-17",
+        "url": "https://www.fiercebiotech.com/biotech/sanofi-pens-18b-deal-2-bispecific-antibodies-aimed-autoimmune-immunology"
+      },
+      {
+        "label": "研发客转载公司新闻稿，2025-04-19",
+        "url": "https://pharmadj.com/ssr/article/1913585210329456641"
+      }
+    ],
+    "hist": [],
+    "id": 825,
+    "eventKey": "ma:earendillabs(华深智药helixon关联):2025-04-17:license-out:hxn1002与hxn1003双特异性抗体:sanofi",
+    "financingCandidates": [
+      {
+        "id": 42,
+        "co": "Earendil Labs",
+        "date": "2026-03-20",
+        "round": "股权融资",
+        "amt": "$7.87亿",
+        "amtUSDm": 787,
+        "investors": "公开披露未完整",
+        "progress": "AI驱动生物药发现开发（蛋白语言模型进化人源抗体）；2025-04与赛诺菲达成自免/肠炎双抗全球独家授权；2026年最大单笔生物融资之一",
+        "links": [
+          {
+            "label": "PR Newswire 2026-03-20（英文源建议浏览器打开）",
+            "url": "https://www.prnewswire.com/news-releases/earendil-labs-announces-787-million-in-financing-to-scale-ai-driven-biologics-discovery-and-development-302719748.html"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-10",
+            "round": "天使轮",
+            "amt": "千万级美元",
+            "investors": "襄禾资本、高瓴创投、清智资本等",
+            "amtUSDm": 10,
+            "url": "https://m.lieyunpro.com/archives/478501"
+          },
+          {
+            "date": "2022-06",
+            "round": "A轮",
+            "amt": "近¥5亿",
+            "investors": "五源资本领投，高榕资本、Neumann Capital及天使轮股东襄禾资本、高瓴创投、清智资本跟投",
+            "amtUSDm": 69.4,
+            "url": "https://36kr.com/newsflashes/1795613174235399"
+          },
+          {
+            "date": "2026-03",
+            "round": "B轮（私募配售）",
+            "amt": "$7.87亿",
+            "investors": "Dimension Capital、DST Global、渶策资本、Luminous Ventures、Miracle Capital、赛诺菲及Biotech Development Fund（高瓴与辉瑞发起）等",
+            "amtUSDm": 787,
+            "url": "https://www.prnewswire.com/news-releases/earendil-labs-announces-787-million-in-financing-to-scale-ai-driven-biologics-discovery-and-development-302719748.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "TCTM Kids IT Education Inc.（脑机接口无形资产）",
+    "mkt": "CN/US",
+    "date": "2025-04-01",
+    "eventType": "ma",
+    "eventSubtype": "asset_acquisition",
+    "round": "无形资产收购",
+    "theme": "脑机接口",
+    "amt": "1,085万美元股票对价",
+    "amtUSDm": 10.85,
+    "status": "announced",
+    "counterparty": "Jeethen International Co., Limited",
+    "targetAsset": "脑机接口核心算法及相关软硬件系统",
+    "considerationUSDm": 10.85,
+    "stockUSDm": 10.85,
+    "royalties": "不适用（无形资产收购）",
+    "listingMarket": "US",
+    "exchange": "NASDAQ",
+    "ticker": "TCTM",
+    "inv": [],
+    "investors": "以135,625,000股A类普通股支付，非现金首付款交易",
+    "progress": "4月1日签署无形资产购买协议，4月7日公告；标的是资产而非公司股权。",
+    "links": [
+      {
+        "label": "TCTM公告附件（SEC档案镜像），2025-04-07",
+        "url": "https://content-archive.fast-edgar.com/20250407/A3BZA22C8W2272Z222292WZZIGVBZ2Y2NL72/tm2511412d2_ex99-1.htm"
+      }
+    ],
+    "hist": [],
+    "id": 826,
+    "eventKey": "ma:tctmkidsiteducationinc(脑机接口无形资产):2025-04-01:无形资产收购:脑机接口核心算法及相关软硬件系统:jeetheninternationalco",
+    "financingCandidates": []
+  }
+]
