@@ -64,7 +64,7 @@ await call('Runtime.enable');
 await call('Network.enable');
 await call('Network.setCacheDisabled', { cacheDisabled: true });
 
-await navigate();
+await navigate('?eventType=financing');
 let state = await evaluate(`({
   deals: document.querySelector('#deals')?.textContent ?? '',
   summary: document.querySelector('.week-band')?.textContent ?? '',

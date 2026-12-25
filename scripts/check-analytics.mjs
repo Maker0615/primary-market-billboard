@@ -14,7 +14,8 @@ export async function loadAnalyticsContext() {
     const universe = await server.ssrLoadModule('/src/lib/universe.ts');
     const stats = await server.ssrLoadModule('/src/lib/stats.ts');
     const research = await server.ssrLoadModule('/src/lib/research.ts');
-    return { universe, stats, research, close: () => server.close() };
+    const eventDisplay = await server.ssrLoadModule('/src/lib/eventDisplay.ts');
+    return { universe, stats, research, eventDisplay, close: () => server.close() };
   } catch (error) {
     await server.close();
     throw error;

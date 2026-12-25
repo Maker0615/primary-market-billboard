@@ -1,9 +1,10 @@
 // ── 交易卡片分享：预览 + 导出同款卡片图（PNG）+ 可点击来源的深链 ─────────────
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Check, Download, Image as ImageIcon, Link2, Share2, X } from 'lucide-react';
-import { dealDateLabel, dealValuation, formatMoney, histValuation, priorHistory, themeLabel, type Deal } from '../lib/universe';
+import { dealDateLabel, dealEventType, dealValuation, formatMoney, histValuation, priorHistory, themeLabel, type Deal } from '../lib/universe';
 import { getTheme } from '../lib/theme';
 import BrandMark from './BrandMark';
+import { eventAmountDisplay } from '../lib/eventDisplay';
 
 const POSTER_CSS = `
 .share-poster {
@@ -126,7 +127,17 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
     return Boolean(navigator.canShare({ files: [probe] }));
   });
   const v = dealValuation(deal);
-  const shareUrl = `${window.location.origin}/?deal=${deal.id}`;
+  const eventType = dealEventType(deal);
+  const amountDisplay = eventAmountDisplay(deal);
+  const shareTarget = new URL(window.location.origin);
+  shareTarget.searchParams.set('eventType', eventType);
+  shareTarget.searchParams.set('deal', String(deal.id));
+  const shareParams = shareTarget.searchParams;
+  const shareUrl = `${window.location.origin}/?${shareParams.toString()}`;
+  const primaryLabel = eventType === 'ipo' ? 'IPO 发行募资' : eventType === 'ma' ? '公告对价 / 确定付款' : '融资金额';
+  const secondaryLabel = eventType === 'ipo' ? '发行价格' : eventType === 'ma' ? '潜在总额（非确定付款）' : '本轮估值';
+  const secondaryValue = eventType === 'ipo' ? deal.offerPrice ?? '未披露' : eventType === 'ma'
+    ? deal.potentialTotalUSDm === undefined ? '未披露' : formatMoney(`$${deal.potentialTotalUSDm.toFixed(1)}M`) : v.short;
   const links = deal.links.slice(0, 3);
   // 与详情页同一份历史融资口径，桌面和手机卡片都完整展示（无记录也保留空状态）。
   const history = priorHistory(deal);
@@ -430,19 +441,19 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                 </div>
                 <div className="sp-figs">
                   <div>
-                    <div className="sp-fig-label">融资金额</div>
-                    <div className="sp-fig-val">{formatMoney(deal.amt)}</div>
-                    <div className="sp-fig-sub">≈${deal.amtUSDm}M</div>
+                    <div className="sp-fig-label">{primaryLabel}</div>
+                    <div className="sp-fig-val">{amountDisplay.text}</div>
+                    {amountDisplay.usdM !== null && <div className="sp-fig-sub">≈${amountDisplay.usdM}M</div>}
                   </div>
                   <div>
-                    <div className="sp-fig-label">本轮估值</div>
-                    <div className={`sp-fig-val ${v.estimated ? '' : 'gold'} sp-fig-val-bold`}>{v.short}</div>
+                    <div className="sp-fig-label">{secondaryLabel}</div>
+                    <div className={`sp-fig-val ${eventType === 'financing' && v.estimated ? '' : 'gold'} sp-fig-val-bold`}>{secondaryValue}</div>
                   </div>
                 </div>
                 {deal.investors && (
                   <div className="sp-sec">
-                    <div className="sp-sec-label">本轮参与机构</div>
-                    <div className="sp-sec-body">{deal.investors}</div>
+                    <div className="sp-sec-label">{eventType === 'financing' ? '本轮参与机构' : eventType === 'ipo' ? '发行与上市说明' : '交易方与条款说明'}</div>
+                    <div className="sp-sec-body">{eventType === 'ma' ? [deal.counterparty, deal.investors].filter(Boolean).join(' · ') : deal.investors}</div>
                   </div>
                 )}
                 {deal.progress && (
@@ -492,7 +503,7 @@ export default function ShareDialog({ deal, onClose }: { deal: Deal; onClose: ()
                     <BrandMark variant="core" className="sp-star sp-star-core" />
                     <span>打开卡片链接，查看可点击来源与完整详情 ↗</span>
                     {isMobile && <br />}
-                    <span className="sp-cta-url">astralseek.ai/?deal={deal.id}</span>
+                    <span className="sp-cta-url">{shareUrl.replace(/^https?:\/\//, '')}</span>
                   </div>
                 </div>
               </div>

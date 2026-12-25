@@ -259,6 +259,36 @@ body:has([role='dialog'], [role='alertdialog'], dialog[open], .responsive-select
   backdrop-filter: blur(18px) saturate(1.22);
   box-shadow: 0 1px 2px var(--card-shadow), 0 12px 32px var(--card-shadow);
 }
+.workbench-nav {
+  display: flex; align-items: center; gap: 5px; margin: 0 0 0 auto; padding: 4px;
+  width: fit-content; max-width: 100%; overflow-x: auto;
+  border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-soft);
+}
+.workbench-tab {
+  min-height: 34px; padding: 6px 16px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--ink-50); font-family: var(--sans); font-size: 13px;
+  white-space: nowrap; cursor: pointer; transition: color .15s, background-color .15s;
+}
+.workbench-tab:hover { color: var(--ink); background: var(--gold-tint); }
+.workbench-tab-on { color: var(--gold-text); background: var(--bg-raise); box-shadow: 0 1px 5px var(--card-shadow); font-weight: 650; }
+.workbench-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.event-analytics { display: flex; flex-direction: column; gap: 14px; }
+.event-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.event-kpi { padding: 12px 14px; border: 1px solid var(--hairline-soft); border-radius: 11px; background: var(--bg-soft); }
+.event-kpi span { display: block; color: var(--ink-50); font-family: var(--sans); font-size: 11px; }
+.event-kpi strong { display: block; margin-top: 5px; color: var(--ink); font-family: var(--sans); font-size: 20px; }
+.event-distribution-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.event-distribution-title { margin-bottom: 8px; color: var(--gold-text); font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; }
+.event-distribution-row { display: grid; grid-template-columns: minmax(74px, auto) 1fr 24px; align-items: center; gap: 8px; min-height: 27px; color: var(--ink-70); font-family: var(--sans); font-size: 12px; }
+.event-distribution-row > i { display: block; height: 4px; border-radius: 4px; background: var(--hairline-soft); overflow: hidden; }
+.event-distribution-row > i > b { display: block; height: 100%; min-width: 2px; border-radius: inherit; background: var(--gold); }
+.event-distribution-row > strong { color: var(--ink); text-align: right; }
+.event-distribution-empty, .event-analytics-note { color: var(--ink-50); font-family: var(--sans); font-size: 11px; }
+.event-analytics-note { padding-top: 10px; border-top: 1px solid var(--hairline-soft); text-align: right; }
+.event-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; margin-top: 8px; }
+.event-term { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--hairline-soft); font-family: var(--sans); font-size: 12px; }
+.event-term span { color: var(--ink-50); }
+.event-term strong { color: var(--ink); text-align: right; font-weight: 550; }
 .brand-text { display: contents; }
 .brand-mark { width: 30px; height: 30px; flex-shrink: 0; }
 .brand-mark path { fill: var(--gold); }
@@ -337,7 +367,8 @@ body:has(.deals-collapse-fab) .investors-collapse-fab { bottom: calc(var(--fab-b
 
 /* ── 一周速览（2026-12-21 起独立成卡，与 .section 共用玻璃卡片外观）── */
 .section.week-band { padding: 18px 26px 14px; }
-.week-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 8px; }
+.week-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-bottom: 8px; }
+.week-heading { display: flex; align-items: baseline; gap: 10px; }
 .week-title { margin: 0; color: var(--ink); font-family: var(--sans); font-size: var(--t-l); font-weight: 800; letter-spacing: 0.02em; line-height: 1.4; }
 .week-range { color: var(--ink-50); font-family: var(--sans); font-size: var(--t-xs); letter-spacing: 0.02em; white-space: nowrap; }
 
@@ -1429,6 +1460,7 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 
   .section.week-band { padding: 15px 16px 12px; }
   .week-head { gap: 8px; padding-bottom: 5px; }
+  .week-heading { gap: 8px; }
   .week-title { font-size: 24px; }
   .week-range { font-size: 12px; }
   .week-ticker { gap: 4px; margin-bottom: 8px; padding: 2px 6px 2px 0; }
@@ -1453,6 +1485,12 @@ html.rhythm-fs-open .collapse-fab { display: none; }
 
   /* 统计：单列 */
   .stats-grid { grid-template-columns: 1fr; }
+  .workbench-nav { order: 2; width: 100%; max-width: 100%; margin: 0 0 4px; }
+  .workbench-tab { flex: 1 0 auto; padding: 6px 8px; font-size: 12px; }
+  .event-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .event-kpi strong { font-size: 17px; }
+  .event-distribution-grid { grid-template-columns: 1fr; gap: 14px; }
+  .event-terms { grid-template-columns: 1fr; }
   .chart-card {
     border-right: none;
     border-bottom: 1px solid var(--hairline);
@@ -1482,12 +1520,12 @@ html.rhythm-fs-open .collapse-fab { display: none; }
   .trow-m-main { display: flex; align-items: baseline; gap: 12px; }
   .trow-m-co { flex: 1 1 auto; min-width: 0; font-size: var(--t-m); font-weight: 500; }
   .trow-m-amt { flex: 0 1 auto; min-width: 0; max-width: 58%; text-align: right; font-size: var(--t-m); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .trow-m-meta { display: flex; align-items: baseline; gap: 5px; min-width: 0; color: var(--ink-50); font-size: 12px; line-height: 1.5; }
+  .trow-m-meta { display: flex; align-items: baseline; gap: 5px; min-width: 0; overflow: hidden; color: var(--ink-50); font-size: 12px; line-height: 1.5; }
   .trow-m-round { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-70); }
   .trow-m-theme { flex: 0 1 auto; min-width: 0; }
   .trow-m-date { flex-shrink: 0; }
   .trow-m-sep { flex-shrink: 0; color: var(--ink-35); }
-  .trow-m-val { flex-shrink: 0; margin-left: auto; padding-left: 10px; color: var(--gold-text); font-weight: 600; white-space: nowrap; }
+  .trow-m-val { flex: 0 1 auto; min-width: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; margin-left: auto; padding-left: 10px; color: var(--gold-text); font-weight: 600; white-space: nowrap; }
   .trow-m-val-est { color: var(--ink-70); }
   .trow-amtbar { display: block; height: 2px; margin-top: 5px; border-radius: 2px; background: var(--hairline-soft); overflow: hidden; }
   .trow-amtbar > i { display: block; height: 100%; min-width: 3px; border-radius: 2px; background: var(--gold); opacity: 0.72; }

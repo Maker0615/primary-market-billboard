@@ -1,0 +1,162 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const endpoint = process.env.CDP_ENDPOINT ?? 'http://127.0.0.1:9223';
+const base = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4173';
+const out = path.resolve('research', 'historical-2026-12-25', 'ui');
+fs.mkdirSync(out, { recursive: true });
+const target = await (await fetch(`${endpoint}/json/new?${encodeURIComponent(base)}`, { method: 'PUT' })).json();
+if (!target.webSocketDebuggerUrl) throw new Error(`无法创建 CDP 页面：${JSON.stringify(target)}`);
+const ws = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  ws.addEventListener('open', resolve, { once: true });
+  ws.addEventListener('error', reject, { once: true });
+});
+let nextId = 0;
+const pending = new Map();
+ws.addEventListener('message', (event) => {
+  const message = JSON.parse(event.data);
+  if (!message.id || !pending.has(message.id)) return;
+  const entry = pending.get(message.id);
+  pending.delete(message.id);
+  if (message.error) entry.reject(new Error(JSON.stringify(message.error)));
+  else entry.resolve(message.result);
+});
+const call = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++nextId;
+  pending.set(id, { resolve, reject });
+  ws.send(JSON.stringify({ id, method, params }));
+});
+const wait = (ms = 250) => new Promise((resolve) => setTimeout(resolve, ms));
+async function evaluate(expression) {
+  const result = await call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+  if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails));
+  return result.result.value;
+}
+async function navigate(search = '', width = 1440, height = 1000, mobile = false) {
+  await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+  await call('Page.navigate', { url: `${base}/${search}` });
+  let ready = false;
+  for (let attempt = 0; attempt < 60; attempt++) {
+    ready = await evaluate(`Boolean(document.querySelector('.week-band .workbench-nav') && document.querySelector('#deals .trow'))`);
+    if (ready) break;
+    await wait(250);
+  }
+  assert.ok(ready, `页面未加载：${base}/${search}`);
+  await evaluate('document.fonts.ready');
+  await wait(300);
+}
+async function screenshot(name) {
+  const result = await call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  fs.writeFileSync(path.join(out, name), Buffer.from(result.data, 'base64'));
+}
+const passed = [];
+const pass = (name) => { passed.push(name); console.log(`PASS ${name}`); };
+
+try {
+  await call('Page.enable');
+  await call('Runtime.enable');
+  await call('Network.enable');
+  await call('Network.setCacheDisabled', { cacheDisabled: true });
+  await evaluate(`localStorage.setItem('astralseek.theme','dark')`);
+
+  await navigate();
+  assert.equal(await evaluate(`document.querySelectorAll('.workbench-tab').length`), 4);
+  assert.equal(await evaluate(`document.querySelectorAll('.workbench-card, .workbench-overview').length`), 0);
+  assert.match(await evaluate(`document.querySelector('.week-cards').textContent`), /股权融资.*IPO 发行募资.*公司并购公告对价/);
+  assert.equal(await evaluate(`document.querySelector('select[aria-label="交易类型"]').value`), 'all');
+  assert.equal(await evaluate(`document.querySelectorAll('.ambientField').length`), 1);
+  await screenshot('overview-dark.png');
+  pass('独立 Transaction Universe 已移除，Summary 分类型汇总且保留光晕');
+
+  await evaluate(`[...document.querySelectorAll('.workbench-tab')].find((button) => button.textContent === '股权融资').click()`);
+  await wait();
+  assert.match(await evaluate(`document.querySelector('#deals .thead').textContent`), /融资金额.*本轮估值/);
+  assert.equal(await evaluate(`Boolean(document.querySelector('.week-band'))`), true);
+  assert.equal(await evaluate(`new URL(location.href).searchParams.get('eventType')`), 'financing');
+  assert.equal(await evaluate(`new URL(location.href).searchParams.get('view')`), null);
+  assert.equal(await evaluate(`document.querySelector('select[aria-label="交易类型"]').value`), 'financing');
+  pass('Summary 融资按钮同步 Deal Flow、筛选与 ANALYTICS');
+
+  await evaluate(`[...document.querySelectorAll('.workbench-tab')].find((button) => button.textContent === 'IPO').click()`);
+  await wait();
+  assert.match(await evaluate(`document.querySelector('.week-cards').textContent`), /IPO 发行募资.*进程中.*最大单笔/);
+  assert.match(await evaluate(`document.querySelector('#deals .thead').textContent`), /上市市场.*发行募资.*交易所/);
+  assert.equal(await evaluate(`document.querySelectorAll('.event-kpi').length`), 4);
+  assert.equal(await evaluate(`document.querySelectorAll('.stats-grid').length`), 0);
+  assert.equal(await evaluate(`document.querySelectorAll('.week-heat').length`), 0);
+  assert.match(await evaluate(`document.querySelector('.deal-desktop-filters').textContent`), /上市市场/);
+  assert.equal(await evaluate(`document.querySelector('select[aria-label="交易类型"]').value`), 'ipo');
+  assert.equal(await evaluate(`new URL(location.href).searchParams.get('eventType')`), 'ipo');
+  await evaluate(`document.querySelector('.deal-export-action').click()`);
+  await wait();
+  assert.match(await evaluate(`document.querySelector('.export-dialog').textContent`), /IPO · 正式 IPO 发行募资/);
+  await evaluate(`document.querySelector('.export-close').click()`);
+  await evaluate(`document.querySelector('#source .section-toggle').click()`);
+  await wait(350);
+  assert.match(await evaluate(`document.querySelector('#source').textContent`), /当前视图 · IPO/);
+  assert.match(await evaluate(`document.querySelector('#source').textContent`), /正式 IPO \d+ 笔 · 发行募资/);
+  await evaluate(`document.querySelector('#source .section-toggle').click()`);
+  await screenshot('ipo-dark.png');
+  pass('Summary 选择 IPO 后周卡、列表、筛选、统计、导出与数据源全链路同步');
+
+  await navigate('?eventType=ipo&deal=29');
+  assert.equal(await evaluate(`Boolean(document.querySelector('.modal'))`), true);
+  const ipoDetail = await evaluate(`document.querySelector('.modal').textContent`);
+  assert.match(ipoDetail, /IPO 发行募资/);
+  assert.match(ipoDetail, /发行价格/);
+  assert.match(ipoDetail, /MTSR/);
+  assert.doesNotMatch(ipoDetail, /股比稀释10%推算/);
+  await evaluate(`document.querySelector('.modal-close').click()`);
+  pass('IPO 详情不显示融资估值推算');
+
+  await evaluate(`document.querySelector('select[aria-label="交易类型"]').value = 'ma'`);
+  await evaluate(`document.querySelector('select[aria-label="交易类型"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+  await wait();
+  assert.match(await evaluate(`document.querySelector('.week-cards').textContent`), /公司并购公告对价.*资产 \/ BD 确定付款/);
+  assert.match(await evaluate(`document.querySelector('#deals .thead').textContent`), /子类型.*公告对价.*对手方/);
+  assert.match(await evaluate(`document.querySelector('.event-analytics').textContent`), /潜在总额（另列）/);
+  await evaluate(`document.querySelector('#deals .trow').click()`);
+  await wait();
+  const maDetail = await evaluate(`document.querySelector('.modal').textContent`);
+  assert.match(maDetail, /事件子类型/);
+  assert.match(maDetail, /交易对手方/);
+  assert.match(maDetail, /潜在总额/);
+  await evaluate(`document.querySelector('.modal-close').click()`);
+  await screenshot('ma-dark.png');
+  pass('Deal Flow 切换收并购后 Summary、统计与条款详情同步');
+
+  await navigate('?eventType=ma', 390, 900, true);
+  assert.equal(await evaluate(`document.documentElement.scrollWidth`), 390);
+  await evaluate(`document.querySelector('.deal-mobile-actions .m-filter-btn').click()`);
+  await wait();
+  assert.match(await evaluate(`document.querySelector('#m-filter-sheet').textContent`), /公司收购/);
+  assert.match(await evaluate(`document.querySelector('#m-filter-sheet').textContent`), /管线许可/);
+  await evaluate(`document.querySelector('.m-filter-sheet-head .modal-close').click()`);
+  await screenshot('ma-mobile-dark.png');
+  pass('移动收并购卡片与筛选抽屉无横向溢出');
+
+  for (const view of ['all', 'financing', 'ipo', 'ma']) {
+    await navigate(view === 'all' ? '' : `?eventType=${view}`, 320, 900, true);
+    assert.equal(await evaluate(`document.documentElement.scrollWidth`), 320, view);
+  }
+  pass('四类统一页面 320px 视口均无横向溢出');
+
+  await navigate('?view=ipo');
+  assert.equal(await evaluate(`document.querySelector('select[aria-label="交易类型"]').value`), 'ipo');
+  assert.equal(await evaluate(`new URL(location.href).searchParams.get('view')`), null);
+  assert.equal(await evaluate(`new URL(location.href).searchParams.get('eventType')`), 'ipo');
+  pass('旧 view 深链自动迁移到统一 eventType 状态');
+
+  await evaluate(`localStorage.setItem('astralseek.theme','light')`);
+  await navigate('?eventType=ipo', 390, 900, true);
+  assert.equal(await evaluate(`document.documentElement.dataset.theme`), 'light');
+  await screenshot('ipo-mobile-light.png');
+  pass('IPO 星昼主题可独立显示');
+
+  fs.writeFileSync(path.join(out, 'verification.json'), `${JSON.stringify({ base, passed, checkedAt: new Date().toISOString() }, null, 2)}\n`);
+  console.log(`\n${passed.length} 项工作台验收通过。截图：${out}`);
+} finally {
+  ws.close();
+}

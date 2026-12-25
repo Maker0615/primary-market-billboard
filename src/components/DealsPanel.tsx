@@ -2,16 +2,18 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, Check, ChevronDown, ChevronUp, Download, Filter, Link2, Search, X } from 'lucide-react';
 import {
-  DEALS, DATA_ASOF, dealDateLabel, dealValuation, formatMoney, splitTrailingNote, themeLabel,
+  DEALS, DATA_ASOF, dealDateLabel, dealEventType, dealValuation, formatMoney, splitTrailingNote, themeLabel,
   type Deal,
 } from '../lib/universe';
-import { amountStatus, countedAmount, statisticDeals } from '../lib/stats';
+import { amountStatus, certainPaymentUSDm, countedAmount, eventAmountUSDm, statisticDeals } from '../lib/stats';
 import {
   DEFAULT_RESEARCH_FILTERS, filterDeals, hasResearchFilters, researchSearch,
   type ResearchFilters,
 } from '../lib/research';
 import { GRAY, IVORY, GOLD } from './charts';
 import ResponsiveSelect from './ResponsiveSelect';
+import { eventStatusLabel, listingMarketLabel, maSubtypeLabel, setWorkbenchViewParam, type WorkbenchView } from '../lib/workbench';
+import { compactEventAmount, eventAmountDisplay, formatUSDmCompact } from '../lib/eventDisplay';
 
 const DEFAULT_COUNT = 20;
 const TRACKS = ['全部', 'AI4S', 'Physical AI', '大健康', '生物科技', '脑机接口', 'AI4AI', '具身智能'] as const;
@@ -31,6 +33,17 @@ const AMOUNTS = [
 const DISCLOSURES = [
   ['all', '含估算'], ['disclosed', '仅公开披露'], ['estimated', '仅估算'],
 ] as const;
+const EVENT_TYPES = [['all', '全部类型'], ['financing', '股权融资'], ['ipo', 'IPO'], ['ma', '收并购']] as const;
+const EVENT_SUBTYPES = [
+  ['all', '全部子类型'], ['company_acquisition', '公司收购'], ['merger', '合并'],
+  ['asset_acquisition', '资产收购'], ['pipeline_license', '管线许可'], ['option_license', '选择权许可'],
+] as const;
+const LISTING_MARKETS = [['all', '全部上市市场'], ['A_SHARE', 'A股'], ['HK', '港股'], ['US', '美股']] as const;
+const IPO_STATUSES = [
+  ['all', '全部进程'], ['announced', '已宣布'], ['filed', '已递表'], ['hearing', '聆讯'], ['offering', '招股中'],
+  ['priced', '已定价'], ['listed', '已上市'], ['terminated', '已终止'],
+] as const;
+const MA_STATUSES = [['all', '全部进程'], ['announced', '已宣布'], ['completed', '已完成'], ['terminated', '已终止']] as const;
 const SORTS = [
   ['date-desc', '日期 ↓'], ['date-asc', '日期 ↑'], ['amount-desc', '金额 ↓'], ['amount-asc', '金额 ↑'],
 ] as const;
@@ -54,13 +67,14 @@ function FilterSelect({ label, value, options, onChange }: {
   return <ResponsiveSelect label={label} value={value} options={options} onChange={onChange} />;
 }
 
-export default function DealsPanel({ onSelect, selected, filters, setFilters, onList, onExport }: {
+export default function DealsPanel({ onSelect, selected, filters, setFilters, onList, onExport, view }: {
   onSelect: (deal: Deal) => void;
   selected: number | null;
   filters: ResearchFilters;
   setFilters: (filters: ResearchFilters) => void;
   onList?: (rows: Deal[]) => void;
   onExport: () => void;
+  view: WorkbenchView;
 }) {
   const [showAll, setShowAll] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -72,16 +86,34 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
   // 移动筛选抽屉入栈历史：手势返回/系统返回键只关抽屉回主页，不退出站点（2026-12-22 老板令）
   const mobilePushedRef = useRef(false);
 
-  const all = useMemo(() => filterDeals(DEALS, filters), [filters]);
+  const viewDeals = useMemo(() => view === 'overview' ? DEALS : DEALS.filter((deal) => dealEventType(deal) === view), [view]);
+  const all = useMemo(() => filterDeals(viewDeals, filters), [filters, viewDeals]);
   const statRows = useMemo(() => statisticDeals(all), [all]);
-  const totalUSDm = statRows.reduce((sum, deal) => sum + countedAmount(deal), 0);
+  const activeMaRows = all.filter((deal) => dealEventType(deal) === 'ma' && deal.status !== 'terminated');
+  const maCompanyUSDm = activeMaRows.filter((deal) => deal.eventSubtype === 'company_acquisition' || deal.eventSubtype === 'merger')
+    .reduce((sum, deal) => sum + certainPaymentUSDm(deal), 0);
+  const maAssetUSDm = activeMaRows.filter((deal) => !['company_acquisition', 'merger'].includes(deal.eventSubtype ?? ''))
+    .reduce((sum, deal) => sum + certainPaymentUSDm(deal), 0);
+  const totalUSDm = view === 'ipo'
+    ? all.filter((deal) => deal.status === 'priced' || deal.status === 'listed').reduce((sum, deal) => sum + eventAmountUSDm(deal), 0)
+    : view === 'ma'
+      ? maCompanyUSDm
+      : statRows.reduce((sum, deal) => sum + countedAmount(deal), 0);
+  const totalLabel = view === 'overview' ? '各类型金额独立汇总' : view === 'ipo' ? '发行募资' : view === 'ma' ? '公司并购公告对价' : '披露融资额';
+  const totalMeta = view === 'overview' ? `${totalLabel} · 截至 ${DATA_ASOF}` : view === 'ma'
+    ? `${totalLabel} ≈ ${formatMoney(`$${totalUSDm.toFixed(1)}M`)} · 资产/BD确定付款 ≈ ${formatMoney(`$${maAssetUSDm.toFixed(1)}M`)} · 截至 ${DATA_ASOF}`
+    : `${totalLabel} ≈ ${formatMoney(`$${totalUSDm.toFixed(1)}M`)} · 截至 ${DATA_ASOF}`;
+  const mobileTotalMeta = view === 'ma'
+    ? `公司对价 ${formatUSDmCompact(maCompanyUSDm)} · 资产/BD ${formatUSDmCompact(maAssetUSDm)}`
+    : view === 'overview' ? totalMeta : `${totalLabel} ${formatUSDmCompact(totalUSDm)}`;
   const rows = showAll ? all : all.slice(0, DEFAULT_COUNT);
-  const maxRowUSDm = Math.max(1, ...rows.map(countedAmount));
+  const maxRowUSDm = Math.max(1, ...rows.map(eventAmountUSDm));
   const hiddenCount = all.length - rows.length;
-  const draftRows = useMemo(() => filterDeals(DEALS, draft), [draft]);
+  const draftRows = useMemo(() => filterDeals(viewDeals, draft), [draft, viewDeals]);
   const activeCount = [
     filters.track !== '全部', filters.mkt !== '全部', filters.period !== 'all', filters.round !== 'all',
     filters.amount !== 'all', filters.disclosure !== 'all', filters.sort !== 'date-desc', !!filters.query.trim(),
+    (filters.eventType ?? 'all') !== 'all', (filters.eventSubtype ?? 'all') !== 'all', (filters.status ?? 'all') !== 'all', (filters.listingMarket ?? 'all') !== 'all',
   ].filter(Boolean).length;
 
   const openMobile = () => {
@@ -104,6 +136,7 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
     mobilePushedRef.current = false;
     const url = new URL(window.location.href);
     url.search = researchSearch(draft);
+    setWorkbenchViewParam(url, view);
     url.searchParams.delete('deal');
     url.searchParams.delete('article');
     window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
@@ -167,6 +200,7 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
   const copyLink = async () => {
     const url = new URL(window.location.href);
     url.search = researchSearch(filters);
+    setWorkbenchViewParam(url, view);
     url.searchParams.delete('deal');
     url.searchParams.delete('article');
     url.hash = 'deals';
@@ -184,6 +218,10 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
   if (filters.round !== 'all') chips.push({ key: 'round', label: optionLabel(ROUNDS, filters.round) });
   if (filters.amount !== 'all') chips.push({ key: 'amount', label: optionLabel(AMOUNTS, filters.amount) });
   if (filters.disclosure !== 'all') chips.push({ key: 'disclosure', label: optionLabel(DISCLOSURES, filters.disclosure) });
+  if ((filters.eventType ?? 'all') !== 'all') chips.push({ key: 'eventType', label: optionLabel(EVENT_TYPES, filters.eventType ?? 'all') });
+  if ((filters.eventSubtype ?? 'all') !== 'all') chips.push({ key: 'eventSubtype', label: optionLabel(EVENT_SUBTYPES, filters.eventSubtype ?? 'all') });
+  if ((filters.status ?? 'all') !== 'all') chips.push({ key: 'status', label: optionLabel(view === 'ma' ? MA_STATUSES : IPO_STATUSES, filters.status ?? 'all') });
+  if ((filters.listingMarket ?? 'all') !== 'all') chips.push({ key: 'listingMarket', label: optionLabel(LISTING_MARKETS, filters.listingMarket ?? 'all') });
   if (filters.query.trim()) chips.push({ key: 'query', label: filters.query.trim() });
 
   const filterGroups = (target: ResearchFilters, change: <K extends keyof ResearchFilters>(key: K, value: ResearchFilters[K]) => void) => (
@@ -198,15 +236,31 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
         </div>
       </div>
       <div className="m-filter-group">
-        <span className="m-filter-group-label">市场与轮次</span>
+        <span className="m-filter-group-label">市场与事件</span>
         <div className="m-filter-opts">
           {MARKETS.filter(([key]) => key !== '全部').map(([key, text]) => (
             <button key={key} type="button" className={`m-filter-opt${target.mkt === key ? ' m-filter-opt-on' : ''}`}
               aria-pressed={target.mkt === key} onClick={() => change('mkt', target.mkt === key ? '全部' : key)}>{text}</button>
           ))}
-          {ROUNDS.filter(([key]) => key !== 'all').map(([key, text]) => (
+          {EVENT_TYPES.filter(([key]) => key !== 'all').map(([key, text]) => (
+            <button key={key} type="button" className={`m-filter-opt${target.eventType === key ? ' m-filter-opt-on' : ''}`}
+              aria-pressed={target.eventType === key} onClick={() => change('eventType', target.eventType === key ? 'all' : key)}>{text}</button>
+          ))}
+          {(view === 'overview' || view === 'financing') && ROUNDS.filter(([key]) => key !== 'all').map(([key, text]) => (
             <button key={key} type="button" className={`m-filter-opt${target.round === key ? ' m-filter-opt-on' : ''}`}
               aria-pressed={target.round === key} onClick={() => change('round', target.round === key ? 'all' : key)}>{text}</button>
+          ))}
+          {view === 'ipo' && LISTING_MARKETS.filter(([key]) => key !== 'all').map(([key, text]) => (
+            <button key={key} type="button" className={`m-filter-opt${target.listingMarket === key ? ' m-filter-opt-on' : ''}`}
+              aria-pressed={target.listingMarket === key} onClick={() => change('listingMarket', target.listingMarket === key ? 'all' : key)}>{text}</button>
+          ))}
+          {view === 'ma' && EVENT_SUBTYPES.filter(([key]) => key !== 'all').map(([key, text]) => (
+            <button key={key} type="button" className={`m-filter-opt${target.eventSubtype === key ? ' m-filter-opt-on' : ''}`}
+              aria-pressed={target.eventSubtype === key} onClick={() => change('eventSubtype', target.eventSubtype === key ? 'all' : key)}>{text}</button>
+          ))}
+          {(view === 'ipo' || view === 'ma') && (view === 'ma' ? MA_STATUSES : IPO_STATUSES).filter(([key]) => key !== 'all').map(([key, text]) => (
+            <button key={key} type="button" className={`m-filter-opt${target.status === key ? ' m-filter-opt-on' : ''}`}
+              aria-pressed={target.status === key} onClick={() => change('status', target.status === key ? 'all' : key)}>{text}</button>
           ))}
         </div>
       </div>
@@ -245,12 +299,16 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
         <FilterSelect label="题材板块" value={filters.track} options={TRACKS.map((track) => [track, track] as const)} onChange={(value) => update('track', value)} />
         <FilterSelect label="市场" value={filters.mkt} options={MARKETS} onChange={(value) => update('mkt', value as ResearchFilters['mkt'])} />
         <FilterSelect label="时间范围" value={filters.period} options={PERIODS} onChange={(value) => update('period', value as ResearchFilters['period'])} />
-        <FilterSelect label="轮次" value={filters.round} options={ROUNDS} onChange={(value) => update('round', value as ResearchFilters['round'])} />
+        <FilterSelect label="交易类型" value={filters.eventType ?? 'all'} options={EVENT_TYPES} onChange={(value) => update('eventType', value as ResearchFilters['eventType'])} />
+        {(view === 'overview' || view === 'financing') && <FilterSelect label="轮次" value={filters.round} options={ROUNDS} onChange={(value) => update('round', value as ResearchFilters['round'])} />}
+        {view === 'ipo' && <FilterSelect label="上市市场" value={filters.listingMarket ?? 'all'} options={LISTING_MARKETS} onChange={(value) => update('listingMarket', value as ResearchFilters['listingMarket'])} />}
+        {view === 'ma' && <FilterSelect label="事件子类型" value={filters.eventSubtype ?? 'all'} options={EVENT_SUBTYPES} onChange={(value) => update('eventSubtype', value as ResearchFilters['eventSubtype'])} />}
+        {(view === 'ipo' || view === 'ma') && <FilterSelect label="交易进程" value={filters.status ?? 'all'} options={view === 'ma' ? MA_STATUSES : IPO_STATUSES} onChange={(value) => update('status', value as ResearchFilters['status'])} />}
         <FilterSelect label="金额范围" value={filters.amount} options={AMOUNTS} onChange={(value) => update('amount', value as ResearchFilters['amount'])} />
         <FilterSelect label="金额口径" value={filters.disclosure} options={DISCLOSURES} onChange={(value) => update('disclosure', value as ResearchFilters['disclosure'])} />
         <FilterSelect label="排序" value={filters.sort} options={SORTS} onChange={(value) => update('sort', value as ResearchFilters['sort'])} />
         <span className="deal-result-count">{all.length} 条</span>
-        <span className="deal-list-meta deal-list-meta-desktop">≈ ${(totalUSDm / 1000).toFixed(1)}B · 截至 {DATA_ASOF}</span>
+        <span className="deal-list-meta deal-list-meta-desktop">{totalMeta}</span>
       </div>
 
       <div className="deal-mobile-actions">
@@ -277,21 +335,31 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
       )}
 
       <div className="deal-list-meta deal-list-meta-mobile">
-        <span>≈ ${(totalUSDm / 1000).toFixed(1)}B · 截至 {DATA_ASOF}</span>
+        <span>{mobileTotalMeta}</span>
       </div>
       <div className="thead">
         <span className="c-date">日期</span><span className="c-co">公司</span>
-        <span className="c-mkt">市场</span><span className="c-round">轮次</span>
-        <span className="c-theme">题材板块</span><span className="c-amt">融资金额</span><span className="c-val">本轮估值</span>
+        <span className="c-mkt">{view === 'ipo' ? '上市市场' : '市场'}</span><span className="c-round">{view === 'ma' ? '子类型' : view === 'ipo' ? '进程' : '轮次 / 事件'}</span>
+        <span className="c-theme">题材板块</span><span className="c-amt">{view === 'ipo' ? '发行募资' : view === 'ma' ? '公告对价 / 确定付款' : view === 'overview' ? '主金额' : '融资金额'}</span><span className="c-val">{view === 'ipo' ? '交易所 / 代码' : view === 'ma' ? '对手方' : view === 'overview' ? '估值 / 进程 / 对手方' : '本轮估值'}</span>
       </div>
       <div className="tbody">
         {rows.length === 0 && <div className="deal-empty">没有符合当前条件的记录</div>}
         {rows.map((deal) => {
+          const eventType = dealEventType(deal);
           const valuation = dealValuation(deal);
           const valueText = `${valuation.short}${valuation.estimated ? '*' : ''}`;
           // 表格只显示金额主值；括号内的口径注释（老股转让、多轮合计等）仅详情保留
-          const amountText = splitTrailingNote(formatMoney(deal.amt)).main;
-          const barWidth = Math.max(1.5, (countedAmount(deal) / maxRowUSDm) * 100);
+          const amountText = splitTrailingNote(eventAmountDisplay(deal).text).main;
+          const mobileAmountText = eventType === 'financing' ? amountText : compactEventAmount(deal);
+          const barWidth = Math.max(1.5, (eventAmountUSDm(deal) / maxRowUSDm) * 100);
+          const marketText = view === 'ipo' && eventType === 'ipo' ? listingMarketLabel(deal.listingMarket) : deal.mkt;
+          const roundText = eventType === 'ma' ? maSubtypeLabel(deal.eventSubtype) : eventType === 'ipo' && view === 'ipo' ? eventStatusLabel(deal) : deal.round;
+          const trailingText = eventType === 'ipo'
+            ? `${deal.exchange ?? '未披露'}${deal.ticker ? ` / ${deal.ticker}` : ''}`
+            : eventType === 'ma' ? deal.counterparty ?? '未披露' : valueText;
+          const mobileTrailing = eventType === 'ipo'
+            ? `${listingMarketLabel(deal.listingMarket)} · ${eventStatusLabel(deal)}`
+            : eventType === 'ma' ? `${eventStatusLabel(deal)} · ${deal.counterparty ?? '未披露'}` : `估值 ${valueText}`;
           return (
             <div key={deal.id} className={`trow${selected === deal.id ? ' trow-on' : ''}`} data-theme-filter-keep
               role="button" tabIndex={0} aria-label={`查看 ${deal.co} ${deal.round} 交易详情`}
@@ -300,21 +368,21 @@ export default function DealsPanel({ onSelect, selected, filters, setFilters, on
               }}>
               <span className="c-date" style={{ color: GRAY }}>{dealDateLabel(deal)}</span>
               <span className="c-co ellipsis" style={{ color: IVORY }}>{deal.co}</span>
-              <span className="c-mkt" style={{ color: GRAY }}>{deal.mkt}</span>
-              <span className="c-round ellipsis" style={{ color: IVORY }}>{deal.round}</span>
+              <span className="c-mkt" style={{ color: GRAY }}>{marketText}</span>
+              <span className="c-round ellipsis" style={{ color: IVORY }}>{roundText}</span>
               <span className="c-theme ellipsis">{themeLabel(deal)}</span>
               <span className="c-amt num ellipsis" style={{ color: IVORY }}>{amountText}<AmountBadge deal={deal} /></span>
-              <span className="c-val num ellipsis" style={{ color: valuation.estimated ? IVORY : GOLD }}>{valueText}</span>
+              <span className="c-val num ellipsis" style={{ color: eventType === 'financing' && valuation.estimated ? IVORY : GOLD }}>{trailingText}</span>
               <div className="trow-m">
                 <div className="trow-m-main">
                   <span className="trow-m-co ellipsis" style={{ color: IVORY }}>{deal.co}</span>
-                  <span className="trow-m-amt" style={{ color: IVORY }}>{amountText}<AmountBadge deal={deal} /></span>
+                  <span className="trow-m-amt" style={{ color: IVORY }}>{mobileAmountText}<AmountBadge deal={deal} /></span>
                 </div>
                 <div className="trow-m-meta">
-                  <span className="trow-m-round">{deal.round}</span><span className="trow-m-sep">·</span>
+                  <span className="trow-m-round">{roundText}</span><span className="trow-m-sep">·</span>
                   <span className="trow-m-theme ellipsis">{themeLabel(deal)}</span><span className="trow-m-sep">·</span>
                   <span className="trow-m-date">{dealDateLabel(deal).slice(5)}</span>
-                  <span className={`trow-m-val${valuation.estimated ? ' trow-m-val-est' : ''}`}>估值 {valueText}</span>
+                  <span className={`trow-m-val${eventType === 'financing' && valuation.estimated ? ' trow-m-val-est' : ''}`}>{mobileTrailing}</span>
                 </div>
                 <span className="trow-amtbar" aria-hidden="true"><i style={{ width: `${barWidth}%` }} /></span>
               </div>

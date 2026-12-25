@@ -2,11 +2,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronUp, DollarSign, Filter, Landmark, Megaphone, Search } from 'lucide-react';
-import { DEALS, DATA_ASOF, dealDateLabel, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, dealDir, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
+import { DEALS, DATA_ASOF, dealDateLabel, dealEventType, dealValuation, histValuation, priorHistory, formatMoney, dealTheme, dealDir, themeLabel, splitTrailingNote, type Deal } from '../lib/universe';
 import {
   quarterly, byTheme, byScienceDir, topInvestors, totalUSDm, roundThemeMix, weekGlance,
   weekThemeHeat, changeHeatLevel, type ThemeHeat, type HeatTrend,
-  amountStatus, countedAmount, statisticDeals, analyticsSnapshot,
+  amountStatus, countedAmount, statisticDeals, analyticsSnapshot, eventAmountUSDm, transactionWeekGlance,
 } from '../lib/stats';
 import { DEFAULT_RESEARCH_FILTERS, type ResearchFilters } from '../lib/research';
 import { moneyShort, weeklyTickerArticles } from '../lib/weekly';
@@ -15,6 +15,9 @@ import { useIsMobile } from '../lib/useIsMobile';
 import { shieldNextClick } from '../lib/overlayDismiss';
 import { InfoTip } from './InfoTip';
 import ResponsiveSelect from './ResponsiveSelect';
+import { eventStatusLabel, listingMarketLabel, maSubtypeLabel, WORKBENCH_LABELS, type WorkbenchView } from '../lib/workbench';
+import { eventAmountDisplay } from '../lib/eventDisplay';
+import { WorkbenchNav } from './WorkbenchNav';
 
 // ═══ 四维统计 ═══════════════════════════════════════════════════════════════
 export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, setFilters }: {
@@ -35,7 +38,7 @@ export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, s
   const [roundMetric, setRoundMetric] = useState<'count' | 'amount'>('count');
   const roundRows = useMemo(() => {
     if (roundRange === 'all') return statsRows;
-    const end = DEALS.reduce((latest, deal) => deal.date > latest ? deal.date : latest, '');
+    const end = statisticDeals(DEALS).reduce((latest, deal) => deal.date > latest ? deal.date : latest, '');
     const date = new Date(`${end}T00:00:00Z`);
     date.setUTCMonth(date.getUTCMonth() - (roundRange === '1y' ? 12 : 6));
     const start = date.toISOString().slice(0, 10);
@@ -290,15 +293,17 @@ function ThemeHeatStrip({ themes, active, counts, onSelect }: {
   );
 }
 
-export function WeekGlanceCard({ onSelect, filter, rows = DEALS, onTheme, onOpenArticle, onOpenArticles }: {
+export function WeekGlanceCard({ onSelect, filter, rows = DEALS, view, onViewChange, onTheme, onOpenArticle, onOpenArticles }: {
   onSelect: (d: Deal) => void;
   filter: string;
   rows?: Deal[];
+  view: WorkbenchView;
+  onViewChange: (view: WorkbenchView) => void;
   onTheme: (t: string) => void;
   onOpenArticle: (id: string) => void;
   onOpenArticles: () => void;
 }) {
-  const g = useMemo(() => weekGlance(rows), [rows]);
+  const g = useMemo(() => transactionWeekGlance(rows, view === 'overview' ? 'all' : view), [rows, view]);
   const heat = useMemo(() => weekThemeHeat(), []);
   const heatCounts = useMemo(() => {
     const market = weekGlance();
@@ -344,11 +349,20 @@ export function WeekGlanceCard({ onSelect, filter, rows = DEALS, onTheme, onOpen
   const dmy = (iso: string) => iso.slice(5).replace('-', '/');
   const active = ticker[Math.min(tickIndex, Math.max(0, ticker.length - 1))];
   const ActiveIcon = active ? (WEEK_TICKER_ICONS[active.kind] ?? Megaphone) : Megaphone;
+  const topDealMeta = topDeal
+    ? view === 'ipo' ? eventStatusLabel(topDeal)
+      : view === 'ma' ? `${maSubtypeLabel(topDeal.eventSubtype)} · ${topDeal.counterparty ?? '未披露'}`
+        : topDeal.round
+    : '';
+  const topDealAmount = topDeal ? (view === 'financing' ? countedAmount(topDeal) : eventAmountUSDm(topDeal)) : 0;
   return (
     <section className="section week-band" aria-labelledby="week-title">
       <div className="week-head">
-        <h2 id="week-title" className="week-title">SUMMARY</h2>
-        <span className="week-range">{dmy(g.weekStart)}–{dmy(g.weekEnd)}</span>
+        <div className="week-heading">
+          <h2 id="week-title" className="week-title">SUMMARY</h2>
+          <span className="week-range">{dmy(g.weekStart)}–{dmy(g.weekEnd)}</span>
+        </div>
+        <WorkbenchNav view={view} onChange={onViewChange} />
       </div>
       {active && (
         <div
@@ -385,21 +399,94 @@ export function WeekGlanceCard({ onSelect, filter, rows = DEALS, onTheme, onOpen
             <span className="week-value-txt">{g.count} 笔</span>
             <TrendArrow dir={trendDir(g.count, g.prevCount)} pct={weekChangePct(g.count, g.prevCount)} />
           </span>
+          {view === 'overview' && <span className="week-sub">融资统计样本 + IPO + 收并购</span>}
         </div>
-        <div className="week-card">
-          <span className="week-label">交易金额 <span className="amount-badge amount-estimated">含估算</span></span>
-          <span className="week-value week-value-trend">
-            <span className="week-value-txt">≈{moneyShort(g.usdM)}</span>
-            <TrendArrow dir={trendDir(g.usdM, g.prevUsdM)} pct={weekChangePct(g.usdM, g.prevUsdM)} />
-          </span>
-          <span className="week-sub">中位数 {moneyShort(g.medianUsdM)}</span>
-        </div>
-        <div className="week-card">
-          <span className="week-label">剔除最大单笔后金额</span>
-          <span className="week-value">≈{moneyShort(g.exMaxUsdM)}</span>
-          <span className="week-sub">Top1 {Math.round(g.top1Share * 100)}% · Top5 {Math.round(g.top5Share * 100)}%</span>
-        </div>
-        {topDeal && (
+        {view === 'overview' && (
+          <>
+            <div className="week-card">
+              <span className="week-label">股权融资 <span className="amount-badge amount-estimated">含估算</span></span>
+              <span className="week-value week-value-trend">
+                <span className="week-value-txt">≈{moneyShort(g.usdM)}</span>
+                <TrendArrow dir={trendDir(g.usdM, g.prevUsdM)} pct={weekChangePct(g.usdM, g.prevUsdM)} />
+              </span>
+              <span className="week-sub">中位数 {moneyShort(g.medianUsdM)}</span>
+            </div>
+            <div className="week-card">
+              <span className="week-label">IPO 发行募资</span>
+              <span className="week-value week-value-trend">
+                <span className="week-value-txt">≈{moneyShort(g.ipoUsdM)}</span>
+                <TrendArrow dir={trendDir(g.ipoUsdM, g.prevIpoUsdM)} pct={weekChangePct(g.ipoUsdM, g.prevIpoUsdM)} />
+              </span>
+              <span className="week-sub">{g.inProgressCount} 笔进程中</span>
+            </div>
+            <div className="week-card">
+              <span className="week-label">公司并购公告对价</span>
+              <span className="week-value week-value-trend">
+                <span className="week-value-txt">≈{moneyShort(g.companyMaUsdM)}</span>
+                <TrendArrow dir={trendDir(g.companyMaUsdM, g.prevCompanyMaUsdM)} pct={weekChangePct(g.companyMaUsdM, g.prevCompanyMaUsdM)} />
+              </span>
+              <span className="week-sub">资产/BD {moneyShort(g.assetMaUsdM)} 另列</span>
+            </div>
+          </>
+        )}
+        {view === 'financing' && (
+          <>
+            <div className="week-card">
+              <span className="week-label">交易金额 <span className="amount-badge amount-estimated">含估算</span></span>
+              <span className="week-value week-value-trend">
+                <span className="week-value-txt">≈{moneyShort(g.usdM)}</span>
+                <TrendArrow dir={trendDir(g.usdM, g.prevUsdM)} pct={weekChangePct(g.usdM, g.prevUsdM)} />
+              </span>
+              <span className="week-sub">中位数 {moneyShort(g.medianUsdM)}</span>
+            </div>
+            <div className="week-card">
+              <span className="week-label">剔除最大单笔后金额</span>
+              <span className="week-value">≈{moneyShort(g.exMaxUsdM)}</span>
+              <span className="week-sub">Top1 {Math.round(g.top1Share * 100)}% · Top5 {Math.round(g.top5Share * 100)}%</span>
+            </div>
+          </>
+        )}
+        {view === 'ipo' && (
+          <>
+            <div className="week-card">
+              <span className="week-label">IPO 发行募资</span>
+              <span className="week-value week-value-trend">
+                <span className="week-value-txt">≈{moneyShort(g.ipoUsdM)}</span>
+                <TrendArrow dir={trendDir(g.ipoUsdM, g.prevIpoUsdM)} pct={weekChangePct(g.ipoUsdM, g.prevIpoUsdM)} />
+              </span>
+              <span className="week-sub">仅已定价 / 已上市计入</span>
+            </div>
+            <div className="week-card">
+              <span className="week-label">进程中</span>
+              <span className="week-value week-value-trend">
+                <span className="week-value-txt">{g.inProgressCount} 笔</span>
+                <TrendArrow dir={trendDir(g.inProgressCount, g.prevInProgressCount)} pct={weekChangePct(g.inProgressCount, g.prevInProgressCount)} />
+              </span>
+              <span className="week-sub">递表 / 聆讯 / 招股等</span>
+            </div>
+          </>
+        )}
+        {view === 'ma' && (
+          <>
+            <div className="week-card">
+              <span className="week-label">公司并购公告对价</span>
+              <span className="week-value week-value-trend">
+                <span className="week-value-txt">≈{moneyShort(g.companyMaUsdM)}</span>
+                <TrendArrow dir={trendDir(g.companyMaUsdM, g.prevCompanyMaUsdM)} pct={weekChangePct(g.companyMaUsdM, g.prevCompanyMaUsdM)} />
+              </span>
+              <span className="week-sub">不含资产 / 管线 BD</span>
+            </div>
+            <div className="week-card">
+              <span className="week-label">资产 / BD 确定付款</span>
+              <span className="week-value week-value-trend">
+                <span className="week-value-txt">≈{moneyShort(g.assetMaUsdM)}</span>
+                <TrendArrow dir={trendDir(g.assetMaUsdM, g.prevAssetMaUsdM)} pct={weekChangePct(g.assetMaUsdM, g.prevAssetMaUsdM)} />
+              </span>
+              <span className="week-sub">里程碑与潜在总额另列</span>
+            </div>
+          </>
+        )}
+        {view !== 'overview' && topDeal && (
           <button
             type="button"
             className="week-card week-card-btn"
@@ -408,13 +495,13 @@ export function WeekGlanceCard({ onSelect, filter, rows = DEALS, onTheme, onOpen
             <span className="week-label">
               最大单笔<ChevronRight size={12} strokeWidth={1.8} className="week-arrow" aria-hidden="true" />
             </span>
-            <span className="week-value">{moneyShort(countedAmount(topDeal))}</span>
-            <span className="week-sub">{topDeal.co} · {topDeal.round}</span>
+            <span className="week-value">{moneyShort(topDealAmount)}</span>
+            <span className="week-sub">{topDeal.co} · {topDealMeta}</span>
           </button>
         )}
-        {!topDeal && <div className="week-card"><span className="week-label">最大单笔</span><span className="week-value">—</span></div>}
+        {view !== 'overview' && !topDeal && <div className="week-card"><span className="week-label">最大单笔</span><span className="week-value">—</span></div>}
       </div>
-      <ThemeHeatStrip themes={heat} active={filter} counts={heatCounts} onSelect={onTheme} />
+      {(view === 'overview' || view === 'financing') && <ThemeHeatStrip themes={heat} active={filter} counts={heatCounts} onSelect={onTheme} />}
     </section>
   );
 }
@@ -685,15 +772,37 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
     );
   }
   const v = dealValuation(deal);
-  const amtFmt = formatMoney(deal.amt);
+  const displayAmount = eventAmountDisplay(deal);
+  const amtFmt = displayAmount.text;
   const amtParts = splitTrailingNote(amtFmt);
   const status = amountStatus(deal);
-  const plainUsd = `$${countedAmount(deal)}M`;
+  const plainUsd = displayAmount.usdM === null ? '' : `$${displayAmount.usdM}M`;
   const amtSub = `≈${plainUsd}`;
   // 与下方 ≈$xxxM 重复的币种换算注释不重复挂图标；其余口径一律收进 ⓘ 气泡
   const amtNote = amtParts.main === plainUsd ? amtParts.note : undefined;
   const roundParts = splitTrailingNote(deal.round);
   const valNote = v.estimated ? undefined : splitTrailingNote(v.text).note;
+  const eventType = dealEventType(deal);
+  const amountLabel = eventType === 'ipo' ? 'IPO 发行募资' : eventType === 'ma' ? '公告对价 / 确定付款' : '融资金额';
+  const usdDetail = (value?: number) => value === undefined ? '未披露' : formatMoney(`$${value.toFixed(1)}M`);
+  const eventTerms = eventType === 'ipo' ? [
+    ['上市市场', listingMarketLabel(deal.listingMarket)],
+    ['交易所 / 代码', `${deal.exchange ?? '未披露'}${deal.ticker ? ` / ${deal.ticker}` : ''}`],
+    ['交易进程', eventStatusLabel(deal)],
+    ['上市市值', deal.listingMarketCap ?? '未披露'],
+  ] : eventType === 'ma' ? [
+    ['事件子类型', maSubtypeLabel(deal.eventSubtype)],
+    ['交易进程', eventStatusLabel(deal)],
+    ['交易对手方', deal.counterparty ?? '未披露'],
+    ['标的资产 / 管线', deal.targetAsset ?? '公司股权 / 控制权'],
+    ['首付款', usdDetail(deal.upfrontUSDm)],
+    ['确定近期付款', usdDetail(deal.nearTermUSDm)],
+    ['或有里程碑', usdDetail(deal.milestoneUSDm)],
+    ['潜在总额（另列）', usdDetail(deal.potentialTotalUSDm)],
+    ['现金 / 股票对价', `${usdDetail(deal.cashUSDm)} / ${usdDetail(deal.stockUSDm)}`],
+    ['销售分成', deal.royalties ?? '未披露'],
+    ['权益地区', deal.territories?.join('、') || '未披露'],
+  ] : [];
   return (
     <div className="panel detail">
       <div className="detail-co">{deal.co}</div>
@@ -706,24 +815,38 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
       </div>
       <div className="detail-figures">
         <div className="dfig">
-          <div className="dfig-label">融资金额 <span className={`amount-badge amount-${status}`}>{status === 'disclosed' ? '公开披露' : status === 'estimated' ? '估算' : '未披露'}</span></div>
+          <div className="dfig-label">{amountLabel} <span className={`amount-badge amount-${status}`}>{status === 'disclosed' ? '公开披露' : status === 'estimated' ? '估算' : '未披露'}</span></div>
           <div className="dfig-val">
             {amtParts.main}
             {amtNote && <InfoTip small label="融资金额口径">{amtNote}</InfoTip>}
           </div>
-          {status !== 'undisclosed' && amtParts.main !== plainUsd && <div className="dfig-sub">{amtSub}</div>}
+          {displayAmount.usdM !== null && status !== 'undisclosed' && amtParts.main !== plainUsd && <div className="dfig-sub">{amtSub}</div>}
         </div>
-        <div className="dfig">
-          <div className="dfig-label">本轮估值</div>
-          <div className="dfig-val dfig-val-bold" style={{ color: v.estimated ? IVORY : GOLD }}>
-            {v.short}
-            {valNote && <InfoTip small label="本轮估值口径">{valNote}</InfoTip>}
+        {eventType === 'financing' ? (
+          <div className="dfig">
+            <div className="dfig-label">本轮估值</div>
+            <div className="dfig-val dfig-val-bold" style={{ color: v.estimated ? IVORY : GOLD }}>
+              {v.short}
+              {valNote && <InfoTip small label="本轮估值口径">{valNote}</InfoTip>}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="dfig">
+            <div className="dfig-label">{eventType === 'ipo' ? '发行价格' : '潜在总额（非确定付款）'}</div>
+            <div className="dfig-val dfig-val-bold" style={{ color: GOLD }}>
+              {eventType === 'ipo' ? deal.offerPrice ?? '未披露' : usdDetail(deal.potentialTotalUSDm)}
+            </div>
+          </div>
+        )}
       </div>
+      {eventTerms.length > 0 && (
+        <div className="event-terms" aria-label="事件条款">
+          {eventTerms.map(([label, value]) => <div className="event-term" key={label}><span>{label}</span><strong>{value}</strong></div>)}
+        </div>
+      )}
       <div className="dsec">
-        <div className="dsec-label">本轮参与机构</div>
-        <div className="dsec-body">{deal.investors}</div>
+        <div className="dsec-label">{eventType === 'financing' ? '本轮参与机构' : eventType === 'ipo' ? '发行与上市说明' : '交易方与条款说明'}</div>
+        <div className="dsec-body">{eventType === 'ma' ? [deal.counterparty, deal.investors].filter(Boolean).join(' · ') : deal.investors}</div>
       </div>
       <div className="dsec">
         <div className="dsec-label">项目发展情况</div>
@@ -735,7 +858,7 @@ export function DetailPanel({ deal }: { deal: Deal | null }) {
           </div>
         )}
       </div>
-      <HistorySection deal={deal} />
+      {(eventType !== 'ma' || (deal.hist?.length ?? 0) > 0) && <HistorySection deal={deal} />}
       <div className="dsec">
         <div className="dsec-label">数据来源链接</div>
         {deal.links.length === 0 && <div className="dsec-body" style={{ color: GRAY }}>暂无公开链接（统计口径样本）</div>}
@@ -804,38 +927,57 @@ function HistorySection({ deal }: { deal: Deal }) {
 }
 
 // ═══ 数据源说明 ══════════════════════════════════════════════════════════════
-export function DataSourcePanel() {
+export function DataSourcePanel({ view = 'overview', rows = DEALS }: { view?: WorkbenchView; rows?: Deal[] }) {
   const included = statisticDeals().length;
+  const ipoCount = DEALS.filter((deal) => dealEventType(deal) === 'ipo').length;
+  const maCount = DEALS.filter((deal) => dealEventType(deal) === 'ma').length;
+  const formalIpo = rows.filter((deal) => dealEventType(deal) === 'ipo' && (deal.status === 'priced' || deal.status === 'listed'));
+  const activeMa = rows.filter((deal) => dealEventType(deal) === 'ma' && deal.status !== 'terminated');
+  const companyMaUSDm = activeMa.filter((deal) => ['company_acquisition', 'merger'].includes(deal.eventSubtype ?? ''))
+    .reduce((sum, deal) => sum + eventAmountUSDm(deal), 0);
+  const assetMaUSDm = activeMa.filter((deal) => !['company_acquisition', 'merger'].includes(deal.eventSubtype ?? ''))
+    .reduce((sum, deal) => sum + eventAmountUSDm(deal), 0);
+  const currentMetric = view === 'ipo'
+    ? `正式 IPO ${formalIpo.length} 笔 · 发行募资 ${formatMoney(`$${formalIpo.reduce((sum, deal) => sum + eventAmountUSDm(deal), 0).toFixed(1)}M`)}`
+    : view === 'ma'
+      ? `活跃收并购 ${activeMa.length} 笔 · 公司对价 ${formatMoney(`$${companyMaUSDm.toFixed(1)}M`)} · 资产/BD ${formatMoney(`$${assetMaUSDm.toFixed(1)}M`)}`
+      : view === 'financing'
+        ? `融资统计样本 ${statisticDeals(rows).length} 笔`
+        : '各类型金额独立汇总，不跨类型混算';
   return (
     <div className="panel detail">
       <div className="dsec">
+        <div className="dsec-label">当前视图 · {WORKBENCH_LABELS[view]}</div>
+        <div className="dsec-body">当前筛选 <b style={{ color: GOLD }}>{rows.length}</b> 条原始事件 · {currentMetric}</div>
+      </div>
+      <div className="dsec">
         <div className="dsec-label">数据集</div>
         <div className="dsec-body">
-          保留 <b style={{ color: GOLD }}>{DEALS.length}</b> 条原始记录 · {included} 条计入统计 · 统计覆盖中国 / 美国
+          保留 <b style={{ color: GOLD }}>{DEALS.length}</b> 条原始事件 · 股权融资统计样本 {included} 条 · IPO {ipoCount} 条 · 收并购 / BD {maCount} 条
         </div>
       </div>
       <div className="dsec">
         <div className="dsec-label">更新机制</div>
         <div className="dsec-body">
-          数据截止 <b style={{ color: GOLD }}>{DATA_ASOF}</b> · 每次更新同步 DEAL FLOW 与 ANALYTICS，周日同步 SUMMARY：捕捉新披露融资交易并复核既有样本进展，仅收录有可验证公开报道链接的交易。
+          数据截止 <b style={{ color: GOLD }}>{DATA_ASOF}</b> · 融资、IPO、收并购 / 资产与管线 BD 三条独立检索轨道同步 SUMMARY 周度指标、DEAL FLOW 和 ANALYTICS；行业动态仍仅周日撰稿。仅收录有可验证公开来源的事件。
         </div>
       </div>
       <div className="dsec">
         <div className="dsec-label">收录范围</div>
         <div className="dsec-body">
-          种子轮至 C轮，以及 <b style={{ color: GOLD }}>D轮及以后</b>（含 D/E/F/G…、D+/D1/D3、extension、Pre-IPO 等未上市后期轮次）；单笔公开披露口径 ≥ $1,000 万。不含上市 IPO/定增、纯债权融资。
+          股权融资：种子轮至 C轮，以及 <b style={{ color: GOLD }}>D轮及以后</b>（含 Pre-IPO 未上市后期轮次），单笔 ≥ $1,000 万；不含定增和纯债权。IPO：A股、港股、美股递表至上市进程，正式统计只计已定价 / 已上市。收并购：公司收购、合并、资产 / 产品 / 知识产权 / 管线权益收购及有明确权益转移的独家许可或选择权；排除纯合作、少数股权投资、传闻和仅洽谈。
         </div>
       </div>
       <div className="dsec">
         <div className="dsec-label">统计口径</div>
         <div className="dsec-body">
-          低于 $1,000 万、其他市场及上市 IPO 保留原始记录但不计入统计。未披露金额保留交易笔数、不计入金额；估算金额默认纳入并固定标记，可切换只看公开披露。合并轮次保留公告原称，无法确认的轮次标为待确认。
+          融资、IPO 募资、公司并购对价、资产 / BD 确定付款分别汇总，不跨类型混算。IPO 与收并购不套用 $10M 融资门槛。未披露金额保留笔数、金额计 0；BD 里程碑和潜在总额另列，不视为到账；非融资事件不使用融资额 ×10 推估值。
         </div>
       </div>
       <div className="dsec">
         <div className="dsec-label">来源口径</div>
         <div className="dsec-body">
-          公开融资披露、公司及投资方公告、公开媒体报道与微信公众号融资新闻（经搜狗微信检索）；每笔交易详情附具体报道/公告链接。D轮及以后与早期轮次同一口径；估值缺失时按融资额÷10%股比稀释推算投后，仅供量级参考。
+          监管与交易所文件、公司及交易双方公告、公开媒体报道与微信公众号新闻；每笔事件附具体链接。仅股权融资在估值缺失时按融资额÷10%股比稀释推算投后，仅供量级参考；IPO、并购和 BD 不使用该公式。
         </div>
       </div>
       <div className="dsec">
@@ -856,6 +998,7 @@ export function DataSourcePanel() {
           <span style={{ color: GOLD }}>▸ </span>Fierce Biotech / Fierce Healthcare 融资追踪 / BioBucks / PR Newswire / Business Wire<br />
           <span style={{ color: GOLD }}>▸ </span>TechCrunch / Crunchbase News / FinSMEs<br />
           <span style={{ color: GOLD }}>▸ </span>36氪 / 投资界 / 亿欧 / 新浪财经 / 新华报业 等
+          <br /><span style={{ color: GOLD }}>▸ </span>SEC / 港交所 / 上交所 / 深交所 / 北交所及公司并购、许可公告
         </div>
       </div>
     </div>

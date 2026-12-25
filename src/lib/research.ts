@@ -1,17 +1,30 @@
 import {
   dealDateLabel,
+  dealEventSubtype,
+  dealEventType,
   dealTheme,
   themeLabel,
   type Deal,
+  type DealEventSubtype,
+  type DealEventType,
+  type DealStatus,
+  type ListingMarket,
 } from './universe';
 import {
   amountStatus,
   countedAmount,
+  disclosedCertainPaymentUSDm,
+  disclosedEventAmountUSDm,
+  eventAmountUSDm,
   roundBucket,
   type AmountStatus,
 } from './stats';
 
 export type ResearchMarket = '全部' | 'CN' | 'US';
+export type ResearchEventType = 'all' | DealEventType;
+export type ResearchEventSubtype = 'all' | DealEventSubtype;
+export type ResearchEventStatus = 'all' | DealStatus;
+export type ResearchListingMarket = 'all' | ListingMarket;
 export type ResearchPeriod = 'all' | '1m' | '3m' | '6m' | '1y';
 export type ResearchRound = 'all' | 'seed' | 'a' | 'b' | 'c' | 'd' | 'growth' | 'combined' | 'unknown';
 export type ResearchAmount = 'all' | '10-15' | '15-100' | '100+';
@@ -27,6 +40,11 @@ export interface ResearchFilters {
   amount: ResearchAmount;
   disclosure: ResearchDisclosure;
   sort: ResearchSort;
+  // 新增事件筛选均为可选，旧调用方构造的 ResearchFilters 无需补字段。
+  eventType?: ResearchEventType;
+  eventSubtype?: ResearchEventSubtype;
+  status?: ResearchEventStatus;
+  listingMarket?: ResearchListingMarket;
 }
 
 export const DEFAULT_RESEARCH_FILTERS: ResearchFilters = {
@@ -38,9 +56,21 @@ export const DEFAULT_RESEARCH_FILTERS: ResearchFilters = {
   amount: 'all',
   disclosure: 'all',
   sort: 'date-desc',
+  eventType: 'all',
+  eventSubtype: 'all',
+  status: 'all',
+  listingMarket: 'all',
 };
 
 const MARKETS: readonly ResearchMarket[] = ['全部', 'CN', 'US'];
+const EVENT_TYPES: readonly ResearchEventType[] = ['all', 'financing', 'ipo', 'ma'];
+const EVENT_SUBTYPES: readonly ResearchEventSubtype[] = [
+  'all', 'equity', 'company_acquisition', 'merger', 'asset_acquisition', 'pipeline_license', 'option_license',
+];
+const EVENT_STATUSES: readonly ResearchEventStatus[] = [
+  'all', 'announced', 'filed', 'hearing', 'offering', 'priced', 'listed', 'completed', 'terminated',
+];
+const LISTING_MARKET_FILTERS: readonly ResearchListingMarket[] = ['all', 'A_SHARE', 'HK', 'US'];
 const PERIODS: readonly ResearchPeriod[] = ['all', '1m', '3m', '6m', '1y'];
 const ROUNDS: readonly ResearchRound[] = ['all', 'seed', 'a', 'b', 'c', 'd', 'growth', 'combined', 'unknown'];
 const AMOUNTS: readonly ResearchAmount[] = ['all', '10-15', '15-100', '100+'];
@@ -89,7 +119,29 @@ const SORT_LABELS: Record<ResearchSort, string> = {
   'amount-asc': '金额由低到高',
 };
 
-export const RESEARCH_AMOUNT_RULE = 'amountUSDm 单位为百万美元；金额筛选与排序使用 countedAmount，区间均为左闭右开（100+ 为大于等于 100）；undisclosed 不进入金额带，CSV 中 amountUSDm 留空、JSON 中为 null。导出保留全部筛选结果，不再按统计样本资格排除交易。';
+const EVENT_TYPE_LABELS: Record<Exclude<ResearchEventType, 'all'>, string> = {
+  financing: '股权融资', ipo: 'IPO', ma: '收并购',
+};
+
+const EVENT_SUBTYPE_LABELS: Record<Exclude<ResearchEventSubtype, 'all'>, string> = {
+  equity: '股权融资',
+  company_acquisition: '公司收购',
+  merger: '合并',
+  asset_acquisition: '资产收购',
+  pipeline_license: '管线许可',
+  option_license: '选择权许可',
+};
+
+const EVENT_STATUS_LABELS: Record<Exclude<ResearchEventStatus, 'all'>, string> = {
+  announced: '已公告', filed: '已递表', hearing: '聆讯', offering: '招股',
+  priced: '已定价', listed: '已上市', completed: '已完成', terminated: '已终止',
+};
+
+const LISTING_MARKET_LABELS: Record<Exclude<ResearchListingMarket, 'all'>, string> = {
+  A_SHARE: 'A股', HK: '港股', US: '美股',
+};
+
+export const RESEARCH_AMOUNT_RULE = '金额单位为百万美元；金额筛选与排序使用类型化 eventAmountUSDm，区间均为左闭右开（100+ 为大于等于 100）；undisclosed 不进入金额带，CSV 留空、JSON 为 null。收并购只按确定对价/付款计算，里程碑和潜在总额另列；不同事件类型不跨类型合计。导出保留全部筛选结果，不按融资统计样本资格排除交易。';
 
 function choice<T extends string>(value: string | null, choices: readonly T[], fallback: T): T {
   return choices.find((item) => item === value) ?? fallback;
@@ -116,6 +168,10 @@ export function parseResearchFilters(search: string | URLSearchParams): Research
     amount: choice(params.get('amount'), AMOUNTS, DEFAULT_RESEARCH_FILTERS.amount),
     disclosure: choice(params.get('disclosure'), DISCLOSURES, DEFAULT_RESEARCH_FILTERS.disclosure),
     sort: choice(params.get('sort'), SORTS, DEFAULT_RESEARCH_FILTERS.sort),
+    eventType: choice(params.get('eventType'), EVENT_TYPES, DEFAULT_RESEARCH_FILTERS.eventType ?? 'all'),
+    eventSubtype: choice(params.get('eventSubtype'), EVENT_SUBTYPES, DEFAULT_RESEARCH_FILTERS.eventSubtype ?? 'all'),
+    status: choice(params.get('status'), EVENT_STATUSES, DEFAULT_RESEARCH_FILTERS.status ?? 'all'),
+    listingMarket: choice(params.get('listingMarket'), LISTING_MARKET_FILTERS, DEFAULT_RESEARCH_FILTERS.listingMarket ?? 'all'),
   };
 }
 
@@ -130,6 +186,10 @@ export function researchSearch(filters: ResearchFilters): string {
   if (filters.amount !== DEFAULT_RESEARCH_FILTERS.amount) params.set('amount', filters.amount);
   if (filters.disclosure !== DEFAULT_RESEARCH_FILTERS.disclosure) params.set('disclosure', filters.disclosure);
   if (filters.sort !== DEFAULT_RESEARCH_FILTERS.sort) params.set('sort', filters.sort);
+  if (filters.eventType && filters.eventType !== 'all') params.set('eventType', filters.eventType);
+  if (filters.eventSubtype && filters.eventSubtype !== 'all') params.set('eventSubtype', filters.eventSubtype);
+  if (filters.status && filters.status !== 'all') params.set('status', filters.status);
+  if (filters.listingMarket && filters.listingMarket !== 'all') params.set('listingMarket', filters.listingMarket);
   const search = params.toString();
   return search ? `?${search}` : '';
 }
@@ -152,8 +212,8 @@ function inTrack(d: Deal, track: string): boolean {
 
 function inAmountBand(d: Deal, amount: ResearchAmount): boolean {
   if (amount === 'all') return true;
-  const value = countedAmount(d);
-  // countedAmount 对 undisclosed 和无效金额返回 0，因此它们不会误入任何金额带。
+  const value = eventAmountUSDm(d);
+  // 类型化事件金额对 undisclosed 和无效金额返回 0，因此它们不会误入任何金额带。
   if (value <= 0) return false;
   switch (amount) {
     case '10-15': return value >= 10 && value < 15;
@@ -185,8 +245,8 @@ function compareDeals(a: Deal, b: Deal, sort: ResearchSort): number {
   switch (sort) {
     case 'date-asc': return dateAsc || idAsc;
     case 'date-desc': return dateDesc || idAsc;
-    case 'amount-asc': return countedAmount(a) - countedAmount(b) || dateDesc || idAsc;
-    case 'amount-desc': return countedAmount(b) - countedAmount(a) || dateDesc || idAsc;
+    case 'amount-asc': return eventAmountUSDm(a) - eventAmountUSDm(b) || dateDesc || idAsc;
+    case 'amount-desc': return eventAmountUSDm(b) - eventAmountUSDm(a) || dateDesc || idAsc;
   }
 }
 
@@ -203,7 +263,12 @@ export function filterDeals(
   return deals
     .filter((d) => {
       if (!inTrack(d, filters.track)) return false;
+      // mkt 始终是公司所属市场；港股只能通过 listingMarket 独立筛选，不并入 CN。
       if (filters.mkt !== '全部' && d.mkt !== filters.mkt && d.mkt !== 'CN/US') return false;
+      if (filters.eventType && filters.eventType !== 'all' && dealEventType(d) !== filters.eventType) return false;
+      if (filters.eventSubtype && filters.eventSubtype !== 'all' && dealEventSubtype(d) !== filters.eventSubtype) return false;
+      if (filters.status && filters.status !== 'all' && d.status !== filters.status) return false;
+      if (filters.listingMarket && filters.listingMarket !== 'all' && d.listingMarket !== filters.listingMarket) return false;
       if (start !== null && (d.date < start || d.date > end)) return false;
       if (filters.round !== 'all' && roundBucket(d) !== ROUND_BUCKETS[filters.round]) return false;
       if (!inAmountBand(d, filters.amount)) return false;
@@ -214,6 +279,19 @@ export function filterDeals(
           d.investors,
           ...d.inv,
           d.theme,
+          d.eventType ?? '',
+          dealEventType(d),
+          d.eventSubtype ?? '',
+          dealEventSubtype(d) ?? '',
+          d.eventKey ?? '',
+          d.status ?? '',
+          d.listingMarket ?? '',
+          d.exchange ?? '',
+          d.ticker ?? '',
+          d.counterparty ?? '',
+          d.targetAsset ?? '',
+          d.royalties ?? '',
+          ...(d.territories ?? []),
           dealTheme(d),
           themeLabel(d),
           d.dir ?? '',
@@ -237,6 +315,10 @@ export function researchChips(filters: ResearchFilters): string[] {
   if (filters.amount !== 'all') chips.push(`金额：${AMOUNT_LABELS[filters.amount]}`);
   if (filters.disclosure !== 'all') chips.push(`金额口径：${filters.disclosure === 'disclosed' ? '明确披露' : '估算'}`);
   if (filters.sort !== DEFAULT_RESEARCH_FILTERS.sort) chips.push(`排序：${SORT_LABELS[filters.sort]}`);
+  if (filters.eventType && filters.eventType !== 'all') chips.push(`事件：${EVENT_TYPE_LABELS[filters.eventType]}`);
+  if (filters.eventSubtype && filters.eventSubtype !== 'all') chips.push(`子类型：${EVENT_SUBTYPE_LABELS[filters.eventSubtype]}`);
+  if (filters.status && filters.status !== 'all') chips.push(`进程：${EVENT_STATUS_LABELS[filters.status]}`);
+  if (filters.listingMarket && filters.listingMarket !== 'all') chips.push(`上市市场：${LISTING_MARKET_LABELS[filters.listingMarket]}`);
   return chips;
 }
 
@@ -265,6 +347,28 @@ export interface DealExportRow {
   progress: string;
   sourceURLs: string[];
   site: string | null;
+  eventType: DealEventType;
+  eventSubtype: DealEventSubtype | null;
+  eventKey: string | null;
+  status: DealStatus | null;
+  eventAmountUSDm: number | null;
+  listingMarket: ListingMarket | null;
+  exchange: string | null;
+  ticker: string | null;
+  offerPrice: string | null;
+  listingMarketCap: string | null;
+  counterparty: string | null;
+  targetAsset: string | null;
+  considerationUSDm: number | null;
+  cashUSDm: number | null;
+  stockUSDm: number | null;
+  upfrontUSDm: number | null;
+  nearTermUSDm: number | null;
+  certainPaymentUSDm: number | null;
+  milestoneUSDm: number | null;
+  potentialTotalUSDm: number | null;
+  royalties: string | null;
+  territories: string[];
 }
 
 function exportRow(d: Deal): DealExportRow {
@@ -287,6 +391,28 @@ function exportRow(d: Deal): DealExportRow {
     progress: d.progress,
     sourceURLs: d.links.map((link) => link.url),
     site: d.site ?? null,
+    eventType: dealEventType(d),
+    eventSubtype: dealEventSubtype(d) ?? null,
+    eventKey: d.eventKey ?? null,
+    status: d.status ?? null,
+    eventAmountUSDm: disclosedEventAmountUSDm(d),
+    listingMarket: d.listingMarket ?? null,
+    exchange: d.exchange ?? null,
+    ticker: d.ticker ?? null,
+    offerPrice: d.offerPrice ?? null,
+    listingMarketCap: d.listingMarketCap ?? null,
+    counterparty: d.counterparty ?? null,
+    targetAsset: d.targetAsset ?? null,
+    considerationUSDm: d.considerationUSDm ?? null,
+    cashUSDm: d.cashUSDm ?? null,
+    stockUSDm: d.stockUSDm ?? null,
+    upfrontUSDm: d.upfrontUSDm ?? null,
+    nearTermUSDm: d.nearTermUSDm ?? null,
+    certainPaymentUSDm: disclosedCertainPaymentUSDm(d),
+    milestoneUSDm: d.milestoneUSDm ?? null,
+    potentialTotalUSDm: d.potentialTotalUSDm ?? null,
+    royalties: d.royalties ?? null,
+    territories: [...(d.territories ?? [])],
   };
 }
 
@@ -306,6 +432,11 @@ export function buildDealsCsv(
   const header = [
     'id', 'date', 'company', 'market', 'roundRaw', 'roundBucket', 'theme', 'direction',
     'amountRaw', 'amountStatus', 'amountUSDm', 'valuation', 'investors', 'progress', 'sourceURLs', 'site',
+    'eventType', 'eventSubtype', 'eventKey', 'status', 'eventAmountUSDm',
+    'listingMarket', 'exchange', 'ticker', 'offerPrice', 'listingMarketCap',
+    'counterparty', 'targetAsset', 'considerationUSDm', 'cashUSDm', 'stockUSDm',
+    'upfrontUSDm', 'nearTermUSDm', 'certainPaymentUSDm', 'milestoneUSDm',
+    'potentialTotalUSDm', 'royalties', 'territories',
   ];
   const lines = rows.map((d) => {
     const row = exportRow(d);
@@ -326,6 +457,28 @@ export function buildDealsCsv(
       row.progress,
       row.sourceURLs.join('\n'),
       row.site,
+      row.eventType,
+      row.eventSubtype,
+      row.eventKey,
+      row.status,
+      row.eventAmountUSDm,
+      row.listingMarket,
+      row.exchange,
+      row.ticker,
+      row.offerPrice,
+      row.listingMarketCap,
+      row.counterparty,
+      row.targetAsset,
+      row.considerationUSDm,
+      row.cashUSDm,
+      row.stockUSDm,
+      row.upfrontUSDm,
+      row.nearTermUSDm,
+      row.certainPaymentUSDm,
+      row.milestoneUSDm,
+      row.potentialTotalUSDm,
+      row.royalties,
+      row.territories.join('\n'),
     ].map(csvCell).join(',');
   });
   return `\uFEFF${[header.join(','), ...lines].join('\r\n')}`;

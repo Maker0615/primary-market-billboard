@@ -37,11 +37,25 @@ export function themeLabel(d: Pick<Deal, 'theme' | 'dir'>): string {
 
 export interface NewsLink { label: string; url: string }
 
+export const DEAL_EVENT_TYPES = ['financing', 'ipo', 'ma'] as const;
+export type DealEventType = typeof DEAL_EVENT_TYPES[number];
+export const DEAL_EVENT_SUBTYPES = [
+  'equity', 'company_acquisition', 'merger', 'asset_acquisition', 'pipeline_license', 'option_license',
+] as const;
+export type DealEventSubtype = typeof DEAL_EVENT_SUBTYPES[number];
+export const DEAL_STATUSES = [
+  'announced', 'filed', 'hearing', 'offering', 'priced', 'listed', 'completed', 'terminated',
+] as const;
+export type DealStatus = typeof DEAL_STATUSES[number];
+export const LISTING_MARKETS = ['A_SHARE', 'HK', 'US'] as const;
+export type ListingMarket = typeof LISTING_MARKETS[number];
+
 export interface HistRound {
   date: string;      // 融资时间：YYYY-MM（或仅年份 YYYY）
   round: string;     // 轮次，如 "种子轮" / "A轮" / "B+轮"
   amt: string;       // 原始披露币种金额（数据底稿保留，弹窗不展示）
   amtUSDm?: number;  // 折算美元（百万）；未披露估值时必有，用于按 10% 股比稀释推算
+  eventType?: DealEventType; // 缺省为 financing；非融资历史事件不得按股比稀释推算估值
   val?: string;      // 该轮公开披露估值，如 "$35亿" / "投前约$90亿"
   investors: string; // 领投与主要跟投机构，如 "GV、Kleiner Perkins领投"
   url?: string;      // 该轮次信息来源链接（点击轮次跳转）
@@ -56,15 +70,44 @@ export interface Deal {
   round: string;
   theme: Theme;
   dir?: DealDir;      // AI4S：AI制药 / 虚拟细胞 / 泛科学智能；Physical AI：robot-use-agent
+  eventType?: DealEventType;       // 旧数据缺省视为 financing；正式数据迁移可显式补齐
+  eventSubtype?: DealEventSubtype;
+  eventKey?: string;               // 稳定事件键，跨融资、IPO、收并购事件查重
+  status?: DealStatus;             // 交易进程，与 progress 原始文案并存
+  counterparty?: string;           // 收购方 / 合并方 / 资产受让方 / 被授权方
+  targetAsset?: string;            // 产品、管线、知识产权或其他资产
+  listingMarket?: ListingMarket;   // IPO 上市市场，HK 独立于公司所属 mkt
+  exchange?: string;
+  ticker?: string;
+  offerPrice?: string;
+  listingMarketCap?: string;
+  considerationUSDm?: number;      // 公司收购 / 合并的公告总对价
+  cashUSDm?: number;
+  stockUSDm?: number;
+  upfrontUSDm?: number;
+  nearTermUSDm?: number;           // 仅明确、非或有的近期付款
+  milestoneUSDm?: number;
+  potentialTotalUSDm?: number;     // 含或有里程碑，不并入确定付款
+  royalties?: string;
+  territories?: string[];
   amt: string;        // 披露口径金额
   amtUSDm: number;    // 折算美元（百万），用于统计
-  val?: string;       // 本轮估值（公开披露口径）；缺失时按股比稀释10%推算投后
+  val?: string;       // 本轮估值（公开披露口径）；仅融资缺失时按股比稀释10%推算投后
   inv: string[];    // 结构化机构名单（活跃机构统计用；空=未披露）
   investors: string;
   progress: string;
   links: NewsLink[];  // 数据来源的具体报道链接
   site?: string;      // 公司官网（如有，经核实）
   hist?: HistRound[]; // 历史融资（按时间从早到晚排列，轮次附来源链接）
+}
+
+/** 旧记录没有事件字段时仍是股权融资，不用 round 文案反推事件类型。 */
+export function dealEventType(d: Pick<Deal, 'eventType'>): DealEventType {
+  return d.eventType ?? 'financing';
+}
+
+export function dealEventSubtype(d: Pick<Deal, 'eventType' | 'eventSubtype'>): DealEventSubtype | undefined {
+  return d.eventSubtype ?? (dealEventType(d) === 'financing' ? 'equity' : undefined);
 }
 
 export const CNY_PER_USD = 7.2;
@@ -134,8 +177,11 @@ export function splitTrailingNote(s: string): { main: string; note?: string } {
 export function dealValuation(d: Deal): { text: string; short: string; estimated: boolean } {
   if (d.val) {
     const formatted = formatMoney(d.val);
-    const m = formatted.match(/[¥$][\d,\.]+[亿BM]?/);
+    const m = formatted.match(/[¥$][\d,.]+[亿BM]?/);
     return { text: formatted, short: m ? m[0] : formatted, estimated: false };
+  }
+  if (dealEventType(d) !== 'financing') {
+    return { text: '非股权融资事件不按股比稀释推算估值', short: '不适用', estimated: false };
   }
   if (d.amt.trim().startsWith('未披露')) {
     return { text: '本轮融资额与估值均未披露', short: '未披露', estimated: false };
@@ -150,6 +196,9 @@ export function dealValuation(d: Deal): { text: string; short: string; estimated
 // 只有该轮融资金额本身未披露（含仅有累计融资口径）时才无法推算。
 export function histValuation(h: HistRound): { text: string; estimated: boolean; unavailable?: boolean } {
   if (h.val) return { text: `估值 ${formatMoney(h.val)}`, estimated: false };
+  if (dealEventType(h) !== 'financing') {
+    return { text: '非融资事件不按融资额推算估值', estimated: false, unavailable: true };
+  }
   if (h.amtUSDm && h.amtUSDm > 0) {
     const postUSDm = h.amtUSDm * 10;
     const usd = postUSDm >= 1000 ? `≈$${(postUSDm / 1000).toFixed(1)}B` : `≈$${Math.round(postUSDm)}M`;

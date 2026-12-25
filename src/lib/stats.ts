@@ -2,6 +2,8 @@
 import {
   DEALS, DATA_ASOF, THEME_KEYS, type Deal, type Theme, dealTheme, dealDir, SCIENCE_DIRS,
   ROBOT_USE_AGENT_DIR, RUA_LABEL,
+  DEAL_STATUSES, dealEventType, dealEventSubtype,
+  type DealEventType, type DealEventSubtype, type DealStatus,
 } from './universe';
 
 // 自动化更新可在 data 层追加新机构官网；人工逐家核实的 INVESTOR_URLS 始终优先。
@@ -24,14 +26,89 @@ export function countedAmount(d: Pick<Deal, 'amt' | 'amtUSDm'>): number {
   return amountStatus(d) === 'undisclosed' || d.amtUSDm <= 0 ? 0 : d.amtUSDm;
 }
 
-function isActualIPO(round: string): boolean {
-  return /IPO/i.test(round) && !/Pre[-\s]?IPO/i.test(round);
+export const IPO_OFFICIAL_STATUSES = ['priced', 'listed'] as const satisfies readonly DealStatus[];
+export const IPO_IN_PROGRESS_STATUSES = ['announced', 'filed', 'hearing', 'offering'] as const satisfies readonly DealStatus[];
+
+export interface EventSampleOptions {
+  eventType?: DealEventType;
+  statuses?: readonly DealStatus[];
+  subtypes?: readonly DealEventSubtype[];
+}
+
+/** 通用事件分样：类型、进程、子类型均按结构化字段判断，缺省 eventType 兼容为 financing。 */
+export function eventSample(deals: readonly Deal[] = DEALS, options: EventSampleOptions = {}): Deal[] {
+  return deals.filter((d) => {
+    if (options.eventType && dealEventType(d) !== options.eventType) return false;
+    if (options.statuses && (!d.status || !options.statuses.includes(d.status))) return false;
+    if (options.subtypes) {
+      const subtype = dealEventSubtype(d);
+      if (!subtype || !options.subtypes.includes(subtype)) return false;
+    }
+    return true;
+  });
+}
+
+export function ipoDeals(deals: readonly Deal[] = DEALS, statuses?: readonly DealStatus[]): Deal[] {
+  return eventSample(deals, { eventType: 'ipo', statuses });
+}
+
+export function maDeals(deals: readonly Deal[] = DEALS, statuses?: readonly DealStatus[]): Deal[] {
+  return eventSample(deals, { eventType: 'ma', statuses });
+}
+
+export function isIPOStatisticDeal(d: Pick<Deal, 'eventType' | 'status'>): boolean {
+  return dealEventType(d) === 'ipo'
+    && !!d.status
+    && (IPO_OFFICIAL_STATUSES as readonly DealStatus[]).includes(d.status);
+}
+
+type EventAmountDeal = Pick<Deal,
+  'amt' | 'amtUSDm' | 'eventType' | 'eventSubtype' | 'considerationUSDm' | 'upfrontUSDm' | 'nearTermUSDm'
+>;
+
+function validAmount(value: number | undefined): number | null {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+}
+
+function compatibleDisclosedAmount(d: Pick<Deal, 'amt' | 'amtUSDm'>): number | null {
+  return amountStatus(d) === 'undisclosed' ? null : validAmount(d.amtUSDm);
+}
+
+/**
+ * 收并购确定对价的可空导出口径：公司交易取公告总对价；资产 / BD 只取 upfront + 明确非或有近期付款。
+ * 结构化字段存在时优先于兼容 amtUSDm，cash/stock、milestone、potentialTotal 均不重复累加。
+ */
+export function disclosedCertainPaymentUSDm(d: EventAmountDeal): number | null {
+  if (dealEventType(d) !== 'ma') return null;
+  const subtype = dealEventSubtype(d);
+  if (subtype === 'company_acquisition' || subtype === 'merger') {
+    return validAmount(d.considerationUSDm) ?? compatibleDisclosedAmount(d);
+  }
+  const upfront = validAmount(d.upfrontUSDm);
+  const nearTerm = validAmount(d.nearTermUSDm);
+  if (upfront !== null || nearTerm !== null) return (upfront ?? 0) + (nearTerm ?? 0);
+  return compatibleDisclosedAmount(d);
+}
+
+/** 统计用确定付款，未披露事件保留笔数、金额贡献为 0。 */
+export function certainPaymentUSDm(d: EventAmountDeal): number {
+  return disclosedCertainPaymentUSDm(d) ?? 0;
+}
+
+/** 各事件自己的主金额；调用方仍须先按 eventType/status 分样，禁止跨类型汇总。 */
+export function eventAmountUSDm(d: EventAmountDeal): number {
+  return dealEventType(d) === 'ma' ? certainPaymentUSDm(d) : countedAmount(d);
+}
+
+/** 导出用主金额：未披露保持 null，显式披露的 0 不伪造成未披露。 */
+export function disclosedEventAmountUSDm(d: EventAmountDeal): number | null {
+  return dealEventType(d) === 'ma' ? disclosedCertainPaymentUSDm(d) : compatibleDisclosedAmount(d);
 }
 
 /** 统计主样本不改变 DEAL FLOW 原始数据，只过滤统计口径外的记录。 */
-export function isStatisticDeal(d: Pick<Deal, 'mkt' | 'round' | 'amtUSDm'>): boolean {
+export function isStatisticDeal(d: Pick<Deal, 'mkt' | 'eventType' | 'amtUSDm'>): boolean {
   return (d.mkt === 'CN' || d.mkt === 'US' || d.mkt === 'CN/US')
-    && !isActualIPO(d.round)
+    && dealEventType(d) === 'financing'
     && d.amtUSDm >= 10;
 }
 
@@ -154,7 +231,7 @@ export function weekly(n: number, track = '全部板块', deals: readonly Deal[]
   return buckets;
 }
 
-// 实际 IPO 保留独立标签供 DEAL FLOW 使用，但不进入统计主样本，故不在统计桶顺序中。
+// IPO 保留独立标签供 DEAL FLOW 使用，但只由 eventType 识别，且不进入融资统计主样本。
 export const ROUND_ORDER = ['种子/天使轮', 'A轮', 'B轮', 'C轮', 'D轮及以后', '成长/战略轮', '合并轮次', '待确认'] as const;
 export type RoundBucket = typeof ROUND_ORDER[number] | 'IPO';
 export const ROUND_FILTERS = {
@@ -179,10 +256,10 @@ function letterRound(letter: string): RoundBucket {
   return 'D轮及以后';
 }
 
-export function roundBucket(d: Pick<Deal, 'round'>): RoundBucket {
+export function roundBucket(d: Pick<Deal, 'round' | 'eventType'>): RoundBucket {
+  if (dealEventType(d) === 'ipo') return 'IPO';
   const r = d.round.trim();
   if (/Pre[-\s]?IPO/i.test(r)) return 'D轮及以后';
-  if (isActualIPO(r)) return 'IPO';
   if (isCombinedRound(r)) return '合并轮次';
   if (/成长|战略|后期|Growth/i.test(r)) return '成长/战略轮';
   // 必须先识别英文 Seed，避免按字母 S 错归为 D 轮及以后。
@@ -588,6 +665,131 @@ const stableRhythm = <T extends RhythmPoint>(point: T): T => ({
   us: stableMarket(point.us),
 });
 
+export interface EventSnapshot {
+  asOf: string;
+  eventType: DealEventType;
+  sourceCount: number;
+  statisticCount: number;
+  totalUSDm: number;
+  statuses: Bucket[];
+  subtypes: Bucket[];
+  themes: Bucket[];
+}
+
+export interface IpoSnapshot extends EventSnapshot {
+  eventType: 'ipo';
+  inProgressCount: number;
+  terminatedCount: number;
+  /** 全部 IPO 的进程漏斗；只有 priced/listed 桶包含正式募资额。 */
+  statusFunnel: Bucket[];
+  listingMarkets: Bucket[];
+  exchanges: Bucket[];
+}
+
+export interface MaSnapshot extends EventSnapshot {
+  eventType: 'ma';
+  terminatedCount: number;
+  companyConsiderationUSDm: number;
+  assetCertainPaymentUSDm: number;
+  certainPaymentUSDm: number;
+  upfrontUSDm: number;
+  nearTermUSDm: number;
+  milestoneUSDm: number;
+  potentialTotalUSDm: number;
+  counterparties: Bucket[];
+}
+
+function eventBuckets(
+  deals: readonly Deal[],
+  keyOf: (deal: Deal) => string | null | undefined,
+  amountOf: (deal: Deal) => number = eventAmountUSDm,
+): Bucket[] {
+  const buckets = new Map<string, Bucket>();
+  for (const deal of deals) {
+    const key = keyOf(deal);
+    if (!key) continue;
+    const bucket = buckets.get(key) ?? { key, count: 0, usdM: 0 };
+    bucket.count++;
+    bucket.usdM += amountOf(deal);
+    buckets.set(key, bucket);
+  }
+  return [...buckets.values()]
+    .sort((a, b) => b.count - a.count || b.usdM - a.usdM || a.key.localeCompare(b.key))
+    .map(stableBucket);
+}
+
+function eventStatusBuckets(
+  deals: readonly Deal[],
+  amountOf: (deal: Deal) => number = eventAmountUSDm,
+): Bucket[] {
+  const buckets = new Map(eventBuckets(deals, (deal) => deal.status, amountOf).map((bucket) => [bucket.key, bucket]));
+  return DEAL_STATUSES.map((status) => buckets.get(status) ?? { key: status, count: 0, usdM: 0 });
+}
+
+/** 通用单事件类型快照； statuses 只限制正式样本，sourceCount 始终保留该类型全部事件。 */
+export function eventSnapshot(
+  eventType: DealEventType,
+  deals: readonly Deal[] = DEALS,
+  statuses?: readonly DealStatus[],
+): EventSnapshot {
+  const source = eventSample(deals, { eventType });
+  const sample = statuses ? eventSample(source, { statuses }) : source;
+  return {
+    asOf: DATA_ASOF,
+    eventType,
+    sourceCount: source.length,
+    statisticCount: sample.length,
+    totalUSDm: stableAmount(sample.reduce((sum, deal) => sum + eventAmountUSDm(deal), 0)),
+    statuses: eventStatusBuckets(sample),
+    subtypes: eventBuckets(sample, dealEventSubtype),
+    themes: eventBuckets(sample, dealTheme),
+  };
+}
+
+/** IPO 正式金额与节奏只含 priced/listed；递表、聆讯、招股仅保留在进程漏斗。 */
+export function ipoSnapshot(deals: readonly Deal[] = DEALS): IpoSnapshot {
+  const all = ipoDeals(deals);
+  const official = all.filter(isIPOStatisticDeal);
+  return {
+    ...eventSnapshot('ipo', deals, IPO_OFFICIAL_STATUSES),
+    eventType: 'ipo',
+    inProgressCount: all.filter((deal) => !!deal.status && (IPO_IN_PROGRESS_STATUSES as readonly DealStatus[]).includes(deal.status)).length,
+    terminatedCount: all.filter((deal) => deal.status === 'terminated').length,
+    statusFunnel: eventStatusBuckets(all, (deal) => isIPOStatisticDeal(deal) ? eventAmountUSDm(deal) : 0),
+    listingMarkets: eventBuckets(official, (deal) => deal.listingMarket ?? '未披露'),
+    exchanges: eventBuckets(official, (deal) => deal.exchange ?? '未披露'),
+  };
+}
+
+/** 收并购不设融资额门槛；确定付款与里程碑、潜在总额分别汇总。 */
+export function maSnapshot(deals: readonly Deal[] = DEALS): MaSnapshot {
+  const all = maDeals(deals);
+  const sample = maDeals(deals, ['announced', 'completed']);
+  const base = eventSnapshot('ma', deals, ['announced', 'completed']);
+  const sumField = (field: 'upfrontUSDm' | 'nearTermUSDm' | 'milestoneUSDm' | 'potentialTotalUSDm') => (
+    stableAmount(sample.reduce((sum, deal) => sum + (validAmount(deal[field]) ?? 0), 0))
+  );
+  const companyConsiderationUSDm = stableAmount(sample
+    .filter((deal) => dealEventSubtype(deal) === 'company_acquisition' || dealEventSubtype(deal) === 'merger')
+    .reduce((sum, deal) => sum + certainPaymentUSDm(deal), 0));
+  const assetCertainPaymentUSDm = stableAmount(sample
+    .filter((deal) => !['company_acquisition', 'merger'].includes(dealEventSubtype(deal) ?? ''))
+    .reduce((sum, deal) => sum + certainPaymentUSDm(deal), 0));
+  return {
+    ...base,
+    eventType: 'ma',
+    terminatedCount: all.filter((deal) => deal.status === 'terminated').length,
+    companyConsiderationUSDm,
+    assetCertainPaymentUSDm,
+    certainPaymentUSDm: base.totalUSDm,
+    upfrontUSDm: sumField('upfrontUSDm'),
+    nearTermUSDm: sumField('nearTermUSDm'),
+    milestoneUSDm: sumField('milestoneUSDm'),
+    potentialTotalUSDm: sumField('potentialTotalUSDm'),
+    counterparties: eventBuckets(sample, (deal) => deal.counterparty ?? '未披露'),
+  };
+}
+
 /**
  * ANALYTICS 的唯一统计快照：始终从传入的当前 DEALS 重新聚合，不读静态统计文件。
  * 每日更新、构建闸门和线上验收共用此函数，防止只更新交易列表而漏更新四张图。
@@ -636,8 +838,8 @@ function addDays(date: string, days: number): string {
   return dt.toISOString().slice(0, 10);
 }
 
-function summarizeWeekAmounts(deals: readonly Deal[]) {
-  const amounts = deals.map(countedAmount).filter((amount) => amount > 0).sort((a, b) => b - a);
+function summarizeWeekAmounts(deals: readonly Deal[], amountOf: (deal: Deal) => number = countedAmount) {
+  const amounts = deals.map(amountOf).filter((amount) => amount > 0).sort((a, b) => b - a);
   const usdM = amounts.reduce((sum, amount) => sum + amount, 0);
   const middle = Math.floor(amounts.length / 2);
   const medianUsdM = amounts.length === 0 ? 0 : amounts.length % 2 === 1
@@ -689,6 +891,119 @@ export function weekGlance(deals: readonly Deal[] = DEALS): WeekGlance {
     top1Share: curAmounts.top1Share,
     top5Share: curAmounts.top5Share,
     amountKnownCount: curAmounts.amountKnownCount,
+  };
+}
+
+export type SummaryEventType = 'all' | DealEventType;
+
+/** SUMMARY 的统一周度快照：所有类型共用融资主样本锚定的自然周，金额始终按事件类型分列。 */
+export interface TransactionWeekGlance extends WeekGlance {
+  eventType: SummaryEventType;
+  ipoUsdM: number;
+  prevIpoUsdM: number;
+  inProgressCount: number;
+  prevInProgressCount: number;
+  companyMaUsdM: number;
+  prevCompanyMaUsdM: number;
+  assetMaUsdM: number;
+  prevAssetMaUsdM: number;
+}
+
+function typedWeekGlance(deals: readonly Deal[], eventType: 'ipo' | 'ma'): TransactionWeekGlance {
+  const weekStart = mondayOf(dateAnchor());
+  const weekEnd = addDays(weekStart, 6);
+  const prevStart = addDays(weekStart, -7);
+  const typed = deals.filter((deal) => dealEventType(deal) === eventType);
+  const cur = typed.filter((deal) => deal.date >= weekStart && deal.date <= weekEnd);
+  const prev = typed.filter((deal) => deal.date >= prevStart && deal.date < weekStart);
+  const countable = (rows: readonly Deal[]) => rows.filter((deal) => eventType === 'ipo'
+    ? isIPOStatisticDeal(deal)
+    : deal.status !== 'terminated');
+  const curCountable = countable(cur);
+  const prevCountable = countable(prev);
+  const curAmounts = summarizeWeekAmounts(curCountable, eventAmountUSDm);
+  const prevAmounts = summarizeWeekAmounts(prevCountable, eventAmountUSDm);
+  const company = (rows: readonly Deal[]) => rows.filter((deal) => dealEventSubtype(deal) === 'company_acquisition' || dealEventSubtype(deal) === 'merger');
+  const asset = (rows: readonly Deal[]) => rows.filter((deal) => !['company_acquisition', 'merger'].includes(dealEventSubtype(deal) ?? ''));
+  const sum = (rows: readonly Deal[]) => rows.reduce((total, deal) => total + eventAmountUSDm(deal), 0);
+  const inProgress = (rows: readonly Deal[]) => rows.filter((deal) => eventType === 'ipo'
+    && (IPO_IN_PROGRESS_STATUSES as readonly DealStatus[]).includes(deal.status ?? 'announced')).length;
+  const topDeal = curCountable.filter((deal) => eventAmountUSDm(deal) > 0).reduce<Deal | null>(
+    (best, deal) => best === null || eventAmountUSDm(deal) > eventAmountUSDm(best) ? deal : best,
+    null,
+  );
+  const themeCount = new Map<string, number>();
+  for (const deal of cur) {
+    const theme = dealTheme(deal);
+    themeCount.set(theme, (themeCount.get(theme) ?? 0) + 1);
+  }
+  const topTheme = [...themeCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+  const companyMaUsdM = eventType === 'ma' ? sum(company(curCountable)) : 0;
+  const prevCompanyMaUsdM = eventType === 'ma' ? sum(company(prevCountable)) : 0;
+  const assetMaUsdM = eventType === 'ma' ? sum(asset(curCountable)) : 0;
+  const prevAssetMaUsdM = eventType === 'ma' ? sum(asset(prevCountable)) : 0;
+  return {
+    eventType,
+    weekStart,
+    weekEnd,
+    count: cur.length,
+    prevCount: prev.length,
+    usdM: curAmounts.usdM,
+    prevUsdM: prevAmounts.usdM,
+    topTheme: topTheme ? { key: topTheme[0], count: topTheme[1] } : null,
+    topDeal,
+    medianUsdM: curAmounts.medianUsdM,
+    exMaxUsdM: curAmounts.exMaxUsdM,
+    prevExMaxUsdM: prevAmounts.exMaxUsdM,
+    top1Share: curAmounts.top1Share,
+    top5Share: curAmounts.top5Share,
+    amountKnownCount: curAmounts.amountKnownCount,
+    ipoUsdM: eventType === 'ipo' ? curAmounts.usdM : 0,
+    prevIpoUsdM: eventType === 'ipo' ? prevAmounts.usdM : 0,
+    inProgressCount: inProgress(cur),
+    prevInProgressCount: inProgress(prev),
+    companyMaUsdM,
+    prevCompanyMaUsdM,
+    assetMaUsdM,
+    prevAssetMaUsdM,
+  };
+}
+
+export function transactionWeekGlance(deals: readonly Deal[] = DEALS, eventType: SummaryEventType = 'all'): TransactionWeekGlance {
+  if (eventType === 'ipo' || eventType === 'ma') return typedWeekGlance(deals, eventType);
+  const financing = weekGlance(deals);
+  if (eventType === 'financing') {
+    return {
+      ...financing,
+      eventType,
+      ipoUsdM: 0,
+      prevIpoUsdM: 0,
+      inProgressCount: 0,
+      prevInProgressCount: 0,
+      companyMaUsdM: 0,
+      prevCompanyMaUsdM: 0,
+      assetMaUsdM: 0,
+      prevAssetMaUsdM: 0,
+    };
+  }
+  const ipo = typedWeekGlance(deals, 'ipo');
+  const ma = typedWeekGlance(deals, 'ma');
+  const count = financing.count + ipo.count + ma.count;
+  const prevCount = financing.prevCount + ipo.prevCount + ma.prevCount;
+  return {
+    ...financing,
+    eventType,
+    count,
+    prevCount,
+    topDeal: null,
+    ipoUsdM: ipo.usdM,
+    prevIpoUsdM: ipo.prevUsdM,
+    inProgressCount: ipo.inProgressCount,
+    prevInProgressCount: ipo.prevInProgressCount,
+    companyMaUsdM: ma.companyMaUsdM,
+    prevCompanyMaUsdM: ma.prevCompanyMaUsdM,
+    assetMaUsdM: ma.assetMaUsdM,
+    prevAssetMaUsdM: ma.prevAssetMaUsdM,
   };
 }
 

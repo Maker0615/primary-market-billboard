@@ -8,6 +8,7 @@ import ArticlesArchiveDialog from './components/ArticlesArchiveDialog';
 import ArticleShareDialog from './components/ArticleShareDialog';
 import AmbientField from './components/AmbientField';
 import BrandMark from './components/BrandMark';
+import EventAnalytics from './components/EventAnalytics';
 import PullToRefresh from './components/PullToRefresh';
 import ShareDialog from './components/ShareDialog';
 import { DEALS, type Deal } from './lib/universe';
@@ -15,6 +16,7 @@ import { weekGlance } from './lib/stats';
 import { weeklyArchiveArticles } from './lib/weekly';
 import { getTheme, setTheme, type Theme } from './lib/theme';
 import { parseResearchFilters, researchSearch, type ResearchFilters } from './lib/research';
+import { parseWorkbenchView, setWorkbenchViewParam, type WorkbenchView } from './lib/workbench';
 import { shieldNextClick } from './lib/overlayDismiss';
 import { useIsMobile } from './lib/useIsMobile';
 import pkg from '../package.json';
@@ -33,6 +35,28 @@ const NAV_SECTIONS = [
 type NavId = (typeof NAV_SECTIONS)[number]['id'];
 type ArticleCenterState = { view: 'list' } | { view: 'article'; id: string };
 
+function normalizeEventFilters(filters: ResearchFilters): ResearchFilters {
+  const eventType = filters.eventType ?? 'all';
+  return {
+    ...filters,
+    round: eventType === 'ipo' || eventType === 'ma' ? 'all' : filters.round,
+    eventSubtype: eventType === 'ma' ? filters.eventSubtype ?? 'all' : 'all',
+    status: eventType === 'ipo' || eventType === 'ma' ? filters.status ?? 'all' : 'all',
+    listingMarket: eventType === 'ipo' ? filters.listingMarket ?? 'all' : 'all',
+  };
+}
+
+function filtersFromLocation(): ResearchFilters {
+  const params = new URLSearchParams(window.location.search);
+  const filters = parseResearchFilters(params);
+  // 兼容 v0.1.0 的 ?view= 深链；新链接统一只写 eventType。
+  if (!params.has('eventType')) {
+    const legacyView = parseWorkbenchView(params);
+    if (legacyView !== 'overview') filters.eventType = legacyView;
+  }
+  return normalizeEventFilters(filters);
+}
+
 function revealSourceCard() {
   document.getElementById('source')?.scrollIntoView({
     behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -45,7 +69,10 @@ export default function App() {
   const [selDeal, setSelDeal] = useState<Deal | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
-  const [researchFilters, setResearchFilters] = useState<ResearchFilters>(() => parseResearchFilters(window.location.search));
+  const [researchFilters, setResearchFilters] = useState<ResearchFilters>(filtersFromLocation);
+  const workbenchView: WorkbenchView = researchFilters.eventType === 'financing' || researchFilters.eventType === 'ipo' || researchFilters.eventType === 'ma'
+    ? researchFilters.eventType
+    : 'overview';
   const dealFilter = researchFilters.track;
   // 在「一周速览」卡切换题材时重置交易表（换 key 重挂载，清空搜索 / 市场筛选与展开状态）
   const [dealViewReset, setDealViewReset] = useState(0);
@@ -243,7 +270,6 @@ export default function App() {
     if (!id) return;
     const d = DEALS.find((x) => x.id === id);
     if (d) openDeal(d);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // 支持 ?article=<id> 直达某篇行业动态：首帧状态已给出文章；这里只给浏览器返回补上历史层。
@@ -254,7 +280,7 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const openDeal = (d: Deal) => {
+  function openDeal(d: Deal) {
     setShareOpen(false);
     setArticleCenter(null);
     setArticleShareOpen(false);
@@ -263,7 +289,7 @@ export default function App() {
       window.history.pushState({ pmb: 'deal' }, '');
       pushedRef.current = true;
     }
-  };
+  }
   const closeDeal = (viaPop = false) => {
     setShareOpen(false);
     setSelDeal(null);
@@ -317,9 +343,16 @@ export default function App() {
   const selectWeekTheme = (t: string) => {
     const next = dealFilter === t ? '全部' : t;
     weekThemePickedRef.current = next !== '全部';
-    setResearchFilters((current) => ({ ...current, track: next }));
+    setResearchFilters((current) => normalizeEventFilters({ ...current, eventType: 'financing', track: next }));
     setDealViewReset((n) => n + 1);
   };
+  const selectWorkbenchView = (view: WorkbenchView) => {
+    setSourceOpen(false);
+    const eventType = view === 'overview' ? 'all' : view;
+    setResearchFilters((current) => normalizeEventFilters({ ...current, eventType, round: 'all' }));
+    setDealViewReset((n) => n + 1);
+  };
+  const updateResearchFilters = (filters: ResearchFilters) => setResearchFilters(normalizeEventFilters(filters));
   useEffect(() => {
     const url = new URL(window.location.href);
     const search = researchSearch(researchFilters);
@@ -327,6 +360,7 @@ export default function App() {
     const article = url.searchParams.get('article');
     const glow = url.searchParams.get('glow');
     url.search = search;
+    setWorkbenchViewParam(url, 'overview');
     if (deal) url.searchParams.set('deal', deal);
     if (article) url.searchParams.set('article', article);
     if (glow) url.searchParams.set('glow', glow);
@@ -363,7 +397,7 @@ export default function App() {
   // 系统返回（含 iOS 边缘滑动手势）按历史层逐级关闭：分享 → 文章/列表 → 交易详情 → 主页
   useEffect(() => {
     const onPop = () => {
-      setResearchFilters(parseResearchFilters(window.location.search));
+      setResearchFilters(filtersFromLocation());
       shareClosingRef.current = false;
       const historyState = window.history.state as { pmb?: string; view?: 'list' | 'article'; id?: string } | null;
       const layer = historyState?.pmb;
@@ -544,6 +578,8 @@ export default function App() {
         onSelect={openDeal}
         filter={dealFilter}
         rows={dealList}
+        view={workbenchView}
+        onViewChange={selectWorkbenchView}
         onTheme={selectWeekTheme}
         onOpenArticle={openArticle}
         onOpenArticles={openArticleList}
@@ -558,7 +594,8 @@ export default function App() {
           key={dealViewReset}
           selected={selDeal?.id ?? null}
           filters={researchFilters}
-          setFilters={setResearchFilters}
+          setFilters={updateResearchFilters}
+          view={workbenchView}
           onSelect={openDeal}
           onList={setDealList}
           onExport={() => setExportOpen(true)}
@@ -570,7 +607,8 @@ export default function App() {
         <header className="section-head">
           <span className="section-title">ANALYTICS</span>
         </header>
-        <StatsPanel rows={dealList} filters={researchFilters} setFilters={setResearchFilters} />
+        {(workbenchView === 'overview' || workbenchView === 'financing') && <StatsPanel rows={dealList} filters={researchFilters} setFilters={updateResearchFilters} />}
+        {(workbenchView === 'ipo' || workbenchView === 'ma') && <EventAnalytics view={workbenchView} rows={dealList} />}
       </section>
 
       {/* ── 03 数据源（默认折叠） ── */}
@@ -595,7 +633,7 @@ export default function App() {
         </button>
         <div id="source-body" className="collapse-wrap" inert={!sourceOpen}>
           <div className="collapse-inner">
-            <DataSourcePanel />
+            <DataSourcePanel view={workbenchView} rows={dealList} />
           </div>
         </div>
       </section>
@@ -688,7 +726,7 @@ export default function App() {
 
       {/* ── 交易卡片分享弹窗 ── */}
       {selDeal && shareOpen && <ShareDialog deal={selDeal} onClose={closeShare} />}
-      {exportOpen && <ExportDialog rows={dealList} filters={researchFilters} onClose={() => setExportOpen(false)} />}
+      {exportOpen && <ExportDialog rows={dealList} filters={researchFilters} view={workbenchView} onClose={() => setExportOpen(false)} />}
     </div>
   );
 }

@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import {
+  existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import {
   companyKeys,
   collectDuplicateDeals,
@@ -10,10 +14,15 @@ import {
   defaultCaptureFrom,
   nextDataAsOf,
   assertDailyMarketCoverage,
+  assertDailyTrackCoverage,
   isSundayInShanghai,
   shouldWriteWeeklyArticles,
   validateWeeklyResearch,
+  validateDeal,
+  validateCorrectedEvent,
+  findExistingEvent,
 } from './daily-update.mjs';
+import { commitAtomicFiles } from './atomic-data-commit.mjs';
 
 const base = {
   co: 'Example AI',
@@ -33,6 +42,11 @@ const base = {
 test('公司名中英文括注可互相匹配', () => {
   const keys = companyKeys('生鹜医药（Biowings Therapeutics）');
   assert.ok(companyKeys('Biowings Therapeutics').some((key) => keys.includes(key)));
+});
+
+test('公司名地理括注不会让同城不同公司误判重复', () => {
+  const left = new Set(companyKeys('丹诺医药（苏州）股份有限公司'));
+  assert.equal(companyKeys('天辰生物医药（苏州）股份有限公司').some((key) => left.has(key)), false);
 });
 
 test('估值可按币种与中文数量级统一比较', () => {
@@ -63,6 +77,7 @@ test('Physical Intelligence 的 C/D 轮冲突会被识别为同一交易', () =>
   const d806 = {
     ...d788,
     id: 806,
+    eventKey: undefined,
     round: 'C轮',
     val: '$206亿（投后）',
     links: [{ label: 'TechWatch', url: 'https://techwatch.info/articles/physical-intelligence-round' }],
@@ -154,6 +169,224 @@ test('任何一天缺中国或美国检索都会中止更新', () => {
     'US December 23 2026 funding biotech',
     '中国 2026年12月24日 融资 生物医药',
   ], '2026-12-23', '2026-12-24'), /2026-12-24 缺美国检索/);
+});
+
+function threeTrackQueries(date, englishDate) {
+  return [
+    { track: 'financing', query: `[financing] 中国 ${date} 股权融资 生物医药` },
+    { track: 'financing', query: `[financing] US ${englishDate} funding biotech` },
+    { track: 'ma', query: `[ma] 中国 ${date} 并购 收购 许可` },
+    { track: 'ma', query: `[ma] US ${englishDate} acquisition licensing` },
+    { track: 'ipo', query: `[ipo] 中国 ${date} A股 上交所 IPO` },
+    { track: 'ipo', query: `[ipo] US ${englishDate} IPO Nasdaq NYSE` },
+    { track: 'ipo', query: `[ipo] Hong Kong ${englishDate} HKEX 港股 IPO` },
+  ];
+}
+
+test('三轨覆盖逐日逐格验收，并额外覆盖 IPO A股港股美股', () => {
+  const coverage = assertDailyTrackCoverage([
+    ...threeTrackQueries('2026年12月23日', 'December 23 2026'),
+    ...threeTrackQueries('2026年12月24日', 'December 24 2026'),
+  ], '2026-12-23', '2026-12-24');
+  assert.deepEqual(coverage, { days: 2, cells: 12, queries: 14 });
+});
+
+test('三轨每一天每一个 CN/US 格子缺失都会停止', () => {
+  const complete = threeTrackQueries('2026年12月23日', 'December 23 2026');
+  for (const index of [0, 1, 2, 3, 4, 5]) {
+    const queries = complete.filter((_, i) => i !== index);
+    assert.throws(
+      () => assertDailyTrackCoverage(queries, '2026-12-23', '2026-12-23'),
+      /三轨逐日检索覆盖不完整/,
+      `删除第 ${index} 条查询必须失败`,
+    );
+  }
+  assert.throws(
+    () => assertDailyTrackCoverage(complete.slice(0, 6), '2026-12-23', '2026-12-23'),
+    /ipo 缺 HK 上市市场检索/,
+  );
+});
+
+test('一条同时含中美市场词的查询不能冒充两次独立检索', () => {
+  const queries = threeTrackQueries('2026年12月23日', 'December 23 2026');
+  queries[0] = { track: 'financing', query: '[financing] 中国 US 2026年12月23日 funding' };
+  queries.splice(1, 1);
+  assert.throws(
+    () => assertDailyTrackCoverage(queries, '2026-12-23', '2026-12-23'),
+    /financing 中国与美国必须是两次独立检索/,
+  );
+});
+
+test('查询前缀与显式轨道冲突不能冒充检索覆盖', () => {
+  const queries = threeTrackQueries('2026年12月23日', 'December 23 2026');
+  queries[0].track = 'ipo';
+  assert.throws(() => assertDailyTrackCoverage(queries, '2026-12-23', '2026-12-23'), /financing/);
+});
+
+const validFinancing = {
+  ...base,
+  eventType: 'financing',
+  eventSubtype: 'equity',
+  eventKey: 'example-ai-c-2026-12-16',
+};
+const validationWindow = ['2026-12-01', '2026-12-31'];
+
+test('新记录必须显式 eventType，融资仍执行 10M 美元下限', () => {
+  assert.equal(validateDeal(validFinancing, ...validationWindow), true);
+  assert.equal(validateDeal({ ...base }, ...validationWindow), false);
+  assert.equal(validateDeal({ ...validFinancing, amt: '$9.99M', amtUSDm: 9.99 }, ...validationWindow), false);
+  assert.equal(validateDeal({ ...validFinancing, amt: '$10M', amtUSDm: 10 }, ...validationWindow), true);
+});
+
+test('IPO 不套融资门槛，且港股必须有独立 listingMarket', () => {
+  const ipo = {
+    ...validFinancing,
+    eventType: 'ipo',
+    eventSubtype: undefined,
+    round: '招股',
+    status: 'offering',
+    listingMarket: 'HK',
+    amt: '$1M',
+    amtUSDm: 1,
+    val: undefined,
+  };
+  assert.equal(validateDeal(ipo, ...validationWindow), true);
+  assert.equal(validateDeal({ ...ipo, listingMarket: undefined }, ...validationWindow), false);
+  assert.equal(validateDeal({ ...ipo, listingMarket: 'CN' }, ...validationWindow), false);
+  assert.equal(validateDeal({ ...ipo, listingMarket: 'A_SHARE' }, ...validationWindow), true);
+  assert.equal(validateDeal({ ...ipo, listingMarket: 'US' }, ...validationWindow), true);
+  assert.equal(validateDeal({ ...ipo, status: 'completed' }, ...validationWindow), false);
+});
+
+test('公司并购不套融资门槛，主金额与公告总对价一致', () => {
+  const acquisition = {
+    ...validFinancing,
+    eventType: 'ma',
+    eventSubtype: 'company_acquisition',
+    round: '公司收购',
+    status: 'announced',
+    counterparty: 'Buyer Inc.',
+    considerationUSDm: 2,
+    amt: '$2M',
+    amtUSDm: 2,
+    val: undefined,
+  };
+  assert.equal(validateDeal(acquisition, ...validationWindow), true);
+  assert.equal(validateDeal({ ...acquisition, amtUSDm: 3 }, ...validationWindow), false);
+  assert.equal(validateDeal({ ...acquisition, status: 'filed' }, ...validationWindow), false);
+  const listed = {
+    ...validFinancing, eventType: 'ipo', eventSubtype: undefined, round: '上市', status: 'listed',
+    listingMarket: 'US', exchange: 'Nasdaq', ticker: 'TEST', offerPrice: '$10', amtUSDm: 100,
+  };
+  assert.equal(validateCorrectedEvent(listed), true);
+  assert.equal(validateCorrectedEvent({ ...listed, ticker: undefined }), false);
+  const sameName = [{ ...listed, id: 1, co: 'Same' }, { ...acquisition, id: 2, co: 'Same', eventKey: 'ma:same' }];
+  assert.equal(findExistingEvent(sameName, { co: 'Same' }), null);
+  assert.equal(findExistingEvent(sameName, { eventKey: 'ma:same' })?.id, 2);
+  assert.equal(findExistingEvent(sameName, { id: 1 })?.co, 'Same');
+});
+
+test('BD 主金额仅含 upfront 与近期确定付款，严禁潜在总额冒充', () => {
+  const bd = {
+    ...validFinancing,
+    eventType: 'ma',
+    eventSubtype: 'pipeline_license',
+    round: '独家许可',
+    status: 'announced',
+    counterparty: 'Licensee Inc.',
+    targetAsset: 'Asset X',
+    upfrontUSDm: 20,
+    nearTermUSDm: 5,
+    milestoneUSDm: 100,
+    potentialTotalUSDm: 125,
+    amt: '$25M upfront and near-term',
+    amtUSDm: 25,
+    val: undefined,
+  };
+  assert.equal(validateDeal(bd, ...validationWindow), true);
+  assert.equal(validateDeal({ ...bd, amtUSDm: 125 }, ...validationWindow), false);
+  assert.equal(validateDeal({ ...bd, amtUSDm: 20 }, ...validationWindow), false);
+  const potentialOnly = {
+    ...bd,
+    upfrontUSDm: undefined,
+    nearTermUSDm: undefined,
+    amt: '未披露',
+    amtUSDm: undefined,
+  };
+  assert.equal(validateDeal(potentialOnly, ...validationWindow), true);
+  assert.equal(validateDeal({ ...potentialOnly, amt: '$100M', amtUSDm: 100 }, ...validationWindow), false);
+});
+
+test('传闻、仅洽谈和纯合作不进入新交易', () => {
+  const acquisition = {
+    ...validFinancing,
+    eventType: 'ma', eventSubtype: 'company_acquisition', status: 'announced',
+    counterparty: 'Buyer', considerationUSDm: 20, amtUSDm: 20,
+  };
+  assert.equal(validateDeal({ ...acquisition, round: '收购传闻' }, ...validationWindow), false);
+  assert.equal(validateDeal({ ...acquisition, round: '仅洽谈' }, ...validationWindow), false);
+  assert.equal(validateDeal({ ...acquisition, round: '战略合作' }, ...validationWindow), false);
+});
+
+test('同一主体的融资、IPO、并购事件不会跨类型误查重', () => {
+  const ipo = { ...validFinancing, eventType: 'ipo', round: '上市', status: 'listed', listingMarket: 'US' };
+  assert.equal(isDuplicateDeal([validFinancing], ipo), false);
+});
+
+test('事务提交在最终审计通过后才保留全部正式修改', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'daily-update-commit-'));
+  try {
+    const deal = path.join(dir, 'd1.json');
+    const meta = path.join(dir, 'meta.json');
+    writeFileSync(deal, '{"id":1}\n');
+    writeFileSync(meta, '{"asOf":"old"}\n');
+    const writes = new Map([[deal, '{"id":2}\n'], [meta, '{"asOf":"new"}\n']]);
+    let audited = false;
+    const result = await commitAtomicFiles(writes, async () => {
+      audited = true;
+      assert.equal(readFileSync(deal, 'utf8'), '{"id":2}\n');
+      assert.equal(readFileSync(meta, 'utf8'), '{"asOf":"new"}\n');
+    });
+    assert.equal(audited, true);
+    assert.deepEqual(result, { files: 2 });
+    assert.equal(readFileSync(deal, 'utf8'), '{"id":2}\n');
+    assert.equal(readFileSync(meta, 'utf8'), '{"asOf":"new"}\n');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('最终审计失败不留下新交易、meta 或机构链接的部分修改', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'daily-update-rollback-'));
+  try {
+    const deal = path.join(dir, 'd1.json');
+    const added = path.join(dir, 'd2.json');
+    const meta = path.join(dir, 'meta.json');
+    const investors = path.join(dir, 'investor-urls.json');
+    const weekly = path.join(dir, 'weekly-editions.json');
+    const originals = new Map([
+      [deal, Buffer.from('{"id":1}\n')],
+      [meta, Buffer.from('{"asOf":"old"}\n')],
+      [investors, Buffer.from('{"Old":"https://old.example"}\n')],
+      [weekly, Buffer.from('{"version":2,"editions":[]}\n')],
+    ]);
+    for (const [file, bytes] of originals) writeFileSync(file, bytes);
+    const beforeNames = readdirSync(dir).sort();
+    const writes = new Map([
+      [deal, '{"id":1,"progress":"changed"}\n'],
+      [added, '{"id":2}\n'],
+      [meta, '{"asOf":"new"}\n'],
+      [investors, '{"New":"https://new.example"}\n'],
+    ]);
+    await assert.rejects(commitAtomicFiles(writes, async () => {
+      throw new Error('final analytics failed');
+    }), /final analytics failed/);
+    for (const [file, bytes] of originals) assert.deepEqual(readFileSync(file), bytes, file);
+    assert.equal(existsSync(added), false);
+    assert.deepEqual(readdirSync(dir).sort(), beforeNames, '暂存和备份文件也必须清理');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('行业动态只允许北京时间周日撰写，手动开启也不能绕过', () => {

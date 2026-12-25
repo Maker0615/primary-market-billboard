@@ -8,17 +8,23 @@
 //          TAVILY_API_KEY（可选，配置后优先走 Tavily；未配置自动降级到免密新闻 RSS）
 // Variables：MOONSHOT_BASE_URL / MOONSHOT_MODEL（可选覆盖，见下）
 // ─────────────────────────────────────────────────────────────────────────────
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { formatSearchResults, searchKeylessNews } from './news-search.mjs';
 import { auditAnalytics } from './check-analytics.mjs';
+import {
+  assertDailyTrackCoverage as checkDailyTrackCoverage,
+  assertLegacyDailyMarketCoverage,
+} from './search-tracks.mjs';
+import { commitAtomicFiles } from './atomic-data-commit.mjs';
 import {
   buildWeeklyFacts,
   buildWeeklyReportMessages,
   buildExchangeArticleMessages,
   buildFundingArticleMessages,
   validateWeeklyArticle,
+  validateWeeklyEventCoverage,
   normalizeWeeklyArticle,
   composeWeeklyEdition,
   validateWeeklyEdition,
@@ -66,9 +72,10 @@ const TOOLS = USE_BUILTIN_SEARCH
             type: 'object',
             properties: {
               query: { type: 'string', description: '检索查询串，中英文均可' },
+              track: { type: 'string', enum: ['financing', 'ipo', 'ma'], description: '本次查询所属独立轨道' },
               max_results: { type: 'integer', description: '返回条数 1-8，默认 6' },
             },
-            required: ['query'],
+            required: ['query', 'track'],
           },
         },
       },
@@ -77,6 +84,18 @@ const ALLOWED_THEMES = ['AI4S', 'AI4AI', '具身智能', 'Physical AI', '生物�
 const SCIENCE_DIRS = ['AI制药', '虚拟细胞', '泛科学智能'];
 const ROBOT_USE_AGENT_DIR = 'robot-use-agent';
 const ALLOWED_MKT = ['CN', 'US', 'CN/US'];
+const CORRECTION_FIELDS = [
+  'amt', 'amtUSDm', 'round', 'date', 'investors', 'inv', 'status', 'eventSubtype',
+  'listingMarket', 'exchange', 'ticker', 'offerPrice', 'listingMarketCap',
+  'counterparty', 'targetAsset', 'considerationUSDm', 'cashUSDm', 'stockUSDm',
+  'upfrontUSDm', 'nearTermUSDm', 'milestoneUSDm', 'potentialTotalUSDm', 'royalties', 'territories',
+];
+const IPO_EVENT_STATUSES = ['announced', 'filed', 'hearing', 'offering', 'priced', 'listed', 'terminated'];
+const MA_EVENT_STATUSES = ['announced', 'completed', 'terminated'];
+const USD_CORRECTION_FIELDS = new Set([
+  'amtUSDm', 'considerationUSDm', 'cashUSDm', 'stockUSDm',
+  'upfrontUSDm', 'nearTermUSDm', 'milestoneUSDm', 'potentialTotalUSDm',
+]);
 
 // 外部检索凭据：与 moonshot-key.txt 同放仓库 .secrets/（不入仓）
 const SECRETS_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '.secrets');
@@ -171,40 +190,14 @@ function datesBetween(from, to) {
   return dates;
 }
 
-function queryMentionsDate(query, date) {
-  const text = String(query).normalize('NFKC').toLowerCase().replace(/,/g, ' ');
-  const [year, month, day] = date.split('-');
-  const m = String(Number(month));
-  const d = String(Number(day));
-  if (text.includes(`${year}-${month}-${day}`) || text.includes(`${year}/${month}/${day}`)
-    || text.includes(`${year}年${m}月${d}日`)) return true;
-  const monthName = new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }).toLowerCase();
-  const shortMonth = monthName.slice(0, 3);
-  return [monthName, shortMonth].some((name) =>
-    new RegExp(`\\b${name}\\s+${d}\\s+${year}\\b`).test(text)
-    || new RegExp(`\\b${d}\\s+${name}\\s+${year}\\b`).test(text));
-}
-
-function queryMarket(query) {
-  const text = String(query).normalize('NFKC').toLowerCase();
-  return {
-    cn: /中国|国内|境内|人民币|创投|科创板|china|chinese|\bcn\b/i.test(text),
-    us: /美国|美股|united states|american|\bu\.s\.a\.?\b|\bu\.s\.?\b|\busa?\b/i.test(text),
-  };
-}
-
-/** 模型收尾前必须有逐日、分中美、带明确日期的真实工具调用，不能用“本周”笼统代替。 */
+/** 旧导出保留：仅检查逐日中美两格，供既有调用方使用。 */
 function assertDailyMarketCoverage(queries, from = CAPTURE_FROM, to = CAPTURE_TO) {
-  const dates = datesBetween(from, to);
-  const missing = [];
-  for (const date of dates) {
-    const daily = queries.filter((query) => queryMentionsDate(query, date));
-    const cn = daily.some((query) => queryMarket(query).cn);
-    const us = daily.some((query) => queryMarket(query).us);
-    if (!cn || !us) missing.push(`${date} 缺${!cn && !us ? '中国与美国' : !cn ? '中国' : '美国'}检索`);
-  }
-  if (missing.length) throw new Error(`逐日中美检索覆盖不完整：${missing.join('；')}`);
-  return { days: dates.length, queries: queries.length };
+  return assertLegacyDailyMarketCoverage(queries, from, to, addDays);
+}
+
+/** 正式发布门控：每一天 × 三轨 × 中美，IPO 另逐日覆盖 A股/港股/美股。 */
+function assertDailyTrackCoverage(queries, from = CAPTURE_FROM, to = CAPTURE_TO) {
+  return checkDailyTrackCoverage(queries, from, to, addDays);
 }
 
 function readData() {
@@ -214,22 +207,26 @@ function readData() {
   return { deals, asOf: meta.asOf };
 }
 
-function writeDeal(deal) {
-  writeFileSync(path.join(DATA_DIR, `d${deal.id}.json`), JSON.stringify(deal) + '\n');
+function stageWrite(writes, file, content) {
+  writes.set(file, content);
 }
 
-function writeMeta(asOf) {
-  writeFileSync(path.join(DATA_DIR, 'meta.json'), JSON.stringify({ asOf }) + '\n');
+function writeDeal(deal, writes) {
+  stageWrite(writes, path.join(DATA_DIR, `d${deal.id}.json`), JSON.stringify(deal) + '\n');
 }
 
-const SYSTEM_PROMPT = `你是一级市场融资交易的数据采集员。今天是 ${todayCN()}。
+function writeMeta(asOf, writes) {
+  stageWrite(writes, path.join(DATA_DIR, 'meta.json'), JSON.stringify({ asOf }) + '\n');
+}
 
-任务：全网检索 ${CAPTURE_FROM} 至 ${CAPTURE_TO}（含首尾）美国、中国新披露的融资交易，并复核既有样本的重大进展（新轮次、IPO、并购、临床里程碑）。
-newDeals 的 date 必须落在上述窗口内；窗口外的旧闻即使库中缺失，也不得混入本次新增。
+const SYSTEM_PROMPT = `你是融资、IPO、收并购三轨交易数据采集员。今天是 ${todayCN()}。
 
-检索方式（硬性要求）：必须调用 web_search 工具发起检索，按细分主题分多次检索（如「AI4S 融资 2026年11月」「AI制药 融资 本周」「脑机接口 融资 2026」「生物科技 融资 公告」等），不得凭记忆或训练数据编造交易。每条交易必须来自检索结果里的真实链接。
-- **逐日中美双覆盖（硬性要求）**：窗口内每一天都必须分别发起至少一次中国检索和一次美国检索，即每天至少 2 次独立 web_search。中国查询用中文并以「中国」开头、带「YYYY年M月D日」（如「中国 2026年12月22日 融资 AI 生物医药 机器人」），同时覆盖当日「创投日报」「科创板日报/财联社创投通」；美国查询用英文并明确包含「US」或「United States」与完整英文日期（如「US December 22 2026 funding Series biotech AI robotics」），覆盖公司/投资方公告与英文媒体。不得用一条全球查询、本周/近日等模糊日期或只搜单一国家来冒充双市场覆盖。周末或节假日没有合格交易可以留空，但必须完成两地检索确认。
-- **收尾覆盖自查**：输出前按「每一天 × 中国/美国」逐格核对实际检索调用和结果中的合格交易；程序会检查工具查询中的明确日期与市场词，缺任一格即中止。再删除窗口外、金额不达标、赛道不符、未正式完成（仅在洽谈）或无法核验的项目。最终 JSON 只保留规定字段，不输出这份自查清单。
+任务：全网检索 ${CAPTURE_FROM} 至 ${CAPTURE_TO}（含首尾）美国、中国新披露的股权融资、IPO、公司/资产收并购与管线 BD，并复核既有样本的重大进展。newDeals 的 date 必须落在上述窗口内；窗口外旧闻不得混入本次新增。
+
+检索方式（硬性要求）：必须实际调用 web_search，不得凭记忆或训练数据编造交易。每条交易的事实、日期、金额和交易方都必须由检索结果中的真实公开链接支持。
+- **三轨逐日中美覆盖**：窗口内每天对 financing、ipo、ma 三轨分别发起中国和美国检索，每天至少 6 次独立检索。每次查询必须带明确完整日期和所属轨道：外部工具的 track 参数填 financing/ipo/ma，查询串同时以 [financing]、[ipo] 或 [ma] 开头；内置工具无法传 track 时也必须使用此前缀。中国查询包含「中国」与「YYYY年M月D日」，美国查询包含「US」或「United States」与完整英文日期。不得用全球、本周、近日等模糊查询代替。
+- **IPO 市场加查**：每天的 IPO 检索还须分别实际覆盖 A股、港股、美股。A股查询明确写 A股/上交所/深交所/北交所，港股查询明确写港股/香港/HKEX，美股查询明确写美股/Nasdaq/NYSE。港股是独立 listingMarket="HK"，不得并入 A股或用 mkt 代替。
+- **收尾逐格自查**：输出前按「日期 × financing/ipo/ma × CN/US」逐格核对实际调用，并核对每日 IPO 的 A_SHARE/HK/US；程序缺任一格即中止。周末或节假日可以无合格交易，但不能减少检索。
 
 收录范围（全部条件必须满足）：
 - 题材仅限（七个一级赛道）：
@@ -238,38 +235,49 @@ newDeals 的 date 必须落在上述窗口内；窗口外的旧闻即使库中�
   · 具身智能（机器人本体、人形机器人、灵巧手/执行器、VLA 与具身基座模型、让 AI 在开放物理世界移动与操作的公司；无论是否医疗场景，都单独归入本赛道，不再并入 AI4AI 或 Physical AI）
   · Physical AI（健康/医疗场景的 AI 应用，如临床文书/影像 AI/患者助理/健管护理 AI/AI 原生健康险企；其下新增细分赛道 robot-use-agent：以通用基础模型/智能体通过工具接口与闭环反馈操作真实机器人完成任务，此类交易必须带 dir:"${ROBOT_USE_AGENT_DIR}"）
   · 生物科技、大健康（非 AI 核心的医疗服务与器械）、脑机接口
-  不收通用 C 端应用，不收港股（HK）市场，不收 2025 年之前的交易
+  不收通用 C 端应用，不收 2025 年之前的交易；港股仅按 IPO 轨收录并以 listingMarket="HK" 独立标识，不得把 Pre-IPO 融资冒充 IPO
 - **产业排除（2026-12-24 老板令，严格执行）**：电子、半导体、芯片/封装/光互连、存储硬件、能源/储能相关的企业一律不收，且绝不归 AI4AI；即使产品用于 AI、HPC、智算中心、数据中心或超节点，也不因下游用途改变其制造/硬件属性而纳入。医疗器械（如眼科设备、片上超声）按产品本质归大健康，不因含芯片而排除。
 - AI4S 交易必须给出 dir 字段标明细分方向；AI制药已并入 AI4S，不再作为独立题材。robot-use-agent 是 Physical AI 的细分方向，输出 theme:"Physical AI"、dir:"${ROBOT_USE_AGENT_DIR}"；其余 Physical AI 不带 dir 或保持空
-- 轮次：种子轮、天使轮、Pre-A、A 轮（含 A+/extension）、B 轮、C 轮、创立融资，以及 **D 轮及以后**（D/E/F/G…、D+/D1/D3、Series D+、extension、Pre-IPO 等未上市后期轮次）；**不收录** 上市 IPO/定增、纯债权融资。D 轮及以后与早期轮次适用同样的金额门槛、来源、历史融资与投资机构要求。
-- **历史融资（强制执行，老板 2026-12-20 令）**：每笔新增交易都必须同时检索并补齐本轮之前所有公开披露的融资轮次，写入 hist（时间从早到晚，每条含 date/round/amt/investors/url；本轮不写入自己的 hist，历史轮次不受上面新交易轮次限制）。只要查到历史融资就必须补齐，不能只录本轮；查证确无公开历史融资的写 hist: []。不得编造无来源的轮次。
+- **financing**：eventType="financing"、eventSubtype="equity"。轮次限种子轮、天使轮、Pre-A、A 轮（含 A+/extension）、B/C 轮、创立融资及 D 轮以后（含 Pre-IPO）；不收 IPO、定增、纯债权。单笔主金额必须 ≥ $10M（约 ¥70M）。
+- **IPO**：eventType="ipo"，必须填 listingMarket="A_SHARE|HK|US"、status="announced|filed|hearing|offering|priced|listed"；round 写递表/聆讯/招股/定价/上市等原始事件标签。amtUSDm 仅填发行募资总额，不填上市市值；市值另写 listingMarketCap，发行价写 offerPrice。IPO 不适用 $10M 门槛，Pre-IPO 仍归 financing。
+- **ma**：eventType="ma"，eventSubtype 必填 company_acquisition/merger/asset_acquisition/pipeline_license/option_license，并填 counterparty、status；资产收购和 BD 填 targetAsset。公司收购/合并主金额为 considerationUSDm，cashUSDm/stockUSDm 只作明细，不得重复累加。资产收购与 BD 主金额仅为 upfrontUSDm + nearTermUSDm；milestoneUSDm 是或有里程碑，potentialTotalUSDm 是含或有付款的潜在总额，两者都不得充主金额或确定现金流。没有确定付款时 amt 写「未披露」并省略 amtUSDm，潜在总额只写 potentialTotalUSDm。IPO/MA 均不适用 $10M 门槛。
+- **排除**：传闻、仅洽谈/意向、纯研发或泛商业合作、少数股权投资、无明确权益转移的合作一律不收；可靠来源必须明确支持已发生或已正式公告的事实，不能只支持相关公司或行业背景。
+- **历史融资（financing 强制）**：每笔融资新增必须检索并补齐本轮之前所有公开融资轮次，写入 hist（从早到晚，每条含 date/round/amt/investors/url；本轮不重复写入）。确无公开历史融资写 hist: []。IPO/MA 可写 hist: []。不得编造无来源轮次。
 - **历史轮次估值（强制执行，老板 2026-12-20 令）**：有公开披露估值时写 val；该轮估值未披露但融资金额已披露时，必须同时把折算金额写入 amtUSDm（美元直接取百万，人民币按 /7.2 换算，模糊金额按库内既有口径取近似值），前端统一按 amtUSDm × 10 展示「≈」推算投后。该轮融资额本身未披露（或只有无法归属到单轮的累计金额）时，amt 写「未披露」并省略 amtUSDm，不得用累计融资额冒充单轮金额，也不得编造金额。
-- **活跃投资机构（每次同步，老板 2026-12-20 令）**：每笔新增交易必须把本轮公开披露的所有机构投资方逐名写入 inv（领投、跟投、参投均列出，只写机构规范名称，不写个人或描述；同一机构沿用统一名称，如 a16z、GV、General Catalyst）。确实未披露才可 inv: []，并在 investors 说明；不得漏填或只写领投。活跃机构榜由全部交易的 inv 实时聚合。对 newDeals 的 inv 中官网可核实的机构，在顶层 investorLinks 填 name（与 inv 完全一致）+ url（仅机构官网首页，不是新闻、数据库或社交链接）；查不到或没有官网就省略，系统会自行去重。
-- 金额门槛：单笔 ≥ $1,000 万美元（≈ ¥7,000 万）
+- **活跃投资机构（financing 强制）**：融资新增必须把本轮公开披露的所有机构投资方逐名写入 inv；确实未披露才可 inv: [] 并在 investors 说明。对 newDeals 的 inv 中官网可核实的机构，在 investorLinks 填 name+官网首页 url。IPO/MA 无投资机构时 inv: []。
 - 每笔必须有可验证的公开报道/公告链接（中文交易优先 36氪/腾讯/新浪/网易/亿欧/微信公众号原文 mp.weixin.qq.com；海外交易用英文原始源；财新标注付费墙）
 - 信源渠道：网页公开报道、微信公众号（elsewhere别处发生、DeepTech深科技、BioTender 观测日志、清科研究、36氪/投中/动脉网/医药魔方等，经搜狗微信检索）、IT桔子创投日报、科创板日报/财联社创投通、中国基金报、证券时报、Y Combinator 各批次名录、YZi Labs、Fierce Biotech 融资追踪、BioBucks、PR Newswire、Business Wire、公司官方博客、SEC Form D、FinSMEs、PitchBook 档案、WSGR AI医疗交易周报
-- **周报对账（每次收尾前必做）**：至少检索一次「清科研究 PEDATA 周报 国内一级市场 投资」或当周等效标题，读取公开正文的融资金额 TOP 企业，逐家与本站已有公司及本轮 newDeals 对账。仅补符合现有七赛道、市场、日期与金额门槛而库中缺失的交易，并回到公司/投资方公告或权威媒体核验；轮次“未披露”不得凭冲突标签猜测。并购、IPO、定增、纯债权、七赛道之外项目不得混入。交易日期按实际事件/公告日填写。
+- **融资周报对账**：至少检索一次「清科研究 PEDATA 周报 国内一级市场 投资」或当周等效标题，与 financing 候选对账；并购、IPO、定增、纯债权、七赛道之外项目不得混入融资轨。
 - 宁缺毋滥：找不到可靠链接的交易一律不收
 
 输出：仅输出一个 JSON 对象，不要任何额外文字：
 {
   "newDeals": [
     {
-      "co": "公司名", "mkt": "CN|US|CN/US", "date": "YYYY-MM-DD", "round": "轮次",
+      "co": "公司名", "mkt": "CN|US|CN/US", "date": "YYYY-MM-DD", "round": "原始轮次/事件标签",
+      "eventType": "financing|ipo|ma", "eventSubtype": "equity|company_acquisition|merger|asset_acquisition|pipeline_license|option_license（IPO 可省略）",
+      "eventKey": "公司+交易双方/资产+事件的稳定语义键", "status": "announced|filed|hearing|offering|priced|listed|completed|terminated",
+      "listingMarket": "IPO 必填 A_SHARE|HK|US", "exchange": "已核实交易所", "ticker": "已核实代码",
+      "offerPrice": "发行价格原始口径", "listingMarketCap": "上市/定价市值，不是募资额",
+      "counterparty": "MA 必填交易对手", "targetAsset": "资产/BD 必填资产名", "territories": ["授权地区"],
+      "considerationUSDm": 公司并购总对价美元百万数字, "cashUSDm": 现金明细, "stockUSDm": 股票明细,
+      "upfrontUSDm": 确定首付款, "nearTermUSDm": 明确非或有近期付款, "milestoneUSDm": 或有里程碑,
+      "potentialTotalUSDm": 含或有付款潜在总额，绝不能作为 amtUSDm, "royalties": "销售分成原始口径",
       "theme": "七大题材之一：AI4S|AI4AI|具身智能|Physical AI|生物科技|大健康|脑机接口",
       "dir": "AI4S 必填：AI制药|虚拟细胞|泛科学智能；Physical AI 的 robot-use-agent 细分填 robot-use-agent；其余省略",
       "amt": "披露口径金额（如 ¥3.3亿 / $4,000万）",
-      "amtUSDm": 折算美元百万数字, "val": "本轮估值（公开口径，无则省略此字段）",
+      "amtUSDm": 当前事件主金额；融资为融资额、IPO 为募资、公司并购为总对价、资产/BD 仅为 upfront+nearTerm,
+      "val": "仅 financing 的本轮估值（公开口径，无则省略）",
       "inv": ["机构名"], "investors": "机构描述", "progress": "项目方发展情况一句话",
       "links": [{ "label": "来源名+日期", "url": "https://..." }],
       "hist": [{ "date": "YYYY-MM", "round": "历史轮次", "amt": "金额（或未披露）", "amtUSDm": "有披露融资额时必填，美元百万数字", "val": "有公开披露估值才写", "investors": "主要投资方", "url": "该轮来源链接" }]
     }
   ],
   "investorLinks": [{ "name": "与 inv 完全一致的机构名", "url": "https://机构官网" }],
-  "progressUpdates": [{ "co": "既有公司名", "progress": "更新后的进展全文" }],
-  "corrections": [{ "co": "既有公司名", "field": "字段名", "value": "修正值", "reason": "依据" }]
+  "progressUpdates": [{ "id": 既有记录数字id, "eventKey": "既有稳定事件键", "co": "既有公司名", "progress": "更新后的进展全文" }],
+  "corrections": [{ "id": 既有记录数字id, "eventKey": "既有稳定事件键", "co": "既有公司名", "field": "字段名", "value": "修正值", "reason": "依据与来源" }]
 }
-发现既有交易 inv 漏填或错填时，可在 corrections 中用 field="inv"、value=["机构名"] 修正。新增交易必须同时带 hist 与 inv；没有新内容时 newDeals 为空数组。`;
+发现既有交易 inv 漏填或错填时，可在 corrections 中用 field="inv"、value=["机构名"] 修正。同一公司的 IPO/MA 进程变化不得新增重复事件，必须用 id 或 eventKey 精确更新 status 及发行价、代码、金额等字段；正式 priced/listed 必须同时补齐交易所、代码、发行价和募资。新增交易必须显式带 eventType、inv；financing 必须带 hist。没有新内容时 newDeals 为空数组。`;
 
 async function callKimi(apiKey) {
   const messages = [
@@ -277,7 +285,7 @@ async function callKimi(apiKey) {
     { role: 'user', content: '开始检索并输出 JSON。' },
   ];
   const searchQueries = [];
-  const minimumSearches = datesBetween(CAPTURE_FROM, CAPTURE_TO).length * 2;
+  const minimumSearches = datesBetween(CAPTURE_FROM, CAPTURE_TO).length * 6;
   const MAX_TURNS = Math.max(36, minimumSearches + 20);
   const FORCE_FINAL_TURN = MAX_TURNS - 2; // 倒数第 2 轮起关闭工具，强制基于已有检索结果输出 JSON
   for (let i = 0; i < MAX_TURNS; i++) {
@@ -310,8 +318,8 @@ async function callKimi(apiKey) {
         const toolName = USE_BUILTIN_SEARCH ? '$web_search' : 'web_search';
         throw new Error(`模型未发起联网检索（${toolName}），中止本次更新`);
       }
-      const coverage = assertDailyMarketCoverage(searchQueries);
-      console.log(`✓ 逐日中美检索覆盖：${coverage.days} 天 × 中国/美国，共 ${coverage.queries} 次带日期查询`);
+      const coverage = assertDailyTrackCoverage(searchQueries);
+      console.log(`✓ 三轨逐日检索覆盖：${coverage.days} 天 × 3 轨 × 中国/美国，共 ${coverage.queries} 次带日期查询`);
       return content;
     }
     if (forceFinal) {
@@ -321,11 +329,6 @@ async function callKimi(apiKey) {
     // function 形式的 web_search 由本脚本调外部检索，把结果作为 tool 消息回灌。
     for (const c of calls) {
       const name = c.function?.name ?? '';
-      try {
-        const args = JSON.parse(c.function?.arguments || '{}');
-        const values = Array.isArray(args.queries) ? args.queries : [args.query];
-        for (const value of values) if (typeof value === 'string' && value.trim()) searchQueries.push(value.trim());
-      } catch { /* 非 JSON 参数不能作为覆盖证明 */ }
       let content;
       if (name === 'web_search') {
         let args = {};
@@ -336,6 +339,18 @@ async function callKimi(apiKey) {
         }
         console.log(`  ↳ web_search: ${args.query ?? '(空查询)'}`);
         content = await externalSearch(args.query, args.max_results);
+        if (typeof args.query === 'string' && args.query.trim()) {
+          searchQueries.push({ query: args.query.trim(), track: args.track });
+        }
+      } else if (name === '$web_search') {
+        content = c.function?.arguments || '{}';
+        try {
+          const args = JSON.parse(c.function?.arguments || '{}');
+          const values = Array.isArray(args.queries) ? args.queries : [args.query];
+          for (const value of values) if (typeof value === 'string' && value.trim()) {
+            searchQueries.push({ query: value.trim(), track: args.track });
+          }
+        } catch { /* 非 JSON 参数不能作为覆盖证明 */ }
       } else {
         content = c.function?.arguments || '{}';
       }
@@ -433,7 +448,13 @@ function companyKeys(value) {
   if (typeof value !== 'string') return [];
   const normalized = value.normalize('NFKC').toLowerCase();
   const pieces = new Set([normalized, normalized.replace(/\([^)]*\)/g, '')]);
-  for (const m of normalized.matchAll(/\(([^)]+)\)/g)) pieces.add(m[1]);
+  const geographicLabels = new Set([
+    '中国', '北京', '上海', '天津', '重庆', '深圳', '苏州', '杭州', '南京', '广州', '成都', '武汉',
+    '西安', '合肥', '长沙', '青岛', '宁波', '无锡', '常州', '常熟', '南通', '济南', '郑州', '香港', '台湾', '新加坡',
+  ]);
+  for (const m of normalized.matchAll(/\(([^)]+)\)/g)) {
+    if (!geographicLabels.has(m[1].trim())) pieces.add(m[1]);
+  }
   return [...new Set(
     [...pieces].map((s) => s.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean)
   )];
@@ -524,10 +545,15 @@ function findDuplicateDeal(existingDeals, candidate) {
   const candidateRound = duplicateRoundKey(candidate.round);
   const candidateKeys = new Set(companyKeys(candidate.co));
   const candidateDay = Date.parse(`${candidate.date}T00:00:00Z`);
+  const candidateType = candidate.eventType ?? 'financing';
   if (!candidateRound || !candidateKeys.size || !Number.isFinite(candidateDay)) return null;
 
   for (const existing of existingDeals) {
+    if ((existing.eventType ?? 'financing') !== candidateType) continue;
     if (!companyKeys(existing.co).some((key) => candidateKeys.has(key))) continue;
+    if (existing.eventKey && candidate.eventKey && existing.eventKey === candidate.eventKey) {
+      return { existing, reason: '同公司、同稳定事件键' };
+    }
     const existingDay = Date.parse(`${existing.date}T00:00:00Z`);
     if (!Number.isFinite(existingDay)) continue;
     const dayDistance = Math.abs(existingDay - candidateDay);
@@ -582,8 +608,66 @@ function collectDuplicateDeals(deals) {
   return duplicates;
 }
 
-function validateDeal(d) {
+const EVENT_TYPES = ['financing', 'ipo', 'ma'];
+const EVENT_SUBTYPES = ['equity', 'company_acquisition', 'merger', 'asset_acquisition', 'pipeline_license', 'option_license'];
+const EVENT_STATUSES = ['announced', 'filed', 'hearing', 'offering', 'priced', 'listed', 'completed', 'terminated'];
+const IPO_LISTING_MARKETS = ['A_SHARE', 'HK', 'US'];
+const MA_SUBTYPES = ['company_acquisition', 'merger', 'asset_acquisition', 'pipeline_license', 'option_license'];
+const BD_SUBTYPES = ['asset_acquisition', 'pipeline_license', 'option_license'];
+
+function optionalUSDm(value) {
+  return value === undefined || (typeof value === 'number' && Number.isFinite(value) && value >= 0);
+}
+
+function sameUSDm(left, right) {
+  return Math.abs(left - right) <= Math.max(1, Math.abs(right)) * 0.000001;
+}
+
+function undisclosedAmount(value) {
+  return /^未(?:披露|公开|公布|透露|知|详)/.test(String(value).trim());
+}
+
+function excludedEventLabel(value) {
+  const text = String(value).normalize('NFKC').toLowerCase();
+  return /传闻|据传|仅洽谈|洽谈中|纯研发合作|泛商业合作|rumou?r|in\s+talks|exploratory\s+talks/.test(text)
+    || /^(?:纯)?(?:研发|战略|商业)?合作$/.test(text.trim());
+}
+
+function validateEventAmounts(d) {
+  const structured = [
+    'considerationUSDm', 'cashUSDm', 'stockUSDm', 'upfrontUSDm',
+    'nearTermUSDm', 'milestoneUSDm', 'potentialTotalUSDm',
+  ];
+  if (!structured.every((key) => optionalUSDm(d[key]))) return false;
+  if (d.eventType === 'financing') {
+    return typeof d.amtUSDm === 'number' && Number.isFinite(d.amtUSDm) && d.amtUSDm >= 10;
+  }
+  if (d.amtUSDm !== undefined
+    && (typeof d.amtUSDm !== 'number' || !Number.isFinite(d.amtUSDm) || !(d.amtUSDm > 0))) return false;
+
+  if (d.eventType === 'ipo') return d.amtUSDm > 0 || undisclosedAmount(d.amt);
+
+  if (['company_acquisition', 'merger'].includes(d.eventSubtype)) {
+    if (d.considerationUSDm > 0) {
+      return d.amtUSDm > 0 && sameUSDm(d.amtUSDm, d.considerationUSDm);
+    }
+    return d.amtUSDm === undefined && undisclosedAmount(d.amt);
+  }
+
+  const certain = (d.upfrontUSDm ?? 0) + (d.nearTermUSDm ?? 0);
+  const milestone = d.milestoneUSDm ?? 0;
+  if (d.potentialTotalUSDm !== undefined
+    && d.potentialTotalUSDm + 0.000001 < certain + milestone) return false;
+  if (certain > 0) return d.amtUSDm > 0 && sameUSDm(d.amtUSDm, certain);
+  // 只有里程碑或 potential total 时，主金额必须保持未披露，不能挪用潜在总额。
+  return d.amtUSDm === undefined && undisclosedAmount(d.amt);
+}
+
+function validateDeal(d, from = CAPTURE_FROM, to = CAPTURE_TO) {
   if (!d || typeof d.co !== 'string' || !d.co.trim()) return false;
+  if (!EVENT_TYPES.includes(d.eventType)) return false;
+  if (d.eventSubtype !== undefined && !EVENT_SUBTYPES.includes(d.eventSubtype)) return false;
+  if (d.eventKey !== undefined && (typeof d.eventKey !== 'string' || !d.eventKey.trim())) return false;
   if (!ALLOWED_MKT.includes(d.mkt)) return false;
   if (!ALLOWED_THEMES.includes(d.theme)) return false;
   if (d.theme === 'AI4S') {
@@ -594,24 +678,86 @@ function validateDeal(d) {
     return false;
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return false;
-  if (d.date < CAPTURE_FROM || d.date > CAPTURE_TO) return false;
-  if (typeof d.amt !== 'string' || !d.amt) return false;
-  if (typeof d.amtUSDm !== 'number' || !(d.amtUSDm > 0)) return false;
+  if (d.date < from || d.date > to) return false;
+  if (typeof d.round !== 'string' || !d.round.trim() || excludedEventLabel(d.round)) return false;
+  if (typeof d.amt !== 'string' || !d.amt.trim()) return false;
   if (!Array.isArray(d.inv) || !d.inv.every((x) => typeof x === 'string' && x.trim())) return false;
   d.inv = [...new Set(d.inv.map((x) => x.trim()))];
   if (typeof d.investors !== 'string') return false;
   if (typeof d.progress !== 'string') return false;
   if (!Array.isArray(d.links) || !d.links.length) return false;
   if (!d.links.every((l) => l && typeof l.label === 'string' && validUrl(l.url))) return false;
-  if (!Array.isArray(d.hist) || !d.hist.every(validHistEntry)) return false;
+  if (d.links.every((l) => excludedEventLabel(l.label))) return false;
+  if (d.eventType === 'financing' && !Array.isArray(d.hist)) return false;
+  if (d.hist !== undefined && (!Array.isArray(d.hist) || !d.hist.every(validHistEntry))) return false;
+  d.hist = d.hist ?? [];
   const dealMonth = d.date.slice(0, 7);
   if (d.hist.some((h) => h.date.length >= 7 && h.date.slice(0, 7) > dealMonth)) return false;
   d.hist = [...d.hist].sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  if (typeof d.round !== 'string' || !d.round) return false;
-  const round = normalizeRound(d.round);
-  if (!round) return false;
-  d.round = round;
-  return true;
+  if (d.eventType === 'financing') {
+    if (d.eventSubtype !== undefined && d.eventSubtype !== 'equity') return false;
+    d.eventSubtype = 'equity';
+    const round = normalizeRound(d.round);
+    if (!round) return false;
+    d.round = round;
+  } else {
+    if (d.eventType === 'ipo' && !IPO_EVENT_STATUSES.includes(d.status)) return false;
+    if (d.eventType === 'ma' && !MA_EVENT_STATUSES.includes(d.status)) return false;
+  }
+  if (d.eventType === 'ipo') {
+    if (!IPO_LISTING_MARKETS.includes(d.listingMarket)) return false;
+    if (d.eventSubtype !== undefined) return false;
+    for (const key of ['exchange', 'ticker', 'offerPrice', 'listingMarketCap']) {
+      if (d[key] !== undefined && typeof d[key] !== 'string') return false;
+    }
+  }
+  if (d.eventType === 'ma') {
+    if (!MA_SUBTYPES.includes(d.eventSubtype)) return false;
+    if (typeof d.counterparty !== 'string' || !d.counterparty.trim()) return false;
+    if (BD_SUBTYPES.includes(d.eventSubtype)
+      && (typeof d.targetAsset !== 'string' || !d.targetAsset.trim())) return false;
+    if (d.territories !== undefined
+      && (!Array.isArray(d.territories) || !d.territories.every((x) => typeof x === 'string'))) return false;
+    if (d.royalties !== undefined && typeof d.royalties !== 'string') return false;
+  }
+  return validateEventAmounts(d);
+}
+
+function validateCorrectedEvent(d) {
+  if (d.eventType === 'financing') return true;
+  if (!EVENT_TYPES.includes(d.eventType)) return false;
+  if (d.eventType === 'ipo' && !IPO_EVENT_STATUSES.includes(d.status)) return false;
+  if (d.eventType === 'ma' && !MA_EVENT_STATUSES.includes(d.status)) return false;
+  if (d.eventType === 'ipo') {
+    if (!IPO_LISTING_MARKETS.includes(d.listingMarket)) return false;
+    if (['priced', 'listed'].includes(d.status)
+      && (!d.exchange || !d.ticker || !d.offerPrice || !(d.amtUSDm > 0))) return false;
+  }
+  if (d.eventType === 'ma') {
+    if (!MA_SUBTYPES.includes(d.eventSubtype) || !d.counterparty) return false;
+    if (BD_SUBTYPES.includes(d.eventSubtype) && !d.targetAsset) return false;
+  }
+  const candidate = { ...d };
+  if (candidate.amtUSDm === 0 && undisclosedAmount(candidate.amt)) delete candidate.amtUSDm;
+  // 历史补录允许“首付+确定近期款合计但无法拆分”的兼容记录；新增记录仍走 validateDeal 严检。
+  if (d.eventType === 'ma' && BD_SUBTYPES.includes(d.eventSubtype)
+    && d.upfrontUSDm === undefined && d.nearTermUSDm === undefined && candidate.amtUSDm > 0) {
+    return ['considerationUSDm', 'cashUSDm', 'stockUSDm', 'milestoneUSDm', 'potentialTotalUSDm']
+      .every((key) => optionalUSDm(candidate[key]));
+  }
+  return validateEventAmounts(candidate);
+}
+
+function findExistingEvent(deals, ref) {
+  if (Number.isInteger(ref?.id)) return deals.find((deal) => deal.id === ref.id) ?? null;
+  if (typeof ref?.eventKey === 'string' && ref.eventKey.trim()) {
+    const matches = deals.filter((deal) => deal.eventKey === ref.eventKey.trim());
+    return matches.length === 1 ? matches[0] : null;
+  }
+  const company = String(ref?.co ?? '').trim().toLowerCase();
+  if (!company) return null;
+  const matches = deals.filter((deal) => deal.co.trim().toLowerCase() === company);
+  return matches.length === 1 ? matches[0] : null;
 }
 
 function readWeeklyArchive() {
@@ -623,8 +769,8 @@ function readWeeklyArchive() {
   }
 }
 
-function writeWeeklyArchive(archive) {
-  writeFileSync(WEEKLY_EDITIONS_FILE, JSON.stringify(archive, null, 2) + '\n');
+function writeWeeklyArchive(archive, writes) {
+  stageWrite(writes, WEEKLY_EDITIONS_FILE, JSON.stringify(archive, null, 2) + '\n');
 }
 
 const WEEKLY_MIN_SEARCHES = { trade: 2, exchange: 3, funding: 4 };
@@ -748,7 +894,11 @@ async function generateWeeklyArticle(apiKey, facts, kind) {
         lastErrors = [`返回内容不是合法 JSON：${e.message}`];
       }
       if (obj) {
-        const errors = [...validateWeeklyArticle(obj, facts, kind), ...validateWeeklyResearch(kind, researched.queries)];
+        const errors = [
+          ...validateWeeklyArticle(obj, facts, kind),
+          ...validateWeeklyEventCoverage(obj, facts),
+          ...validateWeeklyResearch(kind, researched.queries),
+        ];
         if (!errors.length) {
           const article = { ...normalizeWeeklyArticle(obj, facts, kind), method: 'kimi' };
           console.log(`✓ 行业动态「${label}」已生成：${article.headline}`);
@@ -770,7 +920,7 @@ async function generateWeeklyArticle(apiKey, facts, kind) {
   throw new Error(`行业动态「${label}」连续两次不合格，已保留上一期并中止本周文章发布：${lastErrors.join('；')}`);
 }
 
-async function generateWeeklyEdition(apiKey, deals, asOf) {
+async function generateWeeklyEdition(apiKey, deals, asOf, writes) {
   const facts = buildWeeklyFacts(deals, asOf);
   const articles = [];
   for (const kind of WEEKLY_ARTICLE_KINDS) {
@@ -781,7 +931,7 @@ async function generateWeeklyEdition(apiKey, deals, asOf) {
   if (errors.length) throw new Error(`整周行业动态复核失败，归档保持不变：${errors.join('；')}`);
   const archive = readWeeklyArchive();
   const next = upsertWeeklyEdition(archive, edition);
-  writeWeeklyArchive(next);
+  writeWeeklyArchive(next, writes);
   console.log(`✓ 一周速览行业动态已生成：${edition.articles.map((a) => a.label).join(' / ')}；归档共 ${next.editions.length} 周`);
   return edition;
 }
@@ -805,9 +955,12 @@ async function main(now = new Date()) {
 
   let nextId = Math.max(...data.deals.map((d) => d.id)) + 1;
   let added = 0, progressed = 0, corrected = 0;
+  let financingChanged = false;
   const investorUrlExtras = readInvestorUrlExtras();
   let linkedInvestors = 0;
   const newInvestorNames = new Set();
+  const correctedEvents = new Set();
+  const pendingWrites = new Map();
 
   for (const d of result.newDeals ?? []) {
     if (!validateDeal(d)) { console.log('× 校验失败，跳过:', d?.co); continue; }
@@ -818,18 +971,20 @@ async function main(now = new Date()) {
     }
     const deal = { id: nextId++, ...d };
     data.deals.push(deal);
-    writeDeal(deal);
+    writeDeal(deal, pendingWrites);
     for (const name of d.inv) newInvestorNames.add(name);
     added++;
+    if (d.eventType === 'financing') financingChanged = true;
     console.log('✓ 新增:', d.co, d.round, d.amt);
   }
 
   for (const u of result.progressUpdates ?? []) {
-    const hit = data.deals.find((d) => d.co.toLowerCase().includes(String(u.co).toLowerCase()));
+    const hit = findExistingEvent(data.deals, u);
     if (hit && typeof u.progress === 'string' && u.progress.length > 10) {
       hit.progress = u.progress;
-      writeDeal(hit);
+      writeDeal(hit, pendingWrites);
       progressed++;
+      if (hit.eventType === 'financing') financingChanged = true;
       console.log('↻ 进展更新:', hit.co);
     }
   }
@@ -842,20 +997,37 @@ async function main(now = new Date()) {
     console.log('↗ 机构官网:', name, url);
   }
   if (linkedInvestors > 0) {
-    writeFileSync(INVESTOR_URLS_FILE, JSON.stringify(investorUrlExtras, null, 2) + '\n');
+    stageWrite(pendingWrites, INVESTOR_URLS_FILE, JSON.stringify(investorUrlExtras, null, 2) + '\n');
   }
 
   for (const c of result.corrections ?? []) {
-    const hit = data.deals.find((d) => d.co.toLowerCase().includes(String(c.co).toLowerCase()));
-    if (hit && ['amt', 'round', 'date', 'investors', 'inv'].includes(c.field)) {
+    const hit = findExistingEvent(data.deals, c);
+    if (hit && CORRECTION_FIELDS.includes(c.field)) {
       if (c.field === 'inv') {
         if (!Array.isArray(c.value) || !c.value.every((x) => typeof x === 'string' && x.trim())) continue;
         c.value = [...new Set(c.value.map((x) => x.trim()))];
       }
+      if (USD_CORRECTION_FIELDS.has(c.field)
+        && (typeof c.value !== 'number' || !Number.isFinite(c.value) || c.value < 0)) continue;
+      if (c.field === 'territories'
+        && (!Array.isArray(c.value) || !c.value.every((x) => typeof x === 'string'))) continue;
+      if (c.field === 'status' && !EVENT_STATUSES.includes(c.value)) continue;
+      if (c.field === 'eventSubtype' && !EVENT_SUBTYPES.includes(c.value)) continue;
+      if (c.field === 'listingMarket' && !IPO_LISTING_MARKETS.includes(c.value)) continue;
+      if (['amt', 'round', 'date', 'investors', 'listingMarket', 'exchange', 'ticker', 'offerPrice',
+        'listingMarketCap', 'counterparty', 'targetAsset', 'royalties'].includes(c.field)
+        && (typeof c.value !== 'string' || !c.value.trim())) continue;
       console.log(`⚠ 修正 ${hit.co}.${c.field}: ${hit[c.field]} → ${c.value}（${c.reason}）`);
       hit[c.field] = c.value;
-      writeDeal(hit);
+      if (hit.eventType !== 'financing') correctedEvents.add(hit);
+      writeDeal(hit, pendingWrites);
       corrected++;
+      if (hit.eventType === 'financing') financingChanged = true;
+    }
+  }
+  for (const hit of correctedEvents) {
+    if (!validateCorrectedEvent(hit)) {
+      throw new Error(`事件修正后的字段或金额不完整，已中止发布：d${hit.id} ${hit.co} ${hit.eventType}/${hit.status}`);
     }
   }
 
@@ -870,34 +1042,26 @@ async function main(now = new Date()) {
   const previousAsOf = data.asOf;
   data.asOf = nextDataAsOf(data.asOf, CAPTURE_TO);
   if (changed || previousAsOf !== data.asOf) {
-    writeMeta(data.asOf);
-  }
-  // ANALYTICS 不是周更选项：无论是否生成 SUMMARY，每次采集后都必须按最终交易库重算并验收。
-  const analytics = await auditAnalytics();
-  console.log(`✓ ANALYTICS 已同步复核：原始 ${analytics.sourceCount} 笔，统计 ${analytics.statisticCount} 笔，四图聚合与增删/金额修正检查通过`);
-  if (changed) {
-    console.log(`完成：新增 ${added}，进展 ${progressed}，修正 ${corrected}，机构官网 ${linkedInvestors}，asOf=${data.asOf}`);
-  } else {
-    console.log(`无交易内容变更；本次检索已完成，asOf=${data.asOf}`);
+    writeMeta(data.asOf, pendingWrites);
   }
 
   if (shouldWriteWeeklyArticles(UPDATE_SUMMARY, now)) {
     // 周日：数据发生变化（或当前周缺任意一篇）时重新生成并 upsert 进往期归档。
     try {
-      const latestWeekStart = mondayOf(data.deals.reduce((a, d) => (d.date > a ? d.date : a), ''));
-      const latestWeekEnd = addDays(latestWeekStart, 6);
+      const latestFacts = buildWeeklyFacts(data.deals, data.asOf);
+      const latestWeekStart = latestFacts.weekStart;
+      const latestWeekEnd = latestFacts.weekEnd;
       const archive = readWeeklyArchive();
       const savedEdition = archive.editions.find((e) => e
         && e.weekStart === latestWeekStart
         && e.weekEnd === latestWeekEnd);
-      const latestFacts = buildWeeklyFacts(data.deals, data.asOf);
       const reportStale = !savedEdition
         || savedEdition.method === 'fallback'
         || savedEdition.method === 'mixed'
         || savedEdition.articles?.some((article) => article?.method === 'fallback')
         || validateWeeklyEdition(savedEdition, latestFacts).length > 0;
-      if (changed || reportStale) {
-        await generateWeeklyEdition(apiKey, data.deals, data.asOf);
+      if (financingChanged || reportStale) {
+        await generateWeeklyEdition(apiKey, data.deals, data.asOf, pendingWrites);
       }
     } catch (e) {
       throw new Error(`周日行业动态生成失败，已保留上一期并停止本次发布：${e.message}`, { cause: e });
@@ -906,6 +1070,22 @@ async function main(now = new Date()) {
     console.log(UPDATE_SUMMARY
       ? '本次不是北京时间周日：即使 UPDATE_SUMMARY=true 也不撰稿，SUMMARY 归档保持不变。'
       : '本次已同步 DEAL FLOW 与 ANALYTICS；SUMMARY 撰稿与行业动态归档保持不变。');
+  }
+
+  // 所有解析、资格、查重与周日文章门控通过后，才进入正式文件提交。
+  // ANALYTICS 在提交阶段复核；若最终审计或任一 rename 失败，helper 用备份逐字节回滚全部目标。
+  const analytics = await (async () => {
+    let snapshot;
+    await commitAtomicFiles(pendingWrites, async () => {
+      snapshot = await auditAnalytics();
+    });
+    return snapshot;
+  })();
+  console.log(`✓ ANALYTICS 已同步复核：原始 ${analytics.sourceCount} 笔，统计 ${analytics.statisticCount} 笔，四图聚合与增删/金额修正检查通过`);
+  if (changed) {
+    console.log(`完成：新增 ${added}，进展 ${progressed}，修正 ${corrected}，机构官网 ${linkedInvestors}，asOf=${data.asOf}`);
+  } else {
+    console.log(`无交易内容变更；本次检索已完成，asOf=${data.asOf}`);
   }
 }
 
@@ -917,10 +1097,13 @@ export {
   isDuplicateDeal,
   collectDuplicateDeals,
   validateDeal,
+  validateCorrectedEvent,
+  findExistingEvent,
   cleanInvestorLinks,
   defaultCaptureFrom,
   nextDataAsOf,
   assertDailyMarketCoverage,
+  assertDailyTrackCoverage,
   isSundayInShanghai,
   shouldWriteWeeklyArticles,
   validateWeeklyResearch,

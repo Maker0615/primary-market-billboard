@@ -8,7 +8,9 @@ import {
   type ResearchFilters,
 } from '../lib/research';
 import { DATA_ASOF, formatMoney, type Deal } from '../lib/universe';
-import { amountStatus, countedAmount } from '../lib/stats';
+import { amountStatus, certainPaymentUSDm, countedAmount, eventAmountUSDm, statisticDeals } from '../lib/stats';
+import { WORKBENCH_LABELS, type WorkbenchView } from '../lib/workbench';
+import { eventAmountDisplay } from '../lib/eventDisplay';
 
 type ExportFormat = 'csv' | 'json';
 type AmountStatus = ReturnType<typeof amountStatus>;
@@ -29,9 +31,10 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(',');
 
-export function ExportDialog({ rows, filters, onClose }: {
+export function ExportDialog({ rows, filters, view, onClose }: {
   rows: Deal[];
   filters: ResearchFilters;
+  view: WorkbenchView;
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -47,7 +50,13 @@ export function ExportDialog({ rows, filters, onClose }: {
     counts[amountStatus(row)] += 1;
     return counts;
   }, { disclosed: 0, estimated: 0, undisclosed: 0 });
-  const totalAmount = rows.reduce((sum, row) => sum + countedAmount(row), 0);
+  const totalAmount = view === 'ipo'
+    ? rows.filter((row) => row.status === 'priced' || row.status === 'listed').reduce((sum, row) => sum + eventAmountUSDm(row), 0)
+    : view === 'ma' ? rows.filter((row) => row.status !== 'terminated' && (row.eventSubtype === 'company_acquisition' || row.eventSubtype === 'merger')).reduce((sum, row) => sum + certainPaymentUSDm(row), 0)
+      : statisticDeals(rows).reduce((sum, row) => sum + countedAmount(row), 0);
+  const maAssetAmount = rows.filter((row) => row.status !== 'terminated' && !['company_acquisition', 'merger'].includes(row.eventSubtype ?? ''))
+    .reduce((sum, row) => sum + certainPaymentUSDm(row), 0);
+  const amountLabel = view === 'overview' ? '股权融资部分金额（其他类型见分列字段）' : view === 'ipo' ? '正式 IPO 发行募资' : view === 'ma' ? '公司并购公告对价' : '可计融资金额';
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -99,7 +108,8 @@ export function ExportDialog({ rows, filters, onClose }: {
 
   async function copyFilterLink() {
     const search = researchSearch(filters);
-      const url = `${window.location.origin}${window.location.pathname}${search}#deals`;
+    const target = new URL(`${window.location.origin}${window.location.pathname}${search}#deals`);
+    const url = target.toString();
     try {
       await navigator.clipboard.writeText(url);
       setToast({ kind: 'success', message: '已复制当前筛选链接' });
@@ -109,7 +119,7 @@ export function ExportDialog({ rows, filters, onClose }: {
   }
 
   function downloadResults() {
-    const filename = `astralseek-${DATA_ASOF}.${format}`;
+    const filename = `astralseek-${view}-${DATA_ASOF}.${format}`;
     if (format === 'csv') {
       downloadTextFile(filename, buildDealsCsv(rows, filters, DATA_ASOF), 'text/csv;charset=utf-8');
     } else {
@@ -148,7 +158,8 @@ export function ExportDialog({ rows, filters, onClose }: {
             <span>笔完整结果</span>
           </div>
           <div className="export-summary-meta">
-            <span>可计金额 {formatMoney(`$${totalAmount.toFixed(1)}M`)}</span>
+            <span>{WORKBENCH_LABELS[view]} · {amountLabel} {formatMoney(`$${totalAmount.toFixed(1)}M`)}</span>
+            {view === 'ma' && <span>资产 / BD 确定付款 {formatMoney(`$${maAssetAmount.toFixed(1)}M`)}（另列）</span>}
             <span>
               金额状态：已披露 {statusCounts.disclosed} · 估算 {statusCounts.estimated} · 未披露 {statusCounts.undisclosed}
             </span>
@@ -208,7 +219,7 @@ export function ExportDialog({ rows, filters, onClose }: {
                         <span className="export-preview-market">{deal.mkt}</span>
                       </td>
                       <td>{deal.round}</td>
-                      <td>{formatMoney(deal.amt) || '未披露'}</td>
+                      <td>{eventAmountDisplay(deal).text}</td>
                       <td>
                         <span className={`export-status export-status-${status}`}>{STATUS_LABELS[status]}</span>
                       </td>
