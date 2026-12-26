@@ -711,10 +711,13 @@ button.heat-tile:focus-visible::after {
   min-height: 320px;
 }
 
-/* 三类 ANALYTICS 共用融资四象限的桌面尺寸；内容差异不得反向撑开网格。 */
+/* 桌面：01 交易节奏整行，02 / 03 两张半行信息卡；移动端仍保留四张折叠卡。 */
 @media (min-width: 901px) {
   #stats .stats-grid { grid-template-rows: 670px 425px; }
   #stats .chart-card { min-height: 0; }
+  #stats .chart-card:first-child { grid-column: 1 / -1; border-right: none; }
+  #stats .chart-card:nth-child(2) { grid-column: 1; grid-row: 2; border-right: 1px solid var(--hairline); border-bottom: none; }
+  #stats .chart-card:nth-child(3) { grid-column: 2; grid-row: 2; border-right: none; border-bottom: none; }
 }
 
 @media (min-width: 901px) and (max-width: 1280px) {

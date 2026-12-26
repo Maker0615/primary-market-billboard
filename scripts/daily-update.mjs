@@ -238,9 +238,9 @@ const SYSTEM_PROMPT = `你是融资、IPO、收并购三轨交易数据采集员
   不收通用 C 端应用，不收 2025 年之前的交易；港股仅按 IPO 轨收录并以 listingMarket="HK" 独立标识，不得把 Pre-IPO 融资冒充 IPO
 - **产业排除（2026-12-24 老板令，严格执行）**：电子、半导体、芯片/封装/光互连、存储硬件、能源/储能相关的企业一律不收，且绝不归 AI4AI；即使产品用于 AI、HPC、智算中心、数据中心或超节点，也不因下游用途改变其制造/硬件属性而纳入。医疗器械（如眼科设备、片上超声）按产品本质归大健康，不因含芯片而排除。
 - AI4S 交易必须给出 dir 字段标明细分方向；AI制药已并入 AI4S，不再作为独立题材。robot-use-agent 是 Physical AI 的细分方向，输出 theme:"Physical AI"、dir:"${ROBOT_USE_AGENT_DIR}"；其余 Physical AI 不带 dir 或保持空
-- **financing**：eventType="financing"、eventSubtype="equity"。轮次限种子轮、天使轮、Pre-A、A 轮（含 A+/extension）、B/C 轮、创立融资及 D 轮以后（含 Pre-IPO）；不收 IPO、定增、纯债权。单笔主金额必须 ≥ $10M（约 ¥70M）。
-- **IPO**：eventType="ipo"，必须填 listingMarket="A_SHARE|HK|US"、status="announced|filed|hearing|offering|priced|listed"；round 写递表/聆讯/招股/定价/上市等原始事件标签。amtUSDm 仅填发行募资总额，不填上市市值；市值另写 listingMarketCap，发行价写 offerPrice。IPO 不适用 $10M 门槛，Pre-IPO 仍归 financing。
-- **ma**：eventType="ma"，eventSubtype 必填 company_acquisition/merger/asset_acquisition/pipeline_license/option_license，并填 counterparty、status；资产收购和 BD 填 targetAsset。公司收购/合并主金额为 considerationUSDm，cashUSDm/stockUSDm 只作明细，不得重复累加。资产收购与 BD 主金额仅为 upfrontUSDm + nearTermUSDm；milestoneUSDm 是或有里程碑，potentialTotalUSDm 是含或有付款的潜在总额，两者都不得充主金额或确定现金流。没有确定付款时 amt 写「未披露」并省略 amtUSDm，潜在总额只写 potentialTotalUSDm。IPO/MA 均不适用 $10M 门槛。
+- **financing**：eventType="financing"、eventSubtype="equity"。轮次限种子轮、天使轮、Pre-A、A 轮（含 A+/extension）、B/C 轮、创立融资及 D 轮以后（含 Pre-IPO）；不收 IPO、定增、纯债权。不设最低金额门槛，所有金额的相关股权融资均须收录；披露金额的 amtUSDm 必须为正数，未披露金额写 amt="未披露"并省略 amtUSDm，不得因金额小或未披露而漏收。
+- **IPO**：eventType="ipo"，必须填 listingMarket="A_SHARE|HK|US"、status="announced|filed|hearing|offering|priced|listed"；round 写递表/聆讯/招股/定价/上市等原始事件标签。amtUSDm 仅填发行募资总额，不填上市市值；市值另写 listingMarketCap，发行价写 offerPrice。IPO 同样不设最低金额门槛，Pre-IPO 仍归 financing。
+- **ma**：eventType="ma"，eventSubtype 必填 company_acquisition/merger/asset_acquisition/pipeline_license/option_license，并填 counterparty、status；资产收购和 BD 填 targetAsset。公司收购/合并主金额为 considerationUSDm，cashUSDm/stockUSDm 只作明细，不得重复累加。资产收购与 BD 主金额仅为 upfrontUSDm + nearTermUSDm；milestoneUSDm 是或有里程碑，potentialTotalUSDm 是含或有付款的潜在总额，两者都不得充主金额或确定现金流。没有确定付款时 amt 写「未披露」并省略 amtUSDm，潜在总额只写 potentialTotalUSDm。MA 同样不设最低金额门槛。
 - **排除**：传闻、仅洽谈/意向、纯研发或泛商业合作、少数股权投资、无明确权益转移的合作一律不收；可靠来源必须明确支持已发生或已正式公告的事实，不能只支持相关公司或行业背景。
 - **历史融资（全类型强制）**：每笔 financing、IPO、MA 新增都必须检索并补齐当前事件之前所有公开股权融资轮次，写入 hist（从早到晚，每条含 date/round/amt/investors/url；当前事件不重复写入）。确无公开历史融资写 hist: []，不得以未检索为由省略。IPO、定增、纯债权、并购与老股转让不得混入股权融资历史；不得编造无来源轮次。
 - **MA 被收购方业务**：progress 只写被收购方/标的方的业务、产品或管线及发展阶段，不得写收购方、交易过程、对价、首付、里程碑或许可条款。
@@ -641,7 +641,15 @@ function validateEventAmounts(d) {
   ];
   if (!structured.every((key) => optionalUSDm(d[key]))) return false;
   if (d.eventType === 'financing') {
-    return typeof d.amtUSDm === 'number' && Number.isFinite(d.amtUSDm) && d.amtUSDm >= 10;
+    if (d.amtUSDm === undefined) {
+      if (!undisclosedAmount(d.amt)) return false;
+      // Deal.amtUSDm 在正式数据中始终为数值；未披露统一落 0，统计时只保留笔数。
+      d.amtUSDm = 0;
+      return true;
+    }
+    if (d.amtUSDm === 0) return undisclosedAmount(d.amt);
+    if (undisclosedAmount(d.amt)) return false;
+    return typeof d.amtUSDm === 'number' && Number.isFinite(d.amtUSDm) && d.amtUSDm > 0;
   }
   if (d.amtUSDm !== undefined
     && (typeof d.amtUSDm !== 'number' || !Number.isFinite(d.amtUSDm) || !(d.amtUSDm > 0))) return false;

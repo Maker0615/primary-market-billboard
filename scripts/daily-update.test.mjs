@@ -231,11 +231,18 @@ const validFinancing = {
 };
 const validationWindow = ['2026-12-01', '2026-12-31'];
 
-test('新记录必须显式 eventType，融资仍执行 10M 美元下限', () => {
+test('新记录必须显式 eventType，融资不设最低金额门槛但校验披露金额', () => {
   assert.equal(validateDeal(validFinancing, ...validationWindow), true);
   assert.equal(validateDeal({ ...base }, ...validationWindow), false);
-  assert.equal(validateDeal({ ...validFinancing, amt: '$9.99M', amtUSDm: 9.99 }, ...validationWindow), false);
+  assert.equal(validateDeal({ ...validFinancing, amt: '$9.99M', amtUSDm: 9.99 }, ...validationWindow), true);
   assert.equal(validateDeal({ ...validFinancing, amt: '$10M', amtUSDm: 10 }, ...validationWindow), true);
+  const undisclosedFinancing = { ...validFinancing, amt: '未披露', amtUSDm: undefined };
+  assert.equal(validateDeal(undisclosedFinancing, ...validationWindow), true);
+  assert.equal(undisclosedFinancing.amtUSDm, 0, '未披露融资金额入库时必须规范化为数值 0');
+  assert.equal(validateDeal({ ...validFinancing, amt: '未披露', amtUSDm: 0 }, ...validationWindow), true);
+  assert.equal(validateDeal({ ...validFinancing, amt: '未披露', amtUSDm: 20 }, ...validationWindow), false, '未披露文字不得携带正金额旁路入库');
+  assert.equal(validateDeal({ ...validFinancing, amt: '$0', amtUSDm: 0 }, ...validationWindow), false);
+  assert.equal(validateDeal({ ...validFinancing, amt: '未披露', amtUSDm: -1 }, ...validationWindow), false);
 });
 
 test('IPO 与收并购新增同样必须显式提供历史融资数组', () => {

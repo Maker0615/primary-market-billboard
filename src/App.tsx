@@ -9,6 +9,7 @@ import ArticleShareDialog from './components/ArticleShareDialog';
 import AmbientField from './components/AmbientField';
 import BrandMark from './components/BrandMark';
 import EventAnalytics from './components/EventAnalytics';
+import { RhythmSectorSync } from './components/EventRhythmChart';
 import PullToRefresh from './components/PullToRefresh';
 import ShareDialog from './components/ShareDialog';
 import TransactionListDialog from './components/TransactionListDialog';
@@ -396,6 +397,14 @@ export default function App() {
     setDealViewReset((n) => n + 1);
   };
   const updateResearchFilters = (filters: ResearchFilters) => setResearchFilters(normalizeEventFilters(filters));
+  const selectRhythmSector = (sector: string) => {
+    // 从 ANALYTICS 改板块与从 DEAL FLOW 改题材等价，不沿用热门板块的“点空白取消”规则。
+    weekThemePickedRef.current = false;
+    setResearchFilters((current) => normalizeEventFilters({
+      ...current,
+      track: sector === '全部板块' ? '全部' : sector,
+    }));
+  };
   useEffect(() => {
     const url = new URL(window.location.href);
     const search = researchSearch(researchFilters);
@@ -663,13 +672,15 @@ export default function App() {
       </section>
 
       {/* ── 02 交易统计 ── */}
-      <section className="section" id="stats">
-        <header className="section-head">
-          <span className="section-title">ANALYTICS</span>
-        </header>
-        {(workbenchView === 'overview' || workbenchView === 'financing') && <StatsPanel rows={dealList} filters={researchFilters} setFilters={updateResearchFilters} onViewChange={selectWorkbenchView} />}
-        {(workbenchView === 'ipo' || workbenchView === 'ma') && <EventAnalytics view={workbenchView} rows={dealList} period={researchFilters.period} globalSector={researchFilters.track} onPeriodChange={(period: ResearchPeriod) => updateResearchFilters({ ...researchFilters, period })} onViewChange={selectWorkbenchView} />}
-      </section>
+      <RhythmSectorSync onSectorChange={selectRhythmSector}>
+        <section className="section" id="stats">
+          <header className="section-head">
+            <span className="section-title">ANALYTICS</span>
+          </header>
+          {(workbenchView === 'overview' || workbenchView === 'financing') && <StatsPanel rows={dealList} filters={researchFilters} setFilters={updateResearchFilters} onViewChange={selectWorkbenchView} />}
+          {(workbenchView === 'ipo' || workbenchView === 'ma') && <EventAnalytics view={workbenchView} rows={dealList} period={researchFilters.period} globalSector={researchFilters.track} onPeriodChange={(period: ResearchPeriod) => updateResearchFilters({ ...researchFilters, period })} onViewChange={selectWorkbenchView} />}
+        </section>
+      </RhythmSectorSync>
 
       {/* ── 03 数据源（默认折叠） ── */}
       <section

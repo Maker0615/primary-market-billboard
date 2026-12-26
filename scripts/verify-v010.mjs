@@ -4,12 +4,13 @@ import path from 'node:path';
 import { loadAnalyticsContext } from './check-analytics.mjs';
 
 const analyticsContext = await loadAnalyticsContext();
+const pkg = JSON.parse(fs.readFileSync(path.resolve('package.json'), 'utf8'));
 const { DEALS, DATA_ASOF } = analyticsContext.universe;
-const { statisticDeals, weekGlance } = analyticsContext.stats;
+const { statisticDeals, transactionWeekGlance } = analyticsContext.stats;
 const { DEFAULT_RESEARCH_FILTERS, filterDeals } = analyticsContext.research;
 const rawCount = DEALS.length;
 const statisticCount = statisticDeals().length;
-const currentWeek = weekGlance();
+const currentWeek = transactionWeekGlance(DEALS, 'all');
 
 const endpoint = process.env.CDP_ENDPOINT ?? 'http://127.0.0.1:9223';
 const base = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4174';
@@ -50,7 +51,14 @@ async function evaluate(expression) {
 async function navigate(search = '', width = 1440, height = 1000, mobile = false) {
   await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
   await call('Page.navigate', { url: `${base}/${search}` });
-  await wait(900);
+  let ready = false;
+  for (let attempt = 0; attempt < 60; attempt++) {
+    ready = await evaluate(`Boolean(document.querySelector('.status-version') && document.querySelector('#deals .trow'))`);
+    if (ready) break;
+    await wait(250);
+  }
+  assert.ok(ready, `页面未完成加载：${base}/${search}`);
+  await wait(250);
 }
 async function screenshot(name) {
   const result = await call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
@@ -66,31 +74,34 @@ await navigate();
 let state = await evaluate(`({
   text: document.body.innerText,
   version: document.querySelector('.status-version')?.textContent,
-  range: document.querySelector('[aria-label="调整时间轴范围"]')?.value,
+  range: document.querySelector('[aria-label="统计日期区间"]')?.value,
   roundRange: document.querySelector('[aria-label="轮次分布时间范围"]')?.value,
   rows: document.querySelectorAll('.trow').length,
   overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
 })`);
-assert.equal(state.version, 'v0.1.0');
-assert.equal(state.range, '3m');
+assert.equal(state.version, `v${pkg.version}`);
+assert.equal(state.range, 'all');
 assert.equal(state.roundRange, '1y');
 assert.equal(state.rows, 20);
 assert.equal(state.overflow, false);
 assert.doesNotMatch(await evaluate(`document.querySelector('#deals')?.textContent ?? ''`), /743 条计入统计|787 条记录/);
 assert.match(state.text, new RegExp(`${currentWeek.count} 笔`));
 await screenshot('desktop-final.png');
-pass('桌面默认视图、版本、精简统计文案、交易节奏3个月与轮次近1年');
+pass('桌面默认视图、当前版本、精简统计文案、全部时间与轮次近1年');
 
 await evaluate(`document.querySelector('#stats').scrollIntoView()`);
 await wait(150);
-assert.equal(await evaluate(`document.querySelectorAll('.q-chart-frame svg').length > 0`), true);
+assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-svg').length > 0`), true);
 assert.equal(await evaluate(`document.querySelectorAll('.round-metric button').length`), 2);
 await screenshot('analytics-final.png');
 pass('分析区交易节奏与轮次笔数/金额控件');
 
 await evaluate(`document.querySelector('a[href="#source"]').click()`);
 await wait(500);
-assert.match(await evaluate(`document.querySelector('#source')?.textContent ?? ''`), /每次更新同步 DEAL FLOW 与 ANALYTICS，周日同步 SUMMARY/);
+assert.match(await evaluate(`document.querySelector('#source')?.textContent ?? ''`), /DEAL FLOW 和 ANALYTICS/);
+assert.match(await evaluate(`document.querySelector('#source')?.textContent ?? ''`), /行业动态仅周日/);
+assert.match(await evaluate(`document.querySelector('#source')?.textContent ?? ''`), /不设最低金额门槛/);
+assert.doesNotMatch(await evaluate(`document.querySelector('#source')?.textContent ?? ''`), /单笔\s*≥\s*\$1,000\s*万/);
 assert.match(await evaluate(`document.querySelector('#source')?.textContent ?? ''`), new RegExp(`${rawCount}.*${statisticCount}`, 's'));
 await screenshot('source-final.png');
 pass(`数据来源展示${rawCount}条保留记录、${statisticCount}条主样本与DEAL FLOW/ANALYTICS同步`);
@@ -152,7 +163,7 @@ await evaluate(`(() => {
 await wait(100);
 await evaluate(`document.querySelector('.export-actions .export-primary').click()`);
 await wait(700);
-const exported = JSON.parse(fs.readFileSync(path.join(out, `astralseek-${DATA_ASOF}.json`), 'utf8'));
+const exported = JSON.parse(fs.readFileSync(path.join(out, `astralseek-overview-${DATA_ASOF}.json`), 'utf8'));
 assert.equal(exported.count, rawCount);
 assert.equal(exported.deals.length, rawCount);
 assert.equal(exported.deals.find((deal) => deal.id === 14).amountUSDm, null);

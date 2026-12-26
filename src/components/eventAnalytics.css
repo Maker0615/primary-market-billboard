@@ -372,6 +372,7 @@
   flex: 1 1 0%;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-gutter: stable;
 }
 
 .rhythm-fs .event-rhythm-svg {
@@ -491,11 +492,128 @@
   line-height: 1.25;
 }
 
+/* 桌面合并卡：融资题材与轮次左右排，IPO / MA 的 KPI 与结构上下排。 */
+.financing-distribution-grid,
+.event-core-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.financing-distribution-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.financing-distribution-grid > section {
+  min-width: 0;
+  padding: 0 16px;
+}
+
+.financing-distribution-grid > section:first-child { padding-left: 0; }
+.financing-distribution-grid > section:last-child {
+  padding-right: 0;
+  border-left: 1px solid var(--hairline-soft);
+}
+
+.financing-distribution-grid h3,
+.event-core-structure > h3 {
+  margin: 0 0 8px;
+  color: var(--gold-text);
+  font-family: var(--sans);
+  font-size: var(--t-xs);
+  font-weight: 600;
+}
+
+.analytics-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.analytics-panel-heading h3,
+.analytics-panel-heading .round-chart-tools { margin-bottom: 0; }
+.financing-round-panel .analytics-panel-heading { margin-bottom: 6px; }
+.financing-round-panel .hbars { gap: 8px; }
+.financing-theme-panel .donut-wrap {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.financing-theme-panel .donut { width: 108px; }
+.financing-theme-panel .donut-legend { width: 100%; gap: 5px; }
+.financing-theme-panel .donut-li-head { display: none; }
+.financing-theme-panel .donut-li { gap: 4px; padding-inline: 2px; margin-inline: -2px; font-size: 11px; }
+.financing-theme-panel .donut-key { min-width: 56px; white-space: nowrap; }
+.financing-theme-panel .donut-usd { width: 42px; flex-shrink: 0; }
+.financing-round-panel .round-chart-tools { gap: 5px; }
+.financing-round-panel .hbar-row { gap: 7px; }
+.financing-round-panel .hbar-label { max-width: 104px; }
+.financing-round-panel .hbar-val,
+.financing-round-panel .hbar-usd { width: 48px; flex-shrink: 0; }
+.financing-round-panel .amount-overview { margin-top: auto; }
+
+.event-core-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event-core-content .event-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.event-analytics-ma .event-core-content .event-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.event-core-content .event-metric {
+  padding: 9px 10px;
+  border: 1px solid var(--hairline-soft);
+  border-radius: 9px;
+  background: var(--bg-soft);
+}
+
+.event-core-content .event-metric dd {
+  margin-top: 4px;
+  font-size: 17px;
+}
+
+.event-core-structure {
+  min-height: 0;
+  padding-top: 11px;
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.event-core-structure .event-structure-group .hbar-label { max-width: 82px; }
+.event-core-structure .event-structure-group > h3 { margin-bottom: 5px; }
+.event-core-structure .event-structure-group .hbars { gap: 5px; }
+.event-core-structure .event-structure-group .hbar-label,
+.event-core-structure .event-structure-group .hbar-val {
+  font-size: 11px;
+  line-height: 16px;
+}
+
 @media (max-width: 1100px) and (min-width: 901px) {
-  .event-structure-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
+  .financing-distribution-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+  .financing-distribution-grid > section { padding-inline: 10px; }
+  .financing-theme-panel .donut-li { font-size: 11px; }
+  .financing-round-panel .analytics-panel-heading { align-items: flex-start; }
+  .financing-round-panel .round-chart-tools { width: 100%; justify-content: flex-start; }
+  .financing-round-panel .hbar-label { max-width: 80px; }
+  .financing-round-panel .hbar-val,
+  .financing-round-panel .hbar-usd { width: 40px; }
+  .financing-round-panel .amount-overview { grid-template-columns: 1fr; gap: 6px; }
+  .financing-round-panel .amount-overview span { display: flex; align-items: baseline; justify-content: space-between; text-align: left; }
+  .financing-round-panel .amount-overview b { margin-top: 0; font-size: 15px; }
+  .event-core-content { gap: 9px; }
+  .event-core-content .event-metric { padding: 7px; }
+  .event-core-content .event-metric dt { font-size: 10px; }
+  .event-core-content .event-metric dd { font-size: 15px; }
+  .event-core-structure .event-structure-grid { gap: 10px; }
+  .event-core-structure .event-structure-group .hbar-label { max-width: 68px; }
 }
 
 @media (max-width: 900px) {

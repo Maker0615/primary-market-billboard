@@ -133,10 +133,43 @@ export default function EventAnalytics({ view, rows, period, globalSector, onPer
     : '事件子类型与交易进程均按全部收并购笔数统计，已终止事件保留在笔数中；金额口径不在结构横条中混合展示。';
   const themeNote = view === 'ipo'
     ? '题材笔数含全部 IPO 进程；题材金额仅汇总已定价 / 已上市发行募资，未披露金额贡献为 0。'
-    : '题材环图仅展示全部收并购事件笔数，隐藏金额列，避免公司并购公告对价与资产 / BD 确定付款混算；两类金额详见 04 核心指标。';
+    : '题材环图仅展示全部收并购事件笔数，隐藏金额列，避免公司并购公告对价与资产 / BD 确定付款混算；两类金额详见核心指标。';
   const metricsNote = view === 'ipo'
     ? `截至 ${DATA_ASOF} · 正式 IPO 仅含已定价 / 已上市；进程中不含已定价、已上市与已终止；覆盖交易所不含未披露。`
     : `截至 ${DATA_ASOF} · 收并购事件笔数含已终止；两类确定付款及潜在总额均剔除已终止。潜在总额另列，不计入确定付款；未披露金额只计笔数。`;
+
+  const structureDistribution = (
+    <div className="event-structure-grid">
+      {data.structures.map((group) => <StructureDistribution key={group.key} title={group.title} rows={group.rows} />)}
+    </div>
+  );
+  const themeDistribution = data.themes.length > 0 ? (
+    <div className={`event-theme${view === 'ma' ? ' event-theme-ma' : ''}`}>
+      <ThemeDonut data={data.themes} colorOf={colorOf} active={activeTheme} onActive={setActiveTheme} />
+    </div>
+  ) : <div className="event-analytics-empty">当前筛选暂无记录</div>;
+  const metricDistribution = (
+    <dl className="event-metrics">
+      {data.kpis.map(([label, value]) => (
+        <div className="event-metric" key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+  const themeCard = (no: string) => (
+    <ChartCard
+      no={no}
+      title="题材分布"
+      sub={`${data.all.length} 笔${view === 'ma' ? ' · 仅笔数' : ''}`}
+      open={chartOpen(no)}
+      onToggle={onToggle(no)}
+      note={themeNote}
+    >
+      {themeDistribution}
+    </ChartCard>
+  );
 
   return (
     <div className={`event-analytics event-analytics-${view}`}>
@@ -153,51 +186,50 @@ export default function EventAnalytics({ view, rows, period, globalSector, onPer
           <EventRhythmChart view={view} rows={rows} period={period} globalSector={globalSector} onPeriodChange={onPeriodChange} />
         </ChartCard>
 
-        <ChartCard
-          no="02"
-          title="结构分布"
-          sub={`${viewLabel} · 按笔数`}
-          open={chartOpen('02')}
-          onToggle={onToggle('02')}
-          note={structureNote}
-        >
-          <div className="event-structure-grid">
-            {data.structures.map((group) => <StructureDistribution key={group.key} title={group.title} rows={group.rows} />)}
-          </div>
-        </ChartCard>
-
-        <ChartCard
-          no="03"
-          title="题材分布"
-          sub={`${data.all.length} 笔${view === 'ma' ? ' · 仅笔数' : ''}`}
-          open={chartOpen('03')}
-          onToggle={onToggle('03')}
-          note={themeNote}
-        >
-          {data.themes.length > 0 ? (
-            <div className={`event-theme${view === 'ma' ? ' event-theme-ma' : ''}`}>
-              <ThemeDonut data={data.themes} colorOf={colorOf} active={activeTheme} onActive={setActiveTheme} />
-            </div>
-          ) : <div className="event-analytics-empty">当前筛选暂无记录</div>}
-        </ChartCard>
-
-        <ChartCard
-          no="04"
-          title="核心指标"
-          sub={`${viewLabel} · 截至 ${DATA_ASOF}`}
-          open={chartOpen('04')}
-          onToggle={onToggle('04')}
-          note={metricsNote}
-        >
-          <dl className="event-metrics">
-            {data.kpis.map(([label, value]) => (
-              <div className="event-metric" key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
+        {isMobile ? (
+          <>
+            <ChartCard
+              no="02"
+              title="结构分布"
+              sub={`${viewLabel} · 按笔数`}
+              open={chartOpen('02')}
+              onToggle={onToggle('02')}
+              note={structureNote}
+            >
+              {structureDistribution}
+            </ChartCard>
+            {themeCard('03')}
+            <ChartCard
+              no="04"
+              title="核心指标"
+              sub={`${viewLabel} · 截至 ${DATA_ASOF}`}
+              open={chartOpen('04')}
+              onToggle={onToggle('04')}
+              note={metricsNote}
+            >
+              {metricDistribution}
+            </ChartCard>
+          </>
+        ) : (
+          <>
+            {themeCard('02')}
+            <ChartCard
+              no="03"
+              title="核心指标"
+              sub={`${viewLabel} · KPI＋结构分布`}
+              open
+              note={<>{metricsNote}<br /><br />{structureNote}</>}
+            >
+              <div className="event-core-content">
+                {metricDistribution}
+                <section className="event-core-structure" aria-label="结构分布">
+                  <h3>结构分布</h3>
+                  {structureDistribution}
+                </section>
               </div>
-            ))}
-          </dl>
-        </ChartCard>
+            </ChartCard>
+          </>
+        )}
       </div>
     </div>
   );

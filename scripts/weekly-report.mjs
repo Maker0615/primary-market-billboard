@@ -206,7 +206,7 @@ export function buildWeeklyFacts(deals, asOf, { legacyRaw = false } = {}) {
   // legacyRaw 只用于逐字节冻结的历史文章校验；新撰稿必须走融资统计样本。
   const financingEvents = deals.filter((d) => (d.eventType ?? 'financing') === 'financing');
   const sample = (legacyRaw ? financingEvents : financingEvents.filter((d) => {
-    return ['CN', 'US', 'CN/US'].includes(d.mkt) && Number(d.amtUSDm) >= 10;
+    return ['CN', 'US', 'CN/US'].includes(d.mkt);
   })).map((d) => ({
     ...d,
     amtUSDm: legacyRaw || !String(d.amt ?? '').trim().startsWith('未披露') ? Number(d.amtUSDm) || 0 : 0,

@@ -135,7 +135,7 @@ test('prevCount 与分型 prev 金额取 transactionWeekGlance 的上一自然�
   assert.equal(block.byType.financing.prevUsdM, 20);
 });
 
-test('融资旧热力 API 保持金额语义和统计主样本，新 API 不改 usdM 为笔数', () => {
+test('融资热力包含小额交易，金额与事件笔数仍分口径', () => {
   const financing = current({ co: '有效融资', amtUSDm: 20 });
   const small = current({ co: '小额融资', round: '种子轮', amt: '$5M', amtUSDm: 5 });
   const ipo = current({
@@ -144,16 +144,16 @@ test('融资旧热力 API 保持金额语义和统计主样本，新 API 不改 
   const rows = [financing, small, ipo];
   const legacy = weekThemeHeat(rows);
   assert.equal(legacy.length, 1);
-  assert.equal(legacy[0].usdM, 20);
+  assert.equal(legacy[0].usdM, 25);
   assert.equal('weight' in legacy[0], false);
   assert.equal('count' in legacy[0], false);
 
   const directLegacy = themeHeatForWeek(rows, weekStart, weekEnd);
   assert.equal(directLegacy[0].usdM, 525, '直接旧 API 仍按传入行累计金额，不新增事件筛选');
   const block = onlyBlock(rows, 'financing');
-  assert.equal(block.weight, 1);
-  assert.equal(block.count, 1);
-  assert.equal(block.byType.financing.usdM, 20);
+  assert.equal(block.weight, 2);
+  assert.equal(block.count, 2);
+  assert.equal(block.byType.financing.usdM, 25);
   assert.equal(block.byType.ipo.count, 0);
 });
 

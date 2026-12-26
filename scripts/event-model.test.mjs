@@ -117,10 +117,13 @@ const events = [
   companyMa, assetMa, pipelineBd, undisclosedBd, terminatedMa,
 ];
 
-test('旧记录显式缺省为 equity financing，融资统计只保留 >=$10M 股权融资', () => {
+test('旧记录显式缺省为 equity financing，融资统计不设最低金额门槛', () => {
   assert.equal(dealEventType(financing), 'financing');
   assert.equal(dealEventSubtype(financing), 'equity');
-  assert.deepEqual(statisticDeals(events).map((deal) => deal.co), ['旧融资']);
+  assert.deepEqual(statisticDeals(events).map((deal) => deal.co), ['旧融资', '小额融资']);
+  const undisclosedFinancing = makeDeal({ co: '未披露融资', amt: '未披露', amtUSDm: 0 });
+  assert.deepEqual(statisticDeals([undisclosedFinancing]).map((deal) => deal.co), ['未披露融资']);
+  assert.deepEqual(statisticDeals([{ ...smallFinancing, mkt: 'EU' }]), [], '其他市场仍不进入融资统计主样本');
   assert.equal(roundBucket(pricedIpo), 'IPO');
   assert.equal(roundBucket({ round: 'IPO' }), '待确认', '不再仅凭 round 正则识别 IPO');
 });
@@ -221,6 +224,16 @@ test('research 金额排序使用 BD 确定付款而非潜在总额', () => {
     ...DEFAULT_RESEARCH_FILTERS, eventType: 'ma', sort: 'amount-desc',
   });
   assert.deepEqual(rows.map((deal) => deal.co), ['高确定付款', '高潜在低首付']);
+});
+
+test('research 提供小于 $10M 筛选并可恢复 URL，未披露不进入金额带', () => {
+  const filters = { ...DEFAULT_RESEARCH_FILTERS, eventType: 'financing', amount: '0-10' };
+  assert.deepEqual(filterDeals(events, filters).map((deal) => deal.co), ['小额融资']);
+  const search = researchSearch(filters);
+  assert.match(search, /amount=0-10/);
+  assert.equal(parseResearchFilters(search).amount, '0-10');
+  const undisclosedFinancing = makeDeal({ co: '未披露融资', amt: '未披露', amtUSDm: 0 });
+  assert.deepEqual(filterDeals([undisclosedFinancing], filters), []);
 });
 
 test('CSV/JSON 保留旧列并追加完整事件、进程、交易方与权益金额字段', () => {

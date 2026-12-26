@@ -105,11 +105,10 @@ export function disclosedEventAmountUSDm(d: EventAmountDeal): number | null {
   return dealEventType(d) === 'ma' ? disclosedCertainPaymentUSDm(d) : compatibleDisclosedAmount(d);
 }
 
-/** 统计主样本不改变 DEAL FLOW 原始数据，只过滤统计口径外的记录。 */
-export function isStatisticDeal(d: Pick<Deal, 'mkt' | 'eventType' | 'amtUSDm'>): boolean {
+/** 融资统计不设最低金额门槛；未披露金额保留笔数、金额贡献为 0，其他市场与事件类型仍分样。 */
+export function isStatisticDeal(d: Pick<Deal, 'mkt' | 'eventType'>): boolean {
   return (d.mkt === 'CN' || d.mkt === 'US' || d.mkt === 'CN/US')
-    && dealEventType(d) === 'financing'
-    && d.amtUSDm >= 10;
+    && dealEventType(d) === 'financing';
 }
 
 export function statisticDeals(deals: readonly Deal[] = DEALS): Deal[] {

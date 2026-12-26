@@ -1,4 +1,5 @@
-// 全量原始交易审计：只读 src/lib/deals/d*.json，只重写指定研究报告。
+// 历史 v0.1.0 对照专用：保留当时的 $10M 规则，不得用于现行统计验收。
+// 现行口径已取消最低金额门槛，统一使用 check-analytics.mjs；本脚本只读原始交易并重写历史报告。
 // 在 app 目录运行：node scripts/audit-data.mjs
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

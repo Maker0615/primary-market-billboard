@@ -8,6 +8,7 @@ let ws;
 try {
   const { DEALS, dealTheme } = context.universe;
   const { analyticsSnapshot } = context.stats;
+  const { DEFAULT_RESEARCH_FILTERS, filterDeals } = context.research;
   const target = await (await fetch(`${endpoint}/json/new?${encodeURIComponent(`${base}/`)}`, { method: 'PUT' })).json();
   if (!target.webSocketDebuggerUrl) throw new Error(`无法创建验收页面：${JSON.stringify(target)}`);
   ws = new WebSocket(target.webSocketDebuggerUrl);
@@ -68,8 +69,13 @@ try {
   await call('Runtime.enable');
   await call('Network.enable');
   await call('Network.setCacheDisabled', { cacheDisabled: true });
+  await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   await verify(`?analytics-check=${Date.now()}`, DEALS, '全库四图');
   await verify(`?track=AI4S&analytics-check=${Date.now()}`, DEALS.filter((deal) => dealTheme(deal) === 'AI4S'), 'AI4S 筛选联动');
+  const smallFinancing = filterDeals(DEALS, { ...DEFAULT_RESEARCH_FILTERS, eventType: 'financing', amount: '0-10' });
+  await verify(`?eventType=financing&amount=0-10&analytics-check=${Date.now()}`, smallFinancing, '<$10M 小额融资筛选');
+  assert.equal(await evaluate(`document.querySelector('select[aria-label="金额范围"]').value`), '0-10');
+  assert.equal(await evaluate(`document.querySelector('select[aria-label="金额范围"] option[value="0-10"]').textContent`), '<$10M');
   console.log(`ANALYTICS UI verification OK: ${base}`);
 } finally {
   if (ws) ws.close();

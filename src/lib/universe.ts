@@ -91,7 +91,7 @@ export interface Deal {
   royalties?: string;
   territories?: string[];
   amt: string;        // 披露口径金额
-  amtUSDm: number;    // 折算美元（百万），用于统计
+  amtUSDm: number;    // 折算美元（百万），用于统计；未披露统一为 0，仅保留事件笔数
   val?: string;       // 本轮估值（公开披露口径）；仅融资缺失时按股比稀释10%推算投后
   inv: string[];    // 结构化机构名单（活跃机构统计用；空=未披露）
   investors: string;

@@ -77,21 +77,20 @@ async function assertQuadrantGeometry(view, compareBaseline = true) {
     const body = card.querySelector('.chart-body');
     return { width: rect.width, height: rect.height, bodyClient: body.clientHeight, bodyScroll: body.scrollHeight };
   })`);
-  assert.equal(geometry.length, 4, `${view} 必须有四个象限`);
-  assert.ok(Math.abs(geometry[0].width - geometry[1].width) < 1, `${view} 上行卡片必须等宽`);
-  assert.ok(Math.abs(geometry[2].width - geometry[3].width) < 1, `${view} 下行卡片必须等宽`);
-  assert.ok(Math.abs(geometry[0].height - geometry[1].height) < 1, `${view} 上行卡片必须同高`);
-  assert.ok(Math.abs(geometry[2].height - geometry[3].height) < 1, `${view} 下行卡片必须同高`);
+  assert.equal(geometry.length, 3, `${view} 桌面必须为整行节奏图加两张半行卡`);
+  assert.ok(Math.abs(geometry[0].width - geometry[1].width * 2) < 1, `${view} 交易节奏必须拉宽至半行卡的两倍`);
+  assert.ok(Math.abs(geometry[1].width - geometry[2].width) < 1, `${view} 下行卡片必须等宽`);
+  assert.ok(Math.abs(geometry[1].height - geometry[2].height) < 1, `${view} 下行卡片必须同高`);
   const expectedRows = await evaluate(`window.innerWidth <= 1280 ? [770, 480] : [670, 425]`);
   assert.ok(Math.abs(geometry[0].height - expectedRows[0]) < 1, `${view} 上行必须使用统一行高`);
   assert.ok(Math.abs(geometry[2].height - expectedRows[1]) < 1, `${view} 下行必须使用统一行高`);
   for (const [index, card] of geometry.entries()) {
-    assert.ok(card.bodyScroll <= card.bodyClient + 1, `${view} 第 ${index + 1} 象限内容不得溢出固定卡片`);
+      assert.ok(card.bodyScroll <= card.bodyClient + 1, `${view} 第 ${index + 1} 张卡内容不得溢出固定卡片`);
   }
   const signature = geometry.map(({ width, height }) => ({ width, height }));
   if (compareBaseline) {
     if (!quadrantBaseline) quadrantBaseline = signature;
-    else assert.deepEqual(signature, quadrantBaseline, `${view} 四象限尺寸必须与股权融资一致`);
+    else assert.deepEqual(signature, quadrantBaseline, `${view} 三卡尺寸必须与股权融资一致`);
   }
 }
 async function assertRhythmGeometry(view, granularity, full = false) {
@@ -178,8 +177,12 @@ async function assertIndexLegendLayout(view) {
   }
 }
 async function assertRhythmSectors(view) {
-  const globalTrack = await evaluate(`new URL(location.href).searchParams.get('track')`);
   const count = () => evaluate(`[...document.querySelectorAll('.event-rhythm-sr-only tbody tr')].reduce((sum, row) => sum + Number(row.children[1].textContent), 0)`);
+  const summaryState = () => evaluate(`document.querySelector('.week-cards').textContent + '|' + document.querySelector('.week-heat').textContent`);
+  const roundState = () => evaluate(`document.querySelector('#chart-body-02 .hbars')?.textContent ?? ''`);
+  const defaultSummaryState = await summaryState();
+  const defaultRoundState = view === '股权融资' ? await roundState() : '';
+  let aiChartState = null;
   assert.equal(await evaluate(`document.querySelectorAll('select[aria-label="交易板块"] option').length`), 8, `${view} 应提供全部板块与七个一级板块`);
   const indexColumn = view === '收并购' ? 4 : 3;
   assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-visible')`), 'true', `${view} 全部板块应显示指数`);
@@ -271,20 +274,55 @@ async function assertRhythmSectors(view) {
       if (sector === 'AI4S' && market === '全部') {
         const selected = await count();
         assert.ok(selected > 0 && selected < all, `${view} AI4S 必须筛选出真实子集`);
+        aiChartState = await evaluate(`({
+          summary: document.querySelector('.week-cards').textContent + '|' + document.querySelector('.week-heat').textContent,
+          dealCount: document.querySelector('.deal-result-count').textContent,
+          roundCount: document.querySelector('#chart-body-02 .hbars')?.textContent ?? '',
+        })`);
+        if (view === '股权融资') {
+          assert.ok(aiChartState.roundCount && aiChartState.roundCount !== defaultRoundState, '板块选择必须重算轮次分布笔数与金额');
+          await evaluate(`[...document.querySelectorAll('[aria-label="轮次分布指标"] button')].find((button) => button.textContent === '金额').click()`);
+          await wait();
+          aiChartState.roundAmount = await roundState();
+          await evaluate(`[...document.querySelectorAll('[aria-label="轮次分布指标"] button')].find((button) => button.textContent === '笔数').click()`);
+          await wait();
+        }
       }
       if (sector === '脑机接口' && market === 'US') {
         assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-panel').length`), 1, `${view} 美国脑机接口必须显示指数图`);
         assert.match(await evaluate(`document.querySelector('.event-rhythm-index-legend').textContent`), /纳斯达克100/, `${view} 美国脑机接口必须显示 NDX 图例`);
       }
     }
+    const expectedTrack = sector === '全部板块' ? null : sector;
+    assert.equal(await evaluate(`new URL(location.href).searchParams.get('track')`), expectedTrack, `${view} ${sector} 必须写入 DEAL FLOW 全局筛选`);
+    assert.equal(await evaluate(`document.querySelector('select[aria-label="题材板块"]').value`), sector === '全部板块' ? '全部' : sector, `${view} ${sector} 必须同步 DEAL FLOW 板块选择器`);
   }
-  assert.equal(await evaluate(`new URL(location.href).searchParams.get('track')`), globalTrack, `${view} 图内板块不得改写 DEAL FLOW 全局筛选`);
   await evaluate(`document.querySelector('select[aria-label="交易板块"]').value = '全部板块'`);
   await evaluate(`document.querySelector('select[aria-label="交易板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
   await evaluate(`[...document.querySelectorAll('[aria-label="交易市场范围"] button')].find((button) => button.textContent === '全部').click()`);
   await wait();
   assert.equal(await count(), all, `${view} 恢复全部板块后笔数必须还原`);
   assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-line').length`), 2, `${view} 恢复全部板块后指数应还原`);
+  assert.ok(aiChartState, `${view} 应记录 AI4S 图表驱动的联动状态`);
+  await evaluate(`document.querySelector('select[aria-label="题材板块"]').value = 'AI4S'`);
+  await evaluate(`document.querySelector('select[aria-label="题材板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+  await wait();
+  assert.equal(await summaryState(), aiChartState.summary, `${view} 节奏图与 DEAL FLOW 选择 AI4S 后 SUMMARY 必须一致`);
+  assert.equal(await evaluate(`document.querySelector('.deal-result-count').textContent`), aiChartState.dealCount, `${view} 节奏图与 DEAL FLOW 选择 AI4S 后列表结果必须一致`);
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-sector')`), 'AI4S', `${view} DEAL FLOW 板块也必须反向同步节奏图`);
+  if (view === '股权融资') {
+    assert.equal(await roundState(), aiChartState.roundCount, '节奏图与 DEAL FLOW 选择 AI4S 后轮次分布笔数视图必须一致');
+    await evaluate(`[...document.querySelectorAll('[aria-label="轮次分布指标"] button')].find((button) => button.textContent === '金额').click()`);
+    await wait();
+    assert.equal(await roundState(), aiChartState.roundAmount, '节奏图与 DEAL FLOW 选择 AI4S 后轮次分布金额视图必须一致');
+    await evaluate(`[...document.querySelectorAll('[aria-label="轮次分布指标"] button')].find((button) => button.textContent === '笔数').click()`);
+    await wait();
+  }
+  await evaluate(`document.querySelector('select[aria-label="题材板块"]').value = '全部'`);
+  await evaluate(`document.querySelector('select[aria-label="题材板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+  await wait();
+  assert.equal(await summaryState(), defaultSummaryState, `${view} 恢复全部板块后 SUMMARY 必须还原`);
+  if (view === '股权融资') assert.equal(await roundState(), defaultRoundState, '恢复全部板块后轮次分布必须还原');
 }
 async function assertRhythmMarkets(view) {
   const globalMarket = await evaluate(`new URL(location.href).searchParams.get('mkt')`);
@@ -384,6 +422,26 @@ try {
   assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm').length`), 1);
   assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-market button').length`), 3);
   await assertQuadrantGeometry('股权融资');
+  assert.deepEqual(await evaluate(`[...document.querySelectorAll('#stats .chart-title')].map((el) => el.textContent)`), ['交易节奏', '题材 × 轮次', '活跃投资机构']);
+  assert.equal(await evaluate(`document.querySelectorAll('.financing-distribution-grid > section').length`), 2);
+  const financingThemeLayout = await evaluate(`(() => {
+    const panel = document.querySelector('.financing-theme-panel');
+    const wrap = panel.querySelector('.donut-wrap');
+    const donut = panel.querySelector('.donut').getBoundingClientRect();
+    const legend = panel.querySelector('.donut-legend').getBoundingClientRect();
+    return {
+      direction: getComputedStyle(wrap).flexDirection,
+      donutBottom: donut.bottom,
+      legendTop: legend.top,
+      donutWidth: donut.width,
+      legendWidth: legend.width,
+      panelWidth: panel.getBoundingClientRect().width,
+    };
+  })()`);
+  assert.equal(financingThemeLayout.direction, 'column', '融资题材必须使用饼图上、板块列表下的上下布局');
+  assert.ok(financingThemeLayout.donutBottom <= financingThemeLayout.legendTop, '饼图必须完整位于板块列表上方');
+  assert.ok(financingThemeLayout.legendWidth > financingThemeLayout.donutWidth, '板块列表必须使用饼图下方的可用横向空间');
+  assert.ok(financingThemeLayout.legendWidth <= financingThemeLayout.panelWidth + 1, '板块列表不得溢出题材栏');
   await assertRhythmSectors('股权融资');
   for (const granularity of ['周度', '月度', '季度']) {
     await evaluate(`[...document.querySelectorAll('.event-rhythm-granularity:not(.event-rhythm-market) button')].find((button) => button.textContent === '${granularity}').click()`);
@@ -404,11 +462,13 @@ try {
   assert.match(await evaluate(`document.querySelector('.week-cards').textContent`), /IPO 发行募资.*进程中.*最大单笔/);
   assert.match(await evaluate(`document.querySelector('#deals .thead').textContent`), /上市市场.*发行募资.*交易所/);
   assert.equal(await evaluate(`document.querySelectorAll('.event-metric').length`), 4);
-  assert.equal(await evaluate(`document.querySelectorAll('.event-analytics .chart-card').length`), 4);
+  assert.equal(await evaluate(`document.querySelectorAll('.event-analytics .chart-card').length`), 3);
   assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm').length`), 1);
   assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-granularity:not(.event-rhythm-market) button').length`), 3);
   assert.equal(await evaluate(`document.querySelector('select[aria-label="统计日期区间"]').value`), 'all');
   await assertQuadrantGeometry('IPO');
+  assert.deepEqual(await evaluate(`[...document.querySelectorAll('.event-analytics .chart-title')].map((el) => el.textContent)`), ['交易节奏', '题材分布', '核心指标']);
+  assert.equal(await evaluate(`document.querySelectorAll('.event-core-content > .event-metrics, .event-core-structure > .event-structure-grid').length`), 2);
   await assertRhythmSectors('IPO');
   await assertRhythmMarkets('IPO');
   await assertRhythmFullscreen('IPO', 'rhythm-ipo-fullscreen-dark.png', true);
@@ -479,7 +539,7 @@ try {
   await wait();
   assert.equal(await evaluate(`[...document.querySelectorAll('.event-rhythm-granularity:not(.event-rhythm-market) button')].find((button) => button.textContent === '季度').getAttribute('aria-pressed')`), 'true', 'IPO 到收并购必须同步粒度');
   assert.equal(await evaluate(`new URL(location.href).searchParams.get('eventType')`), 'ma');
-  assert.equal(await evaluate(`document.querySelectorAll('.event-analytics-ma .chart-card').length`), 4);
+  assert.equal(await evaluate(`document.querySelectorAll('.event-analytics-ma .chart-card').length`), 3);
   await assertQuadrantGeometry('收并购');
   await assertRhythmSectors('收并购');
   await assertRhythmMarkets('收并购');
@@ -536,6 +596,8 @@ try {
   await wait(350);
   assert.match(await evaluate(`document.querySelector('#source').textContent`), /当前视图 · IPO/);
   assert.match(await evaluate(`document.querySelector('#source').textContent`), /正式 IPO \d+ 笔 · 发行募资/);
+  assert.match(await evaluate(`document.querySelector('#source').textContent`), /不设最低金额门槛/);
+  assert.doesNotMatch(await evaluate(`document.querySelector('#source').textContent`), /单笔\s*≥\s*\$1,000\s*万/);
   await evaluate(`document.querySelector('#source .section-toggle').click()`);
   await screenshot('ipo-dark.png');
   pass('Summary 选择 IPO 后周卡、列表、筛选、统计、导出与数据源全链路同步');
@@ -620,11 +682,13 @@ try {
       await assertQuadrantGeometry(`${view} ${width}px`, false);
     }
   }
-  pass('1024/1280px 三类四象限尺寸统一且内容不溢出');
+  pass('1024/1280px 三类整行节奏图与双半行卡尺寸统一且内容不溢出');
 
   await navigate('?eventType=ma', 390, 900, true);
   assert.equal(await evaluate(`document.documentElement.scrollWidth`), 390);
   assert.equal(await evaluate(`document.querySelector('.event-analytics > .analytics-type-switch').getBoundingClientRect().top < document.querySelector('.event-analytics > .stats-grid').getBoundingClientRect().top`), true);
+  assert.equal(await evaluate(`document.querySelectorAll('.event-analytics .chart-card').length`), 4, '移动端仍保留四张独立折叠卡');
+  assert.deepEqual(await evaluate(`[...document.querySelectorAll('.event-analytics .chart-title')].map((el) => el.textContent)`), ['交易节奏', '结构分布', '题材分布', '核心指标']);
   await evaluate(`document.querySelector('.deal-mobile-actions .m-filter-btn').click()`);
   await wait();
   assert.match(await evaluate(`document.querySelector('#m-filter-sheet').textContent`), /公司收购/);
@@ -667,6 +731,21 @@ try {
   for (const view of ['all', 'financing', 'ipo', 'ma']) {
     await navigate(view === 'all' ? '' : `?eventType=${view}`, 320, 900, true);
     assert.equal(await evaluate(`document.documentElement.scrollWidth`), 320, view);
+    if (view === 'financing' || view === 'ipo') {
+      const expectedTitles = view === 'financing'
+        ? ['交易节奏', '轮次分布', '题材分布', '活跃投资机构']
+        : ['交易节奏', '结构分布', '题材分布', '核心指标'];
+      assert.equal(await evaluate(`document.querySelectorAll('#stats .chart-card').length`), 4, `${view} 移动端必须保留四张独立卡`);
+      assert.deepEqual(await evaluate(`[...document.querySelectorAll('#stats .chart-title')].map((el) => el.textContent)`), expectedTitles);
+      assert.equal(await evaluate(`document.querySelectorAll('#stats .chart-card-open').length`), 0);
+      await evaluate(`document.querySelectorAll('#stats .chart-toggle')[0].click()`);
+      await wait();
+      assert.equal(await evaluate(`document.querySelectorAll('#stats .chart-card-open').length`), 1, `${view} 移动端只能展开一张卡`);
+      await evaluate(`document.querySelectorAll('#stats .chart-toggle')[1].click()`);
+      await wait();
+      assert.equal(await evaluate(`document.querySelectorAll('#stats .chart-card-open').length`), 1, `${view} 切换展开时仍只能展开一张卡`);
+      assert.equal(await evaluate(`document.querySelectorAll('#stats .chart-card')[1].classList.contains('chart-card-open')`), true);
+    }
   }
   for (const width of [320, 360, 390, 430, 768]) {
     await navigate('?eventType=ma', width, 900, true);

@@ -77,7 +77,72 @@ export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, s
     : 0;
   const maxAmount = knownAmounts.at(-1) ?? 0;
   const rhythmNote = `${statsRows.length} 笔 · ${knownAmounts.length} 笔有金额 · 截至 ${DATA_ASOF}`;
-  const roundNote = `${roundRows.length} 笔 · ${roundRange === '1y' ? '近1年' : roundRange === '6m' ? '近6个月' : '全部'} · ${DATA_ASOF}`;
+  const roundRangeLabel = roundRange === '1y' ? '近1年' : roundRange === '6m' ? '近6个月' : '全部';
+  const roundNote = `${roundRows.length} 笔 · ${roundRangeLabel} · ${DATA_ASOF}`;
+  const roundTools = (
+    <div className="round-chart-tools">
+      <div className="round-metric" aria-label="轮次分布指标">
+        <button type="button" className={roundMetric === 'count' ? 'round-metric-on' : ''} onClick={() => setRoundMetric('count')}>笔数</button>
+        <button type="button" className={roundMetric === 'amount' ? 'round-metric-on' : ''} onClick={() => setRoundMetric('amount')}>金额</button>
+      </div>
+      <ResponsiveSelect
+        label="轮次分布时间范围"
+        value={roundRange}
+        options={[['1y', '近1年'], ['6m', '近6个月'], ['all', '全部']] as const}
+        desktopVariant="range"
+        onChange={(value) => setRoundRange(value as typeof roundRange)}
+      />
+    </div>
+  );
+  const roundDistribution = (
+    <>
+      <RoundStackedBars data={roundMix} metric={roundMetric} colorOf={colorOf} active={activeTheme} onActive={setActiveTheme} />
+      <div className="amount-overview">
+        <span>中位数 <b>{moneyShort(median)}</b></span>
+        <span>最大单笔 <b>{total ? Math.round((maxAmount / total) * 100) : 0}%</b></span>
+        <span>剔除最大单笔后金额 <b>{moneyShort(Math.max(0, total - maxAmount))}</b></span>
+      </div>
+    </>
+  );
+  const themeDistribution = <ThemeDonut data={themes} colorOf={colorOf} active={activeTheme} onActive={setActiveTheme} />;
+  const investorDistribution = (
+    <>
+      <HBars data={investors} labelW={150} />
+      <div className="chart-foot chart-foot-end">
+        <button
+          className="more-btn" onClick={() => (invAll ? collapseInvestors() : setInvAll(true))} aria-expanded={invAll}
+          aria-label={invAll ? '收起机构榜' : '展开全部机构'}
+        >
+          {invAll ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
+        </button>
+      </div>
+    </>
+  );
+  const roundCard = (no: string) => (
+    <ChartCard no={no} title="轮次分布" sub={roundNote} open={chartOpen(no)} onToggle={isMobile ? () => toggleChart(no) : undefined}>
+      {roundTools}
+      {roundDistribution}
+    </ChartCard>
+  );
+  const themeCard = (no: string) => (
+    <ChartCard
+      no={no} title="题材分布" open={chartOpen(no)}
+      onToggle={isMobile ? () => toggleChart(no) : undefined}
+      note={`AI4S 细分：${dirs.map((b) => `${b.key} ${b.count}笔`).join(' · ')}`}
+    >
+      {themeDistribution}
+    </ChartCard>
+  );
+  const investorCard = (no: string) => (
+    <ChartCard
+      no={no} title="活跃投资机构" sub={`按参与样本交易笔数排名${invAll ? '（全部）' : ' TOP10'}`}
+      open={chartOpen(no)} onToggle={isMobile ? () => toggleChart(no) : undefined}
+      note="仅统计已披露机构 · 同一机构跨多笔重复计数"
+      rootRef={invCardRef}
+    >
+      {investorDistribution}
+    </ChartCard>
+  );
   return (
     <>
     {onViewChange && <AnalyticsTypeSwitch view="financing" onChange={onViewChange} />}
@@ -95,50 +160,33 @@ export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, s
           onPeriodChange={(period) => setFilters?.({ ...filters, period })}
         />
       </ChartCard>
-      <ChartCard no="02" title="轮次分布" sub={roundNote} open={chartOpen('02')} onToggle={isMobile ? () => toggleChart('02') : undefined}>
-        <div className="round-chart-tools">
-          <div className="round-metric" aria-label="轮次分布指标">
-            <button type="button" className={roundMetric === 'count' ? 'round-metric-on' : ''} onClick={() => setRoundMetric('count')}>笔数</button>
-            <button type="button" className={roundMetric === 'amount' ? 'round-metric-on' : ''} onClick={() => setRoundMetric('amount')}>金额</button>
-          </div>
-          <ResponsiveSelect
-            label="轮次分布时间范围"
-            value={roundRange}
-            options={[['1y', '近1年'], ['6m', '近6个月'], ['all', '全部']] as const}
-            desktopVariant="range"
-            onChange={(value) => setRoundRange(value as typeof roundRange)}
-          />
-        </div>
-        <RoundStackedBars data={roundMix} metric={roundMetric} colorOf={colorOf} active={activeTheme} onActive={setActiveTheme} />
-        <div className="amount-overview">
-          <span>中位数 <b>{moneyShort(median)}</b></span>
-          <span>最大单笔 <b>{total ? Math.round((maxAmount / total) * 100) : 0}%</b></span>
-          <span>剔除最大单笔后金额 <b>{moneyShort(Math.max(0, total - maxAmount))}</b></span>
-        </div>
-      </ChartCard>
-      <ChartCard
-        no="03" title="题材分布" open={chartOpen('03')}
-        onToggle={isMobile ? () => toggleChart('03') : undefined}
-        note={`AI4S 细分：${dirs.map((b) => `${b.key} ${b.count}笔`).join(' · ')}`}
-      >
-        <ThemeDonut data={themes} colorOf={colorOf} active={activeTheme} onActive={setActiveTheme} />
-      </ChartCard>
-      <ChartCard
-        no="04" title="活跃投资机构" sub={`按参与样本交易笔数排名${invAll ? '（全部）' : ' TOP10'}`}
-        open={chartOpen('04')} onToggle={isMobile ? () => toggleChart('04') : undefined}
-        note="仅统计已披露机构 · 同一机构跨多笔重复计数"
-        rootRef={invCardRef}
-      >
-        <HBars data={investors} labelW={150} />
-        <div className="chart-foot chart-foot-end">
-          <button
-            className="more-btn" onClick={() => (invAll ? collapseInvestors() : setInvAll(true))} aria-expanded={invAll}
-            aria-label={invAll ? '收起机构榜' : '展开全部机构'}
+      {isMobile ? (
+        <>{roundCard('02')}{themeCard('03')}{investorCard('04')}</>
+      ) : (
+        <>
+          <ChartCard
+            no="02" title="题材 × 轮次"
+            sub={`题材全部时间 · 轮次${roundRangeLabel}`}
+            open
+            note={`AI4S 细分：${dirs.map((b) => `${b.key} ${b.count}笔`).join(' · ')}`}
           >
-            {invAll ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
-          </button>
-        </div>
-      </ChartCard>
+            <div className="financing-distribution-grid">
+              <section className="financing-theme-panel" aria-label="题材分布">
+                <h3>题材分布</h3>
+                {themeDistribution}
+              </section>
+              <section className="financing-round-panel" aria-label="轮次分布">
+                <div className="analytics-panel-heading">
+                  <h3>轮次分布</h3>
+                  {roundTools}
+                </div>
+                {roundDistribution}
+              </section>
+            </div>
+          </ChartCard>
+          {investorCard('03')}
+        </>
+      )}
     </div>
     {invAll && chartOpen('04') && investors.length > 10 && createPortal(
       <button
@@ -995,13 +1043,13 @@ export function DataSourcePanel({ view = 'overview', rows = DEALS }: { view?: Wo
       <div className="dsec">
         <div className="dsec-label">收录范围</div>
         <div className="dsec-body">
-          股权融资：种子轮至 C轮，以及 <b style={{ color: GOLD }}>D轮及以后</b>（含 Pre-IPO 未上市后期轮次），单笔 ≥ $1,000 万；不含定增和纯债权。IPO：A股、港股、美股递表至上市进程，正式统计只计已定价 / 已上市。收并购：公司收购、合并、资产 / 产品 / 知识产权 / 管线权益收购及有明确权益转移的独家许可或选择权；排除纯合作、少数股权投资、传闻和仅洽谈。
+          股权融资：种子轮至 C轮，以及 <b style={{ color: GOLD }}>D轮及以后</b>（含 Pre-IPO 未上市后期轮次），不设最低金额门槛；不含定增和纯债权。IPO：A股、港股、美股递表至上市进程，正式统计只计已定价 / 已上市。收并购：公司收购、合并、资产 / 产品 / 知识产权 / 管线权益收购及有明确权益转移的独家许可或选择权；排除纯合作、少数股权投资、传闻和仅洽谈。
         </div>
       </div>
       <div className="dsec">
         <div className="dsec-label">统计口径</div>
         <div className="dsec-body">
-          融资、IPO 募资、公司并购对价、资产 / BD 确定付款分别汇总，不跨类型混算。IPO 与收并购不套用 $10M 融资门槛。未披露金额保留笔数、金额计 0；BD 里程碑和潜在总额另列，不视为到账；非融资事件不使用融资额 ×10 推估值。
+          融资、IPO 募资、公司并购对价、资产 / BD 确定付款分别汇总，不跨类型混算。三类事件均不设最低金额门槛。未披露金额保留笔数、金额计 0；BD 里程碑和潜在总额另列，不视为到账；非融资事件不使用融资额 ×10 推估值。
         </div>
       </div>
       <div className="dsec">

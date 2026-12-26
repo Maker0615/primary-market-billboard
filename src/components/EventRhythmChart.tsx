@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Maximize2, X } from 'lucide-react';
 import { DATA_ASOF, type Deal } from '../lib/universe';
@@ -18,6 +18,13 @@ interface EventRhythmChartProps {
   period: ResearchPeriod;
   globalSector?: string;
   onPeriodChange: (period: ResearchPeriod) => void;
+}
+
+const RhythmSectorChangeContext = createContext<((sector: string) => void) | null>(null);
+
+/** 让节奏图的板块选择复用 App 的全局题材筛选；独立图表未接 Provider 时仍保留本地行为。 */
+export function RhythmSectorSync({ onSectorChange, children }: { onSectorChange: (sector: string) => void; children: ReactNode }) {
+  return <RhythmSectorChangeContext.Provider value={onSectorChange}>{children}</RhythmSectorChangeContext.Provider>;
 }
 
 const VIEW_LABELS: Record<EventRhythmView, string> = { financing: '股权融资', ipo: 'IPO', ma: '收并购' };
@@ -56,7 +63,11 @@ function amountUpperBound(value: number): number {
 }
 
 function EventRhythmChartView({ view, rows, period, globalSector = '全部', onPeriodChange }: EventRhythmChartProps) {
-  const { granularity, market, sector } = useRhythmSettings();
+  const { granularity, market, sector: localSector } = useRhythmSettings();
+  const onGlobalSectorChange = useContext(RhythmSectorChangeContext);
+  const sector = onGlobalSectorChange
+    ? (['全部', '全部板块'].includes(globalSector) ? '全部板块' : globalSector)
+    : localSector;
   const [full, setFull] = useState(false);
   const [viewportSize, setViewportSize] = useState<{ width: number; height: number } | null>(null);
   const titleId = useId();
@@ -75,7 +86,7 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
     () => makeTimeline(eventRows, view, period, granularity, market, sector),
     [eventRows, granularity, market, period, sector, view],
   );
-  // 图内“全部板块”服从 DEAL FLOW 的全局板块；图内具体板块则继续作为局部筛选。
+  // App 内由 Provider 统一板块；独立图表仍保留原逻辑：本地“全部板块”可继承显式 globalSector 的指数。
   const indexSector = sector === '全部板块' && !['全部', '全部板块'].includes(globalSector) ? globalSector : sector;
   const indexHistories = useMemo(
     () => selectMarketIndexHistories(indexSector, market),
@@ -105,11 +116,16 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
       setViewportSize((current) => current?.width === width && current.height === height ? current : { width, height });
     };
     measure();
+    // 全屏挂载后 useEffect 才会锁定页面滚动并补偿滚动条宽度；下一帧及补偿落地后复量。
+    const frame = window.requestAnimationFrame(measure);
+    const settleTimer = window.setTimeout(measure, 80);
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     window.addEventListener('resize', measure);
     window.addEventListener('orientationchange', measure);
     return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(settleTimer);
       observer.disconnect();
       window.removeEventListener('resize', measure);
       window.removeEventListener('orientationchange', measure);
@@ -227,7 +243,10 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
             label="交易板块"
             value={sector}
             options={SECTOR_OPTIONS}
-            onChange={(value) => updateRhythmSettings({ sector: value })}
+            onChange={(value) => {
+              if (onGlobalSectorChange) onGlobalSectorChange(value);
+              else updateRhythmSettings({ sector: value });
+            }}
             desktopVariant="range"
             className="event-sector-select"
           />

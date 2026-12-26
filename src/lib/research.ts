@@ -27,7 +27,7 @@ export type ResearchEventStatus = 'all' | DealStatus;
 export type ResearchListingMarket = 'all' | ListingMarket;
 export type ResearchPeriod = 'all' | '1m' | '3m' | '6m' | '1y';
 export type ResearchRound = 'all' | 'seed' | 'a' | 'b' | 'c' | 'd' | 'growth' | 'combined' | 'unknown';
-export type ResearchAmount = 'all' | '10-15' | '15-100' | '100+';
+export type ResearchAmount = 'all' | '0-10' | '10-15' | '15-100' | '100+';
 export type ResearchDisclosure = 'all' | 'disclosed' | 'estimated';
 export type ResearchSort = 'date-desc' | 'date-asc' | 'amount-desc' | 'amount-asc';
 
@@ -73,7 +73,7 @@ const EVENT_STATUSES: readonly ResearchEventStatus[] = [
 const LISTING_MARKET_FILTERS: readonly ResearchListingMarket[] = ['all', 'A_SHARE', 'HK', 'US'];
 const PERIODS: readonly ResearchPeriod[] = ['all', '1m', '3m', '6m', '1y'];
 const ROUNDS: readonly ResearchRound[] = ['all', 'seed', 'a', 'b', 'c', 'd', 'growth', 'combined', 'unknown'];
-const AMOUNTS: readonly ResearchAmount[] = ['all', '10-15', '15-100', '100+'];
+const AMOUNTS: readonly ResearchAmount[] = ['all', '0-10', '10-15', '15-100', '100+'];
 const DISCLOSURES: readonly ResearchDisclosure[] = ['all', 'disclosed', 'estimated'];
 const SORTS: readonly ResearchSort[] = ['date-desc', 'date-asc', 'amount-desc', 'amount-asc'];
 
@@ -107,6 +107,7 @@ const PERIOD_LABELS: Record<Exclude<ResearchPeriod, 'all'>, string> = {
 };
 
 const AMOUNT_LABELS: Record<Exclude<ResearchAmount, 'all'>, string> = {
+  '0-10': '<$10M',
   '10-15': '$10–15M',
   '15-100': '$15–100M',
   '100+': '$100M+',
@@ -141,7 +142,7 @@ const LISTING_MARKET_LABELS: Record<Exclude<ResearchListingMarket, 'all'>, strin
   A_SHARE: 'A股', HK: '港股', US: '美股',
 };
 
-export const RESEARCH_AMOUNT_RULE = '金额单位为百万美元；金额筛选与排序使用类型化 eventAmountUSDm，区间均为左闭右开（100+ 为大于等于 100）；undisclosed 不进入金额带，CSV 留空、JSON 为 null。收并购只按确定对价/付款计算，里程碑和潜在总额另列；不同事件类型不跨类型合计。导出保留全部筛选结果，不按融资统计样本资格排除交易。';
+export const RESEARCH_AMOUNT_RULE = '金额单位为百万美元；金额筛选与排序使用类型化 eventAmountUSDm。0-10 为大于 0 且小于 10，其余区间均为左闭右开（100+ 为大于等于 100）；undisclosed 不进入金额带，CSV 留空、JSON 为 null。收并购只按确定对价/付款计算，里程碑和潜在总额另列；不同事件类型不跨类型合计。导出保留全部筛选结果，不按融资统计样本资格排除交易。';
 
 function choice<T extends string>(value: string | null, choices: readonly T[], fallback: T): T {
   return choices.find((item) => item === value) ?? fallback;
@@ -216,6 +217,7 @@ function inAmountBand(d: Deal, amount: ResearchAmount): boolean {
   // 类型化事件金额对 undisclosed 和无效金额返回 0，因此它们不会误入任何金额带。
   if (value <= 0) return false;
   switch (amount) {
+    case '0-10': return value < 10;
     case '10-15': return value >= 10 && value < 15;
     case '15-100': return value >= 15 && value < 100;
     case '100+': return value >= 100;

@@ -78,7 +78,7 @@ test('生产工具不再导出占位文章生成器', () => {
   assert.equal('fallbackWeeklyReport' in weekly, false);
 });
 
-test('新周报默认只用融资统计样本，未披露金额不计入金额', () => {
+test('新周报包含小额与未披露融资，未披露金额不计入金额', () => {
   const sample = [
     { id: 1, co: '融资', mkt: 'US', date: '2026-12-15', round: 'A轮', theme: 'AI4AI', amt: '$100M', amtUSDm: 100, inv: [], investors: '', progress: '', links: [] },
     { id: 2, co: '未披露', mkt: 'US', date: '2026-12-16', round: 'B轮', theme: '生物科技', amt: '未披露', amtUSDm: 20, inv: [], investors: '', progress: '', links: [] },
@@ -87,9 +87,9 @@ test('新周报默认只用融资统计样本，未披露金额不计入金额',
     { id: 5, co: '并购', mkt: 'US', date: '2026-12-19', round: '收购', eventType: 'ma', eventSubtype: 'company_acquisition', status: 'completed', theme: '生物科技', amt: '$300M', amtUSDm: 300, inv: [], investors: '', progress: '', links: [] },
   ];
   const current = weekly.buildWeeklyFacts(sample, '2026-12-20');
-  assert.equal(current.thisWeek.count, 2);
-  assert.equal(current.thisWeek.totalUSDm, 100);
-  assert.equal(current.thisWeek.medianUSDm, 100);
+  assert.equal(current.thisWeek.count, 3);
+  assert.equal(current.thisWeek.totalUSDm, 105);
+  assert.equal(current.thisWeek.medianUSDm, 52.5);
   assert.equal(current.topDeal.company, '融资');
 });
 
