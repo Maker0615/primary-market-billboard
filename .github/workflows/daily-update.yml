@@ -46,6 +46,14 @@ jobs:
           MOONSHOT_MODEL: ${{ vars.MOONSHOT_MODEL }}
         run: node scripts/daily-update.mjs
 
+      - name: 周日更新全部九条指数
+        run: |
+          if [ "$(TZ=Asia/Shanghai date +%u)" -eq 7 ]; then
+            npm run update:indices
+          else
+            echo "非北京时间周日：九条指数快照与原响应保持不变"
+          fi
+
       - name: 非周日行业动态逐字节冻结
         run: |
           if [ "$(TZ=Asia/Shanghai date +%u)" -ne 7 ]; then
@@ -67,12 +75,14 @@ jobs:
         run: |
           git config user.name "billboard-bot"
           git config user.email "billboard-bot@users.noreply.github.com"
-          git add src/lib/deals/
+          git add src/lib/deals/ research/index-alignment/sector/
           if git diff --cached --quiet; then
             echo "no changes"
           else
-            if [ "$UPDATE_SUMMARY" = "true" ]; then
-              message="data: deal flow + summary update $(date +%F)"
+            if [ "$(TZ=Asia/Shanghai date +%u)" -eq 7 ] && [ "$UPDATE_SUMMARY" = "true" ]; then
+              message="data: deal flow + summary + indices update $(date +%F)"
+            elif [ "$(TZ=Asia/Shanghai date +%u)" -eq 7 ]; then
+              message="data: deal flow + analytics + indices update $(date +%F)"
             else
               message="data: deal flow + analytics update $(date +%F)"
             fi
