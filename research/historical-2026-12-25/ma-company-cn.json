@@ -1,0 +1,1097 @@
+{
+  "track": "ma-company-cn",
+  "coverage": {
+    "from": "2025-01-01",
+    "to": "2026-12-25",
+    "queries": [
+      {
+        "query": "2025 中国 生物医药 收购 公司 100% 股权 公告",
+        "notes": "2025Q1-Q4、中国生物科技、公司全资收购"
+      },
+      {
+        "query": "2026 中国 生物医药 收购 公司 股权 公告",
+        "notes": "2026Q1-Q4、中国生物科技、公司及控制权交易"
+      },
+      {
+        "query": "2025 acquisition Chinese biotech company acquired press release",
+        "notes": "2025年跨境中国生物科技公司收购"
+      },
+      {
+        "query": "2026 acquisition China biotech company acquired",
+        "notes": "2026年跨境中国生物科技公司收购"
+      },
+      {
+        "query": "2025 中国 机器人 收购 控制权 公告",
+        "notes": "2025年具身智能、Physical AI及上市控制权"
+      },
+      {
+        "query": "2026 中国 机器人 收购 控制权 公告",
+        "notes": "2026年具身智能、Physical AI及上市控制权"
+      },
+      {
+        "query": "2025 医疗AI 收购 公司 股权 中国",
+        "notes": "2025年医疗AI、大健康"
+      },
+      {
+        "query": "2026 医疗AI 收购 股权",
+        "notes": "2026年医疗AI、大健康"
+      },
+      {
+        "query": "2025 脑机接口 收购 公司 股权 中国",
+        "notes": "2025年脑机接口；检出少数股权投资并排除"
+      },
+      {
+        "query": "2026 脑机接口 控制权 收购",
+        "notes": "2026年脑机接口控制权交易"
+      },
+      {
+        "query": "2025 晶泰科技 收购 公司 100% 股权",
+        "notes": "2025年AI4S、既有关注买方晶泰科技"
+      },
+      {
+        "query": "2026 晶泰科技 收购 公司 100% 股权",
+        "notes": "2026年AI4S、既有关注买方晶泰科技"
+      },
+      {
+        "query": "2025 XtalPi acquisition company 100%",
+        "notes": "晶泰科技跨境AI4S收购"
+      },
+      {
+        "query": "2025 智元机器人 上纬新材 收购 对价 公告",
+        "notes": "2025Q3检索；标的自身为先进材料，按禁界移至exclusions"
+      },
+      {
+        "query": "2025 优必选 锋龙股份 收购 16.65亿元 公告",
+        "notes": "2025Q4检索；标的自身为机械/汽车零部件，移至exclusions"
+      },
+      {
+        "query": "2025 七腾机器人 胜通能源 控制权 收购 16亿元 公告",
+        "notes": "2025Q4检索；标的自身为LNG能源物流，移至exclusions"
+      },
+      {
+        "query": "2025 嘉美包装 逐越鸿智 收购 对价 控制权 公告",
+        "notes": "2025Q4检索；标的自身为金属包装，移至exclusions"
+      },
+      {
+        "query": "2026 杭州柯林 开普勒 机器人 收购 3亿元 公告",
+        "notes": "2026Q2具身智能、人形机器人控股"
+      },
+      {
+        "query": "2026 江苏汇博 6.5亿元 控制权 公告",
+        "notes": "2026Q1-Q2检索；后续终止控制方案并改为参股，移至exclusions"
+      },
+      {
+        "query": "2026 中国 AI 公司 收购 100%股权 控制权 人工智能 -机器人 -医疗",
+        "notes": "2026年AI4AI，排除机器人和医疗后补检"
+      },
+      {
+        "query": "2026 智谱 中科加禾 60% 收购",
+        "notes": "2026Q3 AI4AI、异构算力软件公司控股"
+      },
+      {
+        "query": "2026 明略科技 普联软件 收购 对价",
+        "notes": "2026Q3 AI4AI、上市公司控制权"
+      },
+      {
+        "query": "2025 大健康 收购 100%股权 控制权 中国",
+        "notes": "2025年大健康、医疗公司及医疗服务"
+      },
+      {
+        "query": "2026 大健康 收购 100%股权 控制权 中国",
+        "notes": "2026年大健康、医疗公司及医疗服务"
+      },
+      {
+        "query": "2025 东杰智能 遨博智能 终止 收购 控制权",
+        "notes": "核查仅筹划及终止边界"
+      },
+      {
+        "query": "2025 Pfizer 3SBio SSGJ-707 license official press release",
+        "notes": "公司收购与管线许可边界核查"
+      },
+      {
+        "query": "2025 Bayer Puhe PH020 license official",
+        "notes": "浦合医药公司收购与既有PH020许可查重"
+      },
+      {
+        "query": "2025 Merck LaNova LM-299 license official press release",
+        "notes": "礼新医药公司收购与既有LM-299许可查重"
+      }
+    ],
+    "limitations": [
+      "仅检索公开网页、交易所公告及公司新闻稿；未使用付费并购数据库、工商数据库全量导出或未公开交易资料，不能保证私募公司交易穷尽。",
+      "部分交易所PDF只能通过搜索索引摘录核验，个别原页对自动抓取返回403或不支持PDF正文抓取；已将对应来源URL保留，并未把无法核验的记忆数字写入。",
+      "中科加禾交易金额仅见权威媒体“数亿元人民币”及工商变更报道，未取得公司交易公告，故verification=needs-review。",
+      "浙江康源为收购三家境外目标控股公司100%股份从而间接持有经营公司58.11%，不能误写成直接收购浙江康源100%，故单独标注查重及复核提示。",
+      "题材严格按标的公司自身主业判定；上纬新材、锋龙股份、胜通能源、嘉美包装等非七题材或禁界标的已移至exclusions，不因买方机器人或AI身份纳入。机器人本体、工业机器人及医疗机器人按库内规则归“具身智能”。",
+      "verification=high且人民币披露的保留候选按库内固定CNY_PER_USD=7.2换算并四舍五入至0.01百万美元；needs-review不补猜。赫吉亚现金/股票缺少人民币拆分，未填对应分项。",
+      "2025Q1-Q4及2026Q1-Q4均进行了题材和重点公司检索，但2025年AI4AI及脑机接口符合控制权门槛的公开交易较少；少数股权、认购期权、仅意向和终止的筹划交易未列为有效候选。"
+    ]
+  },
+  "candidates": [
+    {
+      "co": "普米斯生物技术（珠海）有限公司（Biotheus）",
+      "mkt": "CN/US",
+      "date": "2025-02-03",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "BioNTech完成收购Biotheus",
+      "theme": "生物科技",
+      "amt": "8亿美元 upfront + 最高1.5亿美元绩效付款（潜在总对价9.5亿美元）",
+      "amtUSDm": 950,
+      "status": "completed",
+      "counterparty": "BioNTech SE（买方）；Biotheus原股东（卖方）",
+      "considerationUSDm": 950,
+      "upfrontUSDm": 800,
+      "milestoneUSDm": 150,
+      "potentialTotalUSDm": 950,
+      "inv": [],
+      "investors": "德国BioNTech跨境收购中国生物技术公司",
+      "progress": "BioNTech于2025-02-03完成收购，Biotheus成为其间接中国子公司；交易最早于2024年11月宣布。",
+      "links": [
+        {
+          "label": "BioNTech完成收购新闻稿 2025-02-03",
+          "url": "https://www.biontech.com/au/en/home/mediaroom/news/press-releases/2025/02/biontech-completes-acquisition-biotheus.html"
+        },
+        {
+          "label": "BioNTech 2024全年业绩及交易对价 2025-03-10",
+          "url": "https://www.biontech.com/us/en/home/mediaroom/news/press-releases/2025/03/biontech-announces-fourth-quarter-and-full-year-2024-financial.html"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.biontech.com/au/en/home/mediaroom/news/press-releases/2025/02/biontech-completes-acquisition-biotheus.html",
+          "quote": "BioNTech Completes Acquisition of Biotheus. Publication date: 02.03.2025. Biotheus will become a new indirect Chinese subsidiary of BioNTech."
+        },
+        {
+          "url": "https://www.biontech.com/us/en/home/mediaroom/news/press-releases/2025/03/biontech-announces-fourth-quarter-and-full-year-2024-financial.html",
+          "quote": "The transaction amounted to an upfront consideration of $800 million, plus additional performance-based payments of up to $150 million. The acquisition was completed in February 2025."
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：Biotheus、普米斯、珠海普米斯；与2024-11首次公告是同一交易，本条按2025-02-03完成日收录。",
+        "BNT327/PM8002既有授权合作不得与公司收购重复相加。"
+      ],
+      "verification": "high"
+    },
+    {
+      "co": "澎立生物医药技术（上海）股份有限公司",
+      "mkt": "CN",
+      "date": "2025-02-08",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "奥浦迈发行股份及支付现金收购100%股权",
+      "theme": "生物科技",
+      "amt": "人民币145,050.07万元（现金71,001.37万元+股份74,048.70万元，合计不重复）",
+      "status": "announced",
+      "counterparty": "上海奥浦迈生物科技股份有限公司（688293，买方）；PL HK等31名股东（卖方）",
+      "inv": [],
+      "investors": "买方为科创板上市CRO/CDMO企业奥浦迈",
+      "progress": "2025-02-08披露预案；2025-09-04重组报告书确定100%股权最终交易价格，12月获上交所审核通过。",
+      "links": [
+        {
+          "label": "奥浦迈重组报告书（上交所）2025-09-04",
+          "url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-09-04/688293_20250904_2XV1.pdf"
+        },
+        {
+          "label": "证券日报交易预案报道 2025-02-12",
+          "url": "https://www.sohu.com/a/858187744_121857546"
+        },
+        {
+          "label": "上交所审核通过报道 2025-12-08",
+          "url": "https://www.cnstock.com/commonDetail/599670"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-09-04/688293_20250904_2XV1.pdf",
+          "quote": "确定澎立生物100.00%股权的最终交易价格为145,050.07万元。……合计：现金对价71,001.37万元、股份对价74,048.70万元、总对价145,050.07万元。"
+        },
+        {
+          "url": "https://www.sohu.com/a/858187744_121857546",
+          "quote": "奥浦迈于2月8日披露了《发行股份及支付现金购买资产并募集配套资金预案》，公司拟以发行股份及支付现金的方式购买澎立生物100%股权并募集配套资金。"
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：澎立生物、Pengli Biological；2025-02预案、2025-09报告书、2025-12上交所审议及证监会注册均为同一事件进程。",
+        "配套募集资金不是额外收购对价；现金和股份两项之和即为总对价，不应再叠加总额。"
+      ],
+      "verification": "high",
+      "amtUSDm": 201.46,
+      "considerationUSDm": 201.46,
+      "cashUSDm": 98.61,
+      "stockUSDm": 102.85
+    },
+    {
+      "co": "南岳生物制药有限公司",
+      "mkt": "CN",
+      "date": "2025-03-26",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "上海莱士现金收购100%股权",
+      "theme": "生物科技",
+      "amt": "基础对价人民币42亿元+或有对价5,000万元（合并成本合计42.5亿元）",
+      "status": "completed",
+      "counterparty": "上海莱士血液制品股份有限公司（002252，买方）；刘令安等87.9766%股东及湖南兴湘基金等12.0234%股东（卖方）",
+      "inv": [],
+      "investors": "买方为A股血液制品公司上海莱士",
+      "progress": "2025-03-26签署两组股权转让协议，2025-06-20完成100%股权收购及工商变更。",
+      "links": [
+        {
+          "label": "上海莱士2025半年报合并成本披露 2025-08-30",
+          "url": "http://static.cninfo.com.cn/finalpage/2025-08-30/1224627286.PDF"
+        },
+        {
+          "label": "上海莱士完成收购（中国证券网）2025-06-20",
+          "url": "https://m.cnstock.com/commonDetail/457015"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "http://static.cninfo.com.cn/finalpage/2025-08-30/1224627286.PDF",
+          "quote": "南岳生物制药有限公司，股权取得时点2025年06月20日，股权取得成本4,250,000,000.00元，股权取得比例100.00%。合并成本：现金4,200,000,000.00元、或有对价的公允价值50,000,000.00元。"
+        },
+        {
+          "url": "https://m.cnstock.com/commonDetail/457015",
+          "quote": "6月20日，上海莱士发布公告称，公司已完成对南岳生物制药有限公司100%股权的收购，并完成工商变更登记手续。"
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：南岳生物；2025-03签约与2025-06交割为同一交易。",
+        "87.9766%和12.0234%两组转让应合并；42亿元基础对价与0.5亿元或有对价合计42.5亿元，勿只录基础价或重复相加。"
+      ],
+      "verification": "high",
+      "amtUSDm": 590.28,
+      "considerationUSDm": 590.28,
+      "cashUSDm": 583.33
+    },
+    {
+      "co": "浙江康源医疗器械有限公司（通过三家目标控股公司间接收购）",
+      "mkt": "CN",
+      "date": "2025-04-28",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "泰凌医药收购三家目标公司100%已发行股份",
+      "theme": "具身智能",
+      "amt": "人民币116,219,960元，全部以代价股份支付",
+      "status": "completed",
+      "counterparty": "中国泰凌医药集团有限公司（1011.HK，买方）；楼勇斌、楼勇军等卖方",
+      "inv": [],
+      "investors": "港股泰凌医药跨境控股架构收购中国医疗影像机器人经营公司",
+      "progress": "2025-04-28签约；2026-03-25三家目标公司100%股份过户，集团间接持有浙江康源58.11%并纳入合并报表。",
+      "links": [
+        {
+          "label": "泰凌医药收购公告（港交所）2025-04-28",
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042804094_c.pdf"
+        },
+        {
+          "label": "收购完成及间接持股说明 2026-03-25",
+          "url": "https://cn.investing.com/news/stock-market-news/article-3279477"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042804094_c.pdf",
+          "quote": "于2025年4月28日，本公司（作为买方）与卖方订立买卖协议……出售目标公司100%已发行股份，代价为人民币116,219,960元……将以配发及发行代价股份支付。"
+        },
+        {
+          "url": "https://cn.investing.com/news/stock-market-news/article-3279477",
+          "quote": "本次交易所涉3家目标公司(Junbinxiongdi Limited、Yue Hua Limited及Zhong He Qun Lian Limited)100%已发行股份已全部过户登记至本公司名下……间接持有浙江康源医疗器械有限公司58.11%股权。"
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "目标控股公司：Junbinxiongdi Limited、Yue Hua Limited、Zhong He Qun Lian Limited；中国经营公司为浙江康源医疗器械有限公司。",
+        "100%指三家目标控股公司股份，间接持有浙江康源为58.11%，不得写成直接收购浙江康源100%；2025签约与2026完成是同一事件。"
+      ],
+      "verification": "needs-review"
+    },
+    {
+      "co": "上海四维医学科技有限公司",
+      "mkt": "CN",
+      "date": "2025-05-10",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "晶泰科技现金收购90%股权",
+      "theme": "大健康",
+      "amt": "人民币2.5亿元，全部现金",
+      "status": "completed",
+      "counterparty": "深圳晶泰科技有限公司（买方，晶泰控股2228.HK全资附属）；宁波弘睦维等卖方",
+      "inv": [],
+      "investors": "既有关注公司晶泰科技/XtalPi收购远程诊断及医疗AI公司",
+      "progress": "2025-05-10签订90%股权收购协议；晶泰2025年报确认完成后上海四维成为间接非全资附属公司。",
+      "links": [
+        {
+          "label": "晶泰科技收购公告（港交所）2025-05-11",
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0511/2025051100004_c.pdf"
+        },
+        {
+          "label": "晶泰科技2025年报业务合并附注 2026-04-17",
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0417/2026041701551.pdf"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0511/2025051100004_c.pdf",
+          "quote": "于2025年5月10日……买方已有条件同意购买……目标公司90%的股权，对价为人民币250百万元，待以现金方式悉数结清。"
+        },
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0417/2026041701551.pdf",
+          "quote": "Upon Completion, XtalPi acquired 90% equity interest in Shanghai Siwei. Shanghai Siwei became an indirect non-wholly owned subsidiary of the Company."
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：上海四维、Shanghai Siwei；买方晶泰科技、晶泰控股、XtalPi为同一集团。",
+        "远程心电/超声及AI诊断公司90%控股，不是晶泰与医疗机构的泛合作。"
+      ],
+      "verification": "high",
+      "amtUSDm": 34.72,
+      "considerationUSDm": 34.72,
+      "cashUSDm": 34.72
+    },
+    {
+      "co": "Liverpool ChiroChem (LCC) Technologies Limited",
+      "mkt": "CN/US",
+      "date": "2025-06-12",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "晶泰科技完成跨境公司收购",
+      "theme": "AI4S",
+      "dir": "泛科学智能",
+      "amt": "未披露",
+      "amtUSDm": 0,
+      "status": "completed",
+      "counterparty": "晶泰控股有限公司/XtalPi（2228.HK，买方）；LCC原股东（卖方）",
+      "inv": [],
+      "investors": "中国AI4S及自动化实验平台晶泰科技收购英国手性化学公司",
+      "progress": "2025-06-12公告完成收购；后续公告将LCC Technologies列为晶泰全资附属公司。",
+      "links": [
+        {
+          "label": "晶泰科技完成收购公告（港交所）2025-06-12",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0612/2025061200017.pdf"
+        },
+        {
+          "label": "晶泰科技公司新闻稿 2025-06-13",
+          "url": "https://en.xtalpi.com/xtalpi-announces-strategic-acquisition-of-liverpool-chirochem-lcc-unlocking-unprecedented-power-in-chemical-space-exploration/"
+        },
+        {
+          "label": "LCC为晶泰全资附属公司的后续公告 2026-09-17",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091701791.pdf"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0612/2025061200017.pdf",
+          "quote": "The board of directors of the Company is pleased to announce the completion of the acquisition of Liverpool ChiroChem (LCC) Technologies Limited, a UK company based in Runcorn."
+        },
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091701791.pdf",
+          "quote": "LCC Technologies Ltd. (“LCC Technologies”), a wholly-owned subsidiary of the Company."
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：Liverpool ChiroChem、LCC、LCC Technologies Ltd.；2025-06完成公告、2025年报及后续斯坦福合作公告均指同一已收购公司。",
+        "交易金额未披露；不得把后续研发合作金额当作收购对价。"
+      ],
+      "verification": "high"
+    },
+    {
+      "co": "Ucare Inc.",
+      "mkt": "CN/US",
+      "date": "2025-06-30",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "天瑞祥完成全股票收购100%股份",
+      "theme": "大健康",
+      "amt": "1.5亿美元，全部股票对价",
+      "amtUSDm": 150,
+      "status": "completed",
+      "counterparty": "TIAN RUIXIANG Holdings Ltd（TIRX，买方）；Ucare原股东（卖方）",
+      "considerationUSDm": 150,
+      "stockUSDm": 150,
+      "inv": [],
+      "investors": "中国保险经纪商收购云端AI医院及健康保险风险管理平台运营商",
+      "progress": "2025-06-30完成100%股份收购，发行101,486,575股A类普通股作为对价。",
+      "links": [
+        {
+          "label": "天瑞祥SEC附件新闻稿 2025-06-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1782941/000110465925064057/tm2518837d1_ex99-1.htm"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1782941/000110465925064057/tm2518837d1_ex99-1.htm",
+          "quote": "TIAN RUIXIANG Holdings Ltd Completes Acquisition of Ucare Inc. … completed the acquisition of 100% of issued and outstanding shares of Ucare Inc. … The all-stock transaction, valued at US$150 million."
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：Ucare、Ucare Inc.；买方TIAN RUIXIANG、TRX、天瑞祥。",
+        "全股票交易仅计1.5亿美元一次，不得再按发行股数另加一笔股票市值。"
+      ],
+      "verification": "high"
+    },
+    {
+      "co": "杭州福斯特药业有限公司",
+      "mkt": "CN",
+      "date": "2025-07-04",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "昊帆生物分两期现金收购100%股权",
+      "theme": "生物科技",
+      "amt": "人民币1.6亿元",
+      "status": "announced",
+      "counterparty": "昊帆生物（301393，买方）；杭州福斯特原股东（卖方）",
+      "inv": [],
+      "investors": "买方为多肽合成试剂及原料药企业昊帆生物",
+      "progress": "第一期取得85%并形成控股，第二期完成后取得100%，收购总价1.6亿元。",
+      "links": [
+        {
+          "label": "人民财讯/证券时报公告摘要 2025-07-04",
+          "url": "https://stcn.com/article/detail/2418820.html"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://stcn.com/article/detail/2418820.html",
+          "quote": "昊帆生物拟使用1.6亿元自有或自筹资金，购买杭州福斯特药业有限公司100%股权。收购分两期进行，第一期……85%股权……第二期……100%股权。"
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：杭州福斯特、福斯特药业；勿与光伏材料公司福斯特混淆。",
+        "85%第一期与后续100%第二期是同一1.6亿元收购安排，不应拆成两笔并重复金额。"
+      ],
+      "verification": "high",
+      "amtUSDm": 22.22,
+      "considerationUSDm": 22.22,
+      "cashUSDm": 22.22
+    },
+    {
+      "co": "礼新医药有限公司（LaNova Medicines）",
+      "mkt": "CN",
+      "date": "2025-07-15",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "中国生物制药收购95.09%股权并实现全资",
+      "theme": "生物科技",
+      "amt": "总对价不超过9.5092亿美元；扣除礼新约4.5亿美元现金及银行存款后净支付约5.009亿美元",
+      "amtUSDm": 950.92,
+      "status": "announced",
+      "counterparty": "中国生物制药有限公司（1177.HK，通过买方附属公司）；礼新医药原股东及Ying Qin Zang",
+      "considerationUSDm": 950.92,
+      "inv": [],
+      "investors": "既有关注公司中国生物制药全资收购创新药公司",
+      "progress": "中国生物制药原持4.91%，本次收购其余95.09%，完成后礼新成为间接全资附属公司。",
+      "links": [
+        {
+          "label": "中国生物制药全资收购公告（港交所）2025-07-15",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0715/2025071500770.pdf"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0715/2025071500770.pdf",
+          "quote": "The Purchaser has agreed to purchase and the Vendors have agreed to sell the 95.09% equity interests in LaNova Medicines… The Consideration of the Acquisition shall be no more than USD950.92 million… the net payment… is approximately USD500.9 million."
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：礼新医药、上海礼新、LaNova Medicines；95.09%新增收购与既有4.91%合并后全资。",
+        "主金额应采用总对价上限9.5092亿美元，而非扣除目标现金后的5.009亿美元净支付；LM-299/MK-2010授权默沙东是另一笔管线许可，不得混入公司收购。"
+      ],
+      "verification": "high"
+    },
+    {
+      "co": "绿谷（上海）医药科技有限公司",
+      "mkt": "CN",
+      "date": "2025-12-15",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "复星医药股权转让+增资控股51%",
+      "theme": "生物科技",
+      "amt": "人民币141,248.1633万元（股权受让14,300万元+认购新增注册资本126,948.1633万元）",
+      "status": "announced",
+      "counterparty": "上海复星医药（集团）股份有限公司控股子公司复星医药产业（买方）；市隐投资、识璧润咨询及绿谷医药现有股东",
+      "inv": [],
+      "investors": "既有关注公司复星医药控股收购中枢神经系统创新药公司",
+      "progress": "一揽子股权转让及增资后复星医药产业直接持有51%；另有员工退股SPV阶段性安排。",
+      "links": [
+        {
+          "label": "复星医药对外投资公告转载（科创板日报）2025-12-16",
+          "url": "https://api3.cls.cn/share/article/2230422?app=stib&sv=212"
+        },
+        {
+          "label": "复星医药回复上交所监管工作函 2025-12-22",
+          "url": "https://wt.cfi.cn/p20251222003149.html"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://api3.cls.cn/share/article/2230422?app=stib&sv=212",
+          "quote": "控股子公司复星医药产业拟出资共计141,248.1633万元控股投资……出资14,300万元受让……出资126,948.1633万元认缴……新增注册资本。"
+        },
+        {
+          "url": "https://wt.cfi.cn/p20251222003149.html",
+          "quote": "上述股权转让和认购新增注册资本完成后，复星医药产业将直接持有标的公司51%的股权。"
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：绿谷医药、绿谷（上海）医药科技、Green Valley；核心产品甘露特钠胶囊/九期一。",
+        "14.12亿元由1.43亿元老股受让与12.69亿元增资组成，是一揽子控股收购，不应将增资另列为普通融资并重复计算。"
+      ],
+      "verification": "high",
+      "amtUSDm": 196.18,
+      "considerationUSDm": 196.18,
+      "cashUSDm": 196.18
+    },
+    {
+      "co": "杭州赫吉亚生物医药有限公司（Hygieia）",
+      "mkt": "CN",
+      "date": "2026-01-13",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "中国生物制药收购100%股权",
+      "theme": "生物科技",
+      "amt": "最高基础对价人民币12亿元（可下调，现金+代价股份合计）",
+      "status": "completed",
+      "counterparty": "中国生物制药有限公司（1177.HK，通过全资附属买方）；Hygieia创始人及原股东",
+      "inv": [],
+      "investors": "既有关注公司中国生物制药收购siRNA创新研发公司",
+      "progress": "2026-01-13签署收购协议，2026-03-30全部先决条件达成并完成交割，赫吉亚成为间接全资附属公司。",
+      "links": [
+        {
+          "label": "中国生物制药收购公告（港交所）2026-01-13",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0113/2026011300487.pdf"
+        },
+        {
+          "label": "收购完成报道 2026-03-30",
+          "url": "https://www.vcbeathealth.com/article/4185"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0113/2026011300487.pdf",
+          "quote": "The Vendors conditionally agreed to sell, and the Purchaser conditionally agreed to acquire, 100% equity interest in Hygieia for a maximum base consideration of RMB1,200,000,000, subject to reduction, which will be settled partly in cash and partly by Consideration Shares."
+        },
+        {
+          "url": "https://www.vcbeathealth.com/article/4185",
+          "quote": "All conditions precedent under the sale and purchase agreement have been fulfilled, and the completion took place on March 30, 2026."
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：赫吉亚、赫吉亚生物、Hygieia；2026-01签约与2026-03-30完成是同一事件。",
+        "12亿元是现金和代价股份合计的最高基础对价，现金与股票不能再各自叠加到12亿元之外。",
+        "现金与代价股份仅以港元股数/发行价披露，未获得人民币拆分金额；cashUSDm和stockUSDm不补猜。"
+      ],
+      "verification": "high",
+      "amtUSDm": 166.67,
+      "considerationUSDm": 166.67
+    },
+    {
+      "co": "山东威高普瑞医药包装有限公司",
+      "mkt": "CN",
+      "date": "2026-01-05",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "威高血净发行股份收购100%股权",
+      "theme": "大健康",
+      "amt": "人民币85.11亿元，全部以发行股份方式支付",
+      "status": "announced",
+      "counterparty": "威高血净（603014，买方）；威高股份及威海盛熙、威海瑞明（卖方）",
+      "inv": [],
+      "investors": "威高集团内部医药包装与血液净化上市公司资产重组",
+      "progress": "2026-01-05披露重大资产重组，完成后威高普瑞将成为威高血净全资子公司，上市公司控制权不变。",
+      "links": [
+        {
+          "label": "威高血净重大资产重组报道（证券时报）2026-01-06",
+          "url": "https://www.stcn.com/article/detail/3572323.html"
+        },
+        {
+          "label": "威高集团交易说明会 2026-01-06",
+          "url": "https://www.weigaogroup.com/uploads/20260106/565013f3ed6ec6ab5c257c22005ba59c.pdf"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.stcn.com/article/detail/3572323.html",
+          "quote": "威高血净拟以发行股份的方式收购山东威高普瑞医药包装有限公司100%股权，此次交易标的资产评估值为85.11亿元……交易对价将全部以发行股份的方式支付。"
+        },
+        {
+          "url": "https://www.weigaogroup.com/uploads/20260106/565013f3ed6ec6ab5c257c22005ba59c.pdf",
+          "quote": "2026年1月5日，威高股份公告，交易标的资产即威高普瑞的最终对价为人民币85.11亿元人民币。"
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：威高普瑞；买方威高血净，卖方威高股份及一致行动人，属于同一威高集团关联交易。",
+        "85.11亿元全部股份支付，不得再另加对价股份市值；上市公司控制权未变化，变化的是标的公司100%股权归属。"
+      ],
+      "verification": "high",
+      "amtUSDm": 1182.08,
+      "considerationUSDm": 1182.08,
+      "stockUSDm": 1182.08
+    },
+    {
+      "co": "博科国信（武汉）科技有限公司",
+      "mkt": "CN",
+      "date": "2026-02-05",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "健麾信息增持38%至70%控股",
+      "theme": "大健康",
+      "amt": "人民币7,371.02万元",
+      "status": "completed",
+      "counterparty": "上海健麾信息技术股份有限公司（605186，买方）；周校平、武汉泽朴等四方股东（卖方）",
+      "inv": [],
+      "investors": "医疗信息化及AI应用公司控股权收购",
+      "progress": "2026-02-05董事会审议收购38%，2026-04-13完成工商变更，持股升至70%并纳入合并报表。",
+      "links": [
+        {
+          "label": "健麾信息收购公告摘要（人民财讯）2026-02-05",
+          "url": "https://stcn.com/article/detail/3631836.html"
+        },
+        {
+          "label": "健麾信息后续完成披露（上交所）2026-04-29",
+          "url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-29/605186_20260429_ME6Z.pdf"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://stcn.com/article/detail/3631836.html",
+          "quote": "健麾信息拟7371.02万元收购博科国信38%股权，交易完成后，公司将持有博科国信70%的股权，博科国信将成为公司的控股子公司并纳入合并报表。"
+        },
+        {
+          "url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-29/605186_20260429_ME6Z.pdf",
+          "quote": "2026年4月13日，标的公司已完成相关的工商变更登记手续……标的公司成为公司控股子公司并纳入公司合并报表范围。"
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：博科国信、博科国信（武汉）科技；买方健麾信息。",
+        "本次新增38%与此前既有32%合并后70%，金额仅指新增38%；2026-04工商完成不是另一笔交易。"
+      ],
+      "verification": "high",
+      "amtUSDm": 10.24,
+      "considerationUSDm": 10.24,
+      "cashUSDm": 10.24
+    },
+    {
+      "co": "脉得智能科技（无锡）有限公司",
+      "mkt": "CN",
+      "date": "2026-04-14",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "康众医疗现金收购51%或50.7355%控制权",
+      "theme": "大健康",
+      "amt": "本次股权转让对价人民币34,843万元；若含此前7,000万元增资，取得控制权总体成本不高于38,250万元",
+      "status": "announced",
+      "counterparty": "江苏康众数字医疗科技股份有限公司（688607，买方）；脉向共赢等脉得智能股东（卖方）",
+      "inv": [],
+      "investors": "医学影像上市公司收购超声AI实时辅助诊断及AI生信分析公司",
+      "progress": "2026-04-14公告调整前次参股方案并签署股权收购协议，视国有股权受让结果最终持股51%或50.7355%。",
+      "links": [
+        {
+          "label": "康众医疗收购控制权公告（上海证券报）2026-04-15",
+          "url": "https://paper.cnstock.com/html/2026-04/15/content_2199979.htm"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://paper.cnstock.com/html/2026-04/15/content_2199979.htm",
+          "quote": "本次交易标的为脉得智能51%或50.7355%的股权……基于公司估值，本次股权转让项下的交易对价合计为34,843万元。"
+        },
+        {
+          "url": "https://paper.cnstock.com/html/2026-04/15/content_2199979.htm",
+          "quote": "经交易各方协商一致，本次交易按照标的公司的整体估值为75,000.00万元进行。"
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：脉得智能、脉得智能科技（无锡）；买方康众医疗，后更名康众科技。",
+        "7.5亿元是公司整体估值而非本次对价；本次股权转让为3.4843亿元，此前0.7亿元增资另作既有持股，勿混用。"
+      ],
+      "verification": "high",
+      "amtUSDm": 48.39,
+      "considerationUSDm": 48.39,
+      "cashUSDm": 48.39
+    },
+    {
+      "co": "上海开普勒机器人有限公司",
+      "mkt": "CN",
+      "date": "2026-05-19",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "杭州柯林增持41.57%至51%取得控制权",
+      "theme": "具身智能",
+      "amt": "本次41.57%股权对价不超过人民币3亿元；既有9.43%股权系2025年另行以1亿元取得",
+      "status": "completed",
+      "counterparty": "杭州柯林电气股份有限公司（688611，买方）；杨华及其他开普勒股东（卖方）",
+      "inv": [],
+      "investors": "上市公司收购人形机器人及具身智能公司控制权",
+      "progress": "2026-05-19董事会审议，2026-08完成工商变更，杭州柯林持股由9.43%升至51%并纳入合并报表。",
+      "links": [
+        {
+          "label": "开普勒控制权收购完成公告（上交所）2026-08-20",
+          "url": "http://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-20/688611_20260820_W28K.pdf"
+        },
+        {
+          "label": "杭州柯林控股开普勒（中国证券网）2026-05-20",
+          "url": "https://www.cnstock.com/commonDetail/717317"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "http://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-20/688611_20260820_W28K.pdf",
+          "quote": "公司拟使用自筹资金不超过人民币3亿元向杨华先生及其他股东购买其合计持有的上海开普勒机器人有限公司41.57%的股权……本次交易完成后，公司将持有开普勒51.00%的股权。"
+        },
+        {
+          "url": "https://www.cnstock.com/commonDetail/717317",
+          "quote": "此前，公司已于2025年12月31日通过与开普勒创始人兼实际控制人杨华先生签订的《股权转让协议》取得并持有开普勒9.43%的股权。"
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：开普勒、开普勒机器人、Kepler；买方杭州柯林。",
+        "2025年9.43%少数股权不单独收录；本次41.57%增持后才形成51%控制，3亿元仅指本次，累计两步成本不超过4亿元。"
+      ],
+      "verification": "high",
+      "amtUSDm": 41.67,
+      "considerationUSDm": 41.67,
+      "cashUSDm": 41.67
+    },
+    {
+      "co": "北京中科加禾智能科技有限公司",
+      "mkt": "CN",
+      "date": "2026-07-21",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "智谱完成收购约60%股权",
+      "theme": "AI4AI",
+      "amt": "数亿元人民币（媒体口径，未披露精确值）",
+      "status": "completed",
+      "counterparty": "智谱关联公司Z.AI（买方）；三亚百川致新等15名退出股东（卖方）",
+      "inv": [],
+      "investors": "既有关注AI公司智谱收购AI异构算力软件基础设施公司",
+      "progress": "2026-07-21完成收购，工商变更新增Z.AI为大股东并持股约60%。",
+      "links": [
+        {
+          "label": "智谱完成收购及金额（21世纪经济报道/证券时报）2026-07-23",
+          "url": "https://stcn.com/article/detail/4036535.html"
+        },
+        {
+          "label": "中科加禾工商变更及60%持股（人民财讯）2026-07-22",
+          "url": "https://stcn.com/article/detail/4035012.html"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://stcn.com/article/detail/4036535.html",
+          "quote": "7月21日，智谱正式完成对国产AI异构算力软件公司中科加禾（XCore Sigma）的收购……智谱此次收购中科加禾的交易金额为数亿元人民币。"
+        },
+        {
+          "url": "https://stcn.com/article/detail/4035012.html",
+          "quote": "北京中科加禾智能科技有限公司发生工商变更……新增智谱关联公司Z.AI为大股东，持股约60%。"
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：中科加禾、XCore Sigma；买方智谱、Z.AI。",
+        "60%来自工商变更报道，金额为媒体“数亿元人民币”区间；未取得公司正式交易公告，需后续复核精确比例和对价。"
+      ],
+      "verification": "needs-review"
+    },
+    {
+      "co": "普联软件股份有限公司",
+      "mkt": "CN",
+      "date": "2026-07-29",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "明略科技附属公司协议受让19.07%并取得控制权",
+      "theme": "AI4AI",
+      "amt": "人民币858,892,902.34元（11.38元/股）",
+      "status": "announced",
+      "counterparty": "北京明略昭辉科技有限公司（明略科技2718.HK间接全资附属，买方）；蔺国强、王虎及一致行动人（卖方）",
+      "listingMarket": "A_SHARE",
+      "exchange": "深圳证券交易所",
+      "ticker": "300996",
+      "inv": [],
+      "investors": "既有关注Agentic AI公司明略科技收购企业管理软件上市公司控制权",
+      "progress": "2026-07-29签署股份转让协议，明略昭辉拟成为控股股东，吴明辉拟成为实际控制人；2026-09-24进展公告称尚需合规确认及过户。",
+      "links": [
+        {
+          "label": "普联软件控制权进展公告 2026-09-24",
+          "url": "http://static.cninfo.com.cn/finalpage/2026-09-24/1225581815.PDF"
+        },
+        {
+          "label": "普联软件控制权交易（中国基金报）2026-07-29",
+          "url": "https://www.chnfund.com/article/48d5ec76-a2e2-76ee-906e-3a22c0211562"
+        },
+        {
+          "label": "明略科技补充公告（港交所）2026-09-30",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093001117_c.pdf"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "http://static.cninfo.com.cn/finalpage/2026-09-24/1225581815.PDF",
+          "quote": "2026年7月29日……与北京明略昭辉科技有限公司签署了《股份转让协议》……75,473,893股股份，占公司总股本的19.07%……转让款总金额为人民币858,892,902.34元。"
+        },
+        {
+          "url": "https://www.chnfund.com/article/48d5ec76-a2e2-76ee-906e-3a22c0211562",
+          "quote": "本次权益变动后，明略昭辉将成为公司控股股东，实际控制人变更为吴明辉。"
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：普联软件、Pansoft；买方明略昭辉，所属集团明略科技、Mininglamp，实控人吴明辉。",
+        "虽仅受让19.07%，但公告明确控股股东及实控人变更，属于控制权收购而非少数财务投资；后续补充协议不另列新交易。"
+      ],
+      "verification": "needs-review",
+      "amtUSDm": 119.29,
+      "considerationUSDm": 119.29,
+      "cashUSDm": 119.29
+    },
+    {
+      "co": "勃林格殷格翰生物药业（中国）有限公司",
+      "mkt": "CN/US",
+      "date": "2026-09-23",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "上海莱士现金收购100%股权",
+      "theme": "生物科技",
+      "amt": "基准价格人民币1元+收购价格调整，预计最终收购价不超过人民币2,000万元",
+      "status": "announced",
+      "counterparty": "上海莱士血液制品股份有限公司（002252，买方）；勃林格殷格翰（中国）投资有限公司（卖方）",
+      "inv": [],
+      "investors": "上海莱士向德国勃林格殷格翰收购其上海张江生物制药合同生产公司",
+      "progress": "2026-09-23签署《收购和出售协议》及附属协议，收购目标公司100%股权。",
+      "links": [
+        {
+          "label": "上海莱士收购公告（上海证券报）2026-09-24",
+          "url": "https://paper.cnstock.com/html/2026-09/24/content_2272549.htm"
+        },
+        {
+          "label": "定价机制及预计上限（北京商报）2026-09-28",
+          "url": "https://xinwen.bjd.com.cn/content/s6ab9b28ae4b0e42f8f00e9a5.html"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://paper.cnstock.com/html/2026-09/24/content_2272549.htm",
+          "quote": "上海莱士拟以现金方式收购勃林格殷格翰（中国）投资有限公司持有的勃林格殷格翰生物药业（中国）有限公司100%股权。"
+        },
+        {
+          "url": "https://xinwen.bjd.com.cn/content/s6ab9b28ae4b0e42f8f00e9a5.html",
+          "quote": "股权基准价格为1元，预计最终收购价不超过2000万元……最终收购价格＝基准价格＋收购价格调整。"
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：勃林格生物药业中国、Boehringer Ingelheim BioPharmaceuticals China；与南岳生物收购同为上海莱士买方但标的不同，勿合并。",
+        "1元只是基准价格，最终价格含调整且预计不超过2,000万元；标的是100%公司股权，不是单独购买厂房或药品管线。"
+      ],
+      "verification": "high",
+      "amtUSDm": 2.78,
+      "considerationUSDm": 2.78,
+      "cashUSDm": 2.78
+    },
+    {
+      "co": "厦门北洋瑞恒智慧健康有限公司",
+      "mkt": "CN",
+      "date": "2026-10-08",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "盈趣科技收购41%并通过表决权委托取得51%表决权",
+      "theme": "脑机接口",
+      "amt": "人民币205万元",
+      "status": "announced",
+      "counterparty": "厦门盈趣科技股份有限公司（002925，买方）；厦门市北洋脑机接口与智慧健康创新研究院（卖方）",
+      "inv": [],
+      "investors": "上市公司收购非侵入式脑机接口算法、软件及配套设备公司控制权",
+      "progress": "2026-09-30董事会审议，收购后盈趣科技直接持股41%，通过表决权委托等合计享有51%表决权并纳入合并报表。",
+      "links": [
+        {
+          "label": "盈趣科技收购公告（深交所转载）2026-10-09",
+          "url": "https://cnfin.com/announ/detail/index.html?announ=lc&code=002925&dannoun=lcdetail&id=844803714524"
+        },
+        {
+          "label": "公司公告摘要及控制安排 2026-10-08",
+          "url": "https://wap.stockstar.com/detail/AN2026100800035053"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://cnfin.com/announ/detail/index.html?announ=lc&code=002925&dannoun=lcdetail&id=844803714524",
+          "quote": "公司拟以自有资金205万元收购厦门市北洋脑机接口与智慧健康创新研究院持有的厦门北洋瑞恒智慧健康有限公司41%股权。"
+        },
+        {
+          "url": "https://wap.stockstar.com/detail/AN2026100800035053",
+          "quote": "交易完成后公司将持有北洋瑞恒41%股权，并通过表决权委托等方式合计享有51%表决权，实现对北洋瑞恒的控制，将其纳入合并报表范围。"
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：北洋瑞恒；卖方北洋脑机接口与智慧健康创新研究院，买方盈趣科技。",
+        "直接股权41%不是单纯少数股权投资，因9%表决权委托形成51%表决权及董事会控制；金额只对应41%股权。"
+      ],
+      "verification": "high",
+      "amtUSDm": 0.28,
+      "considerationUSDm": 0.28,
+      "cashUSDm": 0.28
+    },
+    {
+      "co": "苏州浦合医药科技有限公司",
+      "mkt": "CN",
+      "date": "2026-12-21",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "信达生物全资收购",
+      "theme": "生物科技",
+      "amt": "人民币15亿元现金+与未来对外授权收入相关的潜在有条件付款（上限未披露）",
+      "status": "announced",
+      "counterparty": "信达生物制药（1801.HK，买方）；苏州浦合医药原股东（卖方）",
+      "inv": [],
+      "investors": "既有关注公司信达生物收购小分子精准治疗平台及研发团队",
+      "progress": "2026-12-21公告全资收购，须待常规交割条件达成；完成后浦合将成为信达全资附属公司。",
+      "links": [
+        {
+          "label": "信达生物战略收购公告转载 2026-12-21",
+          "url": "https://data.eastmoney.com/notices/detail/01801/AN202612211832931910.html"
+        },
+        {
+          "label": "China Daily收购报道 2026-12-21",
+          "url": "https://www.chinadaily.com.cn/a/202612/21/WS6b28e65fe4b03ebf851a392f.html"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://data.eastmoney.com/notices/detail/01801/AN202612211832931910.html",
+          "quote": "本集团将全资收购苏州浦合医药科技有限公司……交易对价包含人民币15亿元现金付款，及未来与对外授权收入相关的潜在有条件付款。"
+        },
+        {
+          "url": "https://www.chinadaily.com.cn/a/202612/21/WS6b28e65fe4b03ebf851a392f.html",
+          "quote": "Innovent Biologics said on Monday that it will acquire the entire equity interest in Suzhou Puhe Biopharma for 1.5 billion yuan in cash, plus potential contingent payments linked to future out-licensing revenue."
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：浦合医药、苏州浦合、Puhe BioPharma；买方信达生物、Innovent。",
+        "2025年拜耳PH020/BAY3713372全球许可为独立管线交易；本条是2026年整个公司100%收购。未来对外授权有条件付款上限未披露，不虚构潜在总额。"
+      ],
+      "verification": "high",
+      "amtUSDm": 208.33,
+      "considerationUSDm": 208.33,
+      "cashUSDm": 208.33
+    },
+    {
+      "co": "重庆祉瑞康养产业有限公司",
+      "mkt": "CN",
+      "date": "2026-12-02",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "round": "新里程收购100%股权暨关联交易",
+      "theme": "大健康",
+      "amt": "人民币25,000.00万元",
+      "status": "announced",
+      "counterparty": "新里程健康科技集团股份有限公司或其子公司（买方）；北京新里程健康产业集团及新里程（天津）健康科技集团（卖方）",
+      "inv": [],
+      "investors": "医疗健康集团收购康养产业公司全部股权",
+      "progress": "2026-12-02签署股权转让协议，交易经董事会审议，尚需股东会批准。",
+      "links": [
+        {
+          "label": "新里程收购公告（深交所）2026-12-03",
+          "url": "https://www.szse.cn/disclosure/listed/bulletinDetail/index.html?8fa86436-b921-4854-92a8-ec92306402b7"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.szse.cn/disclosure/listed/bulletinDetail/index.html?8fa86436-b921-4854-92a8-ec92306402b7",
+          "quote": "公司于2026年12月2日在北京市签署《关于重庆祉瑞康养产业有限公司之股权转让协议》……收购重庆祉瑞康养100%的股权，收购价格为25,000.00万元人民币。"
+        }
+      ],
+      "hist": [],
+      "dedupeHints": [
+        "别名：重庆祉瑞康养；买方新里程健康科技集团，卖方为其控股及间接控股股东关联企业。",
+        "属于100%公司股权关联收购，不是康养项目资产购买；后续股东会及交割进程不另列新交易。"
+      ],
+      "verification": "high",
+      "amtUSDm": 34.72,
+      "considerationUSDm": 34.72,
+      "cashUSDm": 34.72
+    }
+  ],
+  "exclusions": [
+    {
+      "name": "雷迪克取得上海傲意信息科技有限公司20.41%股权",
+      "reason": "股权转让加增资后仅持股20.41%，未披露取得控制权，按少数股权投资排除；虽涉及脑机接口和机器人亦不放宽门槛。",
+      "url": "https://www.stcn.com/article/detail/3478555.html"
+    },
+    {
+      "name": "东杰智能筹划收购遨博智能控股权",
+      "reason": "2025-12-30终止，且公告明确尚处筹划阶段、未签署正式协议，属于仅洽谈/终止事项，不列为有效候选。",
+      "url": "https://stcn.com/article/detail/3564982.html"
+    },
+    {
+      "name": "百胜智能筹划收购合肥中科深谷不低于51%股权",
+      "reason": "2026-05-06终止，公告明确尚未签署正式股权收购协议且关键条款未达成一致，按仅筹划排除。",
+      "url": "https://www.cnstock.com/commonDetail/711040"
+    },
+    {
+      "name": "京基智农2025-12-30江苏汇博股权投资意向协议",
+      "reason": "该日期仅为意向协议及意向金，不作为独立候选；有效候选采用2026-03-31正式增资和一致行动协议，避免重复。",
+      "url": "https://www.guandian.cn/article/20251230/534586.html"
+    },
+    {
+      "name": "辉瑞与三生制药SSGJ-707全球授权",
+      "reason": "为PD-1/VEGF双抗开发、生产和商业化许可及小额股份认购，不是三生制药公司收购或控制权变更，归入BD而非公司并购。",
+      "url": "https://www.pfizer.com/news/press-release/press-release-detail/pfizer-completes-licensing-agreement-3sbio"
+    },
+    {
+      "name": "拜耳与浦合医药PH020/BAY 3713372全球许可",
+      "reason": "2025年交易为PRMT5抑制剂全球独家许可，不是公司收购；与2026年信达生物全资收购浦合医药严格区分。",
+      "url": "https://www.bayer.com/media/download/0032da40-39f0-4971-9607-c484ae5adf3d/2025-0055e.pdf"
+    },
+    {
+      "name": "默沙东与礼新医药LM-299/MK-2010授权",
+      "reason": "为PD-1/VEGF双抗全球独家许可，首付款及里程碑属于BD，不得与中国生物制药2025年收购礼新公司股权合并。",
+      "url": "https://www.merck.com/page/34?s=https"
+    },
+    {
+      "name": "狮腾控股收购盟拓数字科技高达100%股权的认购期权",
+      "reason": "2025-03-31订立的是认购期权契据，仅获得未来收购选择权，未证明已行权或取得控制权，不按已发生公司收购收录。",
+      "url": "https://www.cei.cn/defaultsite/s/article/2025/04/07/4b4ff607-94e3be0c-0196-0f9d4630-7573_2025.html"
+    },
+    {
+      "name": "上纬新材协议转让及部分要约收购",
+      "reason": "标的公司自身主业为复合材料等先进材料，不属于七大题材且触及材料禁界；买方智元机器人的身份不改变标的归类，移出有效候选。",
+      "url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-09-25/688585_20250925_NU87.pdf"
+    },
+    {
+      "name": "七腾机器人收购胜通能源控制权",
+      "reason": "标的公司自身主业为LNG采购运输销售及原油、普货运输，属于能源/物流禁界；买方七腾机器人的身份不改变标的归类，移出有效候选。",
+      "url": "http://disc.static.szse.cn/disc/disk03/finalpage/2025-12-12/97709fd9-9a10-4f81-8c1b-1832c840e907.PDF"
+    },
+    {
+      "name": "逐越鸿智收购嘉美包装控制权",
+      "reason": "标的公司自身主业为食品金属包装，不属于七大题材；不得因收购方实控人关联追觅科技而纳入，移出有效候选。",
+      "url": "https://www.szse.cn/disclosure/listed/bulletinDetail/index.html?3f5d3201-bbbe-4599-bc9f-85a9687dcf12"
+    },
+    {
+      "name": "优必选收购锋龙股份控制权",
+      "reason": "标的公司自身主业为园林机械、汽车零部件和液压零部件，不属于七大题材；不得因买方优必选从事机器人而纳入，移出有效候选。",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/1224/2025122401521_c.pdf"
+    },
+    {
+      "name": "京基智农原拟6.5亿元增资江苏汇博并取得控制权",
+      "reason": "2026-06-29后续公告终止原6.5亿元《增资协议》，改为6,000万元参股投资；原控制方案未实施且新方案为少数股权投资，移出有效候选。",
+      "url": "https://www.cnfin.com/announ/detail/index.html?id=836079043784&code=000048&dannoun=lcdetail&announ=lc"
+    }
+  ]
+}

@@ -1,0 +1,5525 @@
+{
+  "asOf": "2026-12-25",
+  "mode": "apply",
+  "before": {
+    "deals": 793,
+    "weeklySha256": "c70c42159a6f836647be32e4d802ca8e2ad9a72fb33cd85efd95fd214fdeaa13"
+  },
+  "removedHistory": [
+    {
+      "dealId": 11,
+      "co": "英镾智能",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-03",
+        "round": "E轮",
+        "amt": "$1.1亿（2025-06全部交割合计约$1.23亿）",
+        "investors": "惠理集团旗下私募股权基金、浦东创投和浦发集团、锡创投和宜兴国控联合领投，Prosperity7 Ventures、逹宏投资等跟投",
+        "amtUSDm": 123,
+        "val": "$13.305亿",
+        "url": "https://m.cnfin.com/wx/share?url=//m.cnfin.com/qy-lb//zixun/20250313/4199652_1.html"
+      }
+    },
+    {
+      "dealId": 13,
+      "co": "深势科技",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-12",
+        "round": "C轮",
+        "amt": "超8亿元",
+        "investors": "达晨财智、京国瑞基金、北京市人工智能产业投资基金、北京市医药健康产业投资基金、联想创投、元禾璞华等",
+        "amtUSDm": 111.1,
+        "val": "超60亿元",
+        "url": "https://www.iyiou.com/news/202512241117948"
+      }
+    },
+    {
+      "dealId": 21,
+      "co": "Isomorphic Labs",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-05",
+        "round": "B轮",
+        "amt": "$21亿",
+        "investors": "Thrive Capital领投，Alphabet、GV、MGX、淡马锡、CapitalG、英国主权AI基金跟投",
+        "amtUSDm": 2100,
+        "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-b-investment-round"
+      }
+    },
+    {
+      "dealId": 21,
+      "co": "Isomorphic Labs",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-11",
+        "round": "C轮",
+        "amt": "$50亿",
+        "investors": "Greenoaks与红杉资本共同领投，a16z等新投资方及Alphabet、Thrive Capital、MGX、GV、CapitalG、淡马锡、英国主权AI基金等跟投",
+        "amtUSDm": 5000,
+        "val": "约$500亿（投后）",
+        "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round"
+      }
+    },
+    {
+      "dealId": 22,
+      "co": "Abridge",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-06",
+        "round": "E轮",
+        "amt": "$3亿",
+        "investors": "Andreessen Horowitz（a16z）领投，Khosla Ventures等跟投",
+        "amtUSDm": 300,
+        "val": "$53亿",
+        "url": "https://www.mobihealthnews.com/news/abridge-secures-300m-boosts-valuation-53b"
+      }
+    },
+    {
+      "dealId": 22,
+      "co": "Abridge",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-04",
+        "round": "E+轮",
+        "amt": "$3.16亿",
+        "investors": "a16z等现有股东追加",
+        "amtUSDm": 316,
+        "val": "$53亿",
+        "url": "https://dealroom.co/news/134621-abridge-deepens-ai-bets-with-eli-lilly-nvidia-and-artisight-partnerships/"
+      }
+    },
+    {
+      "dealId": 23,
+      "co": "OpenEvidence",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-07",
+        "round": "B轮",
+        "amt": "$2.1亿",
+        "investors": "GV、Kleiner Perkins联席领投，红杉资本、Coatue、Conviction、Thrive Capital跟投",
+        "amtUSDm": 210,
+        "val": "$35亿",
+        "url": "https://www.openevidence.com/announcements/openevidence-the-fastest-growing-application-for-physicians-in-history-announces-dollar210-million-round-at-dollar35-billion-valuation"
+      }
+    },
+    {
+      "dealId": 23,
+      "co": "OpenEvidence",
+      "reason": "future-round",
+      "hist": {
+        "date": "2025-10",
+        "round": "C轮",
+        "amt": "$2亿",
+        "investors": "GV领投，红杉资本、Kleiner Perkins、Blackstone、Thrive Capital、Coatue、Bond、Craft跟投",
+        "amtUSDm": 200,
+        "val": "$60亿",
+        "url": "https://siliconangle.com/2025/10/20/medical-search-engine-startup-openevidence-closes-200m-investment-led-gv/"
+      }
+    },
+    {
+      "dealId": 23,
+      "co": "OpenEvidence",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-01",
+        "round": "D轮",
+        "amt": "$2.5亿",
+        "investors": "Thrive Capital、DST Global联席领投，ICONIQ Capital、GV、Goanna Capital、Blackstone、红杉资本、Mayo Clinic等跟投",
+        "amtUSDm": 250,
+        "val": "$120亿（投后）",
+        "url": "https://www.businesswire.com/news/home/20260121029132/en/OpenEvidence-Raises-%24250-Million-to-Build-Medical-Superintelligence-for-Doctors"
+      }
+    },
+    {
+      "dealId": 23,
+      "co": "OpenEvidence",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-09",
+        "round": "E轮（未披露轮次）",
+        "amt": "$2.5亿",
+        "investors": "Andreessen Horowitz（a16z）、Byers Capital领投，多家医院系统跟投",
+        "amtUSDm": 250,
+        "val": "$150亿",
+        "url": "https://www.beckershospitalreview.com/healthcare-information-technology/ai/openevidence-raises-250m-at-15b-valuation/"
+      }
+    },
+    {
+      "dealId": 24,
+      "co": "Hippocratic AI",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-01",
+        "round": "B轮",
+        "amt": "$1.41亿",
+        "investors": "Kleiner Perkins领投，SV Angel、Premji Invest、General Catalyst、a16z、NVIDIA、UHS、WellSpan Health等跟投",
+        "amtUSDm": 141,
+        "val": "$16.4亿",
+        "url": "https://www.businesswire.com/news/home/20250109643850/en/Hippocratic-AI-Completes-%24141MM-Series-B-Financing-Round-Led-by-Kleiner-Perkins-Valuing-the-Company-at-%241.64B"
+      }
+    },
+    {
+      "dealId": 24,
+      "co": "Hippocratic AI",
+      "reason": "future-round",
+      "hist": {
+        "date": "2025-11",
+        "round": "C轮",
+        "amt": "$1.26亿",
+        "investors": "Avenir Growth领投，CapitalG、General Catalyst、a16z、Kleiner Perkins、Premji Invest、UHS、WellSpan Health等跟投",
+        "amtUSDm": 126,
+        "val": "$35亿",
+        "url": "https://hippocraticai.com/hippocratic-ai-announces-series-c-funding-126-million/"
+      }
+    },
+    {
+      "dealId": 25,
+      "co": "Ambience Healthcare",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-07",
+        "round": "C轮",
+        "amt": "$2.43亿",
+        "investors": "Oak HC/FT、Andreessen Horowitz（a16z）联合领投，OpenAI Startup Fund、Kleiner Perkins、Optum Ventures、Frist Cressey Ventures、Town Hall Ventures、Smash Capital、Georgian、Founders Circle Capital等参投",
+        "amtUSDm": 243,
+        "val": "$12.5亿",
+        "url": "https://www.ambiencehealthcare.com/blog-legacy/ambience-healthcare-announces-243-million-series-c-to-scale-its-ai-platform-for-health-systems"
+      }
+    },
+    {
+      "dealId": 26,
+      "co": "Neuralink",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-06",
+        "round": "E轮",
+        "amt": "$6.5亿",
+        "investors": "DFJ Growth领投，ARK Invest、Founders Fund、Sequoia Capital、Vy Capital等跟投",
+        "amtUSDm": 650,
+        "val": "投前约$90亿（投后约$96.5亿）",
+        "url": "https://techcrunch.com/2025/06/02/elon-musks-neuralink-closes-a-650m-series-e/"
+      }
+    },
+    {
+      "dealId": 27,
+      "co": "Verdiva Bio",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-01",
+        "round": "A轮",
+        "amt": "$4.11亿",
+        "investors": "Forbion、General Atlantic联合领投，RA Capital Management、OrbiMed、Logos Capital、Lilly Asia Ventures（礼来亚洲基金）、LYFE Capital跟投",
+        "amtUSDm": 411,
+        "url": "https://www.contractpharma.com/breaking-news/verdiva-bio-launches-as-clinical-stage-cardiometabolic-company/"
+      }
+    },
+    {
+      "dealId": 29,
+      "co": "Metsera",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-01",
+        "round": "IPO",
+        "amt": "$3.16亿",
+        "investors": "纳斯达克公开发行（股票代码：MTSR）",
+        "amtUSDm": 316.2,
+        "val": "首日收盘市值约$27亿",
+        "url": "https://www.sec.gov/Archives/edgar/data/2040807/000119312525063157/d947474dex991.htm"
+      }
+    },
+    {
+      "dealId": 30,
+      "co": "主动科技",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "天使轮",
+        "amt": "¥3.3亿",
+        "investors": "中科创星领投，联想之星、九合创投、道彤投资、英诺天使基金、华大松禾生科基金、济峰资本、嘉道资本共同投资",
+        "amtUSDm": 45.8,
+        "url": "https://m.cnstock.com/commonDetail/754372"
+      }
+    },
+    {
+      "dealId": 33,
+      "co": "术也科技",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "Pre-A轮",
+        "amt": "数千万元",
+        "investors": "太朴生命科学投资领投，万原点资本跟投",
+        "amtUSDm": 5,
+        "url": "https://www.chinastarmarket.cn/detail/2445550"
+      }
+    },
+    {
+      "dealId": 34,
+      "co": "万象智维",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "天使轮",
+        "amt": "未披露",
+        "investors": "未披露",
+        "url": "https://finance.jrj.com.cn/2026/12/02100159352645.shtml"
+      }
+    },
+    {
+      "dealId": 34,
+      "co": "万象智维",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-12",
+        "round": "天使+轮",
+        "amt": "未披露",
+        "investors": "未披露",
+        "url": "https://finance.jrj.com.cn/2026/12/02100159352645.shtml"
+      }
+    },
+    {
+      "dealId": 34,
+      "co": "万象智维",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-12",
+        "round": "天使++轮",
+        "amt": "未披露（三轮累计近亿元）",
+        "investors": "华宝新能（产业投资方）",
+        "url": "https://m.pedaily.cn/first/197678.shtml"
+      }
+    },
+    {
+      "dealId": 35,
+      "co": "德睿智药",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-07",
+        "round": "B轮",
+        "amt": "$5,200万",
+        "investors": "泰珑投资、申银万国投资、谢诺投资、星河湾集团联合领投，凯乘资本跟投",
+        "amtUSDm": 52,
+        "url": "https://stcn.com/article/detail/4005711.html"
+      }
+    },
+    {
+      "dealId": 36,
+      "co": "Infinimmune",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "A轮",
+        "amt": "$7,500万",
+        "investors": "Regeneron Ventures、Playground Global联合领投，RA Capital Management、Goldcrest Capital、Forge Life Science Partners、Godfrey Capital、Wild Tree Ventures及Merck Global Health Innovation Fund、Everbright Biofund、Civilization Ventures、Pear VC等参投",
+        "amtUSDm": 75,
+        "url": "https://www.fiercebiotech.com/biotech/regeneron-backs-75m-series-antibody-upstart-infinimmune"
+      }
+    },
+    {
+      "dealId": 37,
+      "co": "LifeMine Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "E轮",
+        "amt": "$1.88亿",
+        "investors": "Milky Way Investments领投，新进Bezos Expeditions、Gates Frontier、RA Capital Management，GV、GSK、Invus、LoLa Capital Partners、ARCH Venture Partners等跟投",
+        "amtUSDm": 188,
+        "url": "https://pulse2.com/lifemine-therapeutics-raises-263-million-to-advance-life-001-for-organ-transplantation/"
+      }
+    },
+    {
+      "dealId": 38,
+      "co": "Epicrispr Biotechnologies",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "C轮",
+        "amt": "$9,000万",
+        "investors": "Octagon Capital、Janus Henderson Investors共同领投，Fidelity、Cormorant Asset Management、Duquesne Family Office、Sanofi Ventures、abrdn、Angelini Ventures、Readout Capital等跟投",
+        "amtUSDm": 90,
+        "url": "https://epicrispr.com/epicrispr-biotechnologies-closes-90-million-oversubscribed-series-c-financing-to-advance-first-in-class-epigenetic-therapy-toward-pivotal-studies-in-fshd/"
+      }
+    },
+    {
+      "dealId": 39,
+      "co": "Vaderis Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "B轮",
+        "amt": "$1.525亿",
+        "investors": "Life Sciences at Goldman Sachs Alternatives、TCGX联合领投，Omega Funds、EQT Life Sciences、Perceptive Life Sciences、Medicxi、Kalehua Capital Partners、Droia跟投",
+        "amtUSDm": 152.5,
+        "url": "https://am.gs.com/en-ae/institutions/news/press-release/2026/vaderis-therapeutics-series-b-financing-phase-3-heroic-study"
+      }
+    },
+    {
+      "dealId": 40,
+      "co": "NewLimit",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-06",
+        "round": "C轮",
+        "amt": "$4.35亿",
+        "investors": "Founders Fund领投，Thrive Capital、Greenoaks、Quiet Capital、Kleiner Perkins、Abstract、NFDG、Valor Equity Partners、Eli Lilly Ventures、Human Capital等跟投",
+        "amtUSDm": 435,
+        "url": "https://blog.newlimit.com/p/newlimit-raises-435m-led-by-founders"
+      }
+    },
+    {
+      "dealId": 41,
+      "co": "Chai Discovery",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-07",
+        "round": "C轮",
+        "amt": "$4亿",
+        "investors": "Index Ventures领投，Kleiner Perkins、Sequoia Capital、Dimension、Bain Capital Ventures、Battery Ventures、Baillie Gifford、BDT & MSD、Sapphire Ventures、Avra Capital等参投，Thrive Capital、OpenAI、Oak HC/FT、Menlo Ventures、General Catalyst等老股东加注",
+        "amtUSDm": 400,
+        "val": "$38亿",
+        "url": "https://www.businesswire.com/news/home/20260713849009/en/Chai-Discovery-Announces-%24400M-Series-C-to-Advance-AI-Driven-Molecular-Design"
+      }
+    },
+    {
+      "dealId": 43,
+      "co": "深度细胞",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "种子轮",
+        "amt": "近亿元",
+        "investors": "中科创星、顺禧基金、千骥资本共同领投，鼎峰科创、水木创投、清科控股参与投资",
+        "amtUSDm": 13.9,
+        "url": "https://news.pedaily.cn/202608/567454.shtml"
+      }
+    },
+    {
+      "dealId": 44,
+      "co": "TareBio",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-08",
+        "round": "种子轮（YC S26）",
+        "amt": "$50万（YC标准条款）",
+        "investors": "Y Combinator（2026-08-01可转债）",
+        "amtUSDm": 0.5,
+        "url": "https://www.ycombinator.com/companies/industry/healthcare"
+      }
+    },
+    {
+      "dealId": 44,
+      "co": "TareBio",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-10",
+        "round": "天使轮",
+        "amt": "未披露（含YC在内累计融资$50万）",
+        "investors": "Bullock Capital",
+        "url": "https://www.cbinsights.com/company/tarebio/financials"
+      }
+    },
+    {
+      "dealId": 45,
+      "co": "Gutgutgoose",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-07",
+        "round": "种子轮（YC S26）",
+        "amt": "$50万",
+        "investors": "Y Combinator（标准条款）；007 Venture Partners后续参投",
+        "amtUSDm": 0.5,
+        "url": "https://www.ycombinator.com/companies/gutgutgoose"
+      }
+    },
+    {
+      "dealId": 46,
+      "co": "Aidoc",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-07",
+        "round": "新一轮",
+        "amt": "$1.5亿（含$4,000万债务）",
+        "investors": "General Catalyst、Square Peg联合领投，NVentures（英伟达）、Hartford HealthCare、Mercy、Sutter Health、WellSpan Health等参投",
+        "amtUSDm": 150,
+        "url": "https://www.mobihealthnews.com/news/aidoc-secures-150m-clinical-grade-foundation-model"
+      }
+    },
+    {
+      "dealId": 46,
+      "co": "Aidoc",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-04",
+        "round": "E轮",
+        "amt": "$1.5亿",
+        "investors": "Goldman Sachs Alternatives领投，General Catalyst、SoftBank Vision Fund 2、NVentures跟投",
+        "amtUSDm": 150,
+        "url": "https://www.aidoc.com/about/news/aidoc-raises-150-million-series-e-led-by-goldman-sachs-to-scale-clinical-ai-for-earlier-safer-diagnoses/"
+      }
+    },
+    {
+      "dealId": 48,
+      "co": "Function Health",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "成长轮",
+        "amt": "$4.5亿",
+        "investors": "General Catalyst旗下Customer Value Fund领投",
+        "amtUSDm": 450,
+        "url": "https://www.finsmes.com/2026/08/function-raises-450m-in-growth-funding.html"
+      }
+    },
+    {
+      "dealId": 49,
+      "co": "NeoCognition",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-04",
+        "round": "种子轮",
+        "amt": "$4,000万",
+        "investors": "Cambium Capital、Walden Catalyst Ventures联合领投，Vista Equity Partners等跟投，Lip-Bu Tan、Ion Stoica等天使投资",
+        "amtUSDm": 40,
+        "url": "https://thenextweb.com/news/neocognition-40m-seed-self-learning-ai-agents"
+      }
+    },
+    {
+      "dealId": 50,
+      "co": "Boltz",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-01",
+        "round": "种子轮",
+        "amt": "$2,800万",
+        "investors": "Andreessen Horowitz（a16z）、Amplify Partners、Zetta Venture Partners联合领投，Obvious Ventures、Factorial Capital及Clément Delangue等跟投",
+        "amtUSDm": 28,
+        "url": "https://boltz.bio/launch"
+      }
+    },
+    {
+      "dealId": 50,
+      "co": "Boltz",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-11",
+        "round": "A轮",
+        "amt": "$1.1亿",
+        "investors": "Bessemer Venture Partners领投，a16z、Amplify Partners、Zetta Venture Partners、Obvious Ventures、Greycroft、F-Prime Capital、Hummingbird Ventures、Benchling跟投",
+        "amtUSDm": 110,
+        "url": "https://www.bvp.com/news/boltz-building-towards-programmable-molecular-design"
+      }
+    },
+    {
+      "dealId": 51,
+      "co": "Topos Bio",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-01",
+        "round": "种子轮",
+        "amt": "$1,050万",
+        "investors": "Boldstart Ventures、Threshold Ventures、Neo共同领投，KF Ventures及Dara Khosrowshahi、Naveen Rao等天使参投",
+        "amtUSDm": 10.5,
+        "url": "https://dealroom.co/companies/topos-bio/"
+      }
+    },
+    {
+      "dealId": 52,
+      "co": "Proxima",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-01",
+        "round": "种子轮",
+        "amt": "$8,000万",
+        "investors": "DCVC领投，NVentures（英伟达风投）、Braidwell、Roivant、AIX Ventures、Yosemite、Magnetic Ventures、Alexandria Venture Investments、Modi Ventures等跟投",
+        "amtUSDm": 80,
+        "url": "https://www.finsmes.com/2026/01/proxima-raises-80-in-seed-funding.html"
+      }
+    },
+    {
+      "dealId": 54,
+      "co": "Mendra",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-01",
+        "round": "A轮",
+        "amt": "$8,200万",
+        "investors": "OrbiMed、8VC、5AM Ventures联席领投，Lux Capital、Wing VC跟投",
+        "amtUSDm": 82,
+        "url": "https://www.businesswire.com/news/home/20260121342918/en/Mendra-Launches-with-$82-Million-Series-A-to-Acquire-Develop-and-Commercialize-Therapeutics-for-High-Unmet-Need-Rare-Diseases"
+      }
+    },
+    {
+      "dealId": 55,
+      "co": "Perceptic",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-05",
+        "round": "种子轮",
+        "amt": "$1,200万",
+        "investors": "Accel领投，Air Street Capital、Elder Gull及天使投资人跟投",
+        "amtUSDm": 12,
+        "url": "https://fortune.com/2026/05/26/exclusive-perceptic-a-startup-automating-drug-discovery-end-to-end-for-big-pharma-emerges-from-stealth-with-12-million-in-seed-funding/"
+      }
+    },
+    {
+      "dealId": 56,
+      "co": "Helical",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-04",
+        "round": "种子轮",
+        "amt": "$1,000万",
+        "investors": "redalpine领投，Gradient、BoxGroup、Frst及Aidan Gomez（Cohere）、Clement Delangue（Hugging Face）、Mario Götze等天使投资人参投",
+        "amtUSDm": 10,
+        "url": "https://www.finsmes.com/2026/04/helical-raises-10m-in-seed-funding.html"
+      }
+    },
+    {
+      "dealId": 57,
+      "co": "Phylo",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-02",
+        "round": "种子轮",
+        "amt": "$1,350万",
+        "investors": "Andreessen Horowitz（a16z）与Menlo Ventures旗下Anthology Fund（联合Anthropic）共同领投，Zetta、Conviction、SV Angel、Valkyrie及多位天使投资人跟投",
+        "amtUSDm": 13.5,
+        "url": "https://phylo.bio/blog/company-fundraising-announcement"
+      }
+    },
+    {
+      "dealId": 58,
+      "co": "Edison Scientific",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-12",
+        "round": "种子轮",
+        "amt": "$7,000万",
+        "investors": "Triatomic Capital、Spark Capital及一家美国大型机构生物科技投资者共同领投，Pillar VC、Susa Ventures、Striker Venture Partners、Hawktail VC、Olive VC等跟投",
+        "amtUSDm": 70,
+        "val": "$2.5亿",
+        "url": "https://edisonscientific.com/news/we-raised-70m-to-accelerate-science"
+      }
+    },
+    {
+      "dealId": 59,
+      "co": "Converge Bio",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-01",
+        "round": "A轮",
+        "amt": "$2,500万",
+        "investors": "Bessemer Venture Partners领投，TLV Partners、Saras Capital、Vintage Investment Partners及Meta、OpenAI、Wiz高管等跟投",
+        "amtUSDm": 25,
+        "url": "https://techcrunch.com/2026/01/13/ai-drug-discovery-startup-converge-bio-pulls-in-25m-from-bessemer-and-execs-from-meta-openai-and-wiz/"
+      }
+    },
+    {
+      "dealId": 60,
+      "co": "Gero",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-06",
+        "round": "后期VC",
+        "amt": "$1,700万",
+        "investors": "Melnichek Investments等跟投，累计股权融资达$3,400万",
+        "amtUSDm": 17,
+        "url": "https://www.businesswire.com/news/home/20260617389034/en/Gero-Reaches-%2434M-in-Equity-Funding-to-Turn-the-Physics-of-Aging-Into-Medicines"
+      }
+    },
+    {
+      "dealId": 61,
+      "co": "Superpower",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-04",
+        "round": "A轮",
+        "amt": "$3,000万",
+        "investors": "Forerunner Ventures领投，Susa Ventures、Long Journey Ventures、Day One Ventures、Family Fund、Bond Capital、Opal Ventures、Valia Ventures、Visible Ventures、Winklevoss Capital及多位名人天使参投",
+        "amtUSDm": 30,
+        "val": "超$3亿",
+        "url": "https://superpower.com/series-a"
+      }
+    },
+    {
+      "dealId": 62,
+      "co": "Iambic Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-11",
+        "round": "新一轮",
+        "amt": "超$1亿",
+        "investors": "Abingworth、光大控股全球医疗健康产业基金、Illumina Ventures、Pegasus Tech Ventures、卡塔尔投资局（QIA）、Regeneron Ventures、红杉资本等新老股东",
+        "amtUSDm": 100,
+        "url": "https://www.wsgr.com/print/v2/content/49062974/AI-in-Healthcare.pdf"
+      }
+    },
+    {
+      "dealId": 62,
+      "co": "Iambic Therapeutics",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-01",
+        "round": "新一轮追加",
+        "amt": "$2,000万",
+        "investors": "爱尔兰战略投资基金（ISIF）",
+        "amtUSDm": 20,
+        "url": "https://isif.ie/search/portfolio#1"
+      }
+    },
+    {
+      "dealId": 63,
+      "co": "Qventus",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-01",
+        "round": "D轮",
+        "amt": "$1.05亿",
+        "investors": "KKR领投，Bessemer Venture Partners及Northwestern Medicine、HonorHealth、Allina Health等战略投资者跟投",
+        "amtUSDm": 105,
+        "val": "$4亿",
+        "url": "https://www.qventus.com/resources/blog/qventus-secures-105m-investment-accelerating-development-of-industry-first-ai-solutions/"
+      }
+    },
+    {
+      "dealId": 65,
+      "co": "格式塔科技",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-07",
+        "round": "天使+轮",
+        "amt": "¥4.2亿",
+        "investors": "华映资本领投，C资本、红杉中国、蓝思科技、中电健康基金、创新工场、临港科创投资、复旦复容资本、国泰创投等跟投",
+        "amtUSDm": 58.3,
+        "url": "https://www.chinastarmarket.cn/detail/2416147"
+      }
+    },
+    {
+      "dealId": 65,
+      "co": "格式塔科技",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-12",
+        "round": "Pre-A轮",
+        "amt": "超¥3亿",
+        "investors": "鸿瑞达投资领投，京东关联基金、顺禧基金、松青资本等参投，典实资本加码",
+        "amtUSDm": 41.7,
+        "url": "https://m.cnstock.com/commonDetail/838301"
+      }
+    },
+    {
+      "dealId": 66,
+      "co": "致远科创",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-07",
+        "round": "Pre-A轮",
+        "amt": "¥3,500万",
+        "investors": "内江高新区产业投资基金领投",
+        "amtUSDm": 4.86,
+        "val": "¥3.55亿",
+        "url": "https://www.jrtzb.cn/m/346yw/202607/83282773.html"
+      }
+    },
+    {
+      "dealId": 67,
+      "co": "虹信生物",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "B轮",
+        "amt": "数亿人民币",
+        "investors": "中金资本旗下基金领投、康君资本联合领投，国开科创、中银资产、苏高新金控、国舜投资、经纬创投、IDG资本、南岭资本、华泰金斯瑞、中国生物制药（中生引领基金）、海愿资本等跟投",
+        "amtUSDm": 40,
+        "url": "https://www.163.com/dy/article/L4714SPA05198R3E.html"
+      }
+    },
+    {
+      "dealId": 68,
+      "co": "Remepy",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "A轮",
+        "amt": "$3,600万",
+        "investors": "O.G. Venture Partners、M Ventures（德国默克集团企业风投）联合领投，NFX、Qumra Capital、Tadmor Group、TechAviv、Vine Ventures等跟投",
+        "amtUSDm": 36,
+        "url": "https://www.pharmaceutical-business-review.com/news/remepy-36m-funding-hybrid-drug-expansion/"
+      }
+    },
+    {
+      "dealId": 69,
+      "co": "InduPro",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "B轮",
+        "amt": "$7,700万",
+        "investors": "The Column Group领投，Vida Ventures、Emerson Collective、Eli Lilly、Sanofi、MRL Ventures Fund、Solasta Ventures、Euclidean Capital等跟投",
+        "amtUSDm": 77,
+        "url": "https://www.induprotx.com/indupro-closes-77-million-series-b-financing-and-doses-first-patient-in-phase-1-study-of-lead-oncology-program-idp-001/"
+      }
+    },
+    {
+      "dealId": 71,
+      "co": "Beyang Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "A轮",
+        "amt": "近$3,000万",
+        "investors": "联想创投（Legend Capital）、上海医疗资本（Shanghai Healthcare Capital）联合领投，中国医疗系统（CMS）、风雷资本、上海科创中心资本、Harbor & Canton Capital及老股东Root Venture Partners、元生创投（YuanBio Venture Capital）参投",
+        "amtUSDm": 30,
+        "url": "https://www.prnewswire.com/news-releases/beyang-closes-oversubscribed-30-million-series-a-financing-302849562.html"
+      }
+    },
+    {
+      "dealId": 72,
+      "co": "K2 Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "种子轮",
+        "amt": "$5,000万",
+        "investors": "MPM BioImpact独家投资（孵化）",
+        "amtUSDm": 50,
+        "url": "https://www.biospectrumasia.com/index.php/news/26/28190/singapores-k2-therapeutics-appoints-new-ceo-and-announces-50-m-seed-financing.html"
+      }
+    },
+    {
+      "dealId": 73,
+      "co": "Bios Life",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "种子轮",
+        "amt": "$2,500万",
+        "investors": "Redmile Group、Vsquared Ventures、Kindred Capital等投资",
+        "amtUSDm": 25,
+        "url": "https://dealroom.co/news/144359-bios-life-raises-25m-seed-for-ai-cancer-surveillance-startup/"
+      }
+    },
+    {
+      "dealId": 74,
+      "co": "Expedition Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "B轮",
+        "amt": "$1.15亿",
+        "investors": "General Atlantic领投，RA Capital、Vivo Capital及老股东Sofinnova Investments、Novo Holdings、Forbion、Dawn Biopharma、Adage、Balyasny等跟投",
+        "amtUSDm": 115,
+        "url": "https://www.pharmadj.com/ssr/article/2085274823455473666"
+      }
+    },
+    {
+      "dealId": 76,
+      "co": "Abcuro",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "D轮",
+        "amt": "$6,600万",
+        "investors": "New Leaf Venture Partners领投，abrdn、Bain Capital Life Sciences、Samsara BioCapital、Redmile Group、Mass General Brigham Ventures、RA Capital Management、Pontifax、Sanofi Ventures、Foresite Capital、NEA、Rock Springs Capital等参投",
+        "amtUSDm": 66,
+        "url": "https://abcuro.com/uncategorized/abcuro-announces-66-million-series-d-financing-to-advance-its-first-in-class-medicine-in-development-for-inclusion-body-myositis/"
+      }
+    },
+    {
+      "dealId": 78,
+      "co": "思昇科技",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "种子+轮",
+        "amt": "¥数千万",
+        "investors": "国汽投资领投，元禾璞华、全球健康产业创新中心（GHIC）跟投，老股东英诺科创基金、水木清华校友种子基金继续加注",
+        "amtUSDm": 5,
+        "url": "https://www.chinaventure.com.cn/news/111-20260818-392800.html"
+      }
+    },
+    {
+      "dealId": 79,
+      "co": "安澜德健（Enginprime）",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "A轮",
+        "amt": "近1亿元",
+        "investors": "启明创投独家投资",
+        "amtUSDm": 13.9,
+        "url": "https://www.qimingvc.com/en/node/7670"
+      }
+    },
+    {
+      "dealId": 82,
+      "co": "LifeCyte Innovations",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "股权融资（Form D申报）",
+        "amt": "$100万已售/目标$500万",
+        "investors": "未披露（506(b)豁免发行，剩余额度400万美元）",
+        "amtUSDm": 1,
+        "url": "https://www.sec.gov/Archives/edgar/data/2150601/000215060126000001/primary_doc.xml"
+      }
+    },
+    {
+      "dealId": 83,
+      "co": "KaliVir Immunotherapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "A轮追加",
+        "amt": "$1,400万",
+        "investors": "Company K Partners领投，SV Investment、Flexus Partners及Nextrans、Quad Investment Management等跟投",
+        "amtUSDm": 14,
+        "url": "https://www.finsmes.com/2026/08/kalivir-immunotherapeutics-raises-14m-in-series-a-extension-funding.html"
+      }
+    },
+    {
+      "dealId": 85,
+      "co": "语用科技（Pragmatik Labs）",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "天使轮",
+        "amt": "$2.2亿",
+        "investors": "高榕创投、红杉中国（HSG）联合领投，腾讯、上海未来产业基金参投",
+        "amtUSDm": 220,
+        "val": "$20亿",
+        "url": "https://m.21jingji.com/article/20260812/herald/14c64fb07fa1a803c5c62cee2a2d6394.html"
+      }
+    },
+    {
+      "dealId": 86,
+      "co": "Aligned Marketplace",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "A轮",
+        "amt": "$2,000万",
+        "investors": "Venrock领投",
+        "amtUSDm": 20,
+        "url": "https://www.finsmes.com/2026/08/aligned-marketplace-raises-20m-in-series-a-funding.html"
+      }
+    },
+    {
+      "dealId": 87,
+      "co": "沃生生物",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "A轮",
+        "amt": "未披露",
+        "investors": "HNTR VI HK Holdings、LAV Crystal Hong Kong、MPC VII PTE. LTD.及博远资本、礼来亚洲基金、高瓴创投等",
+        "url": "https://news.qq.com/rain/a/20260821A01ZOG00"
+      }
+    },
+    {
+      "dealId": 88,
+      "co": "自然常数",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "天使轮",
+        "amt": "¥超2亿",
+        "investors": "华兰股份全资子公司灵擎数智领投（增资2.05亿元），和特能源、浙江栗桃跟投",
+        "amtUSDm": 27.8,
+        "val": "¥6亿（投后）",
+        "url": "https://bydrug.pharmcube.com/news/detail/72a8987d3d03ae92791ca5353a73d0eb"
+      }
+    },
+    {
+      "dealId": 89,
+      "co": "合傲科技",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "Pre-A轮",
+        "amt": "未披露",
+        "investors": "合肥产投集团",
+        "url": "https://m.pedaily.cn/vc/company/887508.html"
+      }
+    },
+    {
+      "dealId": 90,
+      "co": "脑器时代（CereSonix）",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "种子轮",
+        "amt": "数千万元",
+        "investors": "元禾璞华领投",
+        "amtUSDm": 5,
+        "url": "https://finance.eastmoney.com/a/202608263853749355.html"
+      }
+    },
+    {
+      "dealId": 91,
+      "co": "鑫云生科",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "天使轮",
+        "amt": "数千万元",
+        "investors": "倚锋灼华基金（倚锋资本）独家投资",
+        "amtUSDm": 5,
+        "url": "https://news.qq.com/rain/a/20260824A0BJIJ00"
+      }
+    },
+    {
+      "dealId": 91,
+      "co": "鑫云生科",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-09",
+        "round": "天使+轮",
+        "amt": "数千万元",
+        "investors": "德联资本、中关村资本（中关村金种子二期基金）、三博脑科",
+        "amtUSDm": 5,
+        "url": "https://www.guandian.cn/article/20261019/615159.html"
+      }
+    },
+    {
+      "dealId": 92,
+      "co": "英维科生物",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "天使轮",
+        "amt": "未披露",
+        "investors": "未披露",
+        "url": "https://www.vbdata.cn/1519091227"
+      }
+    },
+    {
+      "dealId": 93,
+      "co": "明视脑机",
+      "reason": "future-round",
+      "hist": {
+        "date": "2026-11",
+        "round": "Pre-A+轮",
+        "amt": "未披露",
+        "investors": "上海科创集团、闵金投联合领投，浦耀信晔、中科创星等联合投资，恒旭资本、鼎兴量子、领屹投资等追加",
+        "url": "https://eng.hengxucapital.com/index.php?c=show&id=588"
+      }
+    },
+    {
+      "dealId": 94,
+      "co": "Sentivera",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "A轮",
+        "amt": "$8,300万",
+        "investors": "ARCH Venture Partners、Population Health Partners创立并领投，海思科董事长王俊民个人跟投$500万",
+        "amtUSDm": 83,
+        "url": "https://www.fiercebiotech.com/biotech/founded-metsera-backers-sentivera-emerges-15b-inflammatory-disease-deal"
+      }
+    },
+    {
+      "dealId": 95,
+      "co": "AusperBio（浩博医药）",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-08",
+        "round": "C轮",
+        "amt": "$1.2亿",
+        "investors": "全球知名战略投资机构领投，RA Capital新参投，汉康资本、夏尔巴投资、InnoPinnacle Fund、启明创投、元生创投、鼎晖VGC等跟投",
+        "amtUSDm": 120,
+        "url": "https://media.qimingpian.cn/2026/08/28/97c0bf6c2c66034eb2d3816fa4053fc7.html"
+      }
+    },
+    {
+      "dealId": 97,
+      "co": "Norbert Health",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "A轮",
+        "amt": "$1,400万",
+        "investors": "William A. Marino与Cardinal Group领投，Exor Seeds、CareIT及Datadog联合创始人Alexis Le-Quoc与Olivier Pomel、Noom创始人Saeju Jeong、Owkin创始人Thomas Clozel等跟投",
+        "amtUSDm": 14,
+        "url": "https://www.finsmes.com/2026/09/norbert-health-raises-14m-in-series-a-funding.html"
+      }
+    },
+    {
+      "dealId": 98,
+      "co": "Typewriter Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "A轮",
+        "amt": "$5,600万",
+        "investors": "AN Venture Partners、RA Capital Management领投，ANRI、Gemseki、SBI US Gateway Fund跟投",
+        "amtUSDm": 56,
+        "url": "https://finance.yahoo.com/healthcare/articles/typewriter-therapeutics-emerges-stealth-56-130000390.html"
+      }
+    },
+    {
+      "dealId": 99,
+      "co": "Thyme Care",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "E轮",
+        "amt": "超$1.25亿",
+        "investors": "Morgan Health领投，Humana、CVS Health Ventures、AlleyCorp、HealthQuest Capital、Foresite Capital、Concord Health Partners、Frist Cressey Ventures、Town Hall Ventures、a16z Bio + Health等跟投",
+        "amtUSDm": 125,
+        "val": "超$20亿",
+        "url": "https://www.fiercehealthcare.com/health-tech/oncology-company-thyme-care-raises-125m-2b-valuation"
+      }
+    },
+    {
+      "dealId": 100,
+      "co": "Elucid",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "D轮",
+        "amt": "$5,500万",
+        "investors": "某大型上市医疗器械战略投资者及IAG Capital Partners、Elevage Medical Technologies等新进与战略投资者跟投",
+        "amtUSDm": 55,
+        "url": "https://www.finsmes.com/2026/09/elucid-raises-55m-in-seires-d-funding.html"
+      }
+    },
+    {
+      "dealId": 101,
+      "co": "Superluminal Medicines",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "B轮",
+        "amt": "$6,000万",
+        "investors": "BVF Partners领投，Deep Track Capital、Perceptive Advisors、RA Capital Management、Insight Partners、NVentures、Catalio Capital Management、Eli Lilly、Cooley、Gaingels等参投",
+        "amtUSDm": 60,
+        "url": "https://wewillcure.com/insights/news/ai-and-machine-learning/ai-drug-discovery-venture-funding-tracker-2026"
+      }
+    },
+    {
+      "dealId": 102,
+      "co": "PatientIQ",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "C轮",
+        "amt": "$3,000万",
+        "investors": "Hughes & Company领投，Health Enterprise Partners、August Capital跟投",
+        "amtUSDm": 30,
+        "url": "https://www.finsmes.com/2026/09/patientiq-raises-30m-in-series-c-funding.html"
+      }
+    },
+    {
+      "dealId": 103,
+      "co": "艾斐智药",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "天使轮",
+        "amt": "约1亿元",
+        "investors": "襄禾资本领投，星连资本（智谱旗下）及某知名产业基金跟投",
+        "amtUSDm": 13.9,
+        "url": "https://www.cnr.cn/mspd/sywzl/20260903/t20260903_527803600.shtml"
+      }
+    },
+    {
+      "dealId": 104,
+      "co": "BrainChild Bio",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "A轮",
+        "amt": "$1.16亿",
+        "investors": "一家未披露名称的私人家庭基金及基金会领投，Seattle Children's、WRF Capital跟投",
+        "amtUSDm": 116,
+        "url": "https://brainchildbio.com/press-release/brainchild-bio-closes-116-million-series-a-financing/"
+      }
+    },
+    {
+      "dealId": 105,
+      "co": "Moonwalk Biosciences",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "B轮",
+        "amt": "$7,000万",
+        "investors": "Alpha Wave、YK Bioventures联合领投，礼来（Eli Lilly）、高榕创投、ARCH、Khosla Ventures、Future Ventures、GV等跟投",
+        "amtUSDm": 70,
+        "url": "https://www.pharmexec.com/view/moonwalk-biosciences-70-million-series-b"
+      }
+    },
+    {
+      "dealId": 106,
+      "co": "Solstice Oncology",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "A轮",
+        "amt": "$2.25亿",
+        "investors": "RA Capital Management领投，Canaan Partners、Forbion等参投",
+        "amtUSDm": 225,
+        "url": "https://www.biopharminternational.com/view/solstice-oncology-launches-with-225m-to-advance-next-generation-ctla-4-antibody-porustobart"
+      }
+    },
+    {
+      "dealId": 107,
+      "co": "TwoStep Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "A轮",
+        "amt": "$6,250万",
+        "investors": "Insight Partners与Medical Excellence Capital领投，M Ventures与Pfizer Ventures联合领投，NFX、2048 Ventures等跟投",
+        "amtUSDm": 62.5,
+        "url": "https://twosteptx.com/twostep-therapeutics-announces-oversubscribed-62-5-million-series-a-financing-and-fda-clearance-of-ind-for-first-in-class-peptide-drug-conjugate/"
+      }
+    },
+    {
+      "dealId": 108,
+      "co": "Tectora Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "A轮",
+        "amt": "$5,500万",
+        "investors": "NEA（New Enterprise Associates）、RA Capital Management投资",
+        "amtUSDm": 55,
+        "url": "https://ir.schrodinger.com/press-releases/news-details/2026/Schrdinger-Announces-Licensing-and-Collaboration-Agreement-with-Tectora-Therapeutics-a-New-Biotechnology-Company-It-Co-founded-to-Advance-Immunology-and-Inflammation-Programs/default.aspx"
+      }
+    },
+    {
+      "dealId": 110,
+      "co": "Encoded Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "F轮",
+        "amt": "$2.75亿",
+        "investors": "GV与另一家未具名医疗基金联合领投，ARCH Venture Partners、Braidwell、Farallon、Illumina Ventures、Invus、Janus Henderson、Matrix Capital、Nolan Capital、RTW Investments、SoftBank Vision Fund 2、Venrock跟投",
+        "amtUSDm": 275,
+        "url": "https://encoded.com/encoded-therapeutics-raises-275-million-in-series-f-financing-to-advance-etx101-through-pivotal-development-and-accelerate-its-precision-genetic-medicines-neurology-pipeline/"
+      }
+    },
+    {
+      "dealId": 111,
+      "co": "Lightfield",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "A轮",
+        "amt": "$4,700万",
+        "investors": "Andreessen Horowitz（a16z）领投，Lightspeed Venture Partners、Coatue、Greylock、Maverick Capital、Audacious Ventures、Alumni Ventures参投",
+        "amtUSDm": 47,
+        "url": "https://www.digitaltoday.co.kr/en/view/102168/lightfield-raises-47-million-in-series-a-for-ai-agent-crm"
+      }
+    },
+    {
+      "dealId": 112,
+      "co": "Euno",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "A轮",
+        "amt": "$2,300万",
+        "investors": "N47领投，原股东10D及Wiz、Cyera、Eon、Tavily、Tableau等科技公司创始人跟投",
+        "amtUSDm": 23,
+        "url": "https://euno.ai/blog/euno-raises-series-a"
+      }
+    },
+    {
+      "dealId": 113,
+      "co": "费莫一科技（PHYMI）",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "种子轮",
+        "amt": "近$1亿",
+        "investors": "IDG资本领投，云启资本、滴滴出行、复星锐正、耀途资本、禾赛科技跟投",
+        "amtUSDm": 100,
+        "url": "https://www.chinastarmarket.cn/detail/2477769"
+      }
+    },
+    {
+      "dealId": 114,
+      "co": "比特无限",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "Pre-A轮",
+        "amt": "数千万元",
+        "investors": "跃迁资本、某上市公司CVC及老股东超额追投",
+        "amtUSDm": 5,
+        "url": "https://www.163.com/dy/article/L6DLGRTR05568W0A.html"
+      }
+    },
+    {
+      "dealId": 115,
+      "co": "镭萌科技",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "天使轮",
+        "amt": "千万元级",
+        "amtUSDm": 2,
+        "investors": "时尚传媒集团、弘颐资管联合领投",
+        "url": "https://www.163.com/dy/article/L6DDG64F0534A4SC.html"
+      }
+    },
+    {
+      "dealId": 116,
+      "co": "Graph AI",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "A轮",
+        "amt": "$1,330万",
+        "investors": "Insight Partners领投，Bessemer Venture Partners跟投",
+        "amtUSDm": 13.3,
+        "url": "https://newzchain.com/graph-ai-raises-13-3m-series-a-for-patient-safety/"
+      }
+    },
+    {
+      "dealId": 117,
+      "co": "Inspiren",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "C轮",
+        "amt": "$7,000万",
+        "investors": "NewView Capital领投，Insight Partners、Primary Venture Partners、Scale Venture Partners、Vintage Investment Partners、Lightbank、Avenir Growth Capital、Story Ventures、Camber Creek等跟投",
+        "amtUSDm": 70,
+        "val": "超$5亿",
+        "url": "https://pulse2.com/inspiren-raises-70-million-series-c-at-over-500-million-valuation-to-scale-physical-ai-for-senior-living/"
+      }
+    },
+    {
+      "dealId": 118,
+      "co": "超维动力（Kinetix AI）",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "天使+轮",
+        "amt": "超¥5亿",
+        "investors": "祥峰投资（Vertex Ventures，新加坡淡马锡旗下VC机构）、方广资本、万石资本等加注",
+        "amtUSDm": 69.4,
+        "url": "https://news.pedaily.cn/202609/568865.shtml"
+      }
+    },
+    {
+      "dealId": 119,
+      "co": "新生探途（Anew Labs）",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "天使轮",
+        "amt": "$2.9亿",
+        "investors": "HongShan红杉中国、IDG资本、高瓴创投、五源资本、高榕创投及多家国内医药产业集团",
+        "amtUSDm": 290,
+        "val": "$15亿",
+        "url": "https://stock.stockstar.com/RB2026091600032443.shtml"
+      }
+    },
+    {
+      "dealId": 120,
+      "co": "科理新序",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "天使轮",
+        "amt": "近¥5,000万",
+        "investors": "英诺科创基金领投，沂景资本、小苗朗程、麟阁创投跟投",
+        "amtUSDm": 6.9,
+        "url": "https://www.chinastarmarket.cn/detail/2486360"
+      }
+    },
+    {
+      "dealId": 121,
+      "co": "Kairon Health",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "种子轮",
+        "amt": "$500万",
+        "investors": "Flare Capital Partners领投，Tau Ventures、Lightbank、General Advance、Pave Health Ventures参投",
+        "amtUSDm": 5,
+        "url": "https://www.prnewswire.com/news-releases/kairon-health-raises-5-million-to-power-ai-driven-execution-in-value-based-care-302879484.html"
+      }
+    },
+    {
+      "dealId": 122,
+      "co": "Ferry Health",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "种子轮",
+        "amt": "$900万",
+        "investors": "a16z、Index Ventures、Avid Ventures、Layout Ventures、SV Angel、Box Group等",
+        "amtUSDm": 9,
+        "url": "https://www.prnewswire.com/news-releases/ferry-health-launches-out-of-stealth-with-9m-in-funding-for-its-ai-powered-healthcare-personal-assistant-302880048.html"
+      }
+    },
+    {
+      "dealId": 123,
+      "co": "Navion Neurosciences",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "种子轮",
+        "amt": "$1,080万",
+        "investors": "Angelini Lumira Biosciences Fund领投，3B Future Health Fund、UVA LVG Seed Fund、Virginia Innovation Partnership Corporation等跟投",
+        "amtUSDm": 10.8,
+        "url": "https://secure.businesswire.com/news/home/20260909773448/en/Navion-Neurosciences-Closes-%2410.8-Million-Seed-Financing-to-Advance-Precision-Sodium-Channel-Medicines-for-Epilepsy-and-Neuropathic-Pain"
+      }
+    },
+    {
+      "dealId": 124,
+      "co": "Cloverleaf Bio",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "种子轮",
+        "amt": "$3,300万",
+        "investors": "4BIO Capital领投，AbbVie Ventures、礼来（Lilly）、勃林格殷格翰风险基金（Boehringer Ingelheim Venture Fund）等跟投",
+        "amtUSDm": 33,
+        "url": "https://www.globenewswire.com/news-release/2026/09/08/3357463/0/en/cloverleaf-bio-raises-33-million-seed-financing-to-advance-novel-rna-based-cancer-therapeutics.html"
+      }
+    },
+    {
+      "dealId": 125,
+      "co": "星辉众悦",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "天使轮",
+        "amt": "近¥1,000万",
+        "investors": "武创投领投，武汉洪山资本跟投",
+        "amtUSDm": 1.4,
+        "url": "https://news.pedaily.cn/202609/568450.shtml"
+      }
+    },
+    {
+      "dealId": 126,
+      "co": "卓知医疗",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "天使轮",
+        "amt": "¥2,000万",
+        "investors": "中关村资本领投，上海长耀盛博跟投",
+        "amtUSDm": 2.78,
+        "url": "https://news.pedaily.cn/202609/568445.shtml"
+      }
+    },
+    {
+      "dealId": 127,
+      "co": "Generation Lab",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2025-10",
+        "round": "种子轮",
+        "amt": "$1,100万",
+        "investors": "Accel领投，Samsung Next、Zone2、Aoki Labs、Build Your Legacy Ventures等跟投",
+        "amtUSDm": 11,
+        "url": "https://www.prnewswire.com/news-releases/generation-lab-raises-11m-seed-round-as-systemage-becomes-worlds-fastest-growing-longevity-diagnostic-302592643.html"
+      }
+    },
+    {
+      "dealId": 129,
+      "co": "Isomorphic Labs",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "C轮",
+        "amt": "$50亿",
+        "investors": "Greenoaks、红杉资本联合领投，Andreessen Horowitz（a16z）等新投资方及Alphabet、Thrive Capital、MGX、GV、CapitalG、淡马锡、英国主权AI基金等现有股东跟投",
+        "amtUSDm": 5000,
+        "val": "约$500亿（媒体报道）",
+        "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round"
+      }
+    },
+    {
+      "dealId": 130,
+      "co": "Vera Health",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "A轮",
+        "amt": "$2,850万",
+        "investors": "Threshold Ventures领投，Mantis VC、SV Angel及老股东Y Combinator、Gradient Ventures跟投",
+        "amtUSDm": 28.5,
+        "url": "https://www.verahealth.ai/fr/blog/vera-health-raises-32-million"
+      }
+    },
+    {
+      "dealId": 131,
+      "co": "星尘浩宇",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "B轮",
+        "amt": "数亿元",
+        "investors": "赛泽资本领投，美元及人民币股东跟投",
+        "amtUSDm": 42,
+        "url": "https://www.chinaventure.com.cn/news/80-20261117-394085.html"
+      }
+    },
+    {
+      "dealId": 132,
+      "co": "无界进化",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "Pre-A轮",
+        "amt": "超亿元",
+        "investors": "星连资本、Prosperity7 Ventures、华盖资本、华控基金、德同资本等联合投资，老股东顺为资本、红杉中国、松禾资本追加",
+        "amtUSDm": 13.9,
+        "url": "https://www.bjnews.com.cn/detail/1794797501129607.html"
+      }
+    },
+    {
+      "dealId": 133,
+      "co": "脑虎科技",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "B轮",
+        "amt": "¥7亿",
+        "investors": "国投聚力、深创投、勤智资本联合领投，中芯聚源、黄浦投资、基石资本、IDG资本、曦晨资本、钧犀资本、华福证券、华赛智汇、众为资本、江西金控等跟投，盛大、中平资本等持续支持",
+        "amtUSDm": 97.2,
+        "url": "https://www.neuroxess.com/news/naohukejiwancheng7yiyuanblunrongziguotoujulishenchuangtouyuqinzhizibenlingtou/"
+      }
+    },
+    {
+      "dealId": 134,
+      "co": "暖芯迦",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "C+轮",
+        "amt": "¥5亿",
+        "investors": "高榕创投领投，人保股权、Monolith砺思资本、建发新兴投资、东方嘉富、丹合资本、杭州产投集团跟投，君联资本等老股东超额追投",
+        "amtUSDm": 69.4,
+        "url": "https://www.wzsfc.cn/Art/Art_31/Art_31_1254.html"
+      }
+    },
+    {
+      "dealId": 135,
+      "co": "主动科技",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "天使+轮",
+        "amt": "¥4.64亿",
+        "investors": "高榕创投、国投先导、上海科创投联合领投，康君资本、中网投、国泰海通、浦东创投、上海科创基金、广药资本、闵金投、云启资本跟投，道彤资本、华大松禾、英诺资本追加",
+        "amtUSDm": 64.4,
+        "url": "https://www.chinastarmarket.cn/detail/2524685"
+      }
+    },
+    {
+      "dealId": 136,
+      "co": "宜诺生物",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "天使轮+Pre-A轮",
+        "amt": "超亿元",
+        "investors": "毅达资本、天汇资本联合领投，鲁信创投、南京市创新投资集团等跟投（π生资本担任独家财务顾问）",
+        "amtUSDm": 13.9,
+        "url": "https://m.pedaily.cn/news/571065"
+      }
+    },
+    {
+      "dealId": 137,
+      "co": "利太智药",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "种子轮",
+        "amt": "近¥5,000万",
+        "investors": "讯飞创投、L2F光源创业者基金及知名产业方联合投资，光源资本担任独家财务顾问",
+        "amtUSDm": 7,
+        "url": "https://eu.36kr.com/zh/p/4019481828628101"
+      }
+    },
+    {
+      "dealId": 139,
+      "co": "Kasvu Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "A轮",
+        "amt": "€3,000万（约$3,400万）",
+        "investors": "Hadean Ventures领投，Tesi、Innovestor Life Science Fund、Finnish Drug Discovery Center、Stephen Industries、Nordic Science Investments、Helsinki University Funds等跟投",
+        "amtUSDm": 34,
+        "url": "https://hadeanventures.com/news-article-kasvu-therapeutics-raises-e30-million-series-a-financing-round-led-by-hadean-ventures-to-advance-its-novel-trkb-potentiator-into-clinical-development-targeting-neuropsychiatric-disorders/"
+      }
+    },
+    {
+      "dealId": 140,
+      "co": "Aptadir Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "种子轮",
+        "amt": "€40M(~$4,500万)",
+        "investors": "4BIO Capital领投，原Pre-Seed投资方EXTEND（CDP Venture Capital、Angelini Ventures、Evotec SE）跟投",
+        "amtUSDm": 45,
+        "url": "https://www.4biocapital.com/single-post/aptadir-series-seed"
+      }
+    },
+    {
+      "dealId": 141,
+      "co": "ArkeaBio",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "A2轮",
+        "amt": "$1,500万",
+        "investors": "AgriZeroNZ领投，Breakthrough Energy支持",
+        "amtUSDm": 15,
+        "url": "https://agfundernews.com/exclusive-arkeabio-raises-15m-for-livestock-methane-tech-cuts-headcount"
+      }
+    },
+    {
+      "dealId": 142,
+      "co": "RougeTx",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "A轮",
+        "amt": "$5,800万",
+        "investors": "Angelini Ventures、BioGeneration Ventures、Kurma Partners共同领投，欧洲投资银行（EIB）通过Aurea共同投资工具支持",
+        "amtUSDm": 58,
+        "url": "https://www.angeliniventures.com/insights-and-news/rougetx-investment/"
+      }
+    },
+    {
+      "dealId": 143,
+      "co": "WhiteLab Genomics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "B轮",
+        "amt": "$2,600万",
+        "investors": "AVP领投，Yaday Health、Blast Club及现有股东Omnes Capital、Debiopharm Innovation Fund跟投",
+        "amtUSDm": 26,
+        "url": "https://www.mobihealthnews.com/news/whitelab-genomics-raises-26m-ai-designed-medicines"
+      }
+    },
+    {
+      "dealId": 144,
+      "co": "Multiply Labs",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "B轮",
+        "amt": "$7,500万",
+        "investors": "Dr. Patrick Soon-Shiong / NantWorks领投，AstraZeneca、Lingotto、Teradyne、Strange Ventures及老股东Casdin Capital、Lux Capital、Fifty Years、Ora Global、Founders Fund等跟投",
+        "amtUSDm": 75,
+        "url": "https://www.multiplylabs.com/press/series-b-2026"
+      }
+    },
+    {
+      "dealId": 145,
+      "co": "Soufflé Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "B轮",
+        "amt": "$1.35亿",
+        "investors": "Juvia Group领投，Amgen Ventures、BB Biotech、Bessemer、Fidelity、TCG Crossover、Vida Ventures等跟投",
+        "amtUSDm": 135,
+        "url": "https://www.souffletx.com/news/press-releases/101326/"
+      }
+    },
+    {
+      "dealId": 146,
+      "co": "OMass Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "C轮",
+        "amt": "$3.1亿（£2.3亿）",
+        "investors": "Bain Capital Life Sciences、Forbion、Novo Holdings联合领投，Syncona等新老股东参投",
+        "amtUSDm": 310,
+        "url": "https://forbion.com/nl/news-insights/news/omass-therapeutics-announces-310-million-series-c-financing-to-advance-portfolio-of-small-molecule-therapeutics-in-endocrinology-and-immunology/"
+      }
+    },
+    {
+      "dealId": 147,
+      "co": "Atlas Bio",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "种子轮",
+        "amt": "$1,000万",
+        "investors": "Creandum领投",
+        "amtUSDm": 10,
+        "url": "https://tech.eu/2026/10/27/swiss-startup-atlas-bio-secures-125m-to-tackle-drug-developments-70-failure-rate-and-move-beyond-animal-testing"
+      }
+    },
+    {
+      "dealId": 149,
+      "co": "T-Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "B轮",
+        "amt": "$1.33亿",
+        "investors": "Advent Life Sciences、British Business Bank联合领投，Johnson & Johnson Innovation（JJDC）、Samsara BioCapital、M-Ventures、礼来及现有主要股东跟投",
+        "amtUSDm": 133,
+        "url": "https://t-therapeutics.com/t-therapeutics-announces-oversubscribed-133-million-series-b-financing-to-achieve-clinical-proof-of-concept-for-first-in-class-tcr-bispecific-therapies-in-cancer-and-autoimmune-disease/"
+      }
+    },
+    {
+      "dealId": 150,
+      "co": "Boltz PBC",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "A轮",
+        "amt": "$1.1亿",
+        "investors": "Bessemer Venture Partners领投，a16z、Amplify Partners、Zetta Venture Partners、Obvious Ventures、Greycroft、F-Prime Capital、Hummingbird Ventures、Benchling跟投",
+        "amtUSDm": 110,
+        "url": "https://www.bvp.com/news/boltz-building-towards-programmable-molecular-design"
+      }
+    },
+    {
+      "dealId": 151,
+      "co": "VitriVax",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "C轮",
+        "amt": "$8,700万",
+        "investors": "F-Prime、NEA、RA Capital Management、Sanofi Ventures联合领投，Eli Lilly等参投",
+        "amtUSDm": 87,
+        "url": "https://vitrivaxbio.com/vitrivax-announces-87-million-series-c-financing-to-advance-lyme-disease-vaccine-candidate/"
+      }
+    },
+    {
+      "dealId": 152,
+      "co": "Ansa Biotechnologies",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "C轮",
+        "amt": "$7,150万",
+        "investors": "Blue Water Life Science Advisors领投，Illumina Ventures、BEVC、Lightscape Partners、Agent Capital及原股东Cerberus Ventures、Fall Line Capital、Dauntless Ventures、Altitude Life Science Ventures跟投",
+        "amtUSDm": 71.5,
+        "url": "https://www.finsmes.com/2026/11/ansa-biotechnologies-raises-71-5m-in-series-c-funding.html"
+      }
+    },
+    {
+      "dealId": 156,
+      "co": "BCI-Sonics 华超深空",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "Pre-A轮",
+        "amt": "¥2亿",
+        "investors": "红杉中国、云启资本联合领投，比邻星投资、元禾控股、徐汇科创投、德石投资跟投，经纬创投、德联资本持续加注（累计融资近3亿元）",
+        "amtUSDm": 27.8,
+        "url": "https://www.bcisonics.com/articles/bcisonics-pre-a-funding"
+      }
+    },
+    {
+      "dealId": 157,
+      "co": "Mirendil",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "A轮",
+        "amt": "$10亿",
+        "investors": "Kleiner Perkins与Clearlake Capital领投，Battery Ventures、Doerr Capital、Gil & Co、Google、M13、Pear VC、S32等跟投",
+        "amtUSDm": 1000,
+        "val": "投后约$50亿",
+        "url": "https://mirendil.com/news/series-a/"
+      }
+    },
+    {
+      "dealId": 158,
+      "co": "LangChain",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "C轮",
+        "amt": "$3亿",
+        "investors": "CapitalG领投，GIC、DFJ Growth、IVP、Sapphire Ventures、Salesforce Ventures、Insight Partners、QuantumLight、MongoDB Ventures、Sequoia、Amplify、Benchmark等跟投",
+        "amtUSDm": 300,
+        "val": "$30亿",
+        "url": "https://www.langchain.com/blog/series-c"
+      }
+    },
+    {
+      "dealId": 159,
+      "co": "Kindo",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "未标轮次",
+        "amt": "$3,000万",
+        "investors": "Crosspoint Capital Partners、Forgepoint Capital联合领投，TFX Capital、CircleRock Capital等跟投",
+        "amtUSDm": 30,
+        "url": "https://www.kindo.ai/resources/kindo-raises-57m-ai-agent-management"
+      }
+    },
+    {
+      "dealId": 160,
+      "co": "Luminal",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "A轮",
+        "amt": "$2,500万",
+        "investors": "Standard Capital领投，Y Combinator、Felicis、SagaVC、Liquid 2 Ventures等全部种子轮股东跟投",
+        "amtUSDm": 25,
+        "url": "https://technode.global/2026/11/12/luminal-raises-25m-series-a-to-cut-ai-inference-costs-beyond-nvidia-gpus/"
+      }
+    },
+    {
+      "dealId": 162,
+      "co": "Traversal",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "B轮",
+        "amt": "$1.2亿@投后$10亿",
+        "investors": "Khosla Ventures、Kleiner Perkins、Redpoint Ventures共同领投，Sequoia Capital、Battery Ventures、Amex Ventures等跟投",
+        "amtUSDm": 120,
+        "val": "$10亿",
+        "url": "https://www.traversal.com/blog/traversal-series-b-120-million-ai-sre"
+      }
+    },
+    {
+      "dealId": 163,
+      "co": "凌川科技 TranStreams",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "B轮",
+        "amt": "¥10亿",
+        "investors": "亦庄国投屹唐盛和基金、启明创投、朝晖资本联合领投，国泰海通开元、华控投资、国寿长三角科创基金、北工投资、建信投资、沛坤资本、香港科技园创投基金、鼎晖百孚、金舵投资等参与，老股东顺禧基金、水木投资集团、九智资本追加",
+        "amtUSDm": 138.9,
+        "url": "https://www.transtreams.com/newsinfo/11389820.html"
+      }
+    },
+    {
+      "dealId": 164,
+      "co": "墨芯 Moffett AI",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "C+轮",
+        "amt": "近¥10亿",
+        "investors": "仁爱资本、海棠基金、东恒石油、比丘资本、派拉资本、中财资本等",
+        "amtUSDm": 138.9,
+        "url": "https://news.qq.com/rain/a/20261103A06KC700"
+      }
+    },
+    {
+      "dealId": 166,
+      "co": "Salience Labs",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "B轮",
+        "amt": "$1.25亿",
+        "investors": "Bullhound Capital领投，AMD Ventures、Intel Capital、SBI Group、Hudson River Trading、British Business Bank及Applied Ventures、Oxford Science Enterprises、Cambridge Innovation Capital、Silicon Catalyst Ventures等参投",
+        "amtUSDm": 125,
+        "url": "https://www.saliencelabs.ai/salience-labs-125-million-series-b-funding/"
+      }
+    },
+    {
+      "dealId": 167,
+      "co": "无问芯穹 Infinigence",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "C轮",
+        "amt": "¥23亿",
+        "investors": "杭州高新金投、社保中关村基金、珠海科技产业集团、徐汇资本等国资机构，腾讯、百度、联想等产业资本，红杉中国、启明创投、顺为资本等财务投资机构",
+        "amtUSDm": 319.4,
+        "val": "投前约¥143亿",
+        "url": "https://www.stcn.com/article/detail/4212949.html"
+      }
+    },
+    {
+      "dealId": 168,
+      "co": "BlueCore Compute",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "B轮",
+        "amt": "近¥20亿",
+        "investors": "深创投、华控基金、隆湫资本等老股东追加投资，兆易创新、苏创投、太平资管、同创伟业、建银国际、粤科金融等参与出资",
+        "amtUSDm": 277.8,
+        "val": "¥100亿",
+        "url": "https://www.dramx.com/News/AI/20261014-41275.html"
+      }
+    },
+    {
+      "dealId": 172,
+      "co": "Plato",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "A轮",
+        "amt": "$1,600万",
+        "investors": "Nava Ventures领投，Gradient Ventures、Transpose Platform及微软AI CEO Mustafa Suleyman跟投",
+        "amtUSDm": 16,
+        "url": "https://finance.yahoo.com/technology/ai/articles/plato-raises-16-million-build-131700376.html"
+      }
+    },
+    {
+      "dealId": 174,
+      "co": "General Medicine",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "B轮",
+        "amt": "$1.2亿",
+        "investors": "Andreessen Horowitz（a16z）领投，Matrix、VXI Capital、礼来（Eli Lilly）、Mercy Health（通过Granger Management）、BoxGroup跟投",
+        "amtUSDm": 120,
+        "url": "https://generalmedicine.co/resources/general-medicine-raises-120-million-to-build-the-healthcare-store"
+      }
+    },
+    {
+      "dealId": 175,
+      "co": "Abby Care",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "C轮",
+        "amt": "$8,200万",
+        "investors": "Transformation Capital领投，CVS Health Ventures、Frist Cressey Ventures、Pivotal Ventures新参投，Khosla Ventures、Thrive Capital、Sequoia Capital跟投",
+        "amtUSDm": 82,
+        "url": "https://fortune.com/2026/10/15/startup-abby-care-raises-82-million-to-turn-family-members-into-paid-caregivers/"
+      }
+    },
+    {
+      "dealId": 176,
+      "co": "Charta Health",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "B轮",
+        "amt": "$5,500万",
+        "investors": "Insight Partners领投，Madrona、Bain Capital Ventures、South Park Commons、QuantumLight参投",
+        "amtUSDm": 55,
+        "url": "https://www.chartahealth.com/resources/charta-series-b"
+      }
+    },
+    {
+      "dealId": 177,
+      "co": "Knit Health",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "A轮",
+        "amt": "$3,500万",
+        "investors": "NEA领投，Frist Cressey Ventures、Town Hall Ventures、SignalFire新进，Uncork、Moxxie、Aligned Fund、Coalition Operators跟投",
+        "amtUSDm": 35,
+        "url": "https://www.knit.health/newsroom/building-a-world-model-for-healthcare"
+      }
+    },
+    {
+      "dealId": 179,
+      "co": "Vitalize Care",
+      "reason": "missing-url",
+      "hist": {
+        "date": "2023-04",
+        "round": "种子轮",
+        "amt": "$700万",
+        "investors": "Y Combinator（W23）、Anorak Ventures、What If Ventures及医疗系统客户、医院高管等",
+        "amtUSDm": 7
+      }
+    },
+    {
+      "dealId": 179,
+      "co": "Vitalize Care",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "A轮",
+        "amt": "$3,100万",
+        "investors": "Oak HC/FT领投，Norwest、.406 Ventures、Constellation Ventures、Y Combinator、Rock Health Capital、MemorialCare Innovation Fund跟投",
+        "amtUSDm": 31,
+        "url": "https://vitalize.care/blog/vitalize-series-a"
+      }
+    },
+    {
+      "dealId": 180,
+      "co": "Avante AI",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "A轮",
+        "amt": "$3,000万",
+        "investors": "Frist Cressey Ventures领投，Sorenson Capital、Hearst Ventures、Morgan Stanley Next Level Fund及老股东Fuse跟投",
+        "amtUSDm": 30,
+        "url": "https://www.avante.ai/articles/avante-raises-a-30m-series-a-led-by-frist-cressey-ventures"
+      }
+    },
+    {
+      "dealId": 182,
+      "co": "Midstream Health",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "A轮",
+        "amt": "$2,000万",
+        "investors": "Valtruis领投，Andreessen Horowitz（a16z）、Foundry、CommonSpirit Ventures参投",
+        "amtUSDm": 20,
+        "url": "https://medcitynews.com/2026/11/midstream-health-snags-20m-to-provide-health-systems-more-financial-stability/"
+      }
+    },
+    {
+      "dealId": 183,
+      "co": "XpertDox",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "A轮",
+        "amt": "$2,000万",
+        "investors": "Savant Growth领投，Kennet Partners跟投",
+        "amtUSDm": 20,
+        "url": "https://www.businesswirenews.com/news/home/20261111788550/en/XpertDox-Raises-%2420M-Series-A-led-by-Savant-Growth-to-Scale-AI-Medical-Coding-for-Healthcare-Providers"
+      }
+    },
+    {
+      "dealId": 184,
+      "co": "Clarity Care AI",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "A轮",
+        "amt": "$1,630万",
+        "investors": "Headline领投，Maverick Ventures、Transpose Platform、Firstminute Capital、Top Harvest Capital、Arthur Ventures、FJ Labs跟投",
+        "amtUSDm": 16.3,
+        "url": "https://www.thesaasnews.com/news/claritycare-raises-16-3m-series-a/"
+      }
+    },
+    {
+      "dealId": 185,
+      "co": "August AI",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "未披露（部分库记A轮）",
+        "amt": "$1,200万（累计融资额，含2025-10种子轮$300万）",
+        "investors": "Accel、Peak XV Partners等",
+        "amtUSDm": 12,
+        "url": "https://dealroom.co/news/173408-august-ai-raises-12m-to-let-an-ai-agent-fight-healthcare-bureaucracy/"
+      }
+    },
+    {
+      "dealId": 186,
+      "co": "Confido Health",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "A+轮",
+        "amt": "$1,250万",
+        "investors": "Z47领投，Together Fund、Blume Ventures、Justin Saks跟投（A轮累计$2,250万）",
+        "amtUSDm": 12.5,
+        "url": "https://www.z47.com/news/confido-health-raises-12-5m-agentic-healthcare"
+      }
+    },
+    {
+      "dealId": 187,
+      "co": "Parakeet Health",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-10",
+        "round": "A轮",
+        "amt": "$1,000万",
+        "investors": "Canvas Ventures领投，Blank Space Ventures、StoryHouse Ventures、HMC INQ参投",
+        "amtUSDm": 10,
+        "url": "https://parakeethealth.com/blog/parakeet-health-raises-10-million-series-a-following-10x-growth-and-rapid-enterprise-adoption"
+      }
+    },
+    {
+      "dealId": 188,
+      "co": "犀燃医疗",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "B+轮",
+        "amt": "近亿人民币",
+        "investors": "约印医疗基金领投，珠海科技产业集团跟投",
+        "amtUSDm": 14,
+        "url": "https://vc.pedaily.cn/company/201539.html"
+      }
+    },
+    {
+      "dealId": 189,
+      "co": "BigHat Biosciences",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-09",
+        "round": "C轮",
+        "amt": "$7,500万",
+        "investors": "DFJ Growth、Premji Invest共同领投，Catalio Capital Management、LG Technology Ventures、Sigmas Group、a16z、Section 32、Eli Lilly、Merck Global Health Innovation Fund等跟投",
+        "amtUSDm": 75,
+        "url": "https://www.bighatbio.com/news/bighat-biosciences-announces-75-million-series-c-financing"
+      }
+    },
+    {
+      "dealId": 190,
+      "co": "华源智因（GeneSight）",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "天使轮",
+        "amt": "超1亿元",
+        "investors": "华盖资本领投，华方资本、华映资本、梅花创投（及中珠医疗）、同新基金、讯飞创投、启赋资本跟投",
+        "amtUSDm": 13.9,
+        "url": "https://www.vbdata.cn/1519106498"
+      }
+    },
+    {
+      "dealId": 191,
+      "co": "粒影生物",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "A+轮",
+        "amt": "超亿元",
+        "investors": "皓禾资本领投，光明科学城产业发展集团、南京大健康基金及老股东跟投",
+        "amtUSDm": 13.9,
+        "url": "https://lybio.com/list_18/116.html"
+      }
+    },
+    {
+      "dealId": 193,
+      "co": "环码生物（CirCode）",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "A+轮",
+        "amt": "数千万美元",
+        "investors": "复健资本（Fosun Health Capital）领投，老股东持续加持（凯乘资本担任独家财务顾问）",
+        "amtUSDm": 20,
+        "url": "https://www.sohu.com/a/1107326038_121124569"
+      }
+    },
+    {
+      "dealId": 194,
+      "co": "柯君医药",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "C+轮",
+        "amt": "数亿人民币",
+        "investors": "国投创合领投，翠亨创投、倚锋资本、通瀛资本、富汇创投等跟投，老股东英飞九州继续参与",
+        "amtUSDm": 41.7,
+        "url": "https://www.pharnexcloud.com/zixun/yytrz_399239"
+      }
+    },
+    {
+      "dealId": 195,
+      "co": "境田生物",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "天使轮",
+        "amt": "数千万人民币",
+        "investors": "水木创投、南山战新投、梅山保税港区夏星投资、北京经开区种子基金、枫丹资本",
+        "amtUSDm": 5,
+        "url": "http://stock.stockstar.com/RB2026112400034459.shtml"
+      }
+    },
+    {
+      "dealId": 196,
+      "co": "Sanrise 昂拓生物",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "B轮",
+        "amt": "$5,500万",
+        "investors": "弘晖基金、龙磐投资联合领投，杏泽资本等老股东跟投",
+        "amtUSDm": 55,
+        "url": "https://www.163.com/dy/article/LCGQGHJU05118K7K.html"
+      }
+    },
+    {
+      "dealId": 197,
+      "co": "Ritzey Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "A轮",
+        "amt": "$1.125亿",
+        "investors": "Vida Ventures领投，EcoR1 Capital、Fidelity Management & Research、Perceptive Advisors等参投",
+        "amtUSDm": 112.5,
+        "url": "https://www.fiercebiotech.com/biotech/led-founders-jj-acquired-intra-cellular-ritzey-debuts-112m"
+      }
+    },
+    {
+      "dealId": 198,
+      "co": "Discovery Loop",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "种子轮",
+        "amt": "$12亿",
+        "investors": "Radical Ventures与Khosla Ventures联合领投，Lightspeed Venture Partners、Kleiner Perkins、Doerr Capital、Alphabet及200余位个人投资者（含Geoffrey Hinton、Yann LeCun、李飞飞等）跟投",
+        "amtUSDm": 1200,
+        "url": "https://www.discoveryloop.com/blog/our-seed-round/"
+      }
+    },
+    {
+      "dealId": 200,
+      "co": "BostonGene",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "B-2轮",
+        "amt": "$9,000万",
+        "investors": "GKCC, LLC领投，全体现有股东跟投",
+        "amtUSDm": 90,
+        "url": "https://www.biospace.com/press-releases/bostongene-unveils-biological-simulation-engine-to-anticipate-treatment-resistance-and-toxicity-backed-by-90-million-series-b-2-financing"
+      }
+    },
+    {
+      "dealId": 201,
+      "co": "Alterome Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "C轮",
+        "amt": "最高$1.4亿",
+        "investors": "Boxer Capital Management、Goldman Sachs Alternatives（生命科学）、Nextech Invest联合领投，Deerfield Management、BB Biotech、Perceptive Advisors、Norwest、Brahma Capital及老股东Canaan、Invus、OrbiMed、Vida Ventures跟投",
+        "amtUSDm": 140,
+        "url": "https://www.alterome.com/alterome-therapeutics-secures-up-to-140m-in-oversubscribed-series-c-financing-to-advance-clinical-development-of-kras-selective-pan-mutant-pipeline/"
+      }
+    },
+    {
+      "dealId": 202,
+      "co": "济煜医药",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "B轮",
+        "amt": "¥17亿",
+        "investors": "Vivo Capital（维梧资本）领投，国寿股权、国泰海通、锡创投、瑞力资本等老股东追加，上海国投先导、无锡投控、广发信德、GT Capital等跟投",
+        "amtUSDm": 236.1,
+        "url": "https://www.jeyoupharma.com/news_page/27.html"
+      }
+    },
+    {
+      "dealId": 203,
+      "co": "安领科生物",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-11",
+        "round": "B轮",
+        "amt": "超$7,000万",
+        "investors": "国投创合领投，新进投资方华盖资本、天津泰达、合肥产投、领航合瑞、闵金投、达风投资，高榕创投、美团龙珠、蓝驰创投、幂方健康基金、君联资本等现有股东加注",
+        "amtUSDm": 70,
+        "url": "https://news.qq.com/rain/a/20261130A08WML00"
+      }
+    },
+    {
+      "dealId": 204,
+      "co": "格式塔科技",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "Pre-A轮",
+        "amt": "超3亿元",
+        "investors": "鸿瑞达投资领投，京东关联基金、顺禧基金、松青资本等参与，老股东典实资本持续加码",
+        "amtUSDm": 41.7,
+        "url": "https://m.cnstock.com/commonDetail/838301"
+      }
+    },
+    {
+      "dealId": 205,
+      "co": "观界启策",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "种子轮",
+        "amt": "数千万元",
+        "investors": "一家具身智能头部企业、一家AI for Science头部企业及检验检测上市公司实朴检测",
+        "amtUSDm": 5,
+        "url": "https://m.pedaily.cn/first/197679.shtml"
+      }
+    },
+    {
+      "dealId": 206,
+      "co": "德默特",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "A轮",
+        "amt": "数千万元",
+        "investors": "国科创投领投，湖南财鑫资本跟投",
+        "amtUSDm": 5,
+        "url": "https://www.163.com/dy/article/LD9Q8RO705118K9D.html"
+      }
+    },
+    {
+      "dealId": 207,
+      "co": "Outset",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "C轮",
+        "amt": "$8,000万",
+        "investors": "Scale Venture Partners领投，Dropbox、Figma、HubSpot、Lightbank、01 Advisors、BlueCloud Ventures及Adverb Ventures、8VC、Y Combinator、Radical Ventures等参投",
+        "amtUSDm": 80,
+        "val": "$8亿",
+        "url": "https://outset.ai/resources/blog/outset-raises-series-c"
+      }
+    },
+    {
+      "dealId": 209,
+      "co": "Antidote Health",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "B轮（股权+债权）",
+        "amt": "$2亿",
+        "investors": "Flint Capital领投",
+        "amtUSDm": 200,
+        "val": "$12亿",
+        "url": "https://www.antidotehealth.com/news/antidote-health-secures-200m-at-1-2b-valuation"
+      }
+    },
+    {
+      "dealId": 210,
+      "co": "NeuraNova",
+      "reason": "missing-url",
+      "hist": {
+        "date": "2022-10",
+        "round": "种子轮",
+        "amt": "$230万",
+        "investors": "未披露（以曾用名StrokeDx完成）",
+        "amtUSDm": 2.3
+      }
+    },
+    {
+      "dealId": 211,
+      "co": "芯生视界",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "天使轮",
+        "amt": "数亿元人民币",
+        "investors": "国寿资本领投，复星锐正、昌发展集团、首发展创投跟投",
+        "amtUSDm": 42,
+        "url": "https://wap.stockstar.com/detail/IG2026121100028827"
+      }
+    },
+    {
+      "dealId": 212,
+      "co": "硅基生命",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "Pre-A轮",
+        "amt": "超¥6,000万",
+        "investors": "元明资本、鲁信创投联合领投，华工投资、长江医投、光谷创投跟投",
+        "amtUSDm": 8.33,
+        "url": "https://api3.cls.cn/share/article/2556199?app=stib&sv=204ZPL"
+      }
+    },
+    {
+      "dealId": 213,
+      "co": "鹏脑科技",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "天使+轮",
+        "amt": "约¥1,000万（千万元级）",
+        "investors": "长鹏投资独家投资",
+        "amtUSDm": 1.4,
+        "url": "https://www.bbtnews.com.cn/2026/1207/613309.shtml"
+      }
+    },
+    {
+      "dealId": 214,
+      "co": "默达生物",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "A2轮",
+        "amt": "超8,000万元",
+        "investors": "元禾原点、丹麓资本、香港科技园创投基金等领投",
+        "amtUSDm": 11.1,
+        "url": "https://36kr.com/p/4103482587498243"
+      }
+    },
+    {
+      "dealId": 215,
+      "co": "诺宇医药",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "B轮及B+轮",
+        "amt": "近¥3亿",
+        "investors": "锡创投及国联金投和合基金、江苏省战新基金、无锡新区投控集团、三正健康等新股东投资，老股东兴华鼎立持续加码",
+        "amtUSDm": 41.7,
+        "url": "https://finance.sina.com.cn/tech/roll/2026-12-09/doc-inkcnwpp6445187.shtml"
+      }
+    },
+    {
+      "dealId": 216,
+      "co": "全和诚科技",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "B轮",
+        "amt": "近¥1亿",
+        "investors": "林殿海、中丽基管等共同参与",
+        "amtUSDm": 13.9,
+        "url": "https://www.chinaventure.com.cn/news/111-20261210-394415.html"
+      }
+    },
+    {
+      "dealId": 217,
+      "co": "愚公生物",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "A+轮",
+        "amt": "数千万元",
+        "investors": "国金鼎兴领投，毅达资本跟投（长海资本担任财务顾问）",
+        "amtUSDm": 5,
+        "url": "http://www.ybiolab.com/cms/gongsiyaowen/208.html"
+      }
+    },
+    {
+      "dealId": 218,
+      "co": "孟眸生物",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "Pre-A+轮",
+        "amt": "数千万人民币",
+        "investors": "远至资本、IDG资本、广州城发基金、中发领创",
+        "amtUSDm": 5,
+        "url": "https://news.qq.com/rain/a/20261210A09FM400"
+      }
+    },
+    {
+      "dealId": 226,
+      "co": "生鹜医药（Biowings Therapeutics）",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "种子轮",
+        "amt": "超¥1亿",
+        "investors": "启明创投领投，元禾控股、本草资本、医睿星资本、孚腾资本等跟投，天鹜科技追加投资",
+        "amtUSDm": 13.9,
+        "url": "https://finance.sina.com.cn/tech/roll/2026-12-18/doc-inkephqw0669756.shtml"
+      }
+    },
+    {
+      "dealId": 227,
+      "co": "潜界科技（LatentVerse）",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "天使轮",
+        "amt": "数亿元",
+        "investors": "祥峰投资、线性资本、源码律动等",
+        "amtUSDm": 41.7,
+        "url": "https://www.chinaventure.com.cn/news/80-20261217-394511.html"
+      }
+    },
+    {
+      "dealId": 228,
+      "co": "拓领博泰",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "B轮",
+        "amt": "数亿元人民币",
+        "investors": "复健资本和深创投领投，北京市医药健康基金、中关村科学城基金、常州伟驰共同投资",
+        "amtUSDm": 40,
+        "url": "https://news.pedaily.cn/202612/573387.shtml"
+      }
+    },
+    {
+      "dealId": 229,
+      "co": "Terray Therapeutics",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "C轮",
+        "amt": "$1.57亿",
+        "investors": "Apandion领投，NVentures（NVIDIA）、Jane Street、Perceptive Advisors、Balyasny Asset Management、XTX Ventures、Maverick Capital、Bedford Ridge Capital、Madrona、Alexandria Venture Investments、Digitalis Ventures等跟投",
+        "amtUSDm": 157,
+        "url": "https://au.finance.yahoo.com/news/terray-therapeutics-announces-157-million-140000581.html"
+      }
+    },
+    {
+      "dealId": 230,
+      "co": "Polyphron",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "A轮",
+        "amt": "$8,150万",
+        "investors": "Oak HC/FT领投，Interlagos、Paradigm、Quiet Capital、Gradient、Haystack、Compound跟投",
+        "amtUSDm": 81.5,
+        "url": "https://www.finsmes.com/2026/12/polyphron-raises-81-5m-in-series-a-funding.html"
+      }
+    },
+    {
+      "dealId": 231,
+      "co": "Airfield Bio",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "A轮",
+        "amt": "$2.85亿",
+        "investors": "RA Capital Management、Forbion联合领投，Jeito Capital、Norwest、Abingworth、Johnson & Johnson（JJDC）等跟投",
+        "amtUSDm": 285,
+        "url": "https://www.businesswire.com/news/home/20261217283698/en/Airfield-Bio-Launches-with-%24285-Million-Series-A-to-Advance-Novel-Best-In-Class-Biologic-Therapies-in-Immunology-and-Inflammation"
+      }
+    },
+    {
+      "dealId": 232,
+      "co": "Ellipsis Health",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "B轮",
+        "amt": "$7,000万",
+        "investors": "CVS Health Ventures、Salesforce联合领投，Khosla Ventures、Greensands Equity、AME Cloud Ventures、E12、Mitsui、Nemours Children's Hospital等参投",
+        "amtUSDm": 70,
+        "url": "https://www.businesswire.com/news/home/20261217064709/en/Ellipsis-Health-Raises-%2470-Million-Series-B-to-Build-the-AI-Clinical-Operating-System-for-Continuous-Care"
+      }
+    },
+    {
+      "dealId": 233,
+      "co": "Goodfire",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "C轮",
+        "amt": "$2亿@投后$21亿",
+        "investors": "NEA领投，Juniper Ventures、Battery Ventures、Sound Ventures、Zanbato及原股东B Capital、Lightspeed、Menlo Ventures、DFJ Growth、Salesforce Ventures等跟投",
+        "amtUSDm": 200,
+        "val": "$21亿",
+        "url": "https://www.goodfire.com/blog/our-series-c"
+      }
+    },
+    {
+      "dealId": 234,
+      "co": "All Purpose",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "A轮",
+        "amt": "$1.8亿（三轮早期融资合计，最新一轮为A轮）",
+        "investors": "NEA领投最新A轮，Menlo Ventures、First Round Capital、Sequoia Capital等20多家机构参与",
+        "amtUSDm": 180,
+        "val": "超$10亿",
+        "url": "https://thenextweb.com/news/all-purpose-180m-ai-agent-teams-1bn-valuation-nea"
+      }
+    },
+    {
+      "dealId": 235,
+      "co": "Aurascape",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "B轮",
+        "amt": "$5,500万",
+        "investors": "Seligman Ventures、Mayfield联席领投",
+        "amtUSDm": 55,
+        "url": "https://www.prnewswire.com/news-releases/aurascape-unveils-industrys-first-zero-bypass-ai-security-platform-and-raises-55-million-series-b-co-led-by-seligman-ventures-and-mayfield-302967461.html"
+      }
+    },
+    {
+      "dealId": 237,
+      "co": "NetBox Labs",
+      "reason": "self-duplicate",
+      "hist": {
+        "date": "2026-12",
+        "round": "C轮",
+        "amt": "超$8,500万",
+        "investors": "Lead Edge Capital领投，Grafana Labs、SE Ventures、Comcast Ventures、Wipro Ventures、Cisco Investments及IBM Ventures、Notable Capital、Sorenson Capital等参投",
+        "amtUSDm": 85,
+        "url": "https://netboxlabs.com/news/netbox-labs-85-million-series-c-funding/"
+      }
+    }
+  ],
+  "undisclosedAmountsZeroed": [
+    {
+      "id": 34,
+      "co": "万象智维",
+      "previousUSDm": 5
+    },
+    {
+      "id": 60,
+      "co": "Gero",
+      "previousUSDm": 20
+    },
+    {
+      "id": 87,
+      "co": "沃生生物",
+      "previousUSDm": 20
+    },
+    {
+      "id": 89,
+      "co": "合傲科技",
+      "previousUSDm": 5
+    },
+    {
+      "id": 92,
+      "co": "英维科生物",
+      "previousUSDm": 5
+    }
+  ],
+  "investorNamesRecovered": [
+    {
+      "id": 169,
+      "co": "CScale",
+      "recovered": [
+        "NVIDIA"
+      ],
+      "sourceText": "未完全披露(Nvidia-backed)"
+    },
+    {
+      "id": 176,
+      "co": "Charta Health",
+      "recovered": [
+        "Insight Partners"
+      ],
+      "sourceText": "Insight Partners领投"
+    },
+    {
+      "id": 179,
+      "co": "Vitalize Care",
+      "recovered": [
+        "Oak HC/FT"
+      ],
+      "sourceText": "Oak HC/FT领投"
+    },
+    {
+      "id": 239,
+      "co": "Allara",
+      "recovered": [
+        "Index Ventures",
+        "GV"
+      ],
+      "sourceText": "Index Ventures领投，GV、Thomas Lee、HOF Capital等跟投"
+    },
+    {
+      "id": 259,
+      "co": "Abcuro",
+      "recovered": [
+        "NEA",
+        "Foresite Capital"
+      ],
+      "sourceText": "New Enterprise Associates（NEA）领投，Foresite Capital及现有股东参投"
+    },
+    {
+      "id": 260,
+      "co": "Abridge",
+      "recovered": [
+        "Lightspeed Venture Partners",
+        "Bessemer Venture Partners",
+        "Spark Capital",
+        "NVentures",
+        "CapitalG"
+      ],
+      "sourceText": "Elad Gil、IVP联合领投，Bessemer Venture Partners、CapitalG、Lightspeed Venture Partners、NVentures、Redpoint Ventures、Spark Capital等跟投"
+    },
+    {
+      "id": 261,
+      "co": "OpenEvidence",
+      "recovered": [
+        "Sequoia Capital",
+        "红杉"
+      ],
+      "sourceText": "红杉资本（Sequoia Capital）领投"
+    },
+    {
+      "id": 279,
+      "co": "Cognition",
+      "recovered": [
+        "Khosla Ventures",
+        "Founders Fund",
+        "Lux Capital",
+        "Conviction",
+        "8VC"
+      ],
+      "sourceText": "8VC、Lux Capital联合领投，Khosla Ventures、Founders Fund、Conviction、Elad Gil等跟投"
+    },
+    {
+      "id": 282,
+      "co": "Vivace Therapeutics",
+      "recovered": [
+        "RA Capital Management"
+      ],
+      "sourceText": "RA Capital Management领投，Cenova Capital、Canaan Partners等跟投"
+    },
+    {
+      "id": 318,
+      "co": "Aurascape",
+      "recovered": [
+        "Menlo Ventures"
+      ],
+      "sourceText": "Mayfield Fund、Menlo Ventures领投，Celesta Capital、Mark McLaughlin、Greg Clark、Lip-Bu Tan、Manoj Apte等跟投"
+    },
+    {
+      "id": 320,
+      "co": "Goodfire",
+      "recovered": [
+        "Lightspeed Venture Partners",
+        "Wing Venture Capital",
+        "Menlo Ventures",
+        "Anthropic",
+        "B Capital"
+      ],
+      "sourceText": "Menlo Ventures领投，Lightspeed Venture Partners、Anthropic、B Capital、Work-Bench、Wing Venture Capital、South Park Commons跟投"
+    },
+    {
+      "id": 343,
+      "co": "AusperBio（浩博医药）",
+      "recovered": [
+        "启明创投",
+        "元生创投",
+        "鼎晖投资"
+      ],
+      "sourceText": "现有行业领先风投领投，启明创投、鼎晖投资、元生资本、元生创投、汉康资本、夏尔巴投资跟投"
+    },
+    {
+      "id": 344,
+      "co": "NewLimit",
+      "recovered": [
+        "Valor Equity Partners",
+        "Kleiner Perkins",
+        "Khosla Ventures",
+        "Founders Fund",
+        "Dimension"
+      ],
+      "sourceText": "Kleiner Perkins领投，Nat Friedman/Daniel Gross（NFDG）、Khosla Ventures、Human Capital、Valor Equity Partners及老股东Dimension、Founders Fund等跟投"
+    },
+    {
+      "id": 345,
+      "co": "Snorkel AI",
+      "recovered": [
+        "Lightspeed Venture Partners",
+        "Prosperity7 Ventures",
+        "Greylock"
+      ],
+      "sourceText": "Addition领投，Prosperity7 Ventures、Greylock、Lightspeed Venture Partners、BNY Mellon、QBE Ventures跟投"
+    },
+    {
+      "id": 359,
+      "co": "BlueCore Compute",
+      "recovered": [
+        "南山战新投",
+        "联想创投",
+        "深创投"
+      ],
+      "sourceText": "深创投、南山战新投联合领投，联想创投、高伟达、金沙江联合、投控东海、银杏谷资本等跟投"
+    },
+    {
+      "id": 360,
+      "co": "Ellipsis Health",
+      "recovered": [
+        "CVS Health Ventures",
+        "Khosla Ventures"
+      ],
+      "sourceText": "Salesforce、Khosla Ventures、CVS Health Ventures领投，Mitsui Global Investment、Collier、E12、AME Cloud Ventures参投"
+    },
+    {
+      "id": 361,
+      "co": "Outset",
+      "recovered": [
+        "Y Combinator",
+        "8VC"
+      ],
+      "sourceText": "8VC领投，Y Combinator、Ritual Capital、Rebel Fund、Future Back Ventures（贝恩旗下）等参投"
+    },
+    {
+      "id": 381,
+      "co": "凌川科技 TranStreams",
+      "recovered": [
+        "顺禧基金"
+      ],
+      "sourceText": "北京市人工智能产业投资基金、快手集团联合领投，亦庄产投、顺禧基金、九智资本等跟投"
+    },
+    {
+      "id": 383,
+      "co": "Charta Health",
+      "recovered": [
+        "Bain Capital Ventures",
+        "SV Angel"
+      ],
+      "sourceText": "Bain Capital Ventures领投，Madrona、SV Angel、Refract Ventures、South Park Commons参投"
+    },
+    {
+      "id": 385,
+      "co": "NetBox Labs",
+      "recovered": [
+        "Salesforce Ventures"
+      ],
+      "sourceText": "NGP Capital领投，Sorenson Capital、Headline及Flybridge、Notable Capital、Mango Capital、Salesforce Ventures、Two Sigma Ventures、IBM等参投"
+    },
+    {
+      "id": 403,
+      "co": "虹信生物",
+      "recovered": [
+        "IDG资本",
+        "经纬创投",
+        "元生创投",
+        "华泰紫金",
+        "高瓴创投",
+        "腾讯"
+      ],
+      "sourceText": "IDG资本、高瓴创投、元生创投、恒晖科技、腾讯投资、经纬创投、华泰紫金投资"
+    },
+    {
+      "id": 406,
+      "co": "Abby Care",
+      "recovered": [
+        "Khosla Ventures",
+        "Sequoia Capital",
+        "Thrive Capital"
+      ],
+      "sourceText": "Sequoia Capital、Thrive Capital、Khosla Ventures、Varsha Rao等"
+    },
+    {
+      "id": 408,
+      "co": "Chai Discovery",
+      "recovered": [
+        "Dimension Capital",
+        "Thrive Capital",
+        "Menlo Ventures",
+        "SV Angel",
+        "OpenAI"
+      ],
+      "sourceText": "Menlo Ventures领投，Anthology Fund、OpenAI、Thrive Capital、DST Global、SV Angel、Dimension Capital等参投"
+    },
+    {
+      "id": 409,
+      "co": "Leal Therapeutics",
+      "recovered": [
+        "Alexandria Venture Investments",
+        "OrbiMed"
+      ],
+      "sourceText": "SV Health Investors旗下Dementia Discovery Fund（DDF）领投，OrbiMed、Newpath Partners、Chugai Venture Fund、Euclidean Capital、Alexandria Venture Investments、PhiFund Ventures跟投"
+    },
+    {
+      "id": 427,
+      "co": "AusperBio（浩博医药）",
+      "recovered": [
+        "启明创投",
+        "元生创投",
+        "鼎晖投资"
+      ],
+      "sourceText": "启明创投、汉康资本、鼎晖投资、元生创投、夏尔巴投资、元生资本等"
+    },
+    {
+      "id": 428,
+      "co": "Cognition",
+      "recovered": [
+        "Bain Capital Ventures",
+        "Founders Fund",
+        "Lux Capital",
+        "Neo",
+        "8VC"
+      ],
+      "sourceText": "Founders Fund领投，Lux Capital、8VC、Neo、Elad Gil、Definition、Swish VC、Bain Capital Ventures、D1 Capital、Hanabi Capital等跟投"
+    },
+    {
+      "id": 431,
+      "co": "Inspiren",
+      "recovered": [
+        "Insight Partners"
+      ],
+      "sourceText": "Insight Partners领投，Scale Venture Partners、Story Ventures、Avenir、Primary Venture Partners、Studio VC、Third Prime跟投"
+    },
+    {
+      "id": 432,
+      "co": "Thyme Care",
+      "recovered": [
+        "CVS Health Ventures",
+        "a16z"
+      ],
+      "sourceText": "CVS Health Ventures、Humana、Morgan Health、Town Hall Ventures、Frist Cressey Ventures、AlleyCorp、a16z、Memorial Hermann、Texas Oncology等"
+    },
+    {
+      "id": 464,
+      "co": "Expedition Therapeutics",
+      "recovered": [
+        "Sanofi Ventures",
+        "Novo Holdings",
+        "BVF Partners",
+        "Forbion",
+        "Sanofi"
+      ],
+      "sourceText": "Sofinnova Investments、Novo Holdings联席领投，Forbion、Dawn Biopharma（KKR）、Adage、Balyasny、Logos Capital、Sanofi Ventures及老股东BVF Partners、Venrock跟投"
+    },
+    {
+      "id": 465,
+      "co": "LangChain",
+      "recovered": [
+        "Sapphire Ventures",
+        "CapitalG"
+      ],
+      "sourceText": "IVP领投，Sequoia、Benchmark、Amplify、CapitalG、Sapphire Ventures跟投"
+    },
+    {
+      "id": 466,
+      "co": "NewLimit",
+      "recovered": [
+        "Dimension Capital",
+        "Kleiner Perkins"
+      ],
+      "sourceText": "Lilly Ventures领投，Duke Management、Section 32、Abstract Ventures、Boost VC及老股东Kleiner Perkins、Dimension Capital、Human Capital等跟投"
+    },
+    {
+      "id": 467,
+      "co": "OpenEvidence",
+      "recovered": [
+        "Kleiner Perkins",
+        "Thrive Capital",
+        "Coatue",
+        "红杉",
+        "GV"
+      ],
+      "sourceText": "GV领投，红杉资本、Kleiner Perkins、Blackstone、Thrive Capital、Coatue、Bond、Craft跟投"
+    },
+    {
+      "id": 468,
+      "co": "Soufflé Therapeutics",
+      "recovered": [
+        "Bessemer Venture Partners",
+        "Janus Henderson",
+        "Vida Ventures",
+        "Temasek",
+        "Invus"
+      ],
+      "sourceText": "Bessemer Venture Partners领投，AbbVie Ventures、Leaps by Bayer、Vida Ventures、Janus Henderson、Invus、Temasek等跟投"
+    },
+    {
+      "id": 469,
+      "co": "VitriVax",
+      "recovered": [
+        "RA Capital Management"
+      ],
+      "sourceText": "Adjuvant Capital、RA Capital Management联合领投"
+    },
+    {
+      "id": 488,
+      "co": "无问芯穹 Infinigence",
+      "recovered": [
+        "君联资本",
+        "达晨财智",
+        "联想创投",
+        "弘晖基金",
+        "洪泰基金"
+      ],
+      "sourceText": "珠海科技集团、孚腾资本（元创未来基金）领投，惠远资本、尚颀资本、弘晖基金跟投，洪泰基金、达晨财智、尚势资本、海棠基金、联想创投、君联资本、申万宏源、徐汇科创投、元智未来等追投"
+    },
+    {
+      "id": 489,
+      "co": "寻明生科（Aureka）",
+      "recovered": [
+        "启明创投",
+        "五源资本"
+      ],
+      "sourceText": "五源资本、启明创投联合领投，纽尔利资本持续加码，Agentic Ventures等跟投"
+    },
+    {
+      "id": 490,
+      "co": "Accipiter Bio",
+      "recovered": [
+        "Flying Fish Partners",
+        "Takeda"
+      ],
+      "sourceText": "Takeda、Flying Fish Partners联合领投，Columbus Venture Partners、Cercano Capital、Washington Research Foundation、Alexandria Investments、Pack Ventures、Argonautic Ventures跟投"
+    },
+    {
+      "id": 491,
+      "co": "Function Health",
+      "recovered": [
+        "Battery Ventures",
+        "Menlo Ventures",
+        "Samsung Next",
+        "a16z"
+      ],
+      "sourceText": "Redpoint Ventures领投，NFDG、a16z、Aglaé Ventures、Battery Ventures、FirstMark、Menlo Ventures、Samsung Next等跟投"
+    },
+    {
+      "id": 492,
+      "co": "Hippocratic AI",
+      "recovered": [
+        "General Catalyst",
+        "Kleiner Perkins",
+        "CapitalG",
+        "a16z"
+      ],
+      "sourceText": "Avenir Growth领投，CapitalG、General Catalyst、a16z、Kleiner Perkins、Premji Invest、UHS、WellSpan Health等跟投"
+    },
+    {
+      "id": 494,
+      "co": "T-Therapeutics",
+      "recovered": [
+        "F-Prime Capital",
+        "腾讯"
+      ],
+      "sourceText": "腾讯（Tencent）、BGF等新投资方及Sofinnova Partners、F-Prime Capital等现有主要股东（A轮累计扩至$9,100万）"
+    },
+    {
+      "id": 523,
+      "co": "安领科生物",
+      "recovered": [
+        "君联资本",
+        "五源资本",
+        "元生创投",
+        "美团龙珠",
+        "蓝驰创投"
+      ],
+      "sourceText": "君联资本、美团龙珠、蓝驰创投、元生创投、五源资本、龙磐投资、润璋创投、建发新兴投资、幂方健康基金"
+    },
+    {
+      "id": 524,
+      "co": "沃生生物",
+      "recovered": [
+        "启明创投"
+      ],
+      "sourceText": "启明创投领投"
+    },
+    {
+      "id": 525,
+      "co": "Chai Discovery",
+      "recovered": [
+        "General Catalyst",
+        "Thrive Capital",
+        "Menlo Ventures",
+        "Oak HC/FT",
+        "Dimension",
+        "OpenAI"
+      ],
+      "sourceText": "General Catalyst、Oak HC/FT领投，Thrive Capital、OpenAI、Dimension、Yosemite、Emerson Collective、Menlo Ventures等参投"
+    },
+    {
+      "id": 526,
+      "co": "Outset",
+      "recovered": [
+        "Y Combinator",
+        "8VC"
+      ],
+      "sourceText": "Radical Ventures领投，M12（微软旗下）、8VC、Y Combinator、Adverb Ventures参投"
+    },
+    {
+      "id": 550,
+      "co": "济煜医药",
+      "recovered": [
+        "国泰海通",
+        "锡创投"
+      ],
+      "sourceText": "国内大型保险直投基金、国泰君安创新投（国泰海通）、锡创投、联新资本、瑞力资本、光华梧桐等，控股股东济烨生物追加投入"
+    },
+    {
+      "id": 571,
+      "co": "Goodfire",
+      "recovered": [
+        "Lightspeed Venture Partners",
+        "Wing Venture Capital",
+        "Salesforce Ventures",
+        "Menlo Ventures",
+        "DFJ Growth",
+        "B Capital"
+      ],
+      "sourceText": "B Capital领投，Juniper Ventures、Lightspeed Venture Partners、Menlo Ventures、Salesforce Ventures、DFJ Growth、Wing Venture Capital、Eric Schmidt等跟投"
+    },
+    {
+      "id": 622,
+      "co": "寻明生科（Aureka）",
+      "recovered": [
+        "启明创投",
+        "五源资本",
+        "经纬创投",
+        "博远资本",
+        "红杉中国"
+      ],
+      "sourceText": "红杉中国领投，经纬创投、博远资本跟投，五源资本、启明创投、纽尔利资本等老股东加注"
+    },
+    {
+      "id": 623,
+      "co": "Abridge",
+      "recovered": [
+        "a16z"
+      ],
+      "sourceText": "a16z等现有股东追加"
+    },
+    {
+      "id": 624,
+      "co": "Aidoc",
+      "recovered": [
+        "Goldman Sachs Alternatives",
+        "General Catalyst",
+        "NVentures"
+      ],
+      "sourceText": "Goldman Sachs Alternatives领投，General Catalyst、SoftBank Vision Fund 2、NVentures跟投"
+    },
+    {
+      "id": 649,
+      "co": "墨芯 Moffett AI",
+      "recovered": [
+        "深创投"
+      ],
+      "sourceText": "深创投、岩山科技、大湾区共同家园、力鼎资本、蕴盛资本等，老股东凯旋创投、创享投资、盛景嘉成追加"
+    },
+    {
+      "id": 650,
+      "co": "暖芯迦",
+      "recovered": [
+        "君联资本",
+        "广发信德"
+      ],
+      "sourceText": "知名产业投资机构与君联资本联合领投，丰年资本超额追投，广发信德、财通资本跟投"
+    },
+    {
+      "id": 651,
+      "co": "无问芯穹 Infinigence",
+      "recovered": [
+        "君联资本"
+      ],
+      "sourceText": "杭州高新金投集团、惠远资本联合领投，国兴资本、秦淮数据、广发乾和、力合清瞳、中保投资、AEF NextGen、腾瑞资本、卡莱特、中信建投资本、宽德智能学习实验室等跟投，君联资本、上海国投孚腾、元智未来追加投资"
+    },
+    {
+      "id": 652,
+      "co": "Cognition",
+      "recovered": [
+        "General Catalyst",
+        "Founders Fund",
+        "Lux Capital",
+        "8VC"
+      ],
+      "sourceText": "Lux Capital、General Catalyst、8VC联合领投，Founders Fund、Ribbit Capital、Atreides Management、Elad Gil、137 Ventures、Alpha Wave Global等跟投"
+    },
+    {
+      "id": 654,
+      "co": "Isomorphic Labs",
+      "recovered": [
+        "Thrive Capital",
+        "Alphabet",
+        "CapitalG",
+        "GV"
+      ],
+      "sourceText": "Thrive Capital领投，Alphabet、GV、MGX、淡马锡、CapitalG、英国主权AI基金等跟投"
+    },
+    {
+      "id": 667,
+      "co": "凌川科技 TranStreams",
+      "recovered": [
+        "顺禧基金"
+      ],
+      "sourceText": "启赋资本领投，新国都、金浦投资、朝晖资本、百度风投、水木基金、北京科创基金、顺禧基金、九智资本等跟投"
+    },
+    {
+      "id": 669,
+      "co": "Mirendil",
+      "recovered": [
+        "Andreessen Horowitz",
+        "Kleiner Perkins"
+      ],
+      "sourceText": "Andreessen Horowitz（a16z）与Kleiner Perkins领投"
+    },
+    {
+      "id": 699,
+      "co": "潜界科技（LatentVerse）",
+      "recovered": [
+        "清流资本",
+        "高瓴创投"
+      ],
+      "sourceText": "高瓴创投、清流资本、英诺基金、智元、星动纪元"
+    },
+    {
+      "id": 715,
+      "co": "Cognition",
+      "recovered": [
+        "Andreessen Horowitz",
+        "General Catalyst",
+        "Kleiner Perkins",
+        "Founders Fund",
+        "T. Rowe Price",
+        "Lightspeed",
+        "Greylock",
+        "Accel",
+        "8VC"
+      ],
+      "sourceText": "Andreessen Horowitz、Accel领投，Founders Fund、General Catalyst、Avenir、Benchmark、Kleiner Perkins、Greylock、Lightspeed、T. Rowe Price、Lux、8VC等跟投"
+    },
+    {
+      "id": 716,
+      "co": "OpenEvidence",
+      "recovered": [
+        "Andreessen Horowitz"
+      ],
+      "sourceText": "Andreessen Horowitz（a16z）、Byers Capital领投，多家医院系统跟投"
+    },
+    {
+      "id": 717,
+      "co": "Polyphron",
+      "recovered": [
+        "Quiet Capital",
+        "Gradient"
+      ],
+      "sourceText": "Quiet Capital领投，Gradient、Haystack、Compound跟投"
+    }
+  ],
+  "reclassified": [
+    {
+      "id": 14,
+      "from": "Pre-IPO递表",
+      "to": "ipo/filed/HK"
+    },
+    {
+      "id": 15,
+      "from": "Pre-IPO递表",
+      "to": "ipo/filed/HK"
+    }
+  ],
+  "imported": [
+    {
+      "file": "bd-cn.json",
+      "id": 821,
+      "co": "信达生物制药集团",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-01-02"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 822,
+      "co": "晶泰控股有限公司（Ailux Biologics）",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-01-10"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 823,
+      "co": "北京天诺健成医药科技有限公司（诺诚健华/康诺亚合资）",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-01-20"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 824,
+      "co": "江苏恒瑞医药股份有限公司",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-03-25"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 825,
+      "co": "Earendil Labs（华深智药/Helixon关联）",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-04-17"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 826,
+      "co": "TCTM Kids IT Education Inc.（脑机接口无形资产）",
+      "eventType": "ma",
+      "eventSubtype": "asset_acquisition",
+      "date": "2025-04-01"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 827,
+      "co": "三生制药股份有限公司",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-05-19"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 828,
+      "co": "石药集团有限公司",
+      "eventType": "ma",
+      "eventSubtype": "option_license",
+      "date": "2025-06-13"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 829,
+      "co": "荣昌生物制药（烟台）股份有限公司",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-06-26"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 830,
+      "co": "江苏恒瑞医药股份有限公司",
+      "eventType": "ma",
+      "eventSubtype": "option_license",
+      "date": "2025-07-28"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 831,
+      "co": "晶泰控股有限公司",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-08-07"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 832,
+      "co": "Argo Biopharmaceutical Co., Ltd.（舶望制药）",
+      "eventType": "ma",
+      "eventSubtype": "option_license",
+      "date": "2025-09-03"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 833,
+      "co": "迈威（上海）生物科技股份有限公司",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-09-17"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 834,
+      "co": "达闼机器人股份有限公司",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-09-22"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 835,
+      "co": "翰森制药集团有限公司",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-10-17"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 836,
+      "co": "信达生物制药集团",
+      "eventType": "ma",
+      "eventSubtype": "option_license",
+      "date": "2025-10-22"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 837,
+      "co": "英矽智能（Insilico Medicine）",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-12-12"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 838,
+      "co": "智元创新（上海）科技股份有限公司",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-12-05"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 839,
+      "co": "Earendil Labs（华深智药/Helixon关联）",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-01-05"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 840,
+      "co": "信达生物制药集团",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-02-08"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 841,
+      "co": "药明合联生物技术有限公司",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-02-27"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 842,
+      "co": "德琪医药有限公司",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-03-04"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 843,
+      "co": "中国生物制药有限公司（正大天晴）",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-03-04"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 844,
+      "co": "英矽智能（Insilico Medicine）",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-03-29"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 845,
+      "co": "上海复星医药（集团）股份有限公司",
+      "eventType": "ma",
+      "eventSubtype": "option_license",
+      "date": "2026-05-13"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 846,
+      "co": "云顶新耀医药科技有限公司",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-06-16"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 847,
+      "co": "SciBrunch Therapeutics Co., Ltd.",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-09-28"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 848,
+      "co": "江苏恒瑞医药股份有限公司",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-09-29"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 849,
+      "co": "翰森制药集团有限公司",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-10-19"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 850,
+      "co": "荣昌生物制药（烟台）股份有限公司",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-11-09"
+    },
+    {
+      "file": "bd-cn.json",
+      "id": 851,
+      "co": "苏州瑞博生物技术股份有限公司及Ribocure Pharmaceuticals AB",
+      "eventType": "ma",
+      "eventSubtype": "option_license",
+      "date": "2026-12-10"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 852,
+      "co": "Insilico Medicine",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-01-10"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 853,
+      "co": "Scorpion Therapeutics",
+      "eventType": "ma",
+      "eventSubtype": "asset_acquisition",
+      "date": "2025-01-13"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 854,
+      "co": "Simcere Zaiming",
+      "eventType": "ma",
+      "eventSubtype": "option_license",
+      "date": "2025-01-13"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 855,
+      "co": "Stoke Therapeutics",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-02-18"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 856,
+      "co": "Zealand Pharma",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-03-12"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 857,
+      "co": "Dren Bio / Dren-0201",
+      "eventType": "ma",
+      "eventSubtype": "asset_acquisition",
+      "date": "2025-03-20"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 858,
+      "co": "The United Bio-Technology (Hengqin) / United Laboratories",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-03-24"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 859,
+      "co": "BioNTech",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-06-02"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 860,
+      "co": "Hansoh Pharmaceutical",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-06-02"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 861,
+      "co": "Chongqing Genrix Biopharmaceutical",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-06-04"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 862,
+      "co": "Camurus",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-06-03"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 863,
+      "co": "23andMe consumer genetics and research assets",
+      "eventType": "ma",
+      "eventSubtype": "asset_acquisition",
+      "date": "2025-05-19"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 864,
+      "co": "CSPC Pharmaceutical Group",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-07-01"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 865,
+      "co": "Gilgamesh Pharmaceuticals",
+      "eventType": "ma",
+      "eventSubtype": "asset_acquisition",
+      "date": "2025-08-25"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 866,
+      "co": "Cyclerion Therapeutics",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-09-19"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 867,
+      "co": "InnoCare Pharma",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-10-08"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 868,
+      "co": "BFLY Operations / Butterfly Network",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-11-17"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 869,
+      "co": "MeiraGTx",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-11-10"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 870,
+      "co": "YaoPharma / Fosun Pharma",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-12-09"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 871,
+      "co": "Jacobio Pharmaceuticals",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2025-12-21"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 872,
+      "co": "RemeGen",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-01-12"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 873,
+      "co": "SciNeuro Pharmaceuticals",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-01-12"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 874,
+      "co": "Insilico Medicine",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-01-22"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 875,
+      "co": "CSPC Pharmaceutical Group",
+      "eventType": "ma",
+      "eventSubtype": "option_license",
+      "date": "2026-01-30"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 876,
+      "co": "Frontier Biotechnologies",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-02-16"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 877,
+      "co": "Innovent Biologics",
+      "eventType": "ma",
+      "eventSubtype": "option_license",
+      "date": "2026-05-28"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 878,
+      "co": "Hanmi Pharm",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-06-01"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 879,
+      "co": "Laekna",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-06-09"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 880,
+      "co": "DiagnosTear Technologies",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-05-12"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 881,
+      "co": "Dizal Pharmaceutical",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-07-14"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 882,
+      "co": "Alphamab Oncology",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-08-03"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 883,
+      "co": "Kira Pharmaceuticals",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-07-16"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 884,
+      "co": "Haisco Pharmaceutical Group",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-08-25"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 885,
+      "co": "GC Biopharma and Hanmi Pharm",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-10-29"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 886,
+      "co": "Biohaven",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-10-08"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 887,
+      "co": "Starna Therapeutics",
+      "eventType": "ma",
+      "eventSubtype": "option_license",
+      "date": "2026-11-18"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 888,
+      "co": "AC Immune",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-12-10"
+    },
+    {
+      "file": "bd-global.json",
+      "id": 889,
+      "co": "Corellia AI / Champions Oncology",
+      "eventType": "ma",
+      "eventSubtype": "pipeline_license",
+      "date": "2026-12-21"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 890,
+      "co": "苏州赛分科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-01-10"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 891,
+      "co": "汕头市超声仪器研究所股份有限公司（超研股份）",
+      "eventType": "ipo",
+      "date": "2025-01-22"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 892,
+      "co": "江苏汉邦科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-05-16"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 893,
+      "co": "山东威高血液净化制品股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-05-19"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 894,
+      "co": "技源集团股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-07-23"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 895,
+      "co": "上海建发致新医疗科技集团股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-09-25"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 896,
+      "co": "广州必贝特医药股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-10-28"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 897,
+      "co": "武汉禾元生物科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-10-28"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 898,
+      "co": "丹娜（天津）生物科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-11-03"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 899,
+      "co": "百奥赛图（北京）医药科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-12-10"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 900,
+      "co": "宁波健信超导科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-12-24"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 901,
+      "co": "脑动极光医疗科技有限公司",
+      "eventType": "ipo",
+      "date": "2025-01-08"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 902,
+      "co": "维昇药业（VISEN Pharmaceuticals）",
+      "eventType": "ipo",
+      "date": "2025-03-21"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 903,
+      "co": "映恩生物（Duality Biotherapeutics）",
+      "eventType": "ipo",
+      "date": "2025-04-15"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 904,
+      "co": "江苏恒瑞医药股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-05-23"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 905,
+      "co": "Mirxes Holding Company Limited",
+      "eventType": "ipo",
+      "date": "2025-05-23"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 906,
+      "co": "派格生物医药（杭州）股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-05-27"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 907,
+      "co": "药捷安康（南京）科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-06-23"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 908,
+      "co": "泰德医药（浙江）股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-06-30"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 909,
+      "co": "拨康视云制药有限公司",
+      "eventType": "ipo",
+      "date": "2025-07-03"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 910,
+      "co": "北京极智嘉科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-07-09"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 911,
+      "co": "南京维立志博生物科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-07-25"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 912,
+      "co": "江苏中慧元通生物科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-08-11"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 913,
+      "co": "广州银诺医药集团股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-08-15"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 914,
+      "co": "健康160国际有限公司",
+      "eventType": "ipo",
+      "date": "2025-09-17"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 915,
+      "co": "劲方医药科技（上海）股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-09-19"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 916,
+      "co": "轩竹生物科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-10-15"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 917,
+      "co": "北京云迹科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-10-16"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 918,
+      "co": "福建海西新药创制股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-10-20"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 919,
+      "co": "滴普科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-10-28"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 920,
+      "co": "苏州旺山旺水生物医药股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-11-06"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 921,
+      "co": "宝济药业股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-12-10"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 922,
+      "co": "华芢生物科技（青岛）股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-12-22"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 923,
+      "co": "翰思艾泰生物医药科技（武汉）股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-12-23"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 924,
+      "co": "英矽智能（Insilico Medicine）",
+      "eventType": "ipo",
+      "date": "2025-12-30"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 925,
+      "co": "卧安机器人（深圳）股份有限公司",
+      "eventType": "ipo",
+      "date": "2025-12-30"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 926,
+      "co": "江苏爱舍伦医疗科技集团股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-01-21"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 927,
+      "co": "深圳北芯生命科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-02-05"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 928,
+      "co": "苏州爱得科技发展股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-02-10"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 929,
+      "co": "浙江海圣医疗器械股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-02-12"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 930,
+      "co": "普昂（杭州）医疗科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-03-27"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 931,
+      "co": "广州科莱瑞迪医疗器材股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-06-29"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 932,
+      "co": "珠海泰诺麦博制药股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-07-21"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 933,
+      "co": "宇树科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-08-19"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 934,
+      "co": "海南百迈科医疗科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-09-09"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 935,
+      "co": "苏州信诺维医药科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-09-16"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 936,
+      "co": "常州百瑞吉生物医药股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-09-24"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 937,
+      "co": "南通联亚药业股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-10-15"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 938,
+      "co": "北京天广实生物技术股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-12-03"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 939,
+      "co": "深圳市精锋医疗科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-01-08"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 940,
+      "co": "苏州瑞博生物技术股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-01-09"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 941,
+      "co": "北京智谱华章科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-01-08"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 942,
+      "co": "上海稀宇科技有限公司（MiniMax）",
+      "eventType": "ipo",
+      "date": "2026-01-09"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 943,
+      "co": "卓正医疗控股有限公司",
+      "eventType": "ipo",
+      "date": "2026-02-06"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 944,
+      "co": "杭州德适生物科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-03-30"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 945,
+      "co": "广东华沿机器人股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-03-30"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 946,
+      "co": "南京埃斯顿自动化股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-03-09"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 947,
+      "co": "凯乐士科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-03-24"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 948,
+      "co": "迈威（上海）生物科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-04-28"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 949,
+      "co": "北京天星医疗股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-05-05"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 950,
+      "co": "可孚医疗科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-05-06"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 951,
+      "co": "深圳乐动机器人股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-05-11"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 952,
+      "co": "南京英派药业股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-05-13"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 953,
+      "co": "剂泰科技（北京）股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-05-13"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 954,
+      "co": "浙江翼菲智能科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-05-18"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 955,
+      "co": "丹诺医药（苏州）股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-05-22"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 956,
+      "co": "天辰生物医药（苏州）股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-06-05"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 957,
+      "co": "华健未来（成都）科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-06-23"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 958,
+      "co": "陕西麦科奥特医药科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-06-24"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 959,
+      "co": "上海仙工智能科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-06-24"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 960,
+      "co": "礼邦医药（江苏）股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-06-29"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 961,
+      "co": "广东真健康医疗科技开发股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-06-30"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 962,
+      "co": "江西生物制品研究所股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-06-30"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 963,
+      "co": "北京同仁堂医养投资股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-07-07"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 964,
+      "co": "珞石（山东）机器人集团股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-07-09"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 965,
+      "co": "梅卡曼德（雄安）机器人科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-09-01"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 966,
+      "co": "深圳麦科田生物医疗技术股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-09-07"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 967,
+      "co": "优地机器人（无锡）股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-09-09"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 968,
+      "co": "星环信息科技（上海）股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-09-21"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 969,
+      "co": "四川新荷花中药饮片股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-11-11"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 970,
+      "co": "北京先通国际医药科技股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-11-24"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 971,
+      "co": "保济元和TCM有限公司",
+      "eventType": "ipo",
+      "date": "2026-12-16"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 972,
+      "co": "博睿康技术（上海）股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-06-11"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "id": 973,
+      "co": "合肥优艾智合机器人股份有限公司",
+      "eventType": "ipo",
+      "date": "2026-12-21"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 974,
+      "co": "Ascentage Pharma Group International",
+      "eventType": "ipo",
+      "date": "2025-01-24"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 975,
+      "co": "Maze Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2025-01-31"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 976,
+      "co": "Beta Bionics, Inc.",
+      "eventType": "ipo",
+      "date": "2025-01-30"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 977,
+      "co": "Sionna Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2025-02-07"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 978,
+      "co": "Aardvark Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2025-02-13"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 979,
+      "co": "Anbio Biotechnology",
+      "eventType": "ipo",
+      "date": "2025-02-18"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 980,
+      "co": "Micropolis Holding Company",
+      "eventType": "ipo",
+      "date": "2025-03-06"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 981,
+      "co": "Kestra Medical Technologies, Ltd.",
+      "eventType": "ipo",
+      "date": "2025-03-06"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 982,
+      "co": "CoreWeave, Inc.",
+      "eventType": "ipo",
+      "date": "2025-03-27"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 983,
+      "co": "Cuprina Holdings (Cayman) Limited",
+      "eventType": "ipo",
+      "date": "2025-04-10"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 984,
+      "co": "Apimeds Pharmaceuticals US, Inc.",
+      "eventType": "ipo",
+      "date": "2025-05-08"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 985,
+      "co": "Hinge Health, Inc.",
+      "eventType": "ipo",
+      "date": "2025-05-21"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 986,
+      "co": "Omada Health, Inc.",
+      "eventType": "ipo",
+      "date": "2025-06-05"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 987,
+      "co": "Caris Life Sciences, Inc.",
+      "eventType": "ipo",
+      "date": "2025-06-17"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 988,
+      "co": "Jyong Biotech Ltd.",
+      "eventType": "ipo",
+      "date": "2025-06-17"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 989,
+      "co": "CapsoVision, Inc.",
+      "eventType": "ipo",
+      "date": "2025-07-02"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 990,
+      "co": "WhiteFiber, Inc.",
+      "eventType": "ipo",
+      "date": "2025-08-06"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 991,
+      "co": "Heartflow, Inc.",
+      "eventType": "ipo",
+      "date": "2025-08-07"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 992,
+      "co": "Nasus Pharma Ltd.",
+      "eventType": "ipo",
+      "date": "2025-08-13"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 993,
+      "co": "Curanex Pharmaceuticals Inc.",
+      "eventType": "ipo",
+      "date": "2025-08-26"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 994,
+      "co": "Picard Medical, Inc.",
+      "eventType": "ipo",
+      "date": "2025-08-29"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 995,
+      "co": "LB Pharmaceuticals Inc.",
+      "eventType": "ipo",
+      "date": "2025-09-10"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 996,
+      "co": "MapLight Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2025-10-27"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 997,
+      "co": "BillionToOne, Inc.",
+      "eventType": "ipo",
+      "date": "2025-11-06"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 998,
+      "co": "Evommune, Inc.",
+      "eventType": "ipo",
+      "date": "2025-11-06"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 999,
+      "co": "Medline, Inc.",
+      "eventType": "ipo",
+      "date": "2025-12-16"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1000,
+      "co": "Aktis Oncology, Inc.",
+      "eventType": "ipo",
+      "date": "2026-01-08"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1001,
+      "co": "Veradermics, Inc.",
+      "eventType": "ipo",
+      "date": "2026-02-04"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1002,
+      "co": "Eikon Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2026-02-04"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1003,
+      "co": "SpyGlass Pharma, Inc.",
+      "eventType": "ipo",
+      "date": "2026-02-06"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1004,
+      "co": "AgomAb Therapeutics NV",
+      "eventType": "ipo",
+      "date": "2026-02-06"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1005,
+      "co": "Generate Biomedicines, Inc.",
+      "eventType": "ipo",
+      "date": "2026-02-26"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1006,
+      "co": "MiniMed Group, Inc.",
+      "eventType": "ipo",
+      "date": "2026-03-05"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1007,
+      "co": "Swarmer, Inc.",
+      "eventType": "ipo",
+      "date": "2026-03-17"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1008,
+      "co": "Alamar Biosciences, Inc.",
+      "eventType": "ipo",
+      "date": "2026-04-17"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1009,
+      "co": "Kailera Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2026-04-17"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1010,
+      "co": "Avalyn Pharma Inc.",
+      "eventType": "ipo",
+      "date": "2026-04-30"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1011,
+      "co": "Hemab Therapeutics Holdings",
+      "eventType": "ipo",
+      "date": "2026-04-30"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1012,
+      "co": "Seaport Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2026-05-01"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1013,
+      "co": "Odyssey Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2026-05-08"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1014,
+      "co": "Mobia Medical, Inc.",
+      "eventType": "ipo",
+      "date": "2026-05-08"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1015,
+      "co": "GMR Solutions, Inc.",
+      "eventType": "ipo",
+      "date": "2026-05-13"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1016,
+      "co": "Exyn Technologies, Inc.",
+      "eventType": "ipo",
+      "date": "2026-05-14"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1017,
+      "co": "Parabilis Medicines, Inc.",
+      "eventType": "ipo",
+      "date": "2026-06-10"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1018,
+      "co": "Kardigan, Inc.",
+      "eventType": "ipo",
+      "date": "2026-06-18"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1019,
+      "co": "Scribe Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2026-07-24"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1020,
+      "co": "Apnimed, Inc.",
+      "eventType": "ipo",
+      "date": "2026-07-31"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1021,
+      "co": "Attovia Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2026-08-05"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1022,
+      "co": "Braveheart Bio, Inc.",
+      "eventType": "ipo",
+      "date": "2026-08-06"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1023,
+      "co": "Latigo Biotherapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2026-08-06"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1024,
+      "co": "BlossomHill Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2026-08-07"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1025,
+      "co": "Vogenx, Inc.",
+      "eventType": "ipo",
+      "date": "2026-08-12"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1026,
+      "co": "Electra Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2026-09-18"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1027,
+      "co": "ADARx Pharmaceuticals, Inc.",
+      "eventType": "ipo",
+      "date": "2026-09-24"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1028,
+      "co": "TRex Bio, Inc.",
+      "eventType": "ipo",
+      "date": "2026-10-09"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1029,
+      "co": "Retension Pharmaceuticals, Inc.",
+      "eventType": "ipo",
+      "date": "2026-10-09"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1030,
+      "co": "Iambic Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2026-10-15"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1031,
+      "co": "City Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2026-10-16"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1032,
+      "co": "Lycia Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2026-10-23"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1033,
+      "co": "Aspen Neuroscience, Inc.",
+      "eventType": "ipo",
+      "date": "2026-10-30"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1034,
+      "co": "Bambusa Therapeutics, Inc.",
+      "eventType": "ipo",
+      "date": "2026-10-30"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1035,
+      "co": "Windward Bio Group",
+      "eventType": "ipo",
+      "date": "2026-11-12"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1036,
+      "co": "vVardis Holding",
+      "eventType": "ipo",
+      "date": "2026-11-13"
+    },
+    {
+      "file": "ipo-us.json",
+      "id": 1037,
+      "co": "Anthropic PBC",
+      "eventType": "ipo",
+      "date": "2026-11-18"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1038,
+      "co": "普米斯生物技术（珠海）有限公司（Biotheus）",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-02-03"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1039,
+      "co": "澎立生物医药技术（上海）股份有限公司",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-02-08"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1040,
+      "co": "南岳生物制药有限公司",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-03-26"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1041,
+      "co": "上海四维医学科技有限公司",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-05-10"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1042,
+      "co": "Liverpool ChiroChem (LCC) Technologies Limited",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-06-12"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1043,
+      "co": "Ucare Inc.",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-06-30"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1044,
+      "co": "杭州福斯特药业有限公司",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-07-04"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1045,
+      "co": "礼新医药有限公司（LaNova Medicines）",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-07-15"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1046,
+      "co": "绿谷（上海）医药科技有限公司",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-12-15"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1047,
+      "co": "杭州赫吉亚生物医药有限公司（Hygieia）",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-01-13"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1048,
+      "co": "山东威高普瑞医药包装有限公司",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-01-05"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1049,
+      "co": "博科国信（武汉）科技有限公司",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-02-05"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1050,
+      "co": "脉得智能科技（无锡）有限公司",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-04-14"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1051,
+      "co": "上海开普勒机器人有限公司",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-05-19"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1052,
+      "co": "勃林格殷格翰生物药业（中国）有限公司",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-09-23"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1053,
+      "co": "厦门北洋瑞恒智慧健康有限公司",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-10-08"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1054,
+      "co": "苏州浦合医药科技有限公司",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-12-21"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "id": 1055,
+      "co": "重庆祉瑞康养产业有限公司",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-12-02"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1056,
+      "co": "Intra-Cellular Therapies",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-01-13"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1057,
+      "co": "IDRx",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-01-13"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1058,
+      "co": "Anthos Therapeutics",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-02-11"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1059,
+      "co": "Chimerix",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-03-05"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1060,
+      "co": "Regulus Therapeutics",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-04-30"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1061,
+      "co": "Inozyme Pharma",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-05-16"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1062,
+      "co": "Blueprint Medicines",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-06-02"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1063,
+      "co": "Capstan Therapeutics",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-06-30"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1064,
+      "co": "Verve Therapeutics",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-06-17"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1065,
+      "co": "Verona Pharma",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-07-09"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1066,
+      "co": "89bio",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-09-18"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1067,
+      "co": "Metsera",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-11-07"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1068,
+      "co": "Cidara Therapeutics",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-11-14"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1069,
+      "co": "Avidity Biosciences",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-10-26"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1070,
+      "co": "Akero Therapeutics",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-10-09"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1071,
+      "co": "Ventyx Biosciences",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-01-07"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1072,
+      "co": "Terns Pharmaceuticals",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-03-25"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1073,
+      "co": "Apogee Therapeutics",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-06-22"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1074,
+      "co": "Rhythm Pharmaceuticals",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-12-15"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1075,
+      "co": "Moveworks",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-03-10"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1076,
+      "co": "Weights & Biases",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-03-04"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1077,
+      "co": "Windsurf",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-07-14"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1078,
+      "co": "Sana",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-09-16"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1079,
+      "co": "Fin",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-06-15"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1080,
+      "co": "Hugging Face",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-09-03"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1081,
+      "co": "Monolith AI",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-10-06"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1082,
+      "co": "Inari Medical",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-01-06"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1083,
+      "co": "Accolade",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-01-08"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1084,
+      "co": "Iodine Software",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-07-23"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1085,
+      "co": "Pathway Medical",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-08-07"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1086,
+      "co": "Hologic",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-10-21"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1087,
+      "co": "Exact Sciences",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-11-20"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1088,
+      "co": "Intelerad",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-11-20"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1089,
+      "co": "Penumbra",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-01-15"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1090,
+      "co": "Photoneo",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-03-03"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1091,
+      "co": "EpiSci",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-02-06"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1092,
+      "co": "Vayu Robotics",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-08-18"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1093,
+      "co": "Mentee Robotics",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2026-01-05"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1094,
+      "co": "Agility Robotics",
+      "eventType": "ma",
+      "eventSubtype": "merger",
+      "date": "2026-06-24"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1095,
+      "co": "Evoke Neuroscience",
+      "eventType": "ma",
+      "eventSubtype": "company_acquisition",
+      "date": "2025-04-30"
+    },
+    {
+      "file": "ma-company-us.json",
+      "id": 1096,
+      "co": "Cortigent",
+      "eventType": "ma",
+      "eventSubtype": "merger",
+      "date": "2026-07-01"
+    }
+  ],
+  "normalizedCompanyConsideration": [
+    {
+      "file": "ma-company-us.json",
+      "co": "IDRx",
+      "fixedUSDm": 1000,
+      "announcedTotalUSDm": 1150
+    },
+    {
+      "file": "ma-company-us.json",
+      "co": "Anthos Therapeutics",
+      "fixedUSDm": 925,
+      "announcedTotalUSDm": 3100
+    },
+    {
+      "file": "ma-company-us.json",
+      "co": "Regulus Therapeutics",
+      "fixedUSDm": 800,
+      "announcedTotalUSDm": 1700
+    },
+    {
+      "file": "ma-company-us.json",
+      "co": "Blueprint Medicines",
+      "fixedUSDm": 9100,
+      "announcedTotalUSDm": 9500
+    },
+    {
+      "file": "ma-company-us.json",
+      "co": "Verve Therapeutics",
+      "fixedUSDm": 1000,
+      "announcedTotalUSDm": 1300
+    },
+    {
+      "file": "ma-company-us.json",
+      "co": "89bio",
+      "fixedUSDm": 2400,
+      "announcedTotalUSDm": 3500
+    },
+    {
+      "file": "ma-company-us.json",
+      "co": "Akero Therapeutics",
+      "fixedUSDm": 4700,
+      "announcedTotalUSDm": 5200
+    },
+    {
+      "file": "ma-company-us.json",
+      "co": "Rhythm Pharmaceuticals",
+      "fixedUSDm": 10100,
+      "announcedTotalUSDm": 11200
+    },
+    {
+      "file": "ma-company-us.json",
+      "co": "Evoke Neuroscience",
+      "fixedUSDm": 6,
+      "announcedTotalUSDm": 6.5
+    }
+  ],
+  "skippedCandidates": [
+    {
+      "file": "bd-cn.json",
+      "co": "SanegeneBio（圣因生物）",
+      "date": "2026-02-02",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-cn.json",
+      "co": "德琪医药有限公司",
+      "date": "2026-06-22",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-cn.json",
+      "co": "中国生物制药有限公司（礼新医药/北京泰德）",
+      "date": "2026-11-04",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-cn.json",
+      "co": "昂心生物有限公司",
+      "date": "2026-11-13",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-global.json",
+      "co": "Innovent Biologics",
+      "date": "2025-01-02",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-global.json",
+      "co": "Beroni Group",
+      "date": "2025-03-10",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-global.json",
+      "co": "3SBio",
+      "date": "2025-05-19",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-global.json",
+      "co": "Hengrui Pharma",
+      "date": "2025-07-28",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-global.json",
+      "co": "Mabwell Bioscience",
+      "date": "2025-09-17",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-global.json",
+      "co": "Replicate Bioscience",
+      "date": "2025-08-28",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-global.json",
+      "co": "Innovent Biologics",
+      "date": "2025-10-22",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-global.json",
+      "co": "AimedBio",
+      "date": "2025-10-16",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-global.json",
+      "co": "Insilico Medicine",
+      "date": "2025-12-12",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-global.json",
+      "co": "Nimbus Therapeutics",
+      "date": "2026-01-06",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-global.json",
+      "co": "CTTQ Pharma / Sino Biopharmaceutical",
+      "date": "2026-03-04",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-global.json",
+      "co": "Insilico Medicine",
+      "date": "2026-03-29",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "bd-global.json",
+      "co": "dorsaVi",
+      "date": "2026-06-10",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "co": "云知声智能科技股份有限公司",
+      "date": "2025-06-30",
+      "reason": "independent-theme-qa-excluded"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "co": "明略科技",
+      "date": "2025-11-03",
+      "reason": "independent-theme-qa-excluded"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "co": "北京五一视界数字孪生科技股份有限公司",
+      "date": "2025-12-30",
+      "reason": "independent-theme-qa-excluded"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "co": "山东极视角科技股份有限公司",
+      "date": "2026-03-30",
+      "reason": "independent-theme-qa-excluded"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "co": "深圳市兆威机电股份有限公司",
+      "date": "2026-03-09",
+      "reason": "independent-theme-qa-excluded"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "co": "Manycore Tech Inc.（群核科技）",
+      "date": "2026-04-17",
+      "reason": "independent-theme-qa-excluded"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "co": "北京深演智能科技股份有限公司",
+      "date": "2026-05-27",
+      "reason": "independent-theme-qa-excluded"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "co": "北京中科闻歌科技股份有限公司",
+      "date": "2026-06-26",
+      "reason": "independent-theme-qa-excluded"
+    },
+    {
+      "file": "ipo-cn-hk.json",
+      "co": "强脑科技（BrainCo）",
+      "date": "2026-01-12",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "ipo-us.json",
+      "co": "Metsera, Inc.",
+      "date": "2025-01-31",
+      "reason": "semantic-duplicate"
+    },
+    {
+      "file": "ipo-us.json",
+      "co": "Lianhe Sowell International Group Ltd",
+      "date": "2025-04-03",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "ipo-us.json",
+      "co": "AIRO Group Holdings, Inc.",
+      "date": "2025-06-13",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "co": "浙江康源医疗器械有限公司（通过三家目标控股公司间接收购）",
+      "date": "2025-04-28",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "co": "北京中科加禾智能科技有限公司",
+      "date": "2026-07-21",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "ma-company-cn.json",
+      "co": "普联软件股份有限公司",
+      "date": "2026-07-29",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "ma-company-us.json",
+      "co": "Altair Engineering",
+      "date": "2025-03-26",
+      "reason": "verification-not-high"
+    },
+    {
+      "file": "ma-company-us.json",
+      "co": "Dotmatics",
+      "date": "2025-07-01",
+      "reason": "verification-not-high"
+    }
+  ],
+  "warnings": [
+    "d60 与 d668 的 Gero 记录需保留人工复核标记；本次仅清除 d60 的未来历史轮次和未披露正金额，不擅自删除主记录。"
+  ],
+  "after": {
+    "deals": 1069,
+    "financing": 790,
+    "ipo": 151,
+    "ma": 128,
+    "emptyInvestorArrays": 317
+  }
+}

@@ -1,0 +1,1727 @@
+[
+  {
+    "co": "Monolith AI",
+    "mkt": "US",
+    "date": "2025-10-06",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "AI4S",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "CoreWeave",
+    "inv": [],
+    "investors": "CoreWeave跨境收购英国Monolith AI",
+    "progress": "CoreWeave同意收购将AI/机器学习用于复杂物理和工程问题的Monolith AI。",
+    "links": [
+      {
+        "label": "CoreWeave 2025-10-06",
+        "url": "https://www.coreweave.com/news/coreweave-to-acquire-monolith-expanding-ai-cloud-platform-into-industrial-innovation"
+      }
+    ],
+    "hist": [],
+    "dir": "泛科学智能",
+    "id": 1081,
+    "eventKey": "ma:monolithai:2025-10-06:definitiveagreement::coreweave",
+    "financingCandidates": []
+  },
+  {
+    "co": "Inari Medical",
+    "mkt": "US",
+    "date": "2025-01-06",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "大健康",
+    "amt": "approximately $4.9 billion",
+    "amtUSDm": 4900,
+    "status": "announced",
+    "counterparty": "Stryker",
+    "considerationUSDm": 4900,
+    "cashUSDm": 4900,
+    "inv": [],
+    "investors": "Stryker现金收购Inari全部股份",
+    "progress": "Stryker以每股80美元现金收购Inari，完全稀释股权价值约49亿美元。",
+    "links": [
+      {
+        "label": "Stryker 2025-01-06",
+        "url": "https://www.stryker.com/us/en/about/news/2025/stryker-announces-definitive-agreement-to-acquire-inari-medical-inc.html"
+      }
+    ],
+    "hist": [],
+    "id": 1082,
+    "eventKey": "ma:inarimedical:2025-01-06:definitiveagreement::stryker",
+    "financingCandidates": []
+  },
+  {
+    "co": "Accolade",
+    "mkt": "US",
+    "date": "2025-01-08",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "大健康",
+    "amt": "approximately $621 million",
+    "amtUSDm": 621,
+    "status": "announced",
+    "counterparty": "Transcarent",
+    "considerationUSDm": 621,
+    "cashUSDm": 621,
+    "inv": [],
+    "investors": "Transcarent现金收购Accolade",
+    "progress": "Transcarent以每股7.03美元现金收购Accolade，股权价值约6.21亿美元。",
+    "links": [
+      {
+        "label": "Transcarent 2025-01-08",
+        "url": "https://transcarent.com/press-releases/transcarent-to-acquire-accolade"
+      }
+    ],
+    "hist": [],
+    "id": 1083,
+    "eventKey": "ma:accolade:2025-01-08:definitiveagreement::transcarent",
+    "financingCandidates": []
+  },
+  {
+    "co": "Iodine Software",
+    "mkt": "US",
+    "date": "2025-07-23",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "Physical AI",
+    "amt": "$1.25 billion enterprise value",
+    "amtUSDm": 1250,
+    "status": "announced",
+    "counterparty": "Waystar",
+    "considerationUSDm": 1250,
+    "inv": [],
+    "investors": "Waystar收购Advent International等股东持有的100% Iodine",
+    "progress": "Waystar以12.5亿美元企业价值收购医疗支付临床智能软件公司Iodine。",
+    "links": [
+      {
+        "label": "Waystar 2025-07-23",
+        "url": "https://www.waystar.com/news/waystar-to-acquire-iodine-software-accelerating-the-ai-powered-transformation-of-healthcare-payments/"
+      }
+    ],
+    "hist": [],
+    "id": 1084,
+    "eventKey": "ma:iodinesoftware:2025-07-23:definitiveagreement::waystar",
+    "financingCandidates": []
+  },
+  {
+    "co": "Pathway Medical",
+    "mkt": "US",
+    "date": "2025-08-07",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "acquisition completed",
+    "theme": "Physical AI",
+    "amt": "$63 million",
+    "amtUSDm": 63,
+    "status": "completed",
+    "counterparty": "Doximity",
+    "considerationUSDm": 63,
+    "inv": [],
+    "investors": "Doximity收购加拿大医疗AI公司Pathway",
+    "progress": "Doximity以6300万美元完成收购Pathway Medical，将临床参考AI团队和数据集并入其AI套件。",
+    "links": [
+      {
+        "label": "Doximity 2025-08-07",
+        "url": "https://investors.doximity.com/news/news-details/2025/Doximity-Acquires-Pathway-a-Leader-in-AI-Clinical-Reference"
+      }
+    ],
+    "hist": [],
+    "id": 1085,
+    "eventKey": "ma:pathwaymedical:2025-08-07:acquisitioncompleted::doximity",
+    "financingCandidates": []
+  },
+  {
+    "co": "Hologic",
+    "mkt": "US",
+    "date": "2025-10-21",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "大健康",
+    "amt": "enterprise value up to $18.3 billion",
+    "amtUSDm": 18300,
+    "status": "announced",
+    "counterparty": "Blackstone and TPG",
+    "considerationUSDm": 18300,
+    "potentialTotalUSDm": 18300,
+    "inv": [],
+    "investors": "Blackstone与TPG基金收购；ADIA和GIC为少数共同投资方",
+    "progress": "Blackstone和TPG以每股76美元现金加最高3美元CVR收购Hologic，企业价值最高183亿美元。",
+    "links": [
+      {
+        "label": "Hologic 2025-10-21",
+        "url": "https://www.hologic.com/about/press-release/hologic-be-acquired-blackstone-and-tpg-79-share"
+      }
+    ],
+    "hist": [],
+    "id": 1086,
+    "eventKey": "ma:hologic:2025-10-21:definitiveagreement::blackstoneandtpg",
+    "financingCandidates": []
+  },
+  {
+    "co": "Exact Sciences",
+    "mkt": "US",
+    "date": "2025-11-20",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "大健康",
+    "amt": "approximately $21 billion equity value",
+    "amtUSDm": 21000,
+    "status": "announced",
+    "counterparty": "Abbott",
+    "considerationUSDm": 21000,
+    "cashUSDm": 21000,
+    "inv": [],
+    "investors": "Abbott现金收购Exact Sciences",
+    "progress": "Abbott以每股105美元、约210亿美元股权价值收购癌症筛查与精准诊断公司Exact Sciences。",
+    "links": [
+      {
+        "label": "Abbott SEC公告2025-11-20",
+        "url": "https://www.abbottinvestor.com/node/37631/html"
+      }
+    ],
+    "hist": [],
+    "id": 1087,
+    "eventKey": "ma:exactsciences:2025-11-20:definitiveagreement::abbott",
+    "financingCandidates": [
+      {
+        "id": 333,
+        "co": "Science Corp.",
+        "date": "2025-04-14",
+        "round": "Series B",
+        "amt": "$104 million",
+        "amtUSDm": 104,
+        "investors": "由Khosla Ventures领投，其他投资者未在报道中完整披露。",
+        "progress": "由Neuralink联合创始人Max Hodak创办的脑技术公司，专注人脑相关神经接口技术；本轮完成超过1亿美元的Series B融资。",
+        "links": [
+          {
+            "label": "Bloomberg 2025-04-14",
+            "url": "https://www.bloomberg.com/news/articles/2025-04-14/neuralink-rival-science-corp-raises-104-million-led-by-khosla"
+          },
+          {
+            "label": "SetterVC 2025-04-14",
+            "url": "https://settervc.com/company/science-theraeutic-devices"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-07",
+            "round": "Series A",
+            "amt": "$47.3 million",
+            "amtUSDm": 47.3,
+            "investors": "Serafund领投，Protocol Labs、Avalanche VC、Artis Ventures等参与",
+            "url": "https://www.caplight.com/company/science-therapeutic-devices"
+          },
+          {
+            "date": "2022-11",
+            "round": "Series B",
+            "amt": "$113 million",
+            "amtUSDm": 113,
+            "investors": "投资方未完整披露",
+            "url": "https://www.caplight.com/company/science-therapeutic-devices"
+          }
+        ]
+      },
+      {
+        "id": 601,
+        "co": "Science Corp",
+        "date": "2026-03-05",
+        "round": "Series C",
+        "amt": "$230M",
+        "amtUSDm": 230,
+        "investors": "本轮全部由现有股东参与，包括Khosla Ventures、Lightspeed Venture Partners、Y Combinator、IQT、Quiet Capital等。",
+        "progress": "美国神经工程公司，PRIMA为视网膜下植入式脑机接口，用于晚期干性年龄相关性黄斑变性等致盲眼病，临床已显示可恢复部分功能性中心视力。本轮2.3亿美元用于PRIMA欧洲商业化、扩展视网膜疾病临床试验，并推进其他管线与制造基础设施。",
+        "links": [
+          {
+            "label": "Science Corporation 2026-03-05",
+            "url": "https://science.xyz/news/series-c/"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-07",
+            "round": "Series A",
+            "amt": "$47.3M",
+            "amtUSDm": 47.3,
+            "investors": "Artis Ventures、Olive Capital、PL Capital、Rsquared、The Longevity Fund",
+            "url": "https://forgeglobal.com/science-corporation_stock/"
+          },
+          {
+            "date": "2022-11",
+            "round": "Series B",
+            "amt": "$113M",
+            "amtUSDm": 113,
+            "investors": "Khosla Ventures、Artis Ventures、Conversion Capital、Y Combinator、In-Q-Tel、Quiet Capital、Lightspeed Venture Partners等",
+            "url": "https://www.caplight.dev/company/science-therapeutic-devices"
+          },
+          {
+            "date": "2025-04",
+            "round": "可转换票据（Convertible Note）",
+            "amt": "$104M",
+            "amtUSDm": 104,
+            "investors": "Khosla Ventures领投，Unbound Ventures等参投",
+            "url": "https://profiles.crustdata.com/company/science-1049298"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "Intelerad",
+    "mkt": "US",
+    "date": "2025-11-20",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "大健康",
+    "amt": "approximately $2.3 billion",
+    "amtUSDm": 2300,
+    "status": "completed",
+    "counterparty": "GE HealthCare",
+    "considerationUSDm": 2300,
+    "cashUSDm": 2300,
+    "inv": [],
+    "investors": "GE HealthCare收购医疗影像云软件公司Intelerad",
+    "progress": "GE HealthCare以约23亿美元收购Intelerad，2026年3月18日完成。",
+    "links": [
+      {
+        "label": "GE HealthCare 2025-11-20",
+        "url": "https://www.gehealthcare.com/en-us/about/newsroom/press-releases/ge-healthcare-to-acquire-intelerad-advancing-cloud-enabled-enterprise-imaging-across-care-settings"
+      },
+      {
+        "label": "GE HealthCare完成公告2026-03-18",
+        "url": "https://www.gehealthcare.com/en-us/about/newsroom/press-releases/ge-healthcare-completes-intelerad-acquisition-accelerating-shift-to-cloud-first-enterprise-solutions-to-deliver-precision-care"
+      }
+    ],
+    "hist": [],
+    "id": 1088,
+    "eventKey": "ma:intelerad:2025-11-20:definitiveagreement::gehealthcare",
+    "financingCandidates": []
+  },
+  {
+    "co": "Penumbra",
+    "mkt": "US",
+    "date": "2026-01-15",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "definitive agreement",
+    "theme": "大健康",
+    "amt": "approximately $14.5 billion enterprise value",
+    "amtUSDm": 14500,
+    "status": "announced",
+    "counterparty": "Boston Scientific",
+    "considerationUSDm": 14500,
+    "inv": [],
+    "investors": "Boston Scientific以现金和股票组合收购Penumbra",
+    "progress": "Boston Scientific以每股374美元现金和股票收购Penumbra，企业价值约145亿美元。",
+    "links": [
+      {
+        "label": "Penumbra/Boston Scientific 2026-01-15",
+        "url": "https://www.penumbrainc.com/press-releases/boston-scientific-announces-agreement-to-acquire-penumbra-inc/"
+      }
+    ],
+    "hist": [],
+    "id": 1089,
+    "eventKey": "ma:penumbra:2026-01-15:definitiveagreement::bostonscientific",
+    "financingCandidates": []
+  },
+  {
+    "co": "Photoneo",
+    "mkt": "US",
+    "date": "2025-03-03",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "acquisition completed",
+    "theme": "具身智能",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "completed",
+    "counterparty": "Zebra Technologies",
+    "inv": [],
+    "investors": "美国Zebra跨境收购斯洛伐克3D机器视觉公司Photoneo",
+    "progress": "Zebra完成Photoneo收购，扩展机器人3D视觉和智能自动化能力。",
+    "links": [
+      {
+        "label": "Zebra完成公告2025-03-03",
+        "url": "https://investors.zebra.com/news-and-events/news/news-details/2025/Zebra-Technologies-Completes-Acquisition-of-Photoneo/"
+      }
+    ],
+    "hist": [],
+    "id": 1090,
+    "eventKey": "ma:photoneo:2025-03-03:acquisitioncompleted::zebratechnologies",
+    "financingCandidates": []
+  },
+  {
+    "co": "EpiSci",
+    "mkt": "US",
+    "date": "2025-02-06",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "acquisition completed",
+    "theme": "具身智能",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "completed",
+    "counterparty": "Applied Intuition",
+    "inv": [],
+    "investors": "Applied Intuition收购自主系统软件公司EpiSci",
+    "progress": "Applied Intuition收购EpiSys Science，将战术AI自主软件纳入其多域自主系统业务。",
+    "links": [
+      {
+        "label": "Applied Intuition 2025-02-06",
+        "url": "https://www.appliedintuition.com/ja/press-releases/applied-intuition-acquires-episci"
+      }
+    ],
+    "hist": [],
+    "id": 1091,
+    "eventKey": "ma:episci:2025-02-06:acquisitioncompleted::appliedintuition",
+    "financingCandidates": []
+  },
+  {
+    "co": "Vayu Robotics",
+    "mkt": "US",
+    "date": "2025-08-18",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "acquisition completed",
+    "theme": "具身智能",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "completed",
+    "counterparty": "Serve Robotics",
+    "inv": [],
+    "investors": "Serve Robotics收购Vayu Robotics",
+    "progress": "Serve收购Vayu，将AI基础模型和仿真能力用于末端配送机器人自主导航。",
+    "links": [
+      {
+        "label": "Serve Robotics 2025-08-18",
+        "url": "https://investors.serverobotics.com/news-releases/news-release-details/serve-robotics-acquires-vayu-robotics-pioneer-ai-foundation"
+      }
+    ],
+    "hist": [],
+    "id": 1092,
+    "eventKey": "ma:vayurobotics:2025-08-18:acquisitioncompleted::serverobotics",
+    "financingCandidates": []
+  },
+  {
+    "co": "Mentee Robotics",
+    "mkt": "US",
+    "date": "2026-01-05",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "share purchase agreement",
+    "theme": "具身智能",
+    "amt": "$900 million",
+    "amtUSDm": 900,
+    "status": "completed",
+    "counterparty": "Mobileye",
+    "considerationUSDm": 900,
+    "cashUSDm": 612,
+    "stockUSDm": 288,
+    "inv": [],
+    "investors": "美国上市Mobileye跨境收购以色列Mentee Robotics",
+    "progress": "Mobileye于2026年2月3日完成Mentee Robotics全部股权收购，总对价9亿美元，其中约6.12亿美元现金，其余为Mobileye股票。",
+    "links": [
+      {
+        "label": "Mobileye SEC 8-K 2026-02-03",
+        "url": "https://ir.mobileye.com/static-files/4763ce55-d7a5-4174-bc1c-a38300dd9117"
+      },
+      {
+        "label": "Mobileye财报收购附注2026-10-29",
+        "url": "http://archive.fast-edgar.com/20261029/APBY522D8M2272Z2222A2MZZ9RKNZ2S23282/R19.htm"
+      }
+    ],
+    "hist": [],
+    "id": 1093,
+    "eventKey": "ma:menteerobotics:2026-01-05:sharepurchaseagreement::mobileye",
+    "financingCandidates": []
+  },
+  {
+    "co": "Agility Robotics",
+    "mkt": "US",
+    "date": "2026-06-24",
+    "eventType": "ma",
+    "eventSubtype": "merger",
+    "round": "SPAC business combination",
+    "theme": "具身智能",
+    "amt": "未披露（总对价未披露；$2.5 billion pre-money equity value）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Churchill Capital Corp XI",
+    "inv": [],
+    "investors": "Agility Robotics与Churchill Capital Corp XI合并上市",
+    "progress": "Agility与Churchill XI签署业务合并协议，披露25亿美元交易前股权价值及预计总收益；该估值不冒充并购总对价。",
+    "links": [
+      {
+        "label": "Agility Robotics 2026-06-24",
+        "url": "https://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi"
+      },
+      {
+        "label": "Agility股东批准进展2026-11-02",
+        "url": "https://www.agilityrobotics.com/content/churchill-capital-corp-xi-shareholders-approve-business-combination-with-agility-robotics"
+      }
+    ],
+    "hist": [],
+    "id": 1094,
+    "eventKey": "ma:agilityrobotics:2026-06-24:spacbusinesscombination::churchillcapitalcorpxi",
+    "financingCandidates": [
+      {
+        "id": 379,
+        "co": "Agility Robotics",
+        "date": "2025-06-25",
+        "round": "Series C-3",
+        "amt": "$400M",
+        "amtUSDm": 400,
+        "investors": "由Humanoid Global与NVIDIA等参与投资",
+        "progress": "人形机器人Digit的开发商，面向物流仓储与制造场景；2025年6月25日完成Series C-3，融资$4亿（Forge/Yahoo口径投后约$21.2亿；公司后续委托书口径约$19.85亿）。",
+        "links": [
+          {
+            "label": "Forge（Agility融资记录）",
+            "url": "https://forgeglobal.com/agility-robotics_ipo/"
+          },
+          {
+            "label": "Yahoo Finance（AGRO.PVT）",
+            "url": "https://beta.finance.yahoo.com/quote/AGRO.PVT/"
+          },
+          {
+            "label": "Dealroom News（引WSJ）",
+            "url": "https://dealroom.co/news/135750-agility-robotics-to-go-public-via-2-5bn-spac-merger/"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2016-10",
+            "round": "种子轮",
+            "amt": "$792,000",
+            "amtUSDm": 0.792,
+            "investors": "The Robotics Hub领投",
+            "url": "https://www.caplight.com/company/agilityrobotics"
+          },
+          {
+            "date": "2018-03",
+            "round": "Series A",
+            "amt": "$8 million",
+            "amtUSDm": 8,
+            "investors": "Playground Global领投，Sony Innovation Fund、The Robotics Hub等参与",
+            "url": "https://www.caplight.com/company/agilityrobotics"
+          },
+          {
+            "date": "2020-10",
+            "round": "风险投资轮",
+            "amt": "$20 million",
+            "amtUSDm": 20,
+            "investors": "DCVC与Playground Global领投，Sony Innovation Fund、Safar Partners、MFV Partners、TDK Ventures等参与",
+            "url": "https://www.caplight.com/company/agilityrobotics"
+          },
+          {
+            "date": "2022-04",
+            "round": "Series B",
+            "amt": "$150 million",
+            "amtUSDm": 150,
+            "investors": "DCVC与Playground Global领投，Sony Innovation Fund、Safar Partners、MFV Partners、TDK Ventures等参与",
+            "url": "https://www.caplight.com/company/agilityrobotics"
+          },
+          {
+            "date": "2024-11",
+            "round": "战略投资（Series C-1）",
+            "amt": "未披露",
+            "investors": "Schaeffler（舍弗勒）少数股权投资",
+            "url": "https://www.agilityrobotics.com/content/agility-robotics-announces-strategic-investment-and-agreement-with-motion-technology-company-schaeffler-group"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "Evoke Neuroscience",
+    "mkt": "US",
+    "date": "2025-04-30",
+    "eventType": "ma",
+    "eventSubtype": "company_acquisition",
+    "round": "securities purchase agreement",
+    "theme": "脑机接口",
+    "amt": "up to $6.5 million",
+    "amtUSDm": 6.5,
+    "status": "completed",
+    "counterparty": "Firefly Neuroscience",
+    "considerationUSDm": 6.5,
+    "cashUSDm": 3,
+    "stockUSDm": 3,
+    "milestoneUSDm": 0.5,
+    "potentialTotalUSDm": 6.5,
+    "inv": [],
+    "investors": "Firefly Neuroscience现金、股票及 earn-out 收购Evoke全部股份",
+    "progress": "Firefly收购Evoke全部已发行股份，现金300万美元、股票300万美元，另有最高50万美元earn-out股票。",
+    "links": [
+      {
+        "label": "Firefly Neuroscience SEC 8-K 2025-05-02",
+        "url": "https://www.sec.gov/Archives/edgar/data/803578/000143774925014384/wavd20250502_8k.htm"
+      }
+    ],
+    "hist": [],
+    "id": 1095,
+    "eventKey": "ma:evokeneuroscience:2025-04-30:securitiespurchaseagreement::fireflyneuroscience",
+    "financingCandidates": [
+      {
+        "id": 333,
+        "co": "Science Corp.",
+        "date": "2025-04-14",
+        "round": "Series B",
+        "amt": "$104 million",
+        "amtUSDm": 104,
+        "investors": "由Khosla Ventures领投，其他投资者未在报道中完整披露。",
+        "progress": "由Neuralink联合创始人Max Hodak创办的脑技术公司，专注人脑相关神经接口技术；本轮完成超过1亿美元的Series B融资。",
+        "links": [
+          {
+            "label": "Bloomberg 2025-04-14",
+            "url": "https://www.bloomberg.com/news/articles/2025-04-14/neuralink-rival-science-corp-raises-104-million-led-by-khosla"
+          },
+          {
+            "label": "SetterVC 2025-04-14",
+            "url": "https://settervc.com/company/science-theraeutic-devices"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-07",
+            "round": "Series A",
+            "amt": "$47.3 million",
+            "amtUSDm": 47.3,
+            "investors": "Serafund领投，Protocol Labs、Avalanche VC、Artis Ventures等参与",
+            "url": "https://www.caplight.com/company/science-therapeutic-devices"
+          },
+          {
+            "date": "2022-11",
+            "round": "Series B",
+            "amt": "$113 million",
+            "amtUSDm": 113,
+            "investors": "投资方未完整披露",
+            "url": "https://www.caplight.com/company/science-therapeutic-devices"
+          }
+        ]
+      },
+      {
+        "id": 601,
+        "co": "Science Corp",
+        "date": "2026-03-05",
+        "round": "Series C",
+        "amt": "$230M",
+        "amtUSDm": 230,
+        "investors": "本轮全部由现有股东参与，包括Khosla Ventures、Lightspeed Venture Partners、Y Combinator、IQT、Quiet Capital等。",
+        "progress": "美国神经工程公司，PRIMA为视网膜下植入式脑机接口，用于晚期干性年龄相关性黄斑变性等致盲眼病，临床已显示可恢复部分功能性中心视力。本轮2.3亿美元用于PRIMA欧洲商业化、扩展视网膜疾病临床试验，并推进其他管线与制造基础设施。",
+        "links": [
+          {
+            "label": "Science Corporation 2026-03-05",
+            "url": "https://science.xyz/news/series-c/"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-07",
+            "round": "Series A",
+            "amt": "$47.3M",
+            "amtUSDm": 47.3,
+            "investors": "Artis Ventures、Olive Capital、PL Capital、Rsquared、The Longevity Fund",
+            "url": "https://forgeglobal.com/science-corporation_stock/"
+          },
+          {
+            "date": "2022-11",
+            "round": "Series B",
+            "amt": "$113M",
+            "amtUSDm": 113,
+            "investors": "Khosla Ventures、Artis Ventures、Conversion Capital、Y Combinator、In-Q-Tel、Quiet Capital、Lightspeed Venture Partners等",
+            "url": "https://www.caplight.dev/company/science-therapeutic-devices"
+          },
+          {
+            "date": "2025-04",
+            "round": "可转换票据（Convertible Note）",
+            "amt": "$104M",
+            "amtUSDm": 104,
+            "investors": "Khosla Ventures领投，Unbound Ventures等参投",
+            "url": "https://profiles.crustdata.com/company/science-1049298"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "Cortigent",
+    "mkt": "US",
+    "date": "2026-07-01",
+    "eventType": "ma",
+    "eventSubtype": "merger",
+    "round": "merger agreement",
+    "theme": "脑机接口",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "ClearOne",
+    "inv": [],
+    "investors": "ClearOne与Vivani Medical子公司Cortigent合并",
+    "progress": "Cortigent将并入ClearOne成为全资子公司，合并后拟更名Cortigent Neurotech；截至12月17日仍待完成。",
+    "links": [
+      {
+        "label": "ClearOne进展公告2026-12-17",
+        "url": "http://archive.fast-edgar.com/20261217/AN22B22CZ222D9Z2222G2ZYXLBACOS22T282/ex991_1.htm"
+      },
+      {
+        "label": "合并文件2026-11-23",
+        "url": "http://archive.fast-edgar.com/20261124/A82BG22CZ222L2Z2222M2MYWLACPZS22T282/"
+      }
+    ],
+    "hist": [],
+    "id": 1096,
+    "eventKey": "ma:cortigent:2026-07-01:mergeragreement::clearone",
+    "financingCandidates": []
+  },
+  {
+    "co": "信达生物制药集团",
+    "mkt": "CN",
+    "date": "2025-01-02",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "8,000万美元首付款",
+    "amtUSDm": 80,
+    "status": "announced",
+    "counterparty": "Roche",
+    "targetAsset": "IBI3009（DLL3 ADC）",
+    "upfrontUSDm": 80,
+    "milestoneUSDm": 1000,
+    "potentialTotalUSDm": 1080,
+    "royalties": "按净销售额支付分级特许权使用费，比例未披露",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；Roche获得全球独家开发、生产和商业化权利",
+    "progress": "双方共同推进早期开发，之后由Roche接手全面开发。",
+    "links": [
+      {
+        "label": "信达生物2024年度业绩公告（2025年）",
+        "url": "https://investor.innoventbio.com/media/1306/annual-results-announcement-for-the-year-ended-31-december-2024.pdf"
+      }
+    ],
+    "hist": [],
+    "id": 821,
+    "eventKey": "ma:信达生物制药集团:2025-01-02:license-out:ibi3009(dll3adc):roche",
+    "financingCandidates": []
+  },
+  {
+    "co": "晶泰控股有限公司（Ailux Biologics）",
+    "mkt": "CN",
+    "date": "2025-01-10",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "平台非独家许可",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "UCB",
+    "targetAsset": "XtalFold™大分子药物发现AI平台",
+    "royalties": "未披露",
+    "inv": [],
+    "investors": "非股权融资；软件平台商业授权",
+    "progress": "UCB获得XtalFold平台用于大分子药物发现和工程化设计的非独家使用许可，财务条款未披露。",
+    "links": [
+      {
+        "label": "晶泰科技公司新闻稿，2025-01-10",
+        "url": "https://en.xtalpi.com/xtalpi-partners-with-ucb-to-accelerate-next-gen-biologic-development-via-ai-powered-xtalfold-platform/"
+      },
+      {
+        "label": "中国证券网，2025-01-13",
+        "url": "https://www.cei.cn/defaultsite/s/article/2025/01/13/4b4ff607-94262437-0194-5d319cf6-57c1_2025.html"
+      }
+    ],
+    "hist": [],
+    "id": 822,
+    "eventKey": "ma:晶泰控股有限公司(ailuxbiologics):2025-01-10:平台非独家许可:xtalfoldtm大分子药物发现ai平台:ucb",
+    "financingCandidates": []
+  },
+  {
+    "co": "北京天诺健成医药科技有限公司（诺诚健华/康诺亚合资）",
+    "mkt": "CN",
+    "date": "2025-01-20",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "首期及近期付款合计1,750万美元（未拆分）",
+    "amtUSDm": 17.5,
+    "status": "announced",
+    "counterparty": "Prolium Bioscience Inc.",
+    "targetAsset": "ICP-B02 / CM355（CD20×CD3双特异性抗体）",
+    "milestoneUSDm": 502.5,
+    "potentialTotalUSDm": 520,
+    "royalties": "未来产品净销售额的分层特许权使用费，比例未披露",
+    "territories": [
+      "全球非肿瘤领域",
+      "除亚洲以外的全球肿瘤领域"
+    ],
+    "inv": [],
+    "investors": "北京诺诚健华和成都康诺亚各拥有50%权利并平分合作收益",
+    "progress": "首期及近期付款合并披露，未强行拆为upfront和nearTerm。",
+    "links": [
+      {
+        "label": "诺诚健华港交所公告，2025-01-20",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0120/2025012000917_c.pdf"
+      }
+    ],
+    "hist": [],
+    "id": 823,
+    "eventKey": "ma:北京天诺健成医药科技有限公司(诺诚健华康诺亚合资):2025-01-20:license-out:icpb02cm355(cd20×cd3双特异性抗体):proliumbioscience",
+    "financingCandidates": []
+  },
+  {
+    "co": "江苏恒瑞医药股份有限公司",
+    "mkt": "CN",
+    "date": "2025-03-25",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "2亿美元首付款",
+    "amtUSDm": 200,
+    "status": "announced",
+    "counterparty": "Merck & Co.（默沙东）",
+    "targetAsset": "HRS-5346及Lp(a)口服小分子项目",
+    "upfrontUSDm": 200,
+    "milestoneUSDm": 1770,
+    "potentialTotalUSDm": 1970,
+    "royalties": "产品获批后按HRS-5346净销售额支付销售提成，比例未披露",
+    "territories": [
+      "全球（不含大中华区）"
+    ],
+    "inv": [],
+    "investors": "非股权融资；默沙东获得独家开发、生产和商业化权利",
+    "progress": "公告时预计2025Q2交割，须满足HSR等惯常条件。",
+    "links": [
+      {
+        "label": "恒瑞医药公司新闻稿，2025-03-26",
+        "url": "https://www.hengrui.com/media/detail-743.html"
+      }
+    ],
+    "hist": [],
+    "id": 824,
+    "eventKey": "ma:江苏恒瑞医药股份有限公司:2025-03-25:license-out:hrs5346及lp(a)口服小分子项目:merck&co(默沙东)",
+    "financingCandidates": []
+  },
+  {
+    "co": "Earendil Labs（华深智药/Helixon关联）",
+    "mkt": "CN/US",
+    "date": "2025-04-17",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "1.75亿美元确定付款（1.25亿美元首付款+5,000万美元近期付款）",
+    "amtUSDm": 175,
+    "status": "announced",
+    "counterparty": "Sanofi",
+    "targetAsset": "HXN-1002与HXN-1003双特异性抗体",
+    "upfrontUSDm": 125,
+    "nearTermUSDm": 50,
+    "potentialTotalUSDm": 1845,
+    "royalties": "高个位数至低双位数分级特许权使用费",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；Sanofi获得两款AI平台发现抗体的全球独家权利",
+    "progress": "另有5,000万美元近期付款；披露的17.2亿美元开发及商业里程碑包包含该近期款，故milestoneUSDm不另填，避免重复计算。",
+    "links": [
+      {
+        "label": "Fierce Biotech，2025-04-17",
+        "url": "https://www.fiercebiotech.com/biotech/sanofi-pens-18b-deal-2-bispecific-antibodies-aimed-autoimmune-immunology"
+      },
+      {
+        "label": "研发客转载公司新闻稿，2025-04-19",
+        "url": "https://pharmadj.com/ssr/article/1913585210329456641"
+      }
+    ],
+    "hist": [],
+    "id": 825,
+    "eventKey": "ma:earendillabs(华深智药helixon关联):2025-04-17:license-out:hxn1002与hxn1003双特异性抗体:sanofi",
+    "financingCandidates": [
+      {
+        "id": 42,
+        "co": "Earendil Labs",
+        "date": "2026-03-20",
+        "round": "股权融资",
+        "amt": "$7.87亿",
+        "amtUSDm": 787,
+        "investors": "公开披露未完整",
+        "progress": "AI驱动生物药发现开发（蛋白语言模型进化人源抗体）；2025-04与赛诺菲达成自免/肠炎双抗全球独家授权；2026年最大单笔生物融资之一",
+        "links": [
+          {
+            "label": "PR Newswire 2026-03-20（英文源建议浏览器打开）",
+            "url": "https://www.prnewswire.com/news-releases/earendil-labs-announces-787-million-in-financing-to-scale-ai-driven-biologics-discovery-and-development-302719748.html"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-10",
+            "round": "天使轮",
+            "amt": "千万级美元",
+            "investors": "襄禾资本、高瓴创投、清智资本等",
+            "amtUSDm": 10,
+            "url": "https://m.lieyunpro.com/archives/478501"
+          },
+          {
+            "date": "2022-06",
+            "round": "A轮",
+            "amt": "近¥5亿",
+            "investors": "五源资本领投，高榕资本、Neumann Capital及天使轮股东襄禾资本、高瓴创投、清智资本跟投",
+            "amtUSDm": 69.4,
+            "url": "https://36kr.com/newsflashes/1795613174235399"
+          },
+          {
+            "date": "2026-03",
+            "round": "B轮（私募配售）",
+            "amt": "$7.87亿",
+            "investors": "Dimension Capital、DST Global、渶策资本、Luminous Ventures、Miracle Capital、赛诺菲及Biotech Development Fund（高瓴与辉瑞发起）等",
+            "amtUSDm": 787,
+            "url": "https://www.prnewswire.com/news-releases/earendil-labs-announces-787-million-in-financing-to-scale-ai-driven-biologics-discovery-and-development-302719748.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "TCTM Kids IT Education Inc.（脑机接口无形资产）",
+    "mkt": "CN/US",
+    "date": "2025-04-01",
+    "eventType": "ma",
+    "eventSubtype": "asset_acquisition",
+    "round": "无形资产收购",
+    "theme": "脑机接口",
+    "amt": "1,085万美元股票对价",
+    "amtUSDm": 10.85,
+    "status": "announced",
+    "counterparty": "Jeethen International Co., Limited",
+    "targetAsset": "脑机接口核心算法及相关软硬件系统",
+    "considerationUSDm": 10.85,
+    "stockUSDm": 10.85,
+    "royalties": "不适用（无形资产收购）",
+    "listingMarket": "US",
+    "exchange": "NASDAQ",
+    "ticker": "TCTM",
+    "inv": [],
+    "investors": "以135,625,000股A类普通股支付，非现金首付款交易",
+    "progress": "4月1日签署无形资产购买协议，4月7日公告；标的是资产而非公司股权。",
+    "links": [
+      {
+        "label": "TCTM公告附件（SEC档案镜像），2025-04-07",
+        "url": "https://content-archive.fast-edgar.com/20250407/A3BZA22C8W2272Z222292WZZIGVBZ2Y2NL72/tm2511412d2_ex99-1.htm"
+      }
+    ],
+    "hist": [],
+    "id": 826,
+    "eventKey": "ma:tctmkidsiteducationinc(脑机接口无形资产):2025-04-01:无形资产收购:脑机接口核心算法及相关软硬件系统:jeetheninternationalco",
+    "financingCandidates": []
+  },
+  {
+    "co": "三生制药股份有限公司",
+    "mkt": "CN",
+    "date": "2025-05-19",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "12.5亿美元首付款",
+    "amtUSDm": 1250,
+    "status": "completed",
+    "counterparty": "Pfizer Inc.",
+    "targetAsset": "SSGJ-707（PD-1/VEGF双特异性抗体）",
+    "upfrontUSDm": 1250,
+    "milestoneUSDm": 4800,
+    "potentialTotalUSDm": 6050,
+    "royalties": "分级双位数销售特许权使用费",
+    "territories": [
+      "全球（不含中国）"
+    ],
+    "inv": [],
+    "investors": "许可之外另有股权认购安排；主金额仅列许可首付款",
+    "progress": "5月19日签署，7月24日完成反垄断相关交割；另有中国营销权选择权。",
+    "links": [
+      {
+        "label": "Pfizer公司新闻稿，2025-05-19",
+        "url": "https://www.pfizer.com/news/press-release/press-release-detail/pfizer-enters-exclusive-licensing-agreement-3sbio"
+      },
+      {
+        "label": "Cooley交易说明，2025-07-24",
+        "url": "https://www.cooley.com/news/coverage/2025/2025-07-24-cooley-represents-3sbio-on-antitrust-aspects-of-its-exclusive-licensing-agreement-with-pfizer"
+      }
+    ],
+    "hist": [],
+    "id": 827,
+    "eventKey": "ma:三生制药股份有限公司:2025-05-19:license-out:ssgj707(pd1vegf双特异性抗体):pfizer",
+    "financingCandidates": []
+  },
+  {
+    "co": "石药集团有限公司",
+    "mkt": "CN",
+    "date": "2025-06-13",
+    "eventType": "ma",
+    "eventSubtype": "option_license",
+    "round": "AI研发合作附独家许可选择权",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "1.1亿美元预付款",
+    "amtUSDm": 110,
+    "status": "announced",
+    "counterparty": "AstraZeneca",
+    "targetAsset": "多个靶点的临床前口服候选药物（含免疫疾病小分子）",
+    "upfrontUSDm": 110,
+    "milestoneUSDm": 5220,
+    "potentialTotalUSDm": 5330,
+    "royalties": "按产品年净销售额支付潜在个位数销售提成",
+    "territories": [
+      "全球（选择权行权后）"
+    ],
+    "inv": [],
+    "investors": "非股权融资；石药以AI引擎开展发现，阿斯利康取得独家授权选择权",
+    "progress": "研发里程碑最高16.2亿美元、销售里程碑最高36亿美元，合计52.2亿美元。",
+    "links": [
+      {
+        "label": "AstraZeneca公司新闻稿，2025-06-13",
+        "url": "https://www.astrazeneca.com/media-centre/press-releases/2025/astrazeneca-enters-into-collaboration-with-cspc.html"
+      },
+      {
+        "label": "中国证券网，2025-06-13",
+        "url": "https://www.cnstock.com/commonDetail/453843"
+      }
+    ],
+    "hist": [],
+    "id": 828,
+    "eventKey": "ma:石药集团有限公司:2025-06-13:ai研发合作附独家许可选择权:多个靶点的临床前口服候选药物(含免疫疾病小分子):astrazeneca",
+    "financingCandidates": []
+  },
+  {
+    "co": "荣昌生物制药（烟台）股份有限公司",
+    "mkt": "CN",
+    "date": "2025-06-26",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out + 认股权证",
+    "theme": "生物科技",
+    "amt": "4,500万美元现金首付款",
+    "amtUSDm": 45,
+    "status": "announced",
+    "counterparty": "Vor Bio",
+    "targetAsset": "泰它西普（Telitacicept）",
+    "upfrontUSDm": 45,
+    "milestoneUSDm": 4105,
+    "potentialTotalUSDm": 4230,
+    "royalties": "高个位数至双位数销售提成",
+    "territories": [
+      "全球（不含大中华区）"
+    ],
+    "inv": [],
+    "investors": "另获价值8,000万美元Vor Bio认股权证；未计作现金首付款",
+    "progress": "4,500万美元现金首付、8,000万美元认股权证和最高41.05亿美元里程碑构成披露总对价42.3亿美元。",
+    "links": [
+      {
+        "label": "荣昌生物网站转载交易解读，2025-06-30",
+        "url": "https://www.remegen.com/index.php?v=show&cid=40&id=9707"
+      },
+      {
+        "label": "证券时报，2025-06-26",
+        "url": "https://egs.stcn.com/news/detail/2071499.html"
+      }
+    ],
+    "hist": [],
+    "id": 829,
+    "eventKey": "ma:荣昌生物制药(烟台)股份有限公司:2025-06-26:license-out+认股权证:泰它西普(telitacicept):vorbio",
+    "financingCandidates": []
+  },
+  {
+    "co": "江苏恒瑞医药股份有限公司",
+    "mkt": "CN",
+    "date": "2025-07-28",
+    "eventType": "ma",
+    "eventSubtype": "option_license",
+    "round": "License-out + 11项选择权",
+    "theme": "生物科技",
+    "amt": "5亿美元首付款",
+    "amtUSDm": 500,
+    "status": "announced",
+    "counterparty": "GSK",
+    "targetAsset": "HRS-9821（PDE3/4抑制剂）及最多11个额外项目",
+    "upfrontUSDm": 500,
+    "milestoneUSDm": 12000,
+    "potentialTotalUSDm": 12500,
+    "royalties": "未披露",
+    "territories": [
+      "HRS-9821：全球（不含中国大陆、香港、澳门和台湾）",
+      "其余11项：GSK在I期后行使选择权，具体以项目协议为准"
+    ],
+    "inv": [],
+    "investors": "非股权融资；HRS-9821许可与11项选择权为一揽子交易",
+    "progress": "GSK新闻稿确认一项许可和11项I期后选择权；公开交易摘要披露5亿美元首付及最高120亿美元里程碑。",
+    "links": [
+      {
+        "label": "GSK公司新闻稿，2025-07-28",
+        "url": "https://www.gsk.com/en-gb/media/press-releases/gsk-and-hengrui-pharma-enter-agreements/"
+      },
+      {
+        "label": "DCAT Value Chain Insights交易摘要，2025-10-30",
+        "url": "https://www.dcatvci.org/features/emerging-pharma-on-the-industrys-radar/"
+      }
+    ],
+    "hist": [],
+    "id": 830,
+    "eventKey": "ma:江苏恒瑞医药股份有限公司:2025-07-28:license-out+11项选择权:hrs9821(pde34抑制剂)及最多11个额外项目:gsk",
+    "financingCandidates": []
+  },
+  {
+    "co": "晶泰控股有限公司",
+    "mkt": "CN",
+    "date": "2025-08-07",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "AI管线License-out",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "1亿美元确定付款（5,100万美元首付款+4,900万美元近期付款）",
+    "amtUSDm": 100,
+    "status": "announced",
+    "counterparty": "DoveTree Medicines LLC及其关联方",
+    "targetAsset": "AI+机器人平台发现的多个小分子及抗体候选药物组合",
+    "upfrontUSDm": 51,
+    "nearTermUSDm": 49,
+    "potentialTotalUSDm": 5990,
+    "royalties": "分级特许权使用费；开发/商业里程碑与特许权使用费合计最高58.9亿美元，未分别量化",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；DoveTree获得合作产生产品的全球独家开发和商业化权利",
+    "progress": "已收到5,100万美元首付，另有4,900万美元近期付款；58.9亿美元不是纯里程碑，故milestoneUSDm留空。",
+    "links": [
+      {
+        "label": "晶泰科技公司新闻稿，2025-08-07",
+        "url": "https://en.xtalpi.com/xtalpi-and-dovetree-announce-landmark-6-billion-ai-drug-discovery-collaboration/"
+      },
+      {
+        "label": "晶泰控股港交所公告，2025-08-05",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0805/2025080500993.pdf"
+      }
+    ],
+    "hist": [],
+    "id": 831,
+    "eventKey": "ma:晶泰控股有限公司:2025-08-07:ai管线license-out:ai+机器人平台发现的多个小分子及抗体候选药物组合:dovetreemedicinesllc及其关联方",
+    "financingCandidates": []
+  },
+  {
+    "co": "Argo Biopharmaceutical Co., Ltd.（舶望制药）",
+    "mkt": "CN",
+    "date": "2025-09-03",
+    "eventType": "ma",
+    "eventSubtype": "option_license",
+    "round": "多资产许可及选择权",
+    "theme": "生物科技",
+    "amt": "1.6亿美元首付款",
+    "amtUSDm": 160,
+    "status": "announced",
+    "counterparty": "Novartis",
+    "targetAsset": "两项下一代心血管分子选择权、另一项siRNA候选物及BW-00112优先谈判权",
+    "upfrontUSDm": 160,
+    "potentialTotalUSDm": 5360,
+    "royalties": "商业销售分级特许权使用费，比例未披露",
+    "territories": [
+      "两项发现阶段分子：中国以外",
+      "另一项siRNA：Novartis获中国以外许可，并附中美P&L选择权"
+    ],
+    "inv": [],
+    "investors": "Novartis对下一轮融资仅有非约束性参与意向，未计作股权对价",
+    "progress": "里程碑及选择权付款合计最高52亿美元，未拆分纯里程碑，故milestoneUSDm留空。",
+    "links": [
+      {
+        "label": "Argo公司新闻稿，2025-09-03",
+        "url": "https://www.argobiopharma.com/news/153.html"
+      }
+    ],
+    "hist": [],
+    "id": 832,
+    "eventKey": "ma:argobiopharmaceuticalcoltd(舶望制药):2025-09-03:多资产许可及选择权:两项下一代心血管分子选择权、另一项sirna候选物及bw00112优先谈判权:novartis",
+    "financingCandidates": []
+  },
+  {
+    "co": "迈威（上海）生物科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-09-17",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "NewCo License-out",
+    "theme": "生物科技",
+    "amt": "首付款及近期现金付款合计1,200万美元（未拆分）",
+    "amtUSDm": 12,
+    "status": "announced",
+    "counterparty": "Kalexo Bio, Inc.（Aditum Bio设立）",
+    "targetAsset": "2MW7141双靶点siRNA",
+    "potentialTotalUSDm": 1000,
+    "royalties": "全球销售分级特许权使用费；公司公告表述为低个位数",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "另获Kalexo股权；未将股权计入现金主金额",
+    "progress": "最高10亿美元为预付款和里程碑合计；首付与近期现金付款未拆分，upfrontUSDm、nearTermUSDm及milestoneUSDm均不强行推算。",
+    "links": [
+      {
+        "label": "迈威生物公司新闻稿，2025-09-17",
+        "url": "https://www.mabwell.com/en/news_info/id-189.html"
+      },
+      {
+        "label": "迈威生物法定报刊公告，2025-09-18",
+        "url": "http://paper.cnstock.com/html/2025-09/18/content_2122985.htm"
+      }
+    ],
+    "hist": [],
+    "id": 833,
+    "eventKey": "ma:迈威(上海)生物科技股份有限公司:2025-09-17:newcolicense-out:2mw7141双靶点sirna:kalexobioinc(aditumbio设立)",
+    "financingCandidates": []
+  },
+  {
+    "co": "达闼机器人股份有限公司",
+    "mkt": "CN",
+    "date": "2025-09-22",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "技术许可",
+    "theme": "具身智能",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "港仔机器人中国公司及AI集团",
+    "targetAsset": "约1,780项专利及110项软件著作权（人形机器人操作系统、云脑平台、智能关节等）",
+    "royalties": "专利许可费按应用许可知识产权产品应占收入的1%支付",
+    "territories": [
+      "大中华区"
+    ],
+    "inv": [],
+    "investors": "非股权融资；独家与非独家IP组合许可",
+    "progress": "云脑平台及相关IP独家许可为期三年，至2028年9月；1%费率由2026年进展公告进一步确认。",
+    "links": [
+      {
+        "label": "2025年技术许可公告报道，2025-09-22",
+        "url": "https://www.163.com/dy/article/KA3CDDO50519D4UH.html"
+      },
+      {
+        "label": "港仔机器人2026年进展公告",
+        "url": "https://data.eastmoney.com/notices/detail/00370/AN202608271828553630.html"
+      }
+    ],
+    "hist": [],
+    "id": 834,
+    "eventKey": "ma:达闼机器人股份有限公司:2025-09-22:技术许可:约1780项专利及110项软件著作权(人形机器人操作系统、云脑平台、智能关节等):港仔机器人中国公司及ai集团",
+    "financingCandidates": []
+  },
+  {
+    "co": "翰森制药集团有限公司",
+    "mkt": "CN",
+    "date": "2025-10-17",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "8,000万美元首付款",
+    "amtUSDm": 80,
+    "status": "announced",
+    "counterparty": "Roche",
+    "targetAsset": "HS-20110（CDH17 ADC）",
+    "upfrontUSDm": 80,
+    "royalties": "未来产品销售特许权使用费，比例未披露",
+    "territories": [
+      "全球（不含中国内地、香港、澳门和台湾）"
+    ],
+    "inv": [],
+    "investors": "非股权融资；Roche获得独家临床开发及商业化权利",
+    "progress": "公司新闻稿未量化里程碑，故milestoneUSDm和potentialTotalUSDm留空。",
+    "links": [
+      {
+        "label": "翰森制药公司新闻稿，2025-10-17",
+        "url": "https://www.hspharm.com/news/news-detail-513371.htm"
+      }
+    ],
+    "hist": [],
+    "id": 835,
+    "eventKey": "ma:翰森制药集团有限公司:2025-10-17:license-out:hs20110(cdh17adc):roche",
+    "financingCandidates": []
+  },
+  {
+    "co": "信达生物制药集团",
+    "mkt": "CN",
+    "date": "2025-10-22",
+    "eventType": "ma",
+    "eventSubtype": "option_license",
+    "round": "全球战略合作 / License-out + option",
+    "theme": "生物科技",
+    "amt": "11亿美元BD现金首付款（另有1亿美元战略股权投资，不计入BD确定付款）",
+    "amtUSDm": 1100,
+    "status": "completed",
+    "counterparty": "Takeda Pharmaceutical（武田制药）",
+    "targetAsset": "IBI363、IBI343及IBI3001选择权",
+    "upfrontUSDm": 1100,
+    "stockUSDm": 100,
+    "milestoneUSDm": 10200,
+    "potentialTotalUSDm": 11300,
+    "royalties": "各候选药物在大中华区以外销售分成；IBI363美国市场采用利润/损失共担",
+    "territories": [
+      "IBI363：全球共同开发、美国共同商业化，武田获大中华区及美国以外独家商业化权益",
+      "IBI343：大中华区以外",
+      "IBI3001：大中华区以外独家选择权"
+    ],
+    "inv": [],
+    "investors": "原披露12亿美元首付款含1亿美元战略股权投资；BD现金首付款为11亿美元，股权部分仅在stockUSDm单列",
+    "progress": "2025-12-05宣布满足交割条件并生效；potentialTotalUSDm按BD口径为11亿美元现金首付加102亿美元里程碑，原披露114亿美元总交易额另含1亿美元股权。",
+    "links": [
+      {
+        "label": "信达生物公司新闻稿，2025-10-22",
+        "url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=557"
+      },
+      {
+        "label": "证券时报，2025-10-22",
+        "url": "https://www.stcn.com/article/detail/3395420.html"
+      },
+      {
+        "label": "交割公告，2025-12-05",
+        "url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=566"
+      }
+    ],
+    "hist": [],
+    "id": 836,
+    "eventKey": "ma:信达生物制药集团:2025-10-22:全球战略合作/license-out+option:ibi363、ibi343及ibi3001选择权:takedapharmaceutical(武田制药)",
+    "financingCandidates": []
+  },
+  {
+    "co": "英矽智能（Insilico Medicine）",
+    "mkt": "CN",
+    "date": "2025-12-12",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "未披露（仅披露交易总额达数千万美元）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "太景*-KY及太景医药研发",
+    "targetAsset": "ISM4808（口服PHD抑制剂）",
+    "royalties": "按净销售额支付分级特许权使用费，比例未披露",
+    "territories": [
+      "大中华区（中国大陆、香港、澳门和台湾）"
+    ],
+    "inv": [],
+    "investors": "非股权融资；太景获得独家开发、商业化及再许可权利",
+    "progress": "有一次性首付款及开发/销售里程碑，但金额未单列；主金额不使用‘数千万美元’潜在总额。",
+    "links": [
+      {
+        "label": "英矽智能公司新闻稿，2025-12-12",
+        "url": "https://insilico.com/news_sc/kgblly8jv1-ism4808"
+      }
+    ],
+    "hist": [],
+    "id": 837,
+    "eventKey": "ma:英矽智能(insilicomedicine):2025-12-12:license-out:ism4808(口服phd抑制剂):太景*ky及太景医药研发",
+    "financingCandidates": []
+  },
+  {
+    "co": "智元创新（上海）科技股份有限公司",
+    "mkt": "CN",
+    "date": "2025-12-05",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "软件代码使用许可",
+    "theme": "具身智能",
+    "amt": "2,600万元人民币授权使用费",
+    "amtUSDm": 3.61,
+    "upfrontUSDm": 3.61,
+    "status": "announced",
+    "counterparty": "上纬新材料科技股份有限公司",
+    "targetAsset": "ARM嵌入式软件及通信中间件软件代码（4类14项）",
+    "royalties": "未披露",
+    "inv": [],
+    "investors": "关联交易；智元创新为上纬新材实控人邓泰华控制企业",
+    "progress": "一次性披露授权使用费2,600万元人民币；按固定汇率7.2折算，amtUSDm与upfrontUSDm均约3.61。",
+    "links": [
+      {
+        "label": "证券时报，2025-12-05",
+        "url": "https://stcn.com/article/detail/3527499.html"
+      }
+    ],
+    "hist": [],
+    "id": 838,
+    "eventKey": "ma:智元创新(上海)科技股份有限公司:2025-12-05:软件代码使用许可:arm嵌入式软件及通信中间件软件代码(4类14项):上纬新材料科技股份有限公司",
+    "financingCandidates": []
+  },
+  {
+    "co": "Earendil Labs（华深智药/Helixon关联）",
+    "mkt": "CN/US",
+    "date": "2026-01-05",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "AI发现平台合作及商业化授权",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "首付款及近期付款合计最高1.6亿美元（未拆分）",
+    "amtUSDm": 160,
+    "status": "announced",
+    "counterparty": "Sanofi",
+    "targetAsset": "多个自身免疫和炎症疾病双特异性抗体项目",
+    "potentialTotalUSDm": 2560,
+    "royalties": "净产品销售分级特许权使用费，最高低双位数百分比",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；Sanofi主导候选物开发及全球商业化",
+    "progress": "1.6亿美元首付与近期款未拆分；总潜在价值包含首付、开发和商业里程碑，故不另填纯里程碑。",
+    "links": [
+      {
+        "label": "Cooley交易说明，2026-01-05",
+        "url": "https://www.cooley.com/news/coverage/2026/2026-01-05-earendil-labs-announces-strategic-collaboration-with-sanofi"
+      },
+      {
+        "label": "Fierce Biotech，2026-01-05",
+        "url": "https://www.fiercebiotech.com/biotech/sanofis-latest-autoimmune-bispecific-pact-ai-biotech-could-reach-25b"
+      }
+    ],
+    "hist": [],
+    "id": 839,
+    "eventKey": "ma:earendillabs(华深智药helixon关联):2026-01-05:ai发现平台合作及商业化授权:多个自身免疫和炎症疾病双特异性抗体项目:sanofi",
+    "financingCandidates": [
+      {
+        "id": 42,
+        "co": "Earendil Labs",
+        "date": "2026-03-20",
+        "round": "股权融资",
+        "amt": "$7.87亿",
+        "amtUSDm": 787,
+        "investors": "公开披露未完整",
+        "progress": "AI驱动生物药发现开发（蛋白语言模型进化人源抗体）；2025-04与赛诺菲达成自免/肠炎双抗全球独家授权；2026年最大单笔生物融资之一",
+        "links": [
+          {
+            "label": "PR Newswire 2026-03-20（英文源建议浏览器打开）",
+            "url": "https://www.prnewswire.com/news-releases/earendil-labs-announces-787-million-in-financing-to-scale-ai-driven-biologics-discovery-and-development-302719748.html"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-10",
+            "round": "天使轮",
+            "amt": "千万级美元",
+            "investors": "襄禾资本、高瓴创投、清智资本等",
+            "amtUSDm": 10,
+            "url": "https://m.lieyunpro.com/archives/478501"
+          },
+          {
+            "date": "2022-06",
+            "round": "A轮",
+            "amt": "近¥5亿",
+            "investors": "五源资本领投，高榕资本、Neumann Capital及天使轮股东襄禾资本、高瓴创投、清智资本跟投",
+            "amtUSDm": 69.4,
+            "url": "https://36kr.com/newsflashes/1795613174235399"
+          },
+          {
+            "date": "2026-03",
+            "round": "B轮（私募配售）",
+            "amt": "$7.87亿",
+            "investors": "Dimension Capital、DST Global、渶策资本、Luminous Ventures、Miracle Capital、赛诺菲及Biotech Development Fund（高瓴与辉瑞发起）等",
+            "amtUSDm": 787,
+            "url": "https://www.prnewswire.com/news-releases/earendil-labs-announces-787-million-in-financing-to-scale-ai-driven-biologics-discovery-and-development-302719748.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "信达生物制药集团",
+    "mkt": "CN",
+    "date": "2026-02-08",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "全球研发合作及License-out",
+    "theme": "生物科技",
+    "amt": "3.5亿美元首付款",
+    "amtUSDm": 350,
+    "status": "announced",
+    "counterparty": "Eli Lilly and Company（礼来）",
+    "targetAsset": "肿瘤及免疫领域多个创新药项目",
+    "upfrontUSDm": 350,
+    "milestoneUSDm": 8500,
+    "potentialTotalUSDm": 8850,
+    "royalties": "大中华区以外各产品净销售额分级特许权使用费",
+    "territories": [
+      "全球（不含中国大陆、香港、澳门和台湾）"
+    ],
+    "inv": [],
+    "investors": "非股权融资；信达推进至中国II期概念验证，礼来获区域外独家开发和商业化权利",
+    "progress": "最高约85亿美元为开发、监管及商业里程碑，与3.5亿美元首付款分列。",
+    "links": [
+      {
+        "label": "信达生物公司新闻稿，2026-02-08",
+        "url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=578"
+      },
+      {
+        "label": "Paul Weiss交易说明，2026-02-08",
+        "url": "https://www.paulweiss.com/insights/client-news/eli-lilly-to-enter-strategic-collaboration-with-innovent-biologics"
+      }
+    ],
+    "hist": [],
+    "id": 840,
+    "eventKey": "ma:信达生物制药集团:2026-02-08:全球研发合作及license-out:肿瘤及免疫领域多个创新药项目:elilillyandcompany(礼来)",
+    "financingCandidates": []
+  },
+  {
+    "co": "药明合联生物技术有限公司",
+    "mkt": "CN",
+    "date": "2026-02-27",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "技术平台独家许可",
+    "theme": "生物科技",
+    "amt": "未披露（首付款未单列）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Earendil Labs",
+    "targetAsset": "WuXiTecan-2载荷连接子技术（多个特定靶点ADC）",
+    "potentialTotalUSDm": 885,
+    "royalties": "ADC产品商业化后按净销售额支付分级特许权使用费",
+    "territories": [
+      "全球（多个特定靶点）"
+    ],
+    "inv": [],
+    "investors": "非股权融资；Earendil以AI发现抗体结合药明合联载荷连接子技术",
+    "progress": "最高约8.85亿美元包含首付款及研发、注册、销售里程碑；首付款未单列，主金额不使用潜在总额。",
+    "links": [
+      {
+        "label": "药明合联公司新闻稿，2026-02-27",
+        "url": "https://wuxixdc.com/wuxi-xdc-enters-strategic-collaboration-with-earendil-labs-on-wuxitecan-2-payload-linker-technology-platform/"
+      }
+    ],
+    "hist": [],
+    "id": 841,
+    "eventKey": "ma:药明合联生物技术有限公司:2026-02-27:技术平台独家许可:wuxitecan2载荷连接子技术(多个特定靶点adc):earendillabs",
+    "financingCandidates": []
+  },
+  {
+    "co": "德琪医药有限公司",
+    "mkt": "CN",
+    "date": "2026-03-04",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "8,000万美元确定付款（6,000万美元首付款+已触发近期里程碑2,000万美元）",
+    "amtUSDm": 80,
+    "status": "announced",
+    "counterparty": "UCB",
+    "targetAsset": "ATG-201（CD19/CD3双特异性T细胞衔接器）及相关生产技术",
+    "upfrontUSDm": 60,
+    "nearTermUSDm": 20,
+    "milestoneUSDm": 1100,
+    "royalties": "未来净销售额分级特许权使用费，比例未披露",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；UCB获得全球独家开发、生产、商业化及相关生产技术使用权",
+    "progress": "首付款6,000万美元及近期里程碑2,000万美元明确拆分；后续里程碑为‘超过11亿美元’，数值仅列披露下限。",
+    "links": [
+      {
+        "label": "德琪医药公司新闻稿，2026-03-04",
+        "url": "https://antengene.com/newsinfo/463"
+      },
+      {
+        "label": "近期款进展，2026-12-24",
+        "url": "https://antengene.com/newsinfo/502"
+      }
+    ],
+    "hist": [],
+    "id": 842,
+    "eventKey": "ma:德琪医药有限公司:2026-03-04:license-out:atg201(cd19cd3双特异性t细胞衔接器)及相关生产技术:ucb",
+    "financingCandidates": []
+  },
+  {
+    "co": "中国生物制药有限公司（正大天晴）",
+    "mkt": "CN",
+    "date": "2026-03-04",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "1.35亿美元首付款",
+    "amtUSDm": 135,
+    "status": "announced",
+    "counterparty": "Sanofi",
+    "targetAsset": "Rovadicitinib（口服JAK/ROCK抑制剂）",
+    "upfrontUSDm": 135,
+    "potentialTotalUSDm": 1530,
+    "royalties": "年度净销售额分级特许权使用费，最高双位数",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；正大天晴授予赛诺菲全球独家开发、生产和商业化许可",
+    "progress": "最高15.3亿美元总额包含1.35亿美元首付及开发、监管、销售里程碑；里程碑未单列。",
+    "links": [
+      {
+        "label": "中国生物制药公司新闻稿，2026-03-04",
+        "url": "https://www.en.sbpgroup.com/news-center/dynamic/24953.html"
+      }
+    ],
+    "hist": [],
+    "id": 843,
+    "eventKey": "ma:中国生物制药有限公司(正大天晴):2026-03-04:license-out:rovadicitinib(口服jakrock抑制剂):sanofi",
+    "financingCandidates": []
+  },
+  {
+    "co": "英矽智能（Insilico Medicine）",
+    "mkt": "CN",
+    "date": "2026-03-29",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "AI研发合作及全球独家许可",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "1.15亿美元首付款",
+    "amtUSDm": 115,
+    "status": "announced",
+    "counterparty": "Eli Lilly and Company（礼来）",
+    "targetAsset": "特定适应症临床前口服治疗药物组合及多个礼来选定靶点项目",
+    "upfrontUSDm": 115,
+    "potentialTotalUSDm": 2750,
+    "royalties": "未来销售分级特许权使用费，比例未披露",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；礼来获得临床前口服疗法全球独家开发、生产及商业化许可",
+    "progress": "总交易价值约27.5亿美元包含首付款及开发、监管、商业里程碑；纯里程碑未单列。",
+    "links": [
+      {
+        "label": "英矽智能公司新闻稿，2026-03-29",
+        "url": "https://insilico.com/news/uiy12zcjg1-insilico-medicine-announces-global-rampd"
+      }
+    ],
+    "hist": [],
+    "id": 844,
+    "eventKey": "ma:英矽智能(insilicomedicine):2026-03-29:ai研发合作及全球独家许可:特定适应症临床前口服治疗药物组合及多个礼来选定靶点项目:elilillyandcompany(礼来)",
+    "financingCandidates": []
+  },
+  {
+    "co": "上海复星医药（集团）股份有限公司",
+    "mkt": "CN",
+    "date": "2026-05-13",
+    "eventType": "ma",
+    "eventSubtype": "option_license",
+    "round": "License-in / 独家选择权",
+    "theme": "生物科技",
+    "amt": "6,000万美元选择权费",
+    "amtUSDm": 60,
+    "status": "announced",
+    "counterparty": "AriBio Co., Ltd.",
+    "targetAsset": "AR1001（阿尔茨海默病PDE-5小分子口服药）新增区域权益",
+    "upfrontUSDm": 60,
+    "milestoneUSDm": 100,
+    "royalties": "年度净销售额低两位数百分比销售分成；特定情形可下调",
+    "territories": [
+      "全球，但排除已获许可的中国境内及港澳、约定东南亚10国和其他特定国家/地区"
+    ],
+    "inv": [],
+    "investors": "非股权融资；复星医药产业获得独家选择权，尚未行权",
+    "progress": "签约后应付6,000万美元选择权费；行权后另付8,000万美元首付和最高1亿美元监管里程碑，销售里程碑未量化，故不填potentialTotalUSDm。",
+    "links": [
+      {
+        "label": "复星医药法定报刊公告，2026-05-14",
+        "url": "https://paper.cnstock.com/html/2026-05/14/content_2216669.htm"
+      }
+    ],
+    "hist": [],
+    "id": 845,
+    "eventKey": "ma:上海复星医药(集团)股份有限公司:2026-05-13:license-in/独家选择权:ar1001(阿尔茨海默病pde5小分子口服药)新增区域权益:aribioco",
+    "financingCandidates": []
+  },
+  {
+    "co": "云顶新耀医药科技有限公司",
+    "mkt": "CN",
+    "date": "2026-06-16",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-in",
+    "theme": "生物科技",
+    "amt": "1,000万美元首付款",
+    "amtUSDm": 10,
+    "status": "announced",
+    "counterparty": "Dimerix Limited",
+    "targetAsset": "DMX-200（CCR2小分子抑制剂）",
+    "upfrontUSDm": 10,
+    "milestoneUSDm": 330,
+    "potentialTotalUSDm": 340,
+    "royalties": "授权区域年度净销售额10%至15%的分级特许权使用费",
+    "territories": [
+      "大中华区（中国大陆、香港、澳门、台湾）",
+      "韩国",
+      "新加坡、马来西亚、泰国、印度尼西亚、越南、菲律宾"
+    ],
+    "inv": [],
+    "investors": "非股权融资；云顶新耀获得临床开发及商业化独家权益",
+    "progress": "开发及注册里程碑最高3,000万美元、商业化里程碑最高3亿美元，合计3.3亿美元。",
+    "links": [
+      {
+        "label": "研发客，2026-06-16",
+        "url": "https://www.pharmadj.com/ssr/article/2066784483346022401"
+      }
+    ],
+    "hist": [],
+    "id": 846,
+    "eventKey": "ma:云顶新耀医药科技有限公司:2026-06-16:license-in:dmx200(ccr2小分子抑制剂):dimerix",
+    "financingCandidates": []
+  },
+  {
+    "co": "SciBrunch Therapeutics Co., Ltd.",
+    "mkt": "CN",
+    "date": "2026-09-28",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "4亿美元首付款",
+    "amtUSDm": 400,
+    "status": "completed",
+    "counterparty": "Merck & Co.（MSD/默沙东）",
+    "targetAsset": "SPR2015（口服KRAS G12D (ON)抑制剂）",
+    "upfrontUSDm": 400,
+    "potentialTotalUSDm": 2130,
+    "royalties": "未披露",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "非股权融资；Merck获得全球独家开发、生产及商业化权利",
+    "progress": "交易已交割；总潜在价值21.3亿美元含4亿美元首付，其他里程碑未单列。",
+    "links": [
+      {
+        "label": "Merck公司新闻稿，2026-09-28",
+        "url": "https://www.merck.com/news/merck-enters-into-exclusive-global-license-agreement-with-scibrunch-therapeutics-for-spr2015-an-investigational-oral-kras-g12d-on-inhibitor/"
+      }
+    ],
+    "hist": [],
+    "id": 847,
+    "eventKey": "ma:scibrunchtherapeuticsco:2026-09-28:license-out:spr2015(口服krasg12d(on)抑制剂):merck&co(msd默沙东)",
+    "financingCandidates": []
+  }
+]

@@ -1,0 +1,1985 @@
+{
+    "track":  "ma-company-us",
+    "coverage":  {
+                     "from":  "2025-01-01",
+                     "to":  "2026-12-25",
+                     "queries":  [
+                                     {
+                                         "query":  "site:jnj.com 2025 Intra-Cellular Therapies acquisition $14.6 billion January 13",
+                                         "notes":  "2025Q1；生物科技；美国整公司收购"
+                                     },
+                                     {
+                                         "query":  "site:gSK.com 2025 IDRx acquisition $1 billion January 13",
+                                         "notes":  "2025Q1；跨境买方收购美国生物科技标的"
+                                     },
+                                     {
+                                         "query":  "site:novartis.com 2025 Anthos Therapeutics acquisition $925 million February 11",
+                                         "notes":  "2025Q1；总对价与里程碑核验"
+                                     },
+                                     {
+                                         "query":  "2026 biotech acquisition company announced January 2026 official acquisition billion",
+                                         "notes":  "2026Q1；生物科技横向检索"
+                                     },
+                                     {
+                                         "query":  "2026 biotech acquisition company April 2026 official acquisition",
+                                         "notes":  "2026Q2；生物科技横向检索"
+                                     },
+                                     {
+                                         "query":  "2026 biotech acquisition company July August September 2026 official",
+                                         "notes":  "2026Q3；生物科技横向检索"
+                                     },
+                                     {
+                                         "query":  "2026 biotech acquisition company October November December 2026 official",
+                                         "notes":  "2026Q4；生物科技横向检索"
+                                     },
+                                     {
+                                         "query":  "site:servicenow.com 2025 Moveworks acquisition $2.85 billion March 10",
+                                         "notes":  "2025Q1；AI4AI；Agent整公司收购"
+                                     },
+                                     {
+                                         "query":  "site:openai.com 2025 Statsig acquisition $1.1 billion September",
+                                         "notes":  "2025Q3；AI应用并购检索，未纳入金额未经官方证实者"
+                                     },
+                                     {
+                                         "query":  "2026 AI company acquisition announced May June 2026 official press release",
+                                         "notes":  "2026Q2；AI4AI横向检索"
+                                     },
+                                     {
+                                         "query":  "2026 AI company acquisition announced October November December 2026 official",
+                                         "notes":  "2026Q4；AI4AI横向检索"
+                                     },
+                                     {
+                                         "query":  "site:siemens.com 2025 Dotmatics acquisition $5.1 billion March",
+                                         "notes":  "AI4S；生命科学研发软件与跨境收购"
+                                     },
+                                     {
+                                         "query":  "site:coreweave.com 2025 Monolith AI acquisition October",
+                                         "notes":  "2025Q4；AI4S；工程仿真"
+                                     },
+                                     {
+                                         "query":  "site:stryker.com 2025 Inari Medical acquisition $4.9 billion January 6",
+                                         "notes":  "2025Q1；大健康；医疗器械"
+                                     },
+                                     {
+                                         "query":  "2026 medical technology company acquisition announced official January 2026 billion",
+                                         "notes":  "2026Q1；大健康横向检索"
+                                     },
+                                     {
+                                         "query":  "2026 healthcare company acquisition announced official October November December 2026",
+                                         "notes":  "2026Q4；大健康横向检索"
+                                     },
+                                     {
+                                         "query":  "2025 robotics company acquisition announced official press release Serve Robotics Vayu",
+                                         "notes":  "2025Q3；具身智能与Physical AI"
+                                     },
+                                     {
+                                         "query":  "2026 humanoid robotics company acquisition merger announced official Agility Robotics SPAC",
+                                         "notes":  "2026Q2-Q4；既有关注公司Agility；合并"
+                                     },
+                                     {
+                                         "query":  "2025 brain computer interface company merger acquisition announced official Paradromics",
+                                         "notes":  "2025；脑机接口；未以传闻或非约束意向补数"
+                                     },
+                                     {
+                                         "query":  "2026 brain computer interface company acquisition merger announced official",
+                                         "notes":  "2026；脑机接口；Cortigent合并"
+                                     },
+                                     {
+                                         "query":  "site:lilly.com 2025 Scorpion Therapeutics PI3Kα $2.5 billion asset acquisition",
+                                         "notes":  "公司收购与单管线资产购买边界排查"
+                                     },
+                                     {
+                                         "query":  "NVIDIA Groq non-exclusive licensing agreement December 2025 official",
+                                         "notes":  "许可、团队加入与整公司收购边界排查"
+                                     },
+                                     {
+                                         "query":  "site:dotmatics.com Luma AI-native scientific intelligence platform drug discovery official",
+                                         "notes":  "AI4S标的自身主业复核；科学研发与AI功能证据"
+                                     },
+                                     {
+                                         "query":  "site:monolithai.com AI engineering physics machine learning official platform",
+                                         "notes":  "AI4S标的自身AI物理/工程核心证据"
+                                     },
+                                     {
+                                         "query":  "site:iodinesoftware.com AI clinical intelligence healthcare payments official",
+                                         "notes":  "医疗AI核心复核并调整至Physical AI"
+                                     },
+                                     {
+                                         "query":  "site:arisglobal.com AI native life sciences regulatory safety platform core",
+                                         "notes":  "AI4S边界复核；因合规软件主业移出"
+                                     },
+                                     {
+                                         "query":  "site:altair.com AI for science engineering artificial intelligence core",
+                                         "notes":  "Altair标的自身AI工程证据；保留needs-review并补dir"
+                                     }
+                                 ],
+                     "limitations":  [
+                                         "以公开英文公告、SEC文件和公司新闻稿为主，未使用PitchBook、Mergermarket等付费全量数据库，故不是全市场穷尽清单。",
+                                         "Novartis、Jazz、AstraZeneca、GE HealthCare等部分官网直接抓取出现403；相应记录使用搜索索引可见的公司原文、SEC文件或交易对方公告交叉核验，未能独立复核者未收录。",
+                                         "私营公司交易常不披露金额；此类仅在原始来源明确为整公司收购/合并时保留，amtUSDm按规范为0，未以估值或融资额代替总对价。",
+                                         "跨境非美国注册标的（Photoneo、Mentee Robotics）因台账mkt仅有CN/US/CN/US枚举，按美国上市买方相关交易归入US，并在dedupeHints注明注册地，后续整合时可调整市场标签。",
+                                         "状态以所引公告为准；宣布日与完成日合并在同一候选，未将同一交易的修订报价、交割进展重复计为多笔。",
+                                         "检索截止2026-12-25；之后完成的交割、CVR达成或终止不在本次覆盖内。",
+                                         "第二轮按标的自身主业而非买方AI叙事复核：通用社交、网络安全、数据软件、数据中心/电力基础设施及非科学研发合规软件均移至exclusions；AI4S仅保留附标的自身AI/科学研发证据的项目，其中Altair与Dotmatics为needs-review。"
+                                     ]
+                 },
+    "candidates":  [
+                       {
+                           "co":  "Intra-Cellular Therapies",
+                           "mkt":  "US",
+                           "date":  "2025-01-13",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "approximately $14.6 billion",
+                           "amtUSDm":  14600,
+                           "status":  "announced",
+                           "counterparty":  "Johnson \u0026 Johnson",
+                           "considerationUSDm":  14600,
+                           "cashUSDm":  14600,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Johnson \u0026 Johnson现金收购全部股份",
+                           "progress":  "强生以每股132美元现金收购Intra-Cellular，取得CAPLYTA及神经科学管线。",
+                           "links":  [
+                                         {
+                                             "label":  "Johnson \u0026 Johnson 2025-01-13",
+                                             "url":  "https://www.investor.jnj.com/investor-news/news-details/2025/Johnson--Johnson-Strengthens-Neuroscience-Leadership-with-Acquisition-of-Intra-Cellular-Therapies-Inc/default.aspx"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.investor.jnj.com/investor-news/news-details/2025/Johnson--Johnson-Strengthens-Neuroscience-Leadership-with-Acquisition-of-Intra-Cellular-Therapies-Inc/default.aspx",
+                                                "quote":  "Johnson \u0026 Johnson will acquire Intra-Cellular Therapies for $132.00 per share in cash, representing a total equity value of approximately $14.6 billion."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Intra-Cellular Therapies, Inc.；Nasdaq: ITCI；d197仅为其创始团队新公司Ritzey融资，不是同一事件"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "IDRx",
+                           "mkt":  "US",
+                           "date":  "2025-01-13",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "up to $1.15 billion",
+                           "amtUSDm":  1150,
+                           "status":  "announced",
+                           "counterparty":  "GSK",
+                           "considerationUSDm":  1000,
+                           "cashUSDm":  1000,
+                           "upfrontUSDm":  1000,
+                           "milestoneUSDm":  150,
+                           "potentialTotalUSDm":  1150,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "英国GSK跨境收购美国波士顿IDRx",
+                           "progress":  "GSK收购临床阶段GIST精准治疗公司IDRx，首付10亿美元，另有1.5亿美元潜在里程碑。",
+                           "links":  [
+                                         {
+                                             "label":  "GSK 2025-01-13",
+                                             "url":  "https://www.gsk.com/en-gb/media/press-releases/gsk-enters-agreement-to-acquire-idrx-inc"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.gsk.com/en-gb/media/press-releases/gsk-enters-agreement-to-acquire-idrx-inc",
+                                                "quote":  "GSK will pay $1 billion upfront, with potential for an additional $150 million in success-based regulatory approval milestone payments."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "IDRx, Inc.；IDRX-42资产许可不是本事件；总对价1.15十亿美元勿只录首付"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Anthos Therapeutics",
+                           "mkt":  "US",
+                           "date":  "2025-02-11",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "up to $3.1 billion",
+                           "amtUSDm":  3100,
+                           "status":  "announced",
+                           "counterparty":  "Novartis",
+                           "considerationUSDm":  925,
+                           "upfrontUSDm":  925,
+                           "milestoneUSDm":  2175,
+                           "potentialTotalUSDm":  3100,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Novartis收购Blackstone Life Sciences支持的Anthos",
+                           "progress":  "诺华收购Anthos取得abelacimab，总潜在对价31亿美元。",
+                           "links":  [
+                                         {
+                                             "label":  "Anthos Therapeutics 2025-02-11",
+                                             "url":  "https://anthostherapeutics.com/press-release/anthos_2025-02-11_release/"
+                                         },
+                                         {
+                                             "label":  "Novartis 2025-02-11",
+                                             "url":  "https://www.novartis.com/news/media-releases/novartis-bolsters-late-stage-cardiovascular-pipeline-agreement-acquire-anthos-therapeutics-usd-925-million-upfront"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://anthostherapeutics.com/press-release/anthos_2025-02-11_release/",
+                                                "quote":  "Anthos ... announced today that the company has entered into an agreement with Novartis to acquire Anthos for up to $3.1 billion."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Anthos Therapeutics, Inc.；Blackstone Life Sciences为卖方股东而非共同买方"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Chimerix",
+                           "mkt":  "US",
+                           "date":  "2025-03-05",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "approximately $935 million",
+                           "amtUSDm":  935,
+                           "status":  "announced",
+                           "counterparty":  "Jazz Pharmaceuticals",
+                           "considerationUSDm":  935,
+                           "cashUSDm":  935,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Jazz Pharmaceuticals现金收购",
+                           "progress":  "Jazz以每股8.55美元现金收购Chimerix，总对价约9.35亿美元。",
+                           "links":  [
+                                         {
+                                             "label":  "Jazz Pharmaceuticals SEC Exhibit 99.1 2025-03-05",
+                                             "url":  "https://investor.jazzpharma.com/node/21576/html"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://investor.jazzpharma.com/node/21576/html",
+                                                "quote":  "Transaction represents total cash consideration of approximately $935 million, or $8.55 per share."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Chimerix, Inc.；Nasdaq: CMRX；dordaviprone为随公司取得资产"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Regulus Therapeutics",
+                           "mkt":  "US",
+                           "date":  "2025-04-30",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "up to $1.7 billion",
+                           "amtUSDm":  1700,
+                           "status":  "announced",
+                           "counterparty":  "Novartis",
+                           "considerationUSDm":  800,
+                           "upfrontUSDm":  800,
+                           "milestoneUSDm":  900,
+                           "potentialTotalUSDm":  1700,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Novartis跨境收购美国圣地亚哥上市公司",
+                           "progress":  "诺华收购Regulus，首付8亿美元，另有最高9亿美元监管里程碑。",
+                           "links":  [
+                                         {
+                                             "label":  "Novartis日本公告（载明2025-04-30原公告）",
+                                             "url":  "https://www.novartis.com/jp-ja/news/media-releases/prkk20250523"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.novartis.com/jp-ja/news/media-releases/prkk20250523",
+                                                "quote":  "買収は、8億米ドルの前払金ならびに今後の承認審査上のマイルストーン達成に応じた9億米ドルの追加の支払いが含まれる。"
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Regulus Therapeutics Inc.；Nasdaq: RGLS；farabursen管线许可勿另建BD记录"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Inozyme Pharma",
+                           "mkt":  "US",
+                           "date":  "2025-05-16",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "approximately $270 million",
+                           "amtUSDm":  270,
+                           "status":  "announced",
+                           "counterparty":  "BioMarin Pharmaceutical",
+                           "considerationUSDm":  270,
+                           "cashUSDm":  270,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "BioMarin现金要约收购全部股份",
+                           "progress":  "BioMarin以每股4美元现金收购Inozyme，总对价约2.70亿美元。",
+                           "links":  [
+                                         {
+                                             "label":  "BioMarin 2025-05-16",
+                                             "url":  "https://www.biomarin.com/news/press-releases/biomarin-strengthens-enzyme-therapy-business-with-acquisition-of-inozyme-pharma/"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.biomarin.com/news/press-releases/biomarin-strengthens-enzyme-therapy-business-with-acquisition-of-inozyme-pharma/",
+                                                "quote":  "BioMarin has entered into a definitive agreement to acquire Inozyme for $4.00 per share in an all-cash transaction for a total consideration of approximately $270 million."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Inozyme Pharma, Inc.；Nasdaq: INZY；INZ-701为公司附带管线；总额2.70亿美元"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Blueprint Medicines",
+                           "mkt":  "US",
+                           "date":  "2025-06-02",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "up to approximately $9.5 billion",
+                           "amtUSDm":  9500,
+                           "status":  "announced",
+                           "counterparty":  "Sanofi",
+                           "considerationUSDm":  9100,
+                           "upfrontUSDm":  9100,
+                           "milestoneUSDm":  400,
+                           "potentialTotalUSDm":  9500,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "法国Sanofi跨境收购美国Blueprint",
+                           "progress":  "Sanofi以91亿美元股权价值收购Blueprint，并附最高4亿美元CVR。",
+                           "links":  [
+                                         {
+                                             "label":  "Sanofi公告2025-06-02",
+                                             "url":  "https://www.sanofi.com/assets/dotcom/pressreleases/2025/2025-06-02-05-00-00-3091541-fr.pdf"
+                                         },
+                                         {
+                                             "label":  "Sanofi 2026股东大会通知（交易条款回顾）",
+                                             "url":  "https://www.sanofi.com/assets/dotcom/content-app/events/annual-general-meeting/2026/notice-of-meeting-2026.pdf"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.sanofi.com/assets/dotcom/pressreleases/2025/2025-06-02-05-00-00-3091541-fr.pdf",
+                                                "quote":  "Paris et Cambridge (Massachusetts), 2 juin 2025. Sanofi et Blueprint Medicines Corporation ... ont conclu un accord par lequel Sanofi acquerra Blueprint."
+                                            },
+                                            {
+                                                "url":  "https://www.sanofi.com/assets/dotcom/content-app/events/annual-general-meeting/2026/notice-of-meeting-2026.pdf",
+                                                "quote":  "Sanofi paid $129.00 per share in cash at closing, representing an equity value of approximately $9.1 billion on a fully diluted basis."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Blueprint Medicines Corporation；Nasdaq: BPMC；9.1十亿美元基础对价加0.4十亿美元CVR"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Capstan Therapeutics",
+                           "mkt":  "US",
+                           "date":  "2025-06-30",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "$2.1 billion",
+                           "amtUSDm":  2100,
+                           "status":  "announced",
+                           "counterparty":  "AbbVie",
+                           "considerationUSDm":  2100,
+                           "cashUSDm":  2100,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "AbbVie收购Capstan全部股权",
+                           "progress":  "AbbVie支付21亿美元现金取得Capstan全部股权；会计上按资产收购处理不改变法律上的全股权交易性质。",
+                           "links":  [
+                                         {
+                                             "label":  "AbbVie 2025-06-30",
+                                             "url":  "https://news.abbvie.com/2025-06-30-AbbVie-to-Acquire-Capstan-Therapeutics,-Further-Strengthening-Commitment-to-Transforming-Patient-Care-in-Immunology"
+                                         },
+                                         {
+                                             "label":  "AbbVie 2025Q3 10-Q",
+                                             "url":  "https://abbvie.gcs-web.com/node/20711/xbrl-viewer#63"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://abbvie.gcs-web.com/node/20711/xbrl-viewer#63",
+                                                "quote":  "AbbVie paid cash consideration of $2.1 billion ($1.9 billion, net of cash acquired) to acquire all outstanding equity of Capstan."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Capstan Therapeutics, Inc.；CPTX2309/ABBV-619；会计asset acquisition但法律为全股权收购"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Verve Therapeutics",
+                           "mkt":  "US",
+                           "date":  "2025-06-17",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "up to approximately $1.3 billion",
+                           "amtUSDm":  1300,
+                           "status":  "announced",
+                           "counterparty":  "Eli Lilly",
+                           "considerationUSDm":  1000,
+                           "cashUSDm":  1000,
+                           "upfrontUSDm":  1000,
+                           "milestoneUSDm":  300,
+                           "potentialTotalUSDm":  1300,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Eli Lilly现金收购并附CVR",
+                           "progress":  "礼来以约10亿美元基础对价收购Verve，CVR最高再付3亿美元。",
+                           "links":  [
+                                         {
+                                             "label":  "Eli Lilly 2025-06-17",
+                                             "url":  "https://investor.lilly.com/news-releases/news-release-details/lilly-acquire-verve-therapeutics-advance-one-time-treatments"
+                                         },
+                                         {
+                                             "label":  "Eli Lilly 2025Q2报告",
+                                             "url":  "https://investor.lilly.com/static-files/778130a3-896d-47f0-aad7-f826a365e6f7"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://investor.lilly.com/static-files/778130a3-896d-47f0-aad7-f826a365e6f7",
+                                                "quote":  "aggregate of approximately $1.0 billion ... for a total potential consideration of up to $13.50 per share in cash ... (or an aggregate of up to approximately $1.3 billion)"
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Verve Therapeutics, Inc.；Nasdaq: VERV；VERVE-102为附带管线"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Verona Pharma",
+                           "mkt":  "US",
+                           "date":  "2025-07-09",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "approximately $10 billion",
+                           "amtUSDm":  10000,
+                           "status":  "announced",
+                           "counterparty":  "Merck \u0026 Co.",
+                           "considerationUSDm":  10000,
+                           "cashUSDm":  10000,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Merck通过子公司现金收购Verona",
+                           "progress":  "Merck收购Verona并取得COPD药物Ohtuvayre，总交易价值约100亿美元。",
+                           "links":  [
+                                         {
+                                             "label":  "Merck 2025-07-09",
+                                             "url":  "https://www.merck.com/news/merck-to-acquire-verona-pharma-expanding-its-portfolio-to-include-ohtuvayre-ensifentrine-a-first-in-class-copd-maintenance-treatment-for-adults-and-expected-to-drive-growth-into-the-next-dec/"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.merck.com/news/merck-to-acquire-verona-pharma-expanding-its-portfolio-to-include-ohtuvayre-ensifentrine-a-first-in-class-copd-maintenance-treatment-for-adults-and-expected-to-drive-growth-into-the-next-dec/",
+                                                "quote":  "Merck, through a subsidiary, will acquire Verona Pharma for $107.00 per American Depositary Share ... for a total transaction value of approximately $10 billion."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Verona Pharma plc；Nasdaq: VRNA；Ohtuvayre/ensifentrine"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "89bio",
+                           "mkt":  "US",
+                           "date":  "2025-09-18",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive merger agreement",
+                           "theme":  "生物科技",
+                           "amt":  "up to approximately $3.5 billion",
+                           "amtUSDm":  3500,
+                           "status":  "announced",
+                           "counterparty":  "Roche",
+                           "considerationUSDm":  2400,
+                           "upfrontUSDm":  2400,
+                           "milestoneUSDm":  1100,
+                           "potentialTotalUSDm":  3500,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "瑞士Roche跨境收购美国89bio",
+                           "progress":  "Roche以24亿美元股权价值收购89bio，另有最高11亿美元CVR。",
+                           "links":  [
+                                         {
+                                             "label":  "Roche 2025-09-18",
+                                             "url":  "https://www.roche.com/media/releases/med-cor-2025-09-18"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.roche.com/media/releases/med-cor-2025-09-18",
+                                                "quote":  "total equity value of approximately US$2.4 billion ... CVR for up to an aggregate of US$6.00 per share in cash, representing a total deal value of up to approximately US$3.5 billion"
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "89bio, Inc.；Nasdaq: ETNB；pegozafermin为附带管线"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Metsera",
+                           "mkt":  "US",
+                           "date":  "2025-11-07",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "amended merger agreement",
+                           "theme":  "生物科技",
+                           "amt":  "up to approximately $10 billion",
+                           "amtUSDm":  10000,
+                           "status":  "completed",
+                           "counterparty":  "Pfizer",
+                           "considerationUSDm":  10000,
+                           "milestoneUSDm":  2300,
+                           "potentialTotalUSDm":  10000,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Pfizer修订协议现金加CVR收购",
+                           "progress":  "Pfizer最终修订报价为每股65.60美元现金加最高20.65美元CVR，合计每股最高86.25美元，交易约100亿美元；11月13日完成。",
+                           "links":  [
+                                         {
+                                             "label":  "Metsera SEC Exhibit 99.1 2025-11-07",
+                                             "url":  "https://www.sec.gov/Archives/edgar/data/2040807/000119312525273292/d50740dex991.htm"
+                                         },
+                                         {
+                                             "label":  "Pfizer 2025年报收购附注",
+                                             "url":  "https://content-archive.fast-edgar.com/20260226/ANZTD222Z226B2Y2222L22Z2APBGZZ2I2282/R11.htm"
+                                         },
+                                         {
+                                             "label":  "Reuters 2025-11-08（最终总交易规模）",
+                                             "url":  "https://www.reuters.com/5f374b32b07b/pt/negocio/M7FNFTHBHJNWBCCPSMMHGUFJXE-2025-11-08/"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.sec.gov/Archives/edgar/data/2040807/000119312525273292/d50740dex991.htm",
+                                                "quote":  "Pfizer will acquire Metsera for up to $86.25 per share, consisting of $65.60 per share in cash and a contingent value right of up to $20.65 per share."
+                                            },
+                                            {
+                                                "url":  "https://content-archive.fast-edgar.com/20260226/ANZTD222Z226B2Y2222L22Z2APBGZZ2I2282/R11.htm",
+                                                "quote":  "On November 13, 2025, we acquired Metsera ... for $65.60 per share in cash plus a contingent value right (CVR) of up to $20.65 per share in potential additional payments (up to $2.3 billion)."
+                                            },
+                                            {
+                                                "url":  "https://www.reuters.com/5f374b32b07b/pt/negocio/M7FNFTHBHJNWBCCPSMMHGUFJXE-2025-11-08/",
+                                                "quote":  "A farmacêutica norte-americana Pfizer ... fechou um acordo de US$10 bilhões pela desenvolvedora de medicamentos para obesidade Metsera."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Metsera, Inc.；Nasdaq: MTSR；d29 IPO记录；勿与2025-09-22旧报价47.50美元+CVR重复；Novo Nordisk竞购未成交"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Cidara Therapeutics",
+                           "mkt":  "US",
+                           "date":  "2025-11-14",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "approximately $9.2 billion",
+                           "amtUSDm":  9200,
+                           "status":  "announced",
+                           "counterparty":  "Merck \u0026 Co.",
+                           "considerationUSDm":  9200,
+                           "cashUSDm":  9200,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Merck现金收购Cidara",
+                           "progress":  "Merck收购Cidara并取得流感预防候选药CD388，总交易价值约92亿美元。",
+                           "links":  [
+                                         {
+                                             "label":  "Merck 2025-11-14",
+                                             "url":  "https://www.merck.com/news/merck-to-acquire-cidara-therapeutics-inc-diversifying-its-portfolio-to-include-late-phase-antiviral-agent/"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.merck.com/bdl_item/merck-to-acquire-cidara-therapeutics-inc-diversifying-its-portfolio-to-include-late-phase-antiviral-agent/",
+                                                "quote":  "Merck, through a subsidiary, will acquire Cidara for a total transaction value of approximately $9.2 billion."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Cidara Therapeutics, Inc.；Nasdaq: CDTX；2026-01-07交割为同一事件"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Avidity Biosciences",
+                           "mkt":  "US",
+                           "date":  "2025-10-26",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "approximately $12 billion",
+                           "amtUSDm":  12000,
+                           "status":  "completed",
+                           "counterparty":  "Novartis",
+                           "considerationUSDm":  12000,
+                           "cashUSDm":  12000,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Novartis现金收购Avidity",
+                           "progress":  "诺华以每股72美元现金、约120亿美元收购Avidity，2026年2月27日完成。",
+                           "links":  [
+                                         {
+                                             "label":  "Reuters 2025-10-27",
+                                             "url":  "https://www.reuters.com/business/healthcare-pharmaceuticals/novartis-shares-slip-avidity-soars-after-12-billion-biotech-deal-2025-10-27/"
+                                         },
+                                         {
+                                             "label":  "Novartis完成公告2026-02-27",
+                                             "url":  "https://www.novartis.com/news/media-releases/novartis-successfully-completes-acquisition-avidity-biosciences-strengthening-late-stage-neuroscience-pipeline-and-advancing-xrna-strategy"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.reuters.com/business/healthcare-pharmaceuticals/novartis-shares-slip-avidity-soars-after-12-billion-biotech-deal-2025-10-27/",
+                                                "quote":  "Novartis announced the cash deal for Avidity (RNA.O) at $72 per share on Sunday ... its $12 billion deal to acquire Avidity Biosciences."
+                                            },
+                                            {
+                                                "url":  "https://www.novartis.com/news/media-releases/novartis-successfully-completes-acquisition-avidity-biosciences-strengthening-late-stage-neuroscience-pipeline-and-advancing-xrna-strategy",
+                                                "quote":  "Basel, February 27, 2026 -- Novartis AG ... has successfully completed its acquisition of Avidity Biosciences, Inc."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Avidity Biosciences, Inc.；Nasdaq: RNA；AOC平台；交割进展不另列一笔"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Akero Therapeutics",
+                           "mkt":  "US",
+                           "date":  "2025-10-09",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "up to $5.2 billion",
+                           "amtUSDm":  5200,
+                           "status":  "completed",
+                           "counterparty":  "Novo Nordisk",
+                           "considerationUSDm":  4700,
+                           "cashUSDm":  4700,
+                           "upfrontUSDm":  4700,
+                           "milestoneUSDm":  500,
+                           "potentialTotalUSDm":  5200,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "丹麦Novo Nordisk跨境收购美国Akero",
+                           "progress":  "Novo Nordisk以47亿美元现金收购Akero，并附最高5亿美元CVR；12月9日完成。",
+                           "links":  [
+                                         {
+                                             "label":  "Novo Nordisk完成公告2025-12-09",
+                                             "url":  "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916467"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916467",
+                                                "quote":  "acquired all outstanding shares ... for 54 USD per share in cash (or aggregated value of 4.7 billion USD) and a non-transferable Contingent Value Right ... additional payment of 6 USD per share ... (or aggregated value of 0.5 billion USD)"
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Akero Therapeutics Inc.；Nasdaq: AKRO；EFX；2025-10-09宣布与12-09完成同一事件"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Ventyx Biosciences",
+                           "mkt":  "US",
+                           "date":  "2026-01-07",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "approximately $1.2 billion",
+                           "amtUSDm":  1200,
+                           "status":  "announced",
+                           "counterparty":  "Eli Lilly",
+                           "considerationUSDm":  1200,
+                           "cashUSDm":  1200,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Eli Lilly全现金收购",
+                           "progress":  "礼来以每股14美元现金收购Ventyx全部流通股，股权价值约12亿美元。",
+                           "links":  [
+                                         {
+                                             "label":  "Eli Lilly 2026-01-07",
+                                             "url":  "https://investor.lilly.com/node/53636"
+                                         },
+                                         {
+                                             "label":  "Ropes \u0026 Gray交易说明2026-01-08",
+                                             "url":  "https://www.ropesgray.com/en/news-and-events/news/2026/01/lilly-to-acquire-ventyx-biosciences"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.ropesgray.com/en/news-and-events/news/2026/01/lilly-to-acquire-ventyx-biosciences",
+                                                "quote":  "Lilly will acquire all of the outstanding shares of Ventyx for $14.00 per share of common stock in an all-cash transaction equal to an aggregate equity value of approximately $1.2 billion."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Ventyx Biosciences, Inc.；Nasdaq: VTYX；NLRP3管线随公司取得"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Terns Pharmaceuticals",
+                           "mkt":  "US",
+                           "date":  "2026-03-25",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "approximately $6.7 billion equity value",
+                           "amtUSDm":  6700,
+                           "status":  "announced",
+                           "counterparty":  "Merck \u0026 Co.",
+                           "considerationUSDm":  6700,
+                           "cashUSDm":  6700,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Merck现金收购Terns",
+                           "progress":  "Merck以每股53美元现金收购Terns，股权价值约67亿美元；扣除所得现金约57亿美元，二者不重复相加。",
+                           "links":  [
+                                         {
+                                             "label":  "Merck 2026-03-25",
+                                             "url":  "https://www.merck.com/news/merck-to-acquire-terns-pharmaceuticals-inc-expanding-its-hematology-pipeline-with-tern-701-a-novel-candidate-for-chronic-myeloid-leukemia-cml/"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.merck.com/news/merck-to-acquire-terns-pharmaceuticals-inc-expanding-its-hematology-pipeline-with-tern-701-a-novel-candidate-for-chronic-myeloid-leukemia-cml/",
+                                                "quote":  "Merck, through a subsidiary, will acquire Terns for $53.00 per share in cash for an approximate equity value of $6.7 billion. This equates to approximately $5.7 billion net of acquired cash."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Terns Pharmaceuticals, Inc.；Nasdaq: TERN；TERN-701；2026-05-05完成不另列"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Apogee Therapeutics",
+                           "mkt":  "US",
+                           "date":  "2026-06-22",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "approximately $10.9 billion",
+                           "amtUSDm":  10900,
+                           "status":  "announced",
+                           "counterparty":  "AbbVie",
+                           "considerationUSDm":  10900,
+                           "cashUSDm":  10900,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "AbbVie现金收购Apogee",
+                           "progress":  "AbbVie以每股135.11美元现金收购Apogee，总股权价值约109亿美元。",
+                           "links":  [
+                                         {
+                                             "label":  "AbbVie 2026-06-22",
+                                             "url":  "https://news.abbvie.com/2026-06-22-AbbVie-to-Acquire-Apogee-Therapeutics,-Deepening-Immunology-Portfolio"
+                                         },
+                                         {
+                                             "label":  "AbbVie完成公告2026-09-03",
+                                             "url":  "https://news.abbvie.com/2026-09-03-AbbVie-Completes-Acquisition-of-Apogee-Therapeutics"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://news.abbvie.com/2026-06-22-AbbVie-to-Acquire-Apogee-Therapeutics,-Deepening-Immunology-Portfolio",
+                                                "quote":  "Apogee shareholders to receive $135.11 per share in cash, for a total equity value of approximately $10.9 billion."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Apogee Therapeutics, Inc.；Nasdaq: APGE；2026-09-03完成不另列"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Rhythm Pharmaceuticals",
+                           "mkt":  "US",
+                           "date":  "2026-12-15",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "生物科技",
+                           "amt":  "up to approximately $11.2 billion",
+                           "amtUSDm":  11200,
+                           "status":  "announced",
+                           "counterparty":  "AstraZeneca",
+                           "considerationUSDm":  10100,
+                           "cashUSDm":  10100,
+                           "upfrontUSDm":  10100,
+                           "milestoneUSDm":  1100,
+                           "potentialTotalUSDm":  11200,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "AstraZeneca现金加CVR收购",
+                           "progress":  "AstraZeneca以约101亿美元现金首付收购Rhythm，并附约11亿美元CVR。",
+                           "links":  [
+                                         {
+                                             "label":  "AstraZeneca 2026-12-15",
+                                             "url":  "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html",
+                                                "quote":  "AstraZeneca will pay approximately $10.1 billion in cash upfront and a contingent value right (CVR) entitling holders to a potential payment of approximately $1.1 billion."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Rhythm Pharmaceuticals, Inc.；Nasdaq: RYTM；罕见肥胖/MC4R；总额含CVR"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Moveworks",
+                           "mkt":  "US",
+                           "date":  "2025-03-10",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "AI4AI",
+                           "amt":  "$2.85 billion",
+                           "amtUSDm":  2850,
+                           "status":  "announced",
+                           "counterparty":  "ServiceNow",
+                           "considerationUSDm":  2850,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "ServiceNow以现金和股票组合支付",
+                           "progress":  "ServiceNow以28.5亿美元收购企业AI助手和搜索公司Moveworks；现金与股票为构成，不另加。",
+                           "links":  [
+                                         {
+                                             "label":  "ServiceNow 2025-03-10",
+                                             "url":  "https://newsroom.servicenow.com/press-releases/details/2025/ServiceNow-to-extend-leading-agentic-AI-to-every-employee-for-every-corner-of-the-business-with-acquisition-of-Moveworks-03-10-2025-traffic/default.aspx"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://newsroom.servicenow.com/press-releases/details/2025/ServiceNow-to-extend-leading-agentic-AI-to-every-employee-for-every-corner-of-the-business-with-acquisition-of-Moveworks-03-10-2025-traffic/default.aspx",
+                                                "quote":  "ServiceNow will acquire Moveworks for $2.85 billion, subject to customary purchase price adjustments, payable in a combination of cash and stock."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Moveworks, Inc.；ServiceNow agentic AI收购；现金股票不重复相加"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Weights \u0026 Biases",
+                           "mkt":  "US",
+                           "date":  "2025-03-04",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "AI4AI",
+                           "amt":  "approximately $1.7 billion",
+                           "amtUSDm":  1700,
+                           "status":  "announced",
+                           "counterparty":  "CoreWeave",
+                           "considerationUSDm":  1700,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "CoreWeave收购AI开发者平台",
+                           "progress":  "CoreWeave以约17亿美元收购Weights \u0026 Biases，将MLOps工具并入AI云。",
+                           "links":  [
+                                         {
+                                             "label":  "CoreWeave 2025-03-04",
+                                             "url":  "https://wf.coreweave.com/news/coreweave-to-acquire-weights-biases---industry-leading-ai-developer-platform-for-building-and-deploying-ai-applications"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://wf.coreweave.com/news/coreweave-to-acquire-weights-biases---industry-leading-ai-developer-platform-for-building-and-deploying-ai-applications",
+                                                "quote":  "CoreWeave is acquiring AI developer platform Weights \u0026 Biases for ~$1.7B, integrating infrastructure and MLOps tools."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Weights \u0026 Biases, Inc.；W\u0026B；Weave；与CoreWeave IPO及Core Scientific交易分开"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Windsurf",
+                           "mkt":  "US",
+                           "date":  "2025-07-14",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "AI4AI",
+                           "amt":  "未披露",
+                           "amtUSDm":  0,
+                           "status":  "announced",
+                           "counterparty":  "Cognition",
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Cognition收购Windsurf业务、IP和团队",
+                           "progress":  "Cognition签署收购Windsurf的确定协议；此前Google的人才加入及许可安排不是本笔公司收购。",
+                           "links":  [
+                                         {
+                                             "label":  "Cognition 2025-07-14",
+                                             "url":  "https://cognition.com/blog/windsurf"
+                                         },
+                                         {
+                                             "label":  "Windsurf 2025-07-14",
+                                             "url":  "https://devin.ai/blog/windsurfs-next-chapter"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://cognition.com/blog/windsurf",
+                                                "quote":  "Cognition has signed a definitive agreement to acquire Windsurf, the agentic IDE. The acquisition includes Windsurf’s IP, product, trademark and brand, and strong business."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Windsurf；Codeium；Cognition/Devin；勿与Google 2025-07-11许可和团队加入混为同一收购"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Sana",
+                           "mkt":  "US",
+                           "date":  "2025-09-16",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "AI4AI",
+                           "amt":  "approximately $1.1 billion",
+                           "amtUSDm":  1100,
+                           "status":  "announced",
+                           "counterparty":  "Workday",
+                           "considerationUSDm":  1100,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Workday收购企业AI知识工具公司Sana",
+                           "progress":  "Workday以约11亿美元收购Sana，将AI搜索、智能体和学习能力并入其企业平台。",
+                           "links":  [
+                                         {
+                                             "label":  "Workday 2025-09-16",
+                                             "url":  "https://newsroom.workday.com/2025-09-16-Workday-Signs-Definitive-Agreement-to-Acquire-Sana"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://newsroom.workday.com/2025-09-16-Workday-Signs-Definitive-Agreement-to-Acquire-Sana",
+                                                "quote":  "Workday ... has entered into a definitive agreement to acquire Sana, a leading AI company ... Workday will acquire Sana for approximately $1.1 billion."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Sana Labs；Sana AI；Workday；勿与Sana Biotechnology混淆"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Fin",
+                           "mkt":  "US",
+                           "date":  "2026-06-15",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "AI4AI",
+                           "amt":  "approximately $3.6 billion",
+                           "amtUSDm":  3600,
+                           "status":  "announced",
+                           "counterparty":  "Salesforce",
+                           "considerationUSDm":  3600,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Salesforce收购Fin（原Intercom）",
+                           "progress":  "Salesforce以约36亿美元收购客户AI Agent公司Fin。",
+                           "links":  [
+                                         {
+                                             "label":  "Salesforce 2026-06-15",
+                                             "url":  "https://investor.salesforce.com/news/news-details/2026/Salesforce-Signs-Definitive-Agreement-to-Acquire-Fin/"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://investor.salesforce.com/news/news-details/2026/Salesforce-Signs-Definitive-Agreement-to-Acquire-Fin/",
+                                                "quote":  "Salesforce will acquire Fin for approximately $3.6 billion, subject to customary purchase price adjustments."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Fin；formerly Intercom；Fin AI Agent；勿与其他同名金融科技公司混淆"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Hugging Face",
+                           "mkt":  "US",
+                           "date":  "2026-09-03",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "AI4AI",
+                           "amt":  "$12,930,300,000",
+                           "amtUSDm":  12930.3,
+                           "status":  "announced",
+                           "counterparty":  "NVIDIA",
+                           "considerationUSDm":  12930.3,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "NVIDIA收购AI开发者平台Hugging Face",
+                           "progress":  "NVIDIA同意以129.303亿美元收购Hugging Face，并承诺平台保持开放。",
+                           "links":  [
+                                         {
+                                             "label":  "NVIDIA新闻室2026-09-03",
+                                             "url":  "https://nvidianews.nvidia.com/news/latest?page=41"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://nvidianews.nvidia.com/news/latest?page=41",
+                                                "quote":  "NVIDIA has agreed to acquire Hugging Face for $12,930,300,000. Together, we will scale Hugging Face’s platform, strengthen its infrastructure and expand access to AI."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Hugging Face, Inc.；HF；买方虽为芯片公司但标的是AI开发平台；勿与其历史融资重复"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Altair Engineering",
+                           "mkt":  "US",
+                           "date":  "2025-03-26",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "acquisition completed",
+                           "theme":  "AI4S",
+                           "amt":  "USD 10 billion enterprise value",
+                           "amtUSDm":  10000,
+                           "status":  "completed",
+                           "counterparty":  "Siemens",
+                           "considerationUSDm":  10000,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "德国Siemens跨境收购美国仿真与AI软件公司",
+                           "progress":  "Siemens完成Altair收购；原协议每股113美元，企业价值100亿美元。",
+                           "links":  [
+                                         {
+                                             "label":  "Siemens完成公告2025-03-26",
+                                             "url":  "https://assets.new.siemens.com/siemens/assets/api/uuid:5128c5fd-76ba-41cf-bb2e-7e6926362226/HQCOPR202503247128EN.pdf"
+                                         },
+                                         {
+                                             "label":  "Siemens原协议金额2024-10-30",
+                                             "url":  "https://assets.new.siemens.com/siemens/assets/api/uuid:b8927464-14ca-4a7c-a581-686169630351/HQCOPR202410307031EN.pdf"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://assets.new.siemens.com/siemens/assets/api/uuid:5128c5fd-76ba-41cf-bb2e-7e6926362226/HQCOPR202503247128EN.pdf",
+                                                "quote":  "Munich, March 26, 2025 ... Siemens ... closes acquisition of Altair Engineering Inc."
+                                            },
+                                            {
+                                                "url":  "https://assets.new.siemens.com/siemens/assets/api/uuid:b8927464-14ca-4a7c-a581-686169630351/HQCOPR202410307031EN.pdf",
+                                                "quote":  "Altair shareholders to receive USD 113 per share, representing an enterprise value of USD 10 billion."
+                                            },
+                                            {
+                                                "quote":  "We pioneered the convergence of simulation, artificial intelligence (AI), and high-performance computing (HPC) ... AI-Powered Engineering ... embedded AI in design and simulation.",
+                                                "url":  "https://altair.com/ai/ai-trends-ai-powered-engineering"
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Altair Engineering Inc.；Nasdaq: ALTR；2024宣布、2025完成仅列完成事件；标的兼营通用仿真/HPC，AI for Engineering核心边界需复核"
+                                           ],
+                           "verification":  "needs-review",
+                           "dir":  "泛科学智能"
+                       },
+                       {
+                           "co":  "Dotmatics",
+                           "mkt":  "US",
+                           "date":  "2025-07-01",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "acquisition completed",
+                           "theme":  "AI4S",
+                           "amt":  "$5.1 billion enterprise value",
+                           "amtUSDm":  5100,
+                           "status":  "completed",
+                           "counterparty":  "Siemens",
+                           "considerationUSDm":  5100,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Siemens收购Insight Partners旗下Dotmatics",
+                           "progress":  "Siemens以51亿美元企业价值完成收购波士顿生命科学研发软件公司Dotmatics。",
+                           "links":  [
+                                         {
+                                             "label":  "Siemens完成公告2025-07-01",
+                                             "url":  "https://news.siemens.com/sl-si/dotmatics-closing/"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://news.siemens.com/sl-si/dotmatics-closing/",
+                                                "quote":  "Acquisition successfully closed for enterprise value of $5.1 billion ... Dotmatics, a leading provider of Life Sciences R\u0026D software headquartered in Boston."
+                                            },
+                                            {
+                                                "quote":  "Luma captures and routes instrument data automatically — from flow cytometry to sequence analysis to antibody design ... Automate flow cytometry data capture with AI-driven autogating and autolabeling.",
+                                                "url":  "https://go.dotmatics.com/luma-platform"
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Dotmatics Ltd.；Insight Partners为卖方股东；dir=AI制药；科学研发平台含非AI模块，AI核心边界需复核；2025-03宣布与07完成同一事件"
+                                           ],
+                           "verification":  "needs-review",
+                           "dir":  "AI制药"
+                       },
+                       {
+                           "co":  "Monolith AI",
+                           "mkt":  "US",
+                           "date":  "2025-10-06",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "AI4S",
+                           "amt":  "未披露",
+                           "amtUSDm":  0,
+                           "status":  "announced",
+                           "counterparty":  "CoreWeave",
+                           "inv":  [
+
+                                   ],
+                           "investors":  "CoreWeave跨境收购英国Monolith AI",
+                           "progress":  "CoreWeave同意收购将AI/机器学习用于复杂物理和工程问题的Monolith AI。",
+                           "links":  [
+                                         {
+                                             "label":  "CoreWeave 2025-10-06",
+                                             "url":  "https://www.coreweave.com/news/coreweave-to-acquire-monolith-expanding-ai-cloud-platform-into-industrial-innovation"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.coreweave.com/news/coreweave-to-acquire-monolith-expanding-ai-cloud-platform-into-industrial-innovation",
+                                                "quote":  "October 6, 2025 – CoreWeave ... today announced an agreement to acquire Monolith AI Limited, a pioneer in applying artificial intelligence and machine learning to solve complex physics and engineering challenges."
+                                            },
+                                            {
+                                                "quote":  "We empower engineers to use AI to solve intractable physics problems.",
+                                                "url":  "https://www.monolithai.com/about-us"
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Monolith AI Limited；英国标的、美国买方；与CoreWeave其他收购分开"
+                                           ],
+                           "verification":  "high",
+                           "dir":  "泛科学智能"
+                       },
+                       {
+                           "co":  "Inari Medical",
+                           "mkt":  "US",
+                           "date":  "2025-01-06",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "大健康",
+                           "amt":  "approximately $4.9 billion",
+                           "amtUSDm":  4900,
+                           "status":  "announced",
+                           "counterparty":  "Stryker",
+                           "considerationUSDm":  4900,
+                           "cashUSDm":  4900,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Stryker现金收购Inari全部股份",
+                           "progress":  "Stryker以每股80美元现金收购Inari，完全稀释股权价值约49亿美元。",
+                           "links":  [
+                                         {
+                                             "label":  "Stryker 2025-01-06",
+                                             "url":  "https://www.stryker.com/us/en/about/news/2025/stryker-announces-definitive-agreement-to-acquire-inari-medical-inc.html"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.stryker.com/us/en/about/news/2025/stryker-announces-definitive-agreement-to-acquire-inari-medical-inc.html",
+                                                "quote":  "acquire all of the issued and outstanding shares of common stock of Inari Medical, Inc. ... for $80 per share in cash, representing a total fully diluted equity value of approximately $4.9 billion."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Inari Medical, Inc.；Nasdaq: NARI；静脉血栓栓塞医疗器械"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Accolade",
+                           "mkt":  "US",
+                           "date":  "2025-01-08",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "大健康",
+                           "amt":  "approximately $621 million",
+                           "amtUSDm":  621,
+                           "status":  "announced",
+                           "counterparty":  "Transcarent",
+                           "considerationUSDm":  621,
+                           "cashUSDm":  621,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Transcarent现金收购Accolade",
+                           "progress":  "Transcarent以每股7.03美元现金收购Accolade，股权价值约6.21亿美元。",
+                           "links":  [
+                                         {
+                                             "label":  "Transcarent 2025-01-08",
+                                             "url":  "https://transcarent.com/press-releases/transcarent-to-acquire-accolade"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://transcarent.com/press-releases/transcarent-to-acquire-accolade",
+                                                "quote":  "Transcarent will acquire Accolade for $7.03 per share in cash, which represents a total equity value of approximately $621M."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Accolade, Inc.；Nasdaq: ACCD；健康倡导与导航，不是生物科技管线交易"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Iodine Software",
+                           "mkt":  "US",
+                           "date":  "2025-07-23",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "Physical AI",
+                           "amt":  "$1.25 billion enterprise value",
+                           "amtUSDm":  1250,
+                           "status":  "announced",
+                           "counterparty":  "Waystar",
+                           "considerationUSDm":  1250,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Waystar收购Advent International等股东持有的100% Iodine",
+                           "progress":  "Waystar以12.5亿美元企业价值收购医疗支付临床智能软件公司Iodine。",
+                           "links":  [
+                                         {
+                                             "label":  "Waystar 2025-07-23",
+                                             "url":  "https://www.waystar.com/news/waystar-to-acquire-iodine-software-accelerating-the-ai-powered-transformation-of-healthcare-payments/"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.waystar.com/news/waystar-to-acquire-iodine-software-accelerating-the-ai-powered-transformation-of-healthcare-payments/",
+                                                "quote":  "Waystar ... announced a definitive agreement to acquire 100% of Iodine Software ... for a total enterprise value of $1.25 billion."
+                                            },
+                                            {
+                                                "quote":  "AI-Powered Clinical Intelligence. For over a decade, Iodine has led the way in AI-powered mid-revenue cycle solutions – empowering hospitals and healthcare organizations to unlock immediate financial gains.",
+                                                "url":  "https://iodinesoftware.com/"
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Iodine Software LLC；Advent International为卖方股东；医疗支付AI软件"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Pathway Medical",
+                           "mkt":  "US",
+                           "date":  "2025-08-07",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "acquisition completed",
+                           "theme":  "Physical AI",
+                           "amt":  "$63 million",
+                           "amtUSDm":  63,
+                           "status":  "completed",
+                           "counterparty":  "Doximity",
+                           "considerationUSDm":  63,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Doximity收购加拿大医疗AI公司Pathway",
+                           "progress":  "Doximity以6300万美元完成收购Pathway Medical，将临床参考AI团队和数据集并入其AI套件。",
+                           "links":  [
+                                         {
+                                             "label":  "Doximity 2025-08-07",
+                                             "url":  "https://investors.doximity.com/news/news-details/2025/Doximity-Acquires-Pathway-a-Leader-in-AI-Clinical-Reference"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://investors.doximity.com/news/news-details/2025/Doximity-Acquires-Pathway-a-Leader-in-AI-Clinical-Reference",
+                                                "quote":  "$63M acquisition brings physician AI team and datasets to Doximity’s AI suite ... acquired Pathway Medical Inc., a Montreal-based startup specializing in medical AI."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Pathway Medical Inc.；Pathway；加拿大蒙特利尔标的、美国买方；勿与同名生物技术公司混淆"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Hologic",
+                           "mkt":  "US",
+                           "date":  "2025-10-21",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "大健康",
+                           "amt":  "enterprise value up to $18.3 billion",
+                           "amtUSDm":  18300,
+                           "status":  "announced",
+                           "counterparty":  "Blackstone and TPG",
+                           "considerationUSDm":  18300,
+                           "potentialTotalUSDm":  18300,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Blackstone与TPG基金收购；ADIA和GIC为少数共同投资方",
+                           "progress":  "Blackstone和TPG以每股76美元现金加最高3美元CVR收购Hologic，企业价值最高183亿美元。",
+                           "links":  [
+                                         {
+                                             "label":  "Hologic 2025-10-21",
+                                             "url":  "https://www.hologic.com/about/press-release/hologic-be-acquired-blackstone-and-tpg-79-share"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.hologic.com/about/press-release/hologic-be-acquired-blackstone-and-tpg-79-share",
+                                                "quote":  "definitive agreement to be acquired by funds managed by Blackstone and TPG in a transaction valued at up to $79 per share, representing an enterprise value of up to $18.3 billion."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Hologic, Inc.；Nasdaq: HOLX；Blackstone/TPG；ADIA和GIC少数跟投不是单独并购事件"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Exact Sciences",
+                           "mkt":  "US",
+                           "date":  "2025-11-20",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "大健康",
+                           "amt":  "approximately $21 billion equity value",
+                           "amtUSDm":  21000,
+                           "status":  "announced",
+                           "counterparty":  "Abbott",
+                           "considerationUSDm":  21000,
+                           "cashUSDm":  21000,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Abbott现金收购Exact Sciences",
+                           "progress":  "Abbott以每股105美元、约210亿美元股权价值收购癌症筛查与精准诊断公司Exact Sciences。",
+                           "links":  [
+                                         {
+                                             "label":  "Abbott SEC公告2025-11-20",
+                                             "url":  "https://www.abbottinvestor.com/node/37631/html"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.abbottinvestor.com/node/37631/html",
+                                                "quote":  "Exact Sciences shareholders will receive $105 per common share, representing a total equity value of approximately $21 billion."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Exact Sciences Corporation；Nasdaq: EXAS；Cologuard/Oncotype DX为产品，不另列资产交易"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Intelerad",
+                           "mkt":  "US",
+                           "date":  "2025-11-20",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "大健康",
+                           "amt":  "approximately $2.3 billion",
+                           "amtUSDm":  2300,
+                           "status":  "completed",
+                           "counterparty":  "GE HealthCare",
+                           "considerationUSDm":  2300,
+                           "cashUSDm":  2300,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "GE HealthCare收购医疗影像云软件公司Intelerad",
+                           "progress":  "GE HealthCare以约23亿美元收购Intelerad，2026年3月18日完成。",
+                           "links":  [
+                                         {
+                                             "label":  "GE HealthCare 2025-11-20",
+                                             "url":  "https://www.gehealthcare.com/en-us/about/newsroom/press-releases/ge-healthcare-to-acquire-intelerad-advancing-cloud-enabled-enterprise-imaging-across-care-settings"
+                                         },
+                                         {
+                                             "label":  "GE HealthCare完成公告2026-03-18",
+                                             "url":  "https://www.gehealthcare.com/en-us/about/newsroom/press-releases/ge-healthcare-completes-intelerad-acquisition-accelerating-shift-to-cloud-first-enterprise-solutions-to-deliver-precision-care"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://investor.gehealthcare.com/node/11616/html",
+                                                "quote":  "On November 20, 2025, we announced that we entered into a definitive agreement to acquire Intelerad Medical Systems ... for a purchase price of approximately $2.3 billion in cash."
+                                            },
+                                            {
+                                                "url":  "https://www.gehealthcare.com/en-us/about/newsroom/press-releases/ge-healthcare-completes-intelerad-acquisition-accelerating-shift-to-cloud-first-enterprise-solutions-to-deliver-precision-care",
+                                                "quote":  "GE HealthCare completes Intelerad acquisition ... March 18, 2026."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Intelerad Medical Systems；加拿大注册/美国相关业务，GE HealthCare美国买方；2026-03-18完成不另列"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Penumbra",
+                           "mkt":  "US",
+                           "date":  "2026-01-15",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "definitive agreement",
+                           "theme":  "大健康",
+                           "amt":  "approximately $14.5 billion enterprise value",
+                           "amtUSDm":  14500,
+                           "status":  "announced",
+                           "counterparty":  "Boston Scientific",
+                           "considerationUSDm":  14500,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Boston Scientific以现金和股票组合收购Penumbra",
+                           "progress":  "Boston Scientific以每股374美元现金和股票收购Penumbra，企业价值约145亿美元。",
+                           "links":  [
+                                         {
+                                             "label":  "Penumbra/Boston Scientific 2026-01-15",
+                                             "url":  "https://www.penumbrainc.com/press-releases/boston-scientific-announces-agreement-to-acquire-penumbra-inc/"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.penumbrainc.com/press-releases/boston-scientific-announces-agreement-to-acquire-penumbra-inc/",
+                                                "quote":  "Boston Scientific will acquire Penumbra in a cash and stock transaction that values Penumbra at $374 per share, reflecting an enterprise value of approximately $14.5 billion."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Penumbra, Inc.；NYSE: PEN；现金和股票为145亿美元总对价构成，不重复相加"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Photoneo",
+                           "mkt":  "US",
+                           "date":  "2025-03-03",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "acquisition completed",
+                           "theme":  "具身智能",
+                           "amt":  "未披露",
+                           "amtUSDm":  0,
+                           "status":  "completed",
+                           "counterparty":  "Zebra Technologies",
+                           "inv":  [
+
+                                   ],
+                           "investors":  "美国Zebra跨境收购斯洛伐克3D机器视觉公司Photoneo",
+                           "progress":  "Zebra完成Photoneo收购，扩展机器人3D视觉和智能自动化能力。",
+                           "links":  [
+                                         {
+                                             "label":  "Zebra完成公告2025-03-03",
+                                             "url":  "https://investors.zebra.com/news-and-events/news/news-details/2025/Zebra-Technologies-Completes-Acquisition-of-Photoneo/"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://investors.zebra.com/news-and-events/news/news-details/2025/Zebra-Technologies-Completes-Acquisition-of-Photoneo/",
+                                                "quote":  "03/03/2025 ... Zebra Technologies ... today announced it has completed its acquisition of Photoneo, a leading developer and manufacturer of 3D machine vision solutions."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Photoneo s.r.o.；斯洛伐克标的、美国上市买方Zebra；mkt按US相关交易归类待整合复核"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "EpiSci",
+                           "mkt":  "US",
+                           "date":  "2025-02-06",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "acquisition completed",
+                           "theme":  "具身智能",
+                           "amt":  "未披露",
+                           "amtUSDm":  0,
+                           "status":  "completed",
+                           "counterparty":  "Applied Intuition",
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Applied Intuition收购自主系统软件公司EpiSci",
+                           "progress":  "Applied Intuition收购EpiSys Science，将战术AI自主软件纳入其多域自主系统业务。",
+                           "links":  [
+                                         {
+                                             "label":  "Applied Intuition 2025-02-06",
+                                             "url":  "https://www.appliedintuition.com/ja/press-releases/applied-intuition-acquires-episci"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.appliedintuition.com/ja/press-releases/applied-intuition-acquires-episci",
+                                                "quote":  "Applied Intuition, Inc. は本日、安全保障における人工知能 (AI) を牽引し、信頼性の高い自律性ソフトウェアを誇る EpiSys Science, Inc. (EpiSci) 社の買収を発表しました。"
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "EpiSys Science, Inc.；EpiSci；Applied Intuition Defense；非医疗自主机器人/无人机软件，按标的自身主业归具身智能"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Vayu Robotics",
+                           "mkt":  "US",
+                           "date":  "2025-08-18",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "acquisition completed",
+                           "theme":  "具身智能",
+                           "amt":  "未披露",
+                           "amtUSDm":  0,
+                           "status":  "completed",
+                           "counterparty":  "Serve Robotics",
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Serve Robotics收购Vayu Robotics",
+                           "progress":  "Serve收购Vayu，将AI基础模型和仿真能力用于末端配送机器人自主导航。",
+                           "links":  [
+                                         {
+                                             "label":  "Serve Robotics 2025-08-18",
+                                             "url":  "https://investors.serverobotics.com/news-releases/news-release-details/serve-robotics-acquires-vayu-robotics-pioneer-ai-foundation"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://investors.serverobotics.com/news-releases/news-release-details/serve-robotics-acquires-vayu-robotics-pioneer-ai-foundation",
+                                                "quote":  "Serve Robotics Acquires Vayu Robotics ... August 18, 2025 ... As ‘physical AI’ gains unprecedented momentum, acquiring Vayu positions Serve at the forefront of this paradigm shift."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Vayu Robotics, Inc.；Serve Robotics；基础模型自主配送；金额未披露"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Mentee Robotics",
+                           "mkt":  "US",
+                           "date":  "2026-01-05",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "share purchase agreement",
+                           "theme":  "具身智能",
+                           "amt":  "$900 million",
+                           "amtUSDm":  900,
+                           "status":  "completed",
+                           "counterparty":  "Mobileye",
+                           "considerationUSDm":  900,
+                           "cashUSDm":  612,
+                           "stockUSDm":  288,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "美国上市Mobileye跨境收购以色列Mentee Robotics",
+                           "progress":  "Mobileye于2026年2月3日完成Mentee Robotics全部股权收购，总对价9亿美元，其中约6.12亿美元现金，其余为Mobileye股票。",
+                           "links":  [
+                                         {
+                                             "label":  "Mobileye SEC 8-K 2026-02-03",
+                                             "url":  "https://ir.mobileye.com/static-files/4763ce55-d7a5-4174-bc1c-a38300dd9117"
+                                         },
+                                         {
+                                             "label":  "Mobileye财报收购附注2026-10-29",
+                                             "url":  "http://archive.fast-edgar.com/20261029/APBY522D8M2272Z2222A2MZZ9RKNZ2S23282/R19.htm"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "http://archive.fast-edgar.com/20261029/APBY522D8M2272Z2222A2MZZ9RKNZ2S23282/R19.htm",
+                                                "quote":  "On February 3, 2026 ... acquired 100% of the issued and outstanding stock of Mentee Robotics ... aggregate purchase price of $900 million, which consisted of (i) approximately $612 million in cash, and (ii) 26,279,824 shares of Class A common stock."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Mentee Robotics Ltd.；MenteeBot；以色列标的、美国上市买方Mobileye；2026-01-05签约与02-03完成同一事件；mkt按US相关交易归类待复核"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Agility Robotics",
+                           "mkt":  "US",
+                           "date":  "2026-06-24",
+                           "eventType":  "ma",
+                           "eventSubtype":  "merger",
+                           "round":  "SPAC business combination",
+                           "theme":  "具身智能",
+                           "amt":  "总对价未披露；$2.5 billion pre-money equity value",
+                           "amtUSDm":  0,
+                           "status":  "announced",
+                           "counterparty":  "Churchill Capital Corp XI",
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Agility Robotics与Churchill Capital Corp XI合并上市",
+                           "progress":  "Agility与Churchill XI签署业务合并协议，披露25亿美元交易前股权价值及预计总收益；该估值不冒充并购总对价。",
+                           "links":  [
+                                         {
+                                             "label":  "Agility Robotics 2026-06-24",
+                                             "url":  "https://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi"
+                                         },
+                                         {
+                                             "label":  "Agility股东批准进展2026-11-02",
+                                             "url":  "https://www.agilityrobotics.com/content/churchill-capital-corp-xi-shareholders-approve-business-combination-with-agility-robotics"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi",
+                                                "quote":  "Agility Robotics to Go Public Through Merger with Churchill Capital Corp XI ... $2.5 billion pre-money equity value and more than $620 million of expected gross transaction proceeds."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Agility Robotics, Inc.；Churchill Capital Corp XI；d379融资记录及其SPAC链接；Digit；pre-money估值不是总对价"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Evoke Neuroscience",
+                           "mkt":  "US",
+                           "date":  "2025-04-30",
+                           "eventType":  "ma",
+                           "eventSubtype":  "company_acquisition",
+                           "round":  "securities purchase agreement",
+                           "theme":  "脑机接口",
+                           "amt":  "up to $6.5 million",
+                           "amtUSDm":  6.5,
+                           "status":  "completed",
+                           "counterparty":  "Firefly Neuroscience",
+                           "considerationUSDm":  6,
+                           "cashUSDm":  3,
+                           "stockUSDm":  3,
+                           "milestoneUSDm":  0.5,
+                           "potentialTotalUSDm":  6.5,
+                           "inv":  [
+
+                                   ],
+                           "investors":  "Firefly Neuroscience现金、股票及 earn-out 收购Evoke全部股份",
+                           "progress":  "Firefly收购Evoke全部已发行股份，现金300万美元、股票300万美元，另有最高50万美元earn-out股票。",
+                           "links":  [
+                                         {
+                                             "label":  "Firefly Neuroscience SEC 8-K 2025-05-02",
+                                             "url":  "https://www.sec.gov/Archives/edgar/data/803578/000143774925014384/wavd20250502_8k.htm"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "https://www.sec.gov/Archives/edgar/data/803578/000143774925014384/wavd20250502_8k.htm",
+                                                "quote":  "Sellers sold and the Company purchased all of the issued and outstanding shares of Evoke ... (i) $3,000,000 in cash; (ii) shares ... aggregate value of $3,000,000 ... and (iii) an earn-out payment ... aggregate value of $500,000."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Evoke Neuroscience, Inc.；Firefly Neurosciences Inc.；WAVD/AIFF；EEG神经调控；现金股票不重复相加"
+                                           ],
+                           "verification":  "high"
+                       },
+                       {
+                           "co":  "Cortigent",
+                           "mkt":  "US",
+                           "date":  "2026-07-01",
+                           "eventType":  "ma",
+                           "eventSubtype":  "merger",
+                           "round":  "merger agreement",
+                           "theme":  "脑机接口",
+                           "amt":  "未披露",
+                           "amtUSDm":  0,
+                           "status":  "announced",
+                           "counterparty":  "ClearOne",
+                           "inv":  [
+
+                                   ],
+                           "investors":  "ClearOne与Vivani Medical子公司Cortigent合并",
+                           "progress":  "Cortigent将并入ClearOne成为全资子公司，合并后拟更名Cortigent Neurotech；截至12月17日仍待完成。",
+                           "links":  [
+                                         {
+                                             "label":  "ClearOne进展公告2026-12-17",
+                                             "url":  "http://archive.fast-edgar.com/20261217/AN22B22CZ222D9Z2222G2ZYXLBACOS22T282/ex991_1.htm"
+                                         },
+                                         {
+                                             "label":  "合并文件2026-11-23",
+                                             "url":  "http://archive.fast-edgar.com/20261124/A82BG22CZ222L2Z2222M2MYWLACPZS22T282/"
+                                         }
+                                     ],
+                           "evidence":  [
+                                            {
+                                                "url":  "http://archive.fast-edgar.com/20261217/AN22B22CZ222D9Z2222G2ZYXLBACOS22T282/ex991_1.htm",
+                                                "quote":  "ClearOne ... today provided an update on its pending merger with Cortigent, Inc., a wholly owned subsidiary of Vivani Medical, Inc. ... The parties signed the merger agreement on July 1, 2026."
+                                            },
+                                            {
+                                                "url":  "http://archive.fast-edgar.com/20261124/A82BG22CZ222L2Z2222M2MYWLACPZS22T282/",
+                                                "quote":  "Cortigent is a neurotechnology company focused on the development of implantable brain-computer interface technologies and neurostimulation solutions."
+                                            }
+                                        ],
+                           "hist":  [
+
+                                    ],
+                           "dedupeHints":  [
+                                               "Cortigent, Inc.；Vivani Medical子公司；ClearOne, Inc.；拟更名Cortigent Neurotech；截至2026-12-17 pending"
+                                           ],
+                           "verification":  "high"
+                       }
+                   ],
+    "exclusions":  [
+                       {
+                           "name":  "Eli Lilly收购Scorpion Therapeutics的STX-478/PI3Kα项目",
+                           "reason":  "仅收购特定管线项目而非Scorpion公司，属于资产/管线交易，不混入公司并购。",
+                           "url":  "https://investor.lilly.com/node/51776/pdf"
+                       },
+                       {
+                           "name":  "Regeneron收购23andMe资产",
+                           "reason":  "破产程序中的Asset Purchase Agreement，购买资产而非取得23andMe公司控制权。",
+                           "url":  "https://newsroom.regeneron.com/node/31021/pdf"
+                       },
+                       {
+                           "name":  "Meta对Scale AI投资",
+                           "reason":  "Scale明确称仍为独立公司，属于少数股权投资与商业合作，不是公司收购。",
+                           "url":  "https://scale.com/blog/customer-trust-scale-meta-deal"
+                       },
+                       {
+                           "name":  "NVIDIA与Groq推理技术安排",
+                           "reason":  "官方明确为非独占技术许可且Groq继续独立经营；团队加入不等于公司收购。",
+                           "url":  "https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale"
+                       },
+                       {
+                           "name":  "SoftBank收购ABB机器人业务",
+                           "reason":  "标的是ABB旗下机器人业务剥离而非ABB公司整体；业务/资产收购不纳入本公司并购候选。",
+                           "url":  "https://group.softbank/en/news/press/20251008"
+                       },
+                       {
+                           "name":  "Symbotic收购Walmart Advanced Systems and Robotics业务及Fox Robotics资产",
+                           "reason":  "SEC文件分别明确为业务收购和substantially all assets资产收购，不是整公司取得控制权。",
+                           "url":  "https://ir.symbotic.com/node/11571/html#7"
+                       },
+                       {
+                           "name":  "Google与Windsurf许可及团队加入",
+                           "reason":  "Google交易为技术许可和招聘安排；后续Cognition收购Windsurf才单列为公司交易，二者不得合并或重复计算。",
+                           "url":  "https://www.nytimes.com/2025/07/11/technology/google-windsurf-openai.html"
+                       },
+                       {
+                           "url":  "https://investors.corescientific.com/news-events/press-releases/detail/124/core-scientific-announces-termination-of-merger-agreement-with-coreweave",
+                           "name":  "CoreWeave拟合并Core Scientific（已终止）",
+                           "reason":  "标的自身主业为数字资产挖矿、高密度托管及数据中心/电力基础设施，触及能源与基础设施禁界；不得因买方AI云业务归AI4AI，且交易已终止。"
+                       },
+                       {
+                           "url":  "https://www.reuters.com/markets/deals/musks-xai-buys-social-media-platform-x-45-billion-2025-03-28/",
+                           "name":  "xAI收购X",
+                           "reason":  "X标的自身为通用消费者社交媒体平台，AI数据与模型协同仅来自买方整合叙事，不属于七题材核心主业。"
+                       },
+                       {
+                           "url":  "https://blog.google/company-news/inside-google/company-announcements/google-agreement-acquire-wiz/",
+                           "name":  "Google收购Wiz",
+                           "reason":  "Wiz标的自身为通用云网络安全平台，不因公告称服务AI时代或买方Google Cloud而归AI4AI。"
+                       },
+                       {
+                           "url":  "https://investor.salesforce.com/news/news-details/2025/Salesforce-Signs-Definitive-Agreement-to-Acquire-Informatica/default.aspx",
+                           "name":  "Salesforce收购Informatica",
+                           "reason":  "Informatica标的自身为通用企业云数据管理软件，AI应用场景不足以证明AI核心主业，移出七题材候选。"
+                       },
+                       {
+                           "url":  "https://investor.servicenow.com/news/news-details/2025/ServiceNow-to-acquire-Armis-to-expand-cyber-exposure-and-security-across-the-full-attack-surface-in-IT-OT-and-medical-devices-for-companies-governments-and-critical-infrastructure-worldwide/default.aspx",
+                           "name":  "ServiceNow收购Armis",
+                           "reason":  "Armis标的自身为通用网络暴露管理与安全平台，网络安全不禁等同于AI核心主业，不因AI功能或买方归AI4AI。"
+                       },
+                       {
+                           "url":  "https://it.newsroom.ibm.com/confluent",
+                           "name":  "IBM收购Confluent",
+                           "reason":  "Confluent标的自身为通用数据流平台，为AI/智能体供数据是用途而非AI核心主业，移出七题材候选。"
+                       },
+                       {
+                           "url":  "https://www.arisglobal.com/media/press-release/dassault-systemes-to-acquire-arisglobal-creating-a-unified-ai-intelligence-platform-for-the-life-sciences-industry-connecting-molecule-patient-and-rea/",
+                           "name":  "Dassault Systèmes收购ArisGlobal",
+                           "reason":  "ArisGlobal虽为AI-first公司，但标的自身主业是生命科学监管、安全、质量和医学事务合规软件，不是AI for Science核心，也不属于直接医疗服务，移出七题材候选。"
+                       }
+                   ]
+}

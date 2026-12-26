@@ -1,0 +1,1574 @@
+[
+  {
+    "co": "江苏恒瑞医药股份有限公司",
+    "mkt": "CN",
+    "date": "2026-09-29",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-out",
+    "theme": "生物科技",
+    "amt": "3亿美元首付款",
+    "amtUSDm": 300,
+    "status": "announced",
+    "counterparty": "Novo Nordisk（诺和诺德）",
+    "targetAsset": "HRS-1596（每周一次口服GLP-1/GIP双重受体激动剂）",
+    "upfrontUSDm": 300,
+    "potentialTotalUSDm": 2600,
+    "royalties": "授权区域HRS-1596净销售额特许权使用费，比例未披露",
+    "territories": [
+      "全球（不含中国大陆、香港、澳门和台湾）"
+    ],
+    "inv": [],
+    "investors": "非股权融资；诺和诺德获得独家开发、生产和商业化权利",
+    "progress": "总潜在价值最高26亿美元含3亿美元首付；公告时预计2026Q4交割，仍须HSR等条件。",
+    "links": [
+      {
+        "label": "Novo Nordisk公司新闻稿，2026-09-29",
+        "url": "https://www.novonordisk.com/content/nncorp/global/en/news-and-media/news-and-ir-materials/news-details.html?embed=true&id=917052"
+      }
+    ],
+    "hist": [],
+    "id": 848,
+    "eventKey": "ma:江苏恒瑞医药股份有限公司:2026-09-29:license-out:hrs1596(每周一次口服glp1gip双重受体激动剂):novonordisk(诺和诺德)",
+    "financingCandidates": []
+  },
+  {
+    "co": "翰森制药集团有限公司",
+    "mkt": "CN",
+    "date": "2026-10-19",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "ADC组合License-out",
+    "theme": "生物科技",
+    "amt": "5.1亿美元确定付款（4亿美元首付款+1.1亿美元一周年付款）",
+    "amtUSDm": 510,
+    "status": "announced",
+    "counterparty": "Roche",
+    "targetAsset": "两个翰森临床前ADC项目及多个罗氏提名靶点ADC项目",
+    "upfrontUSDm": 400,
+    "nearTermUSDm": 110,
+    "milestoneUSDm": 15000,
+    "royalties": "未来产品销售分级特许权使用费，比例未披露",
+    "territories": [
+      "全球（不含中国内地、香港、澳门和台湾）"
+    ],
+    "inv": [],
+    "investors": "非股权融资；翰森保留大中华区权益，并可选择最多两个项目参与区域外开发",
+    "progress": "另有1.1亿美元一周年付款；里程碑原文为‘超过150亿美元’，数值仅列下限，未填potentialTotalUSDm。",
+    "links": [
+      {
+        "label": "翰森制药公司新闻稿，2026-10-19",
+        "url": "https://tc.hspharm.com/news/news-detail-513519.htm"
+      }
+    ],
+    "hist": [],
+    "id": 849,
+    "eventKey": "ma:翰森制药集团有限公司:2026-10-19:adc组合license-out:两个翰森临床前adc项目及多个罗氏提名靶点adc项目:roche",
+    "financingCandidates": []
+  },
+  {
+    "co": "荣昌生物制药（烟台）股份有限公司",
+    "mkt": "CN",
+    "date": "2026-11-09",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "License-in（关联交易）",
+    "theme": "生物科技",
+    "amt": "5,000万元人民币首付款",
+    "amtUSDm": 6.94,
+    "upfrontUSDm": 6.94,
+    "status": "announced",
+    "counterparty": "烟台荣昌制药股份有限公司",
+    "targetAsset": "泛RAS(ON)小分子抑制剂项目（含RCZY-690）",
+    "royalties": "按许可产品年度净销售额的3%至7%支付",
+    "territories": [
+      "全球，任何及全部用途"
+    ],
+    "inv": [],
+    "investors": "关联方许可；荣昌生物获得独占、不可撤销、可多层级分许可权利",
+    "progress": "最高48.7亿元人民币研发及销售里程碑；首付款按固定汇率7.2折算，amtUSDm与upfrontUSDm均约6.94，里程碑USDm仍省略。",
+    "links": [
+      {
+        "label": "荣昌生物公司新闻稿，2026-11-09",
+        "url": "https://www.remegen.com/index.php?v=show&cid=39&id=10375"
+      }
+    ],
+    "hist": [],
+    "id": 850,
+    "eventKey": "ma:荣昌生物制药(烟台)股份有限公司:2026-11-09:license-in(关联交易):泛ras(on)小分子抑制剂项目(含rczy690):烟台荣昌制药股份有限公司",
+    "financingCandidates": []
+  },
+  {
+    "co": "苏州瑞博生物技术股份有限公司及Ribocure Pharmaceuticals AB",
+    "mkt": "CN",
+    "date": "2026-12-10",
+    "eventType": "ma",
+    "eventSubtype": "option_license",
+    "round": "独家选择权及许可",
+    "theme": "生物科技",
+    "amt": "1亿美元一次性首付款",
+    "amtUSDm": 100,
+    "status": "announced",
+    "counterparty": "Swedish Orphan Biovitrum AB（Sobi）",
+    "targetAsset": "六个指定siRNA项目及最多四个额外提名项目（含SR122）",
+    "upfrontUSDm": 100,
+    "potentialTotalUSDm": 4400,
+    "royalties": "产品净销售额低至中个位数分级特许权使用费",
+    "territories": [
+      "行权后全球；两个心血管代谢项目由瑞博保留大中华区权益"
+    ],
+    "inv": [],
+    "investors": "非股权融资；Sobi可在FDA IND批准或I期结束后按项目行权",
+    "progress": "若全部10个项目行权并达成所有进度，总潜在价值超过44亿美元（含首付）；数值字段列44亿美元下限，提名费、行权费和里程碑未拆分。",
+    "links": [
+      {
+        "label": "瑞博生物公司新闻稿，2026-12-10",
+        "url": "https://www.ribolia.com/en/media-center/ribo-newsroom/88"
+      }
+    ],
+    "hist": [],
+    "id": 851,
+    "eventKey": "ma:苏州瑞博生物技术股份有限公司及ribocurepharmaceuticalsab:2026-12-10:独家选择权及许可:六个指定sirna项目及最多四个额外提名项目(含sr122):swedishorphanbiovitrumab(sobi)",
+    "financingCandidates": []
+  },
+  {
+    "co": "Insilico Medicine",
+    "mkt": "CN/US",
+    "date": "2025-01-10",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "second exclusive global license",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "upfront $20m；含里程碑总值超过$550m",
+    "amtUSDm": 20,
+    "status": "announced",
+    "counterparty": "Menarini Group / Stemline Therapeutics",
+    "targetAsset": "AI发现的临床前小分子肿瘤资产（后称MEN2501/ISM9682）",
+    "upfrontUSDm": 20,
+    "potentialTotalUSDm": 550,
+    "royalties": "tiered royalties",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "Insilico授权Stemline全球开发及商业化权益",
+    "progress": "Menarini第二次引进Insilico生成式AI发现的肿瘤资产；总额原文为over $550m。",
+    "links": [
+      {
+        "label": "Insilico/Menarini新闻稿 2025-01-10",
+        "url": "https://www.eurekalert.org/news-releases/1070072"
+      }
+    ],
+    "hist": [],
+    "id": 852,
+    "eventKey": "ma:insilicomedicine:2025-01-10:secondexclusivegloballicense:ai发现的临床前小分子肿瘤资产(后称men2501ism9682):menarinigroupstemline",
+    "financingCandidates": []
+  },
+  {
+    "co": "Scorpion Therapeutics",
+    "mkt": "US",
+    "date": "2025-01-13",
+    "eventType": "ma",
+    "eventSubtype": "asset_acquisition",
+    "round": "definitive agreement to acquire PI3Kα inhibitor program",
+    "theme": "生物科技",
+    "amt": "未披露（现金总额最高$2.5bn（含未披露首付款及里程碑））",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Eli Lilly and Company",
+    "targetAsset": "STX-478（突变选择性PI3Kα抑制剂项目）",
+    "potentialTotalUSDm": 2500,
+    "royalties": "未披露",
+    "territories": [
+      "全球（项目收购）"
+    ],
+    "inv": [],
+    "investors": "Lilly收购项目，Scorpion其余管线分拆至新公司",
+    "progress": "收购标的为STX-478项目而非简单购买整家公司现有全部资产；确定首付款未披露。",
+    "links": [
+      {
+        "label": "Lilly新闻稿 2025-01-13",
+        "url": "https://investor.lilly.com/node/51776/pdf"
+      },
+      {
+        "label": "交易法律顾问条款摘要 2025-01-13",
+        "url": "https://www.ropesgray.com/en/news-and-events/news/2025/01/eli-lilly-to-acquire-scorpion-therapeutics-and-its-pi3ka-cancer-program"
+      }
+    ],
+    "hist": [],
+    "id": 853,
+    "eventKey": "ma:scorpion:2025-01-13:definitiveagreementtoacquirepi3kαinhibitorprogram:stx478(突变选择性pi3kα抑制剂项目):elilillyandcompany",
+    "financingCandidates": []
+  },
+  {
+    "co": "Simcere Zaiming",
+    "mkt": "CN/US",
+    "date": "2025-01-13",
+    "eventType": "ma",
+    "eventSubtype": "option_license",
+    "round": "option to license agreement",
+    "theme": "生物科技",
+    "amt": "未披露（首付款未披露；选择权费及里程碑最高$1.055bn）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "AbbVie",
+    "targetAsset": "SIM0500（GPRC5D/BCMA/CD3三特异性抗体）",
+    "milestoneUSDm": 1055,
+    "royalties": "大中华区以外净销售额分级特许权使用费；AbbVie另获大中华区销售分成",
+    "territories": [
+      "AbbVie选择权：大中华区以外",
+      "先声保留大中华区"
+    ],
+    "inv": [],
+    "investors": "先声再明授予AbbVie许可选择权",
+    "progress": "选择权费和里程碑合并披露为最高10.55亿美元，首付款数额未公开。",
+    "links": [
+      {
+        "label": "AbbVie新闻稿 2025-01-13",
+        "url": "https://news.abbvie.com/2025-01-13-AbbVie-and-Simcere-Zaiming-Announce-Partnership-to-Develop-a-Novel-Trispecific-Antibody-Candidate-in-Multiple-Myeloma"
+      },
+      {
+        "label": "先声后续公告 2026-02-03",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020301056.pdf"
+      }
+    ],
+    "hist": [],
+    "id": 854,
+    "eventKey": "ma:simcerezaiming:2025-01-13:optiontolicenseagreement:sim0500(gprc5dbcmacd3三特异性抗体):abbvie",
+    "financingCandidates": []
+  },
+  {
+    "co": "Stoke Therapeutics",
+    "mkt": "US",
+    "date": "2025-02-18",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "license and collaboration agreement",
+    "theme": "生物科技",
+    "amt": "首付款$165m；里程碑最高$385m",
+    "amtUSDm": 165,
+    "status": "announced",
+    "counterparty": "Biogen International GmbH",
+    "targetAsset": "zorevunersen / STK-001及相关SCN1A后备ASO",
+    "upfrontUSDm": 165,
+    "milestoneUSDm": 385,
+    "potentialTotalUSDm": 550,
+    "royalties": "Biogen区域净销售额低双位数至高十几位数分级特许权使用费",
+    "territories": [
+      "Biogen：美国、加拿大、墨西哥以外全球",
+      "Stoke保留美国、加拿大、墨西哥"
+    ],
+    "inv": [],
+    "investors": "Stoke授权Biogen，Biogen承担30%外部临床开发成本",
+    "progress": "协议于2月14日签署、2月18日公告；Biogen另获相关后备ASO选择权。",
+    "links": [
+      {
+        "label": "Stoke 8-K 2025-02-18",
+        "url": "https://www.sec.gov/Archives/edgar/data/1623526/000119312525028650/d889348d8k.htm"
+      },
+      {
+        "label": "Biogen新闻稿 2025-02-18",
+        "url": "https://investors.biogen.com/news-releases/news-release-details/biogen-and-stoke-therapeutics-enter-collaboration-develop-and"
+      }
+    ],
+    "hist": [],
+    "id": 855,
+    "eventKey": "ma:stoke:2025-02-18:licenseandcollaborationagreement:zorevunersenstk001及相关scn1a后备aso:biogeninternationalgmbh",
+    "financingCandidates": []
+  },
+  {
+    "co": "Zealand Pharma",
+    "mkt": "US",
+    "date": "2025-03-12",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive collaboration and license agreement",
+    "theme": "生物科技",
+    "amt": "签约固定现金$1.4bn + 两周年固定付款$250m；里程碑$3.6bn；披露潜在总额约$5.3bn",
+    "amtUSDm": 1650,
+    "status": "announced",
+    "counterparty": "Roche",
+    "targetAsset": "petrelintide及petrelintide/CT-388固定剂量组合",
+    "upfrontUSDm": 1400,
+    "nearTermUSDm": 250,
+    "milestoneUSDm": 3600,
+    "potentialTotalUSDm": 5300,
+    "royalties": "美国、欧洲50/50盈亏分成；其他地区分级双位数、最高高十几位数特许权使用费",
+    "territories": [
+      "美国、欧洲共同商业化",
+      "Roche获得其他地区独家商业化权"
+    ],
+    "inv": [],
+    "investors": "Zealand与Roche共同开发；Zealand为CT-388组合另付$350m，可抵开发里程碑",
+    "progress": "固定周年款与或有里程碑分开；披露的53亿美元为约数，不用分项算术替代。",
+    "links": [
+      {
+        "label": "Zealand公司公告/Nasdaq 2025-03-12",
+        "url": "https://view.news.eu.nasdaq.com/view?id=bd544cad5c461f81b38c38cafea0b8860&lang=en"
+      },
+      {
+        "label": "Roche新闻稿 2025-03-12",
+        "url": "https://www.roche.com/media/releases/med-cor-2025-03-12"
+      }
+    ],
+    "hist": [],
+    "id": 856,
+    "eventKey": "ma:zealandpharma:2025-03-12:exclusivecollaborationandlicenseagreement:petrelintide及petrelintidect388固定剂量组合:roche",
+    "financingCandidates": []
+  },
+  {
+    "co": "Dren Bio / Dren-0201",
+    "mkt": "US",
+    "date": "2025-03-20",
+    "eventType": "ma",
+    "eventSubtype": "asset_acquisition",
+    "round": "definitive agreement to acquire DR-0201 program",
+    "theme": "生物科技",
+    "amt": "首付款$600m；潜在后续付款$1.3bn",
+    "amtUSDm": 600,
+    "status": "announced",
+    "counterparty": "Sanofi",
+    "targetAsset": "DR-0201（双特异性髓系细胞衔接抗体）",
+    "upfrontUSDm": 600,
+    "milestoneUSDm": 1300,
+    "potentialTotalUSDm": 1900,
+    "royalties": "未披露",
+    "territories": [
+      "全球（项目收购）"
+    ],
+    "inv": [],
+    "investors": "Sanofi通过收购Dren Bio附属公司Dren-0201取得项目",
+    "progress": "项目资产收购，首付款与或有付款明确分开。",
+    "links": [
+      {
+        "label": "Sanofi新闻稿 2025-03-20",
+        "url": "https://www.sanofi.com/assets/dotcom/pressreleases/2025/2025-03-20-06-00-00-3045945-fr.pdf"
+      },
+      {
+        "label": "交易法律顾问条款摘要 2025-03-20",
+        "url": "https://www.ropesgray.com/en/news-and-events/news/2025/03/ropes-gray-advises-sanofi-in-acquisition-of-dren-bios-bispecific-antibody-based-program"
+      }
+    ],
+    "hist": [],
+    "id": 857,
+    "eventKey": "ma:drenbiodren0201:2025-03-20:definitiveagreementtoacquiredr-0201program:dr0201(双特异性髓系细胞衔接抗体):sanofi",
+    "financingCandidates": []
+  },
+  {
+    "co": "The United Bio-Technology (Hengqin) / United Laboratories",
+    "mkt": "CN/US",
+    "date": "2025-03-24",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive license agreement",
+    "theme": "生物科技",
+    "amt": "首付款$200m；里程碑最高$1.8bn",
+    "amtUSDm": 200,
+    "status": "announced",
+    "counterparty": "Novo Nordisk",
+    "targetAsset": "UBT251（GLP-1/GIP/胰高血糖素三受体激动剂）",
+    "upfrontUSDm": 200,
+    "milestoneUSDm": 1800,
+    "potentialTotalUSDm": 2000,
+    "royalties": "授权区域净销售额分级特许权使用费",
+    "territories": [
+      "全球，不含中国大陆、香港、澳门、台湾"
+    ],
+    "inv": [],
+    "investors": "联邦生物科技授权诺和诺德",
+    "progress": "联邦生物科技保留中国大陆及港澳台权益。",
+    "links": [
+      {
+        "label": "Novo Nordisk新闻稿 2025-03-24",
+        "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=915958"
+      }
+    ],
+    "hist": [],
+    "id": 858,
+    "eventKey": "ma:theunitedbiotechnology(hengqin)unitedlaboratories:2025-03-24:exclusivelicenseagreement:ubt251(glp1gip胰高血糖素三受体激动剂):novonordisk",
+    "financingCandidates": []
+  },
+  {
+    "co": "BioNTech",
+    "mkt": "US",
+    "date": "2025-06-02",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "global strategic co-development and co-commercialization",
+    "theme": "生物科技",
+    "amt": "首付款$1.5bn + 至2028年非或有周年付款$2bn；里程碑最高$7.6bn",
+    "amtUSDm": 3500,
+    "status": "announced",
+    "counterparty": "Bristol Myers Squibb",
+    "targetAsset": "BNT327（PD-L1/VEGF-A双特异性抗体）",
+    "upfrontUSDm": 1500,
+    "nearTermUSDm": 2000,
+    "milestoneUSDm": 7600,
+    "potentialTotalUSDm": 11100,
+    "royalties": "全球50:50利润与亏损分担",
+    "territories": [
+      "全球共同开发及商业化"
+    ],
+    "inv": [],
+    "investors": "BioNTech与BMS共同开发",
+    "progress": "35亿美元确定付款仅由首付和明确非或有周年款构成。",
+    "links": [
+      {
+        "label": "BioNTech新闻稿 2025-06-02",
+        "url": "https://www.biontech.com/de/de/home/mediaroom/news/press-releases/2025/06/biontech-and-bristol-myers-squibb-announce-global-strategic.html"
+      },
+      {
+        "label": "AACR条款摘要 2025-06-02",
+        "url": "https://aacrjournals.org/cdnews/news/2418/"
+      }
+    ],
+    "hist": [],
+    "id": 859,
+    "eventKey": "ma:biontech:2025-06-02:globalstrategicco-developmentandco-commercialization:bnt327(pdl1vegfa双特异性抗体):bristolmyerssquibb",
+    "financingCandidates": []
+  },
+  {
+    "co": "Hansoh Pharmaceutical",
+    "mkt": "CN/US",
+    "date": "2025-06-02",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive worldwide ex-Greater China license",
+    "theme": "生物科技",
+    "amt": "首付款$80m；里程碑最高$1.93bn",
+    "amtUSDm": 80,
+    "status": "announced",
+    "counterparty": "Regeneron Pharmaceuticals",
+    "targetAsset": "HS-20094（GLP-1/GIP双受体激动剂）",
+    "upfrontUSDm": 80,
+    "milestoneUSDm": 1930,
+    "potentialTotalUSDm": 2010,
+    "royalties": "潜在产品销售额双位数特许权使用费",
+    "territories": [
+      "全球，不含中国大陆、香港、澳门"
+    ],
+    "inv": [],
+    "investors": "翰森制药授权Regeneron",
+    "progress": "协议须满足HSR等惯常交割条件。",
+    "links": [
+      {
+        "label": "Hansoh新闻稿 2025-06-02",
+        "url": "https://www.hspharm.com/news/news-detail-513320.htm"
+      }
+    ],
+    "hist": [],
+    "id": 860,
+    "eventKey": "ma:hansohpharmaceutical:2025-06-02:exclusiveworldwideex-greaterchinalicense:hs20094(glp1gip双受体激动剂):regeneron",
+    "financingCandidates": []
+  },
+  {
+    "co": "Chongqing Genrix Biopharmaceutical",
+    "mkt": "CN/US",
+    "date": "2025-06-04",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive ex-Greater China license",
+    "theme": "生物科技",
+    "amt": "首付款$20m；开发注册里程碑$292m + 销售里程碑$400m",
+    "amtUSDm": 20,
+    "status": "announced",
+    "counterparty": "Cullinan Therapeutics",
+    "targetAsset": "GR1803 / velinotamig（BCMA/CD3双特异性T细胞衔接抗体）",
+    "upfrontUSDm": 20,
+    "milestoneUSDm": 692,
+    "potentialTotalUSDm": 712,
+    "royalties": "授权区域净销售额最高中双位数分级特许权使用费",
+    "territories": [
+      "全球，不含大中华区"
+    ],
+    "inv": [],
+    "investors": "智翔金泰授权Cullinan",
+    "progress": "Cullinan获得velinotamig全适应症独家开发及商业化权。",
+    "links": [
+      {
+        "label": "Cullinan 8-K 2025-06-04",
+        "url": "https://investors.cullinantherapeutics.com/static-files/0d97d5af-c93c-4f06-86fe-0775776dc16f"
+      },
+      {
+        "label": "智翔金泰公告报道 2025-06-05",
+        "url": "https://www.cnstock.com/commonDetail/449746"
+      }
+    ],
+    "hist": [],
+    "id": 861,
+    "eventKey": "ma:chongqinggenrixbiopharmaceutical:2025-06-04:exclusiveex-greaterchinalicense:gr1803velinotamig(bcmacd3双特异性t细胞衔接抗体):cullinan",
+    "financingCandidates": []
+  },
+  {
+    "co": "Camurus",
+    "mkt": "US",
+    "date": "2025-06-03",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "collaboration and exclusive worldwide license",
+    "theme": "生物科技",
+    "amt": "未披露（首付款、开发及注册里程碑合计最高$290m（未拆首付）+ 销售里程碑$580m）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Eli Lilly and Company",
+    "targetAsset": "FluidCrystal长效肠促胰岛素产品及最多四个Lilly专有药物化合物",
+    "milestoneUSDm": 580,
+    "potentialTotalUSDm": 870,
+    "royalties": "全球净销售额中个位数分级特许权使用费",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "Camurus授权Lilly使用FluidCrystal技术",
+    "progress": "2.9亿美元包含未拆分首付款，故只有5.8亿美元单列销售里程碑列入milestoneUSDm，确定主金额为0。",
+    "links": [
+      {
+        "label": "Camurus新闻稿 2025-06-03",
+        "url": "https://www.camurus.com/media/press-releases/2025/camurus-and-lilly-enter-collaboration-and-license-agreement-for-long-acting-fluidcrystal-incretins/"
+      }
+    ],
+    "hist": [],
+    "id": 862,
+    "eventKey": "ma:camurus:2025-06-03:collaborationandexclusiveworldwidelicense:fluidcrystal长效肠促胰岛素产品及最多四个lilly专有药物化合物:elilillyandcompany",
+    "financingCandidates": []
+  },
+  {
+    "co": "23andMe consumer genetics and research assets",
+    "mkt": "US",
+    "date": "2025-05-19",
+    "eventType": "ma",
+    "eventSubtype": "asset_acquisition",
+    "round": "bankruptcy asset purchase agreement",
+    "theme": "大健康",
+    "amt": "资产购买价$256m",
+    "amtUSDm": 256,
+    "considerationUSDm": 256,
+    "status": "announced",
+    "counterparty": "Regeneron Pharmaceuticals",
+    "targetAsset": "23andMe消费者基因检测业务、生物样本库及相关资产",
+    "royalties": "不适用",
+    "territories": [
+      "资产收购（以购买协议范围为准）"
+    ],
+    "inv": [],
+    "investors": "Regeneron为破产程序成功竞买人",
+    "progress": "资产收购须获破产法院及监管批准，不是23andMe股权融资。",
+    "links": [
+      {
+        "label": "Regeneron新闻稿 2025-05-19",
+        "url": "https://newsroom.regeneron.com/node/31021/pdf"
+      }
+    ],
+    "hist": [],
+    "id": 863,
+    "eventKey": "ma:23andmeconsumergeneticsandresearchassets:2025-05-19:bankruptcyassetpurchaseagreement:23andme消费者基因检测业务、生物样本库及相关资产:regeneron",
+    "financingCandidates": []
+  },
+  {
+    "co": "CSPC Pharmaceutical Group",
+    "mkt": "CN/US",
+    "date": "2025-07-01",
+    "datePrecision": "month",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive global license",
+    "theme": "生物科技",
+    "amt": "首付款$120m；开发、注册及商业里程碑最高$2.0bn",
+    "amtUSDm": 120,
+    "status": "completed",
+    "counterparty": "Madrigal Pharmaceuticals",
+    "targetAsset": "SYH2086 / MGL-2086（口服小分子GLP-1受体激动剂）",
+    "upfrontUSDm": 120,
+    "milestoneUSDm": 2000,
+    "potentialTotalUSDm": 2120,
+    "royalties": "净销售额中个位数至低双位数特许权使用费",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "石药集团授权Madrigal",
+    "progress": "原始10-K仅披露2025年7月签约，日期为月份占位；2025年9月交割、10月支付首付款。",
+    "links": [
+      {
+        "label": "Madrigal 10-K许可披露",
+        "url": "https://ir.madrigalpharma.com/node/17221/html"
+      }
+    ],
+    "hist": [],
+    "id": 864,
+    "eventKey": "ma:cspcpharmaceuticalgroup:2025-07-01:exclusivegloballicense:syh2086mgl2086(口服小分子glp1受体激动剂):madrigal",
+    "financingCandidates": []
+  },
+  {
+    "co": "Gilgamesh Pharmaceuticals",
+    "mkt": "US",
+    "date": "2025-08-25",
+    "eventType": "ma",
+    "eventSubtype": "asset_acquisition",
+    "round": "definitive agreement to acquire lead candidate",
+    "theme": "生物科技",
+    "amt": "未披露（含首付款及开发里程碑总值最高$1.2bn；首付款未披露）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "AbbVie",
+    "targetAsset": "bretisilocin / GM-2505",
+    "potentialTotalUSDm": 1200,
+    "royalties": "未披露",
+    "territories": [
+      "全球（项目收购）"
+    ],
+    "inv": [],
+    "investors": "AbbVie收购Gilgamesh先导项目，其余项目分拆",
+    "progress": "明确的管线资产出售，不把潜在12亿美元当确定付款。",
+    "links": [
+      {
+        "label": "AbbVie新闻稿 2025-08-25",
+        "url": "https://news.abbvie.com/2025-08-25-AbbVie-to-Acquire-Gilgamesh-Pharmaceuticals-Bretisilocin,-a-Novel,-Investigational-Therapy-for-Major-Depressive-Disorder,-Expanding-Psychiatry-Pipeline"
+      },
+      {
+        "label": "交易法律顾问条款摘要 2025-08-25",
+        "url": "https://www.ropesgray.com/en/news-and-events/news/2025/08/client-gilgamesh-pharmaceuticals-to-sell-psychedelic-major-depression-disorder-program-to-abbvie"
+      }
+    ],
+    "hist": [],
+    "id": 865,
+    "eventKey": "ma:gilgamesh:2025-08-25:definitiveagreementtoacquireleadcandidate:bretisilocingm2505:abbvie",
+    "financingCandidates": [
+      {
+        "id": 615,
+        "co": "Gilgamesh Pharma",
+        "date": "2026-03-24",
+        "round": "Series A",
+        "amt": "$60M",
+        "amtUSDm": 60,
+        "investors": "Satori Neuro领投，Prime Movers Lab等新老机构投资者参与。",
+        "progress": "临床阶段神经科学公司，由原Gilgamesh Pharmaceuticals未被AbbVie收购的团队和项目组成。先导blixeprodil（GM-1020）为口服NMDA受体拮抗剂，用于重度抑郁症，预计2026年进入后期开发。",
+        "links": [
+          {
+            "label": "PR Newswire 2026-03-24",
+            "url": "https://www.prnewswire.com/news-releases/gilgamesh-pharma-closes-oversubscribed-60-million-series-a-to-develop-next-generation-neuropsychiatric-therapies-302723671.html"
+          }
+        ],
+        "hist": []
+      }
+    ]
+  },
+  {
+    "co": "Cyclerion Therapeutics",
+    "mkt": "US",
+    "date": "2025-09-19",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive worldwide patent license",
+    "theme": "生物科技",
+    "amt": "未披露（名义首付款（未披露数额）；开发、注册及销售里程碑最高$4.4m）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Massachusetts Institute of Technology",
+    "targetAsset": "用于抑郁症等神经精神疾病治疗的MIT专利技术",
+    "milestoneUSDm": 4.4,
+    "royalties": "净销售额低个位数分级特许权使用费",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "MIT授权Cyclerion",
+    "progress": "专利许可明确，名义首付款未量化，故主金额为0。",
+    "links": [
+      {
+        "label": "Cyclerion 8-K 2025-09-19",
+        "url": "https://cyclerion.gcs-web.com/node/8686/html"
+      }
+    ],
+    "hist": [],
+    "id": 866,
+    "eventKey": "ma:cyclerion:2025-09-19:exclusiveworldwidepatentlicense:用于抑郁症等神经精神疾病治疗的mit专利技术:massachusettsinstituteoftechnology",
+    "financingCandidates": []
+  },
+  {
+    "co": "InnoCare Pharma",
+    "mkt": "CN/US",
+    "date": "2025-10-08",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive license for three autoimmune candidates",
+    "theme": "生物科技",
+    "amt": "未披露（首付款及近期里程碑现金最高$100m + 最多7,000,000股；三项目潜在总额超过$2bn）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Zenas BioPharma",
+    "targetAsset": "orelabrutinib、临床前IL-17AA/AF抑制剂及口服透脑TYK2抑制剂",
+    "potentialTotalUSDm": 2000,
+    "royalties": "年度净销售额最高百分之十几的分层特许权使用费",
+    "territories": [
+      "奥布替尼MS：全球",
+      "奥布替尼非肿瘤：大中华区及东南亚以外",
+      "IL-17：大中华区及东南亚以外",
+      "TYK2：全球"
+    ],
+    "inv": [],
+    "investors": "诺诚健华授权Zenas；股票为许可对价一部分而非独立股权投资事件",
+    "progress": "近期里程碑仍属或有且首付款未单列，故amtUSDm为0；20亿美元为下限。",
+    "links": [
+      {
+        "label": "Cooley交易条款 2025-10-08",
+        "url": "https://www.cooley.com/news/coverage/2025/2025-10-08-innocare-pharma-and-zenas-biopharma-announce-license-agreement"
+      },
+      {
+        "label": "诺诚健华公告报道 2025-10-08",
+        "url": "http://stcn.com/article/detail/3368916.html"
+      }
+    ],
+    "hist": [],
+    "id": 867,
+    "eventKey": "ma:innocarepharma:2025-10-08:exclusivelicenseforthreeautoimmunecandidates:orelabrutinib、临床前il17aaaf抑制剂及口服透脑tyk2抑制剂:zenas",
+    "financingCandidates": []
+  },
+  {
+    "co": "BFLY Operations / Butterfly Network",
+    "mkt": "US",
+    "date": "2025-11-17",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "five-year co-development and exclusive field-of-use license",
+    "theme": "大健康",
+    "amt": "一次性费用$15m + 每年许可费$10m（五年期）+ 里程碑最高$9m",
+    "amtUSDm": 15,
+    "status": "announced",
+    "counterparty": "Midjourney",
+    "targetAsset": "semiconductor-based ultrasound-on-chip技术、软件及后端技术",
+    "upfrontUSDm": 15,
+    "milestoneUSDm": 9,
+    "royalties": "硬件产品商业化revenue sharing；另有芯片采购付款",
+    "territories": [
+      "特定人体2D/3D断层超声成像field of use"
+    ],
+    "inv": [],
+    "investors": "Butterfly授权Midjourney",
+    "progress": "年许可费受五年协议期限及提前终止条款约束，未并入确定近期付款或潜在总额。",
+    "links": [
+      {
+        "label": "Butterfly 8-K 2025-11-17",
+        "url": "https://www.sec.gov/Archives/edgar/data/1804176/000180417625000015/bfly-20251117.htm"
+      }
+    ],
+    "hist": [],
+    "id": 868,
+    "eventKey": "ma:bflyoperationsbutterflynetwork:2025-11-17:five-yearco-developmentandexclusivefield-of-uselicense:semiconductorbasedultrasoundonchip技术、软件及后端技术:midjourney",
+    "financingCandidates": []
+  },
+  {
+    "co": "MeiraGTx",
+    "mkt": "US",
+    "date": "2025-11-10",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "strategic collaboration and worldwide exclusive license",
+    "theme": "生物科技",
+    "amt": "首付款$75m；总里程碑超过$400m（含最高$135m近期开发/注册里程碑）",
+    "amtUSDm": 75,
+    "status": "announced",
+    "counterparty": "Eli Lilly and Company",
+    "targetAsset": "AAV-AIPL1及Lilly选定靶点的眼科基因治疗技术",
+    "upfrontUSDm": 75,
+    "milestoneUSDm": 400,
+    "potentialTotalUSDm": 475,
+    "royalties": "产品销售分级特许权使用费",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "MeiraGTx授权Lilly",
+    "progress": "近期付款是开发/注册里程碑，仍计或有金额，未计入确定主金额；总额为超过4.75亿美元。",
+    "links": [
+      {
+        "label": "MeiraGTx 8-K 2025-11-10",
+        "url": "https://investors.meiragtx.com/node/10466/html"
+      },
+      {
+        "label": "MeiraGTx后续10-Q条款",
+        "url": "https://investors.meiragtx.com/node/11116/xbrl-viewer#56"
+      }
+    ],
+    "hist": [],
+    "id": 869,
+    "eventKey": "ma:meiragtx:2025-11-10:strategiccollaborationandworldwideexclusivelicense:aavaipl1及lilly选定靶点的眼科基因治疗技术:elilillyandcompany",
+    "financingCandidates": []
+  },
+  {
+    "co": "YaoPharma / Fosun Pharma",
+    "mkt": "CN/US",
+    "date": "2025-12-09",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive global collaboration and license",
+    "theme": "生物科技",
+    "amt": "首付款$150m；里程碑最高$1.935bn",
+    "amtUSDm": 150,
+    "status": "announced",
+    "counterparty": "Pfizer",
+    "targetAsset": "YP05002及相关口服小分子GLP-1R激动剂",
+    "upfrontUSDm": 150,
+    "milestoneUSDm": 1935,
+    "potentialTotalUSDm": 2085,
+    "royalties": "产品获批销售后的分层特许权使用费",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "药友制药/复星医药授权辉瑞",
+    "progress": "许可覆盖人类及动物所有治疗、诊断和预防适应症。",
+    "links": [
+      {
+        "label": "Fosun Pharma新闻稿 2025-12-09",
+        "url": "https://www.fosunpharma.com/content/details37_15541.html"
+      },
+      {
+        "label": "YaoPharma新闻稿 2025-12-09",
+        "url": "https://en.yaopharma.com/Item/1966.aspx"
+      }
+    ],
+    "hist": [],
+    "id": 870,
+    "eventKey": "ma:yaopharmafosunpharma:2025-12-09:exclusiveglobalcollaborationandlicense:yp05002及相关口服小分子glp1r激动剂:pfizer",
+    "financingCandidates": []
+  },
+  {
+    "co": "Jacobio Pharmaceuticals",
+    "mkt": "CN/US",
+    "date": "2025-12-21",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "licence and collaboration agreement",
+    "theme": "生物科技",
+    "amt": "首付款$100m；额外里程碑最高$1.915bn",
+    "amtUSDm": 100,
+    "status": "announced",
+    "counterparty": "AstraZeneca",
+    "targetAsset": "JAB-23E73（口服pan-KRAS抑制剂）",
+    "upfrontUSDm": 100,
+    "milestoneUSDm": 1915,
+    "potentialTotalUSDm": 2015,
+    "royalties": "授权区域净销售额分级特许权使用费",
+    "territories": [
+      "中国以外地区",
+      "双方在中国共同开发"
+    ],
+    "inv": [],
+    "investors": "加科思授权AstraZeneca",
+    "progress": "2026-03-30加科思公告已收到1亿美元首付款。",
+    "links": [
+      {
+        "label": "Jacobio港交所公告 2025-12-21",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/1221/2025122100421.pdf"
+      },
+      {
+        "label": "Jacobio首付款到账公告 2026-03-30",
+        "url": "https://m.en.jacobiopharma.com/en/news/Pan-kras_upfront_payment"
+      }
+    ],
+    "hist": [],
+    "id": 871,
+    "eventKey": "ma:jacobio:2025-12-21:licenceandcollaborationagreement:jab23e73(口服pankras抑制剂):astrazeneca",
+    "financingCandidates": []
+  },
+  {
+    "co": "RemeGen",
+    "mkt": "CN/US",
+    "date": "2026-01-12",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive licensing agreement",
+    "theme": "生物科技",
+    "amt": "首付款$650m；里程碑最高$4.95bn",
+    "amtUSDm": 650,
+    "status": "announced",
+    "counterparty": "AbbVie",
+    "targetAsset": "RC148（PD-1/VEGF双特异性抗体）",
+    "upfrontUSDm": 650,
+    "milestoneUSDm": 4950,
+    "potentialTotalUSDm": 5600,
+    "royalties": "大中华区以外净销售额双位数分级特许权使用费",
+    "territories": [
+      "大中华区以外"
+    ],
+    "inv": [],
+    "investors": "荣昌生物授权AbbVie",
+    "progress": "AbbVie获得RC148大中华区以外开发、生产和商业化独家权利。",
+    "links": [
+      {
+        "label": "AbbVie新闻稿 2026-01-12",
+        "url": "https://news.abbvie.com/2026-01-12-AbbVie-and-RemeGen-Announce-Exclusive-Licensing-Agreement-to-Develop-A-Novel-Bispecific-Antibody-for-Advanced-Solid-Tumors"
+      },
+      {
+        "label": "荣昌公告报道 2026-01-12",
+        "url": "https://m.cnstock.com/commonDetail/617857"
+      }
+    ],
+    "hist": [],
+    "id": 872,
+    "eventKey": "ma:remegen:2026-01-12:exclusivelicensingagreement:rc148(pd1vegf双特异性抗体):abbvie",
+    "financingCandidates": []
+  },
+  {
+    "co": "SciNeuro Pharmaceuticals",
+    "mkt": "CN/US",
+    "date": "2026-01-12",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "worldwide licensing and collaboration",
+    "theme": "生物科技",
+    "amt": "首付款$165m；研发经费另计，里程碑最高$1.5bn",
+    "amtUSDm": 165,
+    "status": "announced",
+    "counterparty": "Novartis Pharma AG",
+    "targetAsset": "淀粉样β靶向抗体及专有脑部递送shuttle技术项目",
+    "upfrontUSDm": 165,
+    "milestoneUSDm": 1500,
+    "potentialTotalUSDm": 1665,
+    "royalties": "分级特许权使用费",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "SciNeuro授权Novartis",
+    "progress": "Novartis负责后续全球开发及商业化；研发经费不计入主金额或潜在总额。",
+    "links": [
+      {
+        "label": "SciNeuro新闻稿 2026-01-12",
+        "url": "https://scineuro.com/scineuro-and-novartis-enter-into-a-licensing-and-collaboration-agreement-for-next-generation-therapeutics-to-treat-alzheimers-disease/"
+      },
+      {
+        "label": "Goodwin条款复核 2026-01-13",
+        "url": "https://www.goodwinlaw.com/en/news-and-events/news/2026/01/announcements-lifesciences-goodwin-advises-scineuro-in-entering"
+      }
+    ],
+    "hist": [],
+    "id": 873,
+    "eventKey": "ma:scineuro:2026-01-12:worldwidelicensingandcollaboration:淀粉样β靶向抗体及专有脑部递送shuttle技术项目:novartispharmaag",
+    "financingCandidates": []
+  },
+  {
+    "co": "Insilico Medicine",
+    "mkt": "CN/US",
+    "date": "2026-01-22",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive license and co-development collaboration",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "未披露（首付款及里程碑合计最高$66m（未拆分））",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Hygtia Therapeutics",
+    "targetAsset": "ISM8969（口服脑渗透NLRP3抑制剂）",
+    "potentialTotalUSDm": 66,
+    "royalties": "未披露",
+    "territories": [
+      "全球；双方各持50%权益"
+    ],
+    "inv": [],
+    "investors": "英矽智能与Hygtia共同开发",
+    "progress": "Insilico授予Hygtia全球研发、注册、生产及商业化权，双方各持50%全球权益。",
+    "links": [
+      {
+        "label": "Insilico公告 2026-01-23",
+        "url": "https://insilico.com/news/az7xmeem81-insilico-medicine-receives-ind-approval?amp=true"
+      }
+    ],
+    "hist": [],
+    "id": 874,
+    "eventKey": "ma:insilicomedicine:2026-01-22:exclusivelicenseandco-developmentcollaboration:ism8969(口服脑渗透nlrp3抑制剂):hygtia",
+    "financingCandidates": []
+  },
+  {
+    "co": "CSPC Pharmaceutical Group",
+    "mkt": "CN/US",
+    "date": "2026-01-30",
+    "eventType": "ma",
+    "eventSubtype": "option_license",
+    "round": "strategic collaboration and license for eight programmes",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "首付款$1.2bn；研发里程碑最高$3.5bn + 销售里程碑最高$13.8bn",
+    "amtUSDm": 1200,
+    "status": "announced",
+    "counterparty": "AstraZeneca",
+    "targetAsset": "SYH2082等每月一次体重管理产品组合、另外项目及AI多肽发现/LiquidGel技术",
+    "upfrontUSDm": 1200,
+    "milestoneUSDm": 17300,
+    "potentialTotalUSDm": 18500,
+    "royalties": "授权产品年度净销售额最高双位数分级特许权使用费",
+    "territories": [
+      "首批项目：全球，不含中国大陆、香港、澳门、台湾"
+    ],
+    "inv": [],
+    "investors": "石药集团授权AstraZeneca",
+    "progress": "八个项目中首批四个含临床就绪SYH2082，具明确资产权益，不是单独AI平台服务。",
+    "links": [
+      {
+        "label": "AstraZeneca新闻稿 2026-01-30",
+        "url": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-agrees-obesity-and-t2d-deal-with-cspc.html"
+      },
+      {
+        "label": "石药公告报道 2026-01-30",
+        "url": "https://finance.sina.com.cn/jjxw/2026-01-30/doc-inhkcmst9852607.shtml"
+      }
+    ],
+    "hist": [],
+    "id": 875,
+    "eventKey": "ma:cspcpharmaceuticalgroup:2026-01-30:strategiccollaborationandlicenseforeightprogrammes:syh2082等每月一次体重管理产品组合、另外项目及ai多肽发现liquidgel技术:astrazeneca",
+    "financingCandidates": []
+  },
+  {
+    "co": "Frontier Biotechnologies",
+    "mkt": "CN/US",
+    "date": "2026-02-16",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive global license for two siRNA products",
+    "theme": "生物科技",
+    "amt": "首付款$40m；近期里程碑$13m；后续开发/注册/商业里程碑最高$950m",
+    "amtUSDm": 40,
+    "status": "announced",
+    "counterparty": "GSK",
+    "targetAsset": "两款siRNA管线（一款IND阶段、一款临床前）",
+    "upfrontUSDm": 40,
+    "milestoneUSDm": 963,
+    "potentialTotalUSDm": 1003,
+    "royalties": "两款产品全球净销售额分级特许权使用费",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "前沿生物授权GSK",
+    "progress": "1300万美元近期里程碑具有或有性，与950百万美元后续里程碑一并计入milestoneUSDm，不计入确定主金额。",
+    "links": [
+      {
+        "label": "前沿生物公告报道 2026-02-23",
+        "url": "https://stcn.com/article/detail/3646385.html"
+      },
+      {
+        "label": "上交所英文转载 2026-02-24",
+        "url": "https://english.sse.com.cn/news/newsrelease/voice/c/c_20260224_10810157.shtml"
+      }
+    ],
+    "hist": [],
+    "id": 876,
+    "eventKey": "ma:frontierbiotechnologies:2026-02-16:exclusivegloballicensefortwosirnaproducts:两款sirna管线(一款ind阶段、一款临床前):gsk",
+    "financingCandidates": []
+  },
+  {
+    "co": "Innovent Biologics",
+    "mkt": "CN/US",
+    "date": "2026-05-28",
+    "eventType": "ma",
+    "eventSubtype": "option_license",
+    "round": "global strategic licensing and collaboration for 12 medicines",
+    "theme": "生物科技",
+    "amt": "首付款$650m；里程碑最高$9.85bn",
+    "amtUSDm": 650,
+    "status": "announced",
+    "counterparty": "Pfizer",
+    "targetAsset": "8个Innovent早期肿瘤管线及4个de novo项目（ADC和多特异性抗体）",
+    "upfrontUSDm": 650,
+    "milestoneUSDm": 9850,
+    "potentialTotalUSDm": 10500,
+    "royalties": "每个获批项目最高双位数销售分成；共同商业化项目在美国和欧洲共享利润",
+    "territories": [
+      "4个项目全球共同开发、美国欧洲共同商业化",
+      "4个项目大中华区以外",
+      "4个项目全球"
+    ],
+    "inv": [],
+    "investors": "信达生物授权Pfizer",
+    "progress": "含明确早期管线及新项目选择权安排，预计2026Q3交割；主金额仅取确定首付。",
+    "links": [
+      {
+        "label": "Innovent新闻稿 2026-05-28",
+        "url": "https://en.innoventbio.com/InvestorsAndMedia/PressReleaseDetail?key=598"
+      },
+      {
+        "label": "China Daily条款复核 2026-06-23",
+        "url": "http://www.chinadaily.com.cn/a/202606/23/WS6a39dff7a310986e2b4615b2.html"
+      }
+    ],
+    "hist": [],
+    "id": 877,
+    "eventKey": "ma:innoventbiologics:2026-05-28:globalstrategiclicensingandcollaborationfor12medicines:8个innovent早期肿瘤管线及4个denovo项目(adc和多特异性抗体):pfizer",
+    "financingCandidates": []
+  },
+  {
+    "co": "Hanmi Pharm",
+    "mkt": "US",
+    "date": "2026-06-01",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive worldwide ex-Korea license",
+    "theme": "生物科技",
+    "amt": "首付款$75m；额外里程碑最高$1.185bn",
+    "amtUSDm": 75,
+    "status": "announced",
+    "counterparty": "Eli Lilly and Company",
+    "targetAsset": "sonefpeglutide / LAPS GLP-2 analogue",
+    "upfrontUSDm": 75,
+    "milestoneUSDm": 1185,
+    "potentialTotalUSDm": 1260,
+    "royalties": "产品上市后特许权使用费（比例未披露）",
+    "territories": [
+      "全球，不含韩国"
+    ],
+    "inv": [],
+    "investors": "Hanmi授权Lilly",
+    "progress": "Hanmi继续完成短肠综合征全球II期，Lilly探索额外适应症试验。",
+    "links": [
+      {
+        "label": "Hanmi新闻稿 2026-06-01",
+        "url": "https://www.hanmipharm.com/about/investor-relations/press/detail-4324.hm"
+      }
+    ],
+    "hist": [],
+    "id": 878,
+    "eventKey": "ma:hanmipharm:2026-06-01:exclusiveworldwideex-korealicense:sonefpeglutidelapsglp2analogue:elilillyandcompany",
+    "financingCandidates": []
+  },
+  {
+    "co": "Laekna",
+    "mkt": "CN/US",
+    "date": "2026-06-09",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive worldwide ex-China license",
+    "theme": "生物科技",
+    "amt": "首付款$10m现金 + 股权权利；开发及销售里程碑最高$517m",
+    "amtUSDm": 10,
+    "status": "announced",
+    "counterparty": "Vasque Bio",
+    "targetAsset": "LAE118（PI3Kα泛突变选择性抑制剂）",
+    "upfrontUSDm": 10,
+    "milestoneUSDm": 517,
+    "potentialTotalUSDm": 527,
+    "royalties": "许可区域未来净销售额个位数至双位数梯度销售分成",
+    "territories": [
+      "全球，不含中国大陆、香港、澳门、台湾"
+    ],
+    "inv": [],
+    "investors": "来凯医药授权Vasque Bio；股权权利未计入主金额",
+    "progress": "2026-06-24公告已收到1000万美元现金首付款；另有合资格战略交易价值最高50%的额外付款权。",
+    "links": [
+      {
+        "label": "Laekna港交所公告 2026-06-09",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0610/2026061000129.pdf"
+      },
+      {
+        "label": "来凯首付款到账公告 2026-06-24",
+        "url": "https://www.pharmadj.com/ssr/article/2069698414582497282"
+      }
+    ],
+    "hist": [],
+    "id": 879,
+    "eventKey": "ma:laekna:2026-06-09:exclusiveworldwideex-chinalicense:lae118(pi3kα泛突变选择性抑制剂):vasquebio",
+    "financingCandidates": []
+  },
+  {
+    "co": "DiagnosTear Technologies",
+    "mkt": "US",
+    "date": "2026-05-12",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "definitive exclusive global license",
+    "theme": "大健康",
+    "amt": "未披露",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Sheba Impact and Ramot at Tel Aviv University",
+    "targetAsset": "CLARIFY眼部成像及AI驱动无针血液分析平台",
+    "royalties": "未披露",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "DiagnosTear从Sheba Medical Center及Tel Aviv University技术转移机构取得许可",
+    "progress": "2025年12月非约束条款单在2026年5月转为正式全球独家许可，仅收录正式协议。",
+    "links": [
+      {
+        "label": "DiagnosTear/Newsfile正式许可公告 2026-05-12",
+        "url": "https://www.newsfilecorp.com/release/297199/"
+      },
+      {
+        "label": "DiagnosTear/Newsfile重发公告 2026-05-13",
+        "url": "https://www.newsfilecorp.com/release/297243"
+      }
+    ],
+    "hist": [],
+    "id": 880,
+    "eventKey": "ma:diagnosteartechnologies:2026-05-12:definitiveexclusivegloballicense:clarify眼部成像及ai驱动无针血液分析平台:shebaimpactandramotattelavivuniversity",
+    "financingCandidates": []
+  },
+  {
+    "co": "Dizal Pharmaceutical",
+    "mkt": "CN/US",
+    "date": "2026-07-14",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive global license",
+    "theme": "生物科技",
+    "amt": "一次性不可退还首付款$600m；临床开发里程碑$400m + 销售里程碑$500m",
+    "amtUSDm": 600,
+    "status": "completed",
+    "counterparty": "AstraZeneca UK Limited",
+    "targetAsset": "Zegfrovy / sunvozertinib（舒沃哲、舒沃替尼）",
+    "upfrontUSDm": 600,
+    "milestoneUSDm": 900,
+    "potentialTotalUSDm": 1500,
+    "royalties": "全球销售额阶梯式特许权使用费，最高低双位数",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "迪哲医药授权AstraZeneca",
+    "progress": "协议2026-08-31生效，AstraZeneca于9月宣布完成；迪哲9月公告已收到6亿美元。",
+    "links": [
+      {
+        "label": "AstraZeneca签约公告 2026-07-14",
+        "url": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-licenses-novel-egfr-inhibitor.html"
+      },
+      {
+        "label": "迪哲首付款公告 2026-09-30",
+        "url": "https://www.cnfin.com/announ/detail/index.html?id=844018100296&code=688192&dannoun=stibdetail&announ=stib"
+      }
+    ],
+    "hist": [],
+    "id": 881,
+    "eventKey": "ma:dizalpharmaceutical:2026-07-14:exclusivegloballicense:zegfrovysunvozertinib(舒沃哲、舒沃替尼):astrazenecauk",
+    "financingCandidates": []
+  },
+  {
+    "co": "Alphamab Oncology",
+    "mkt": "CN/US",
+    "date": "2026-08-03",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive ex-Greater China license",
+    "theme": "生物科技",
+    "amt": "不可退还首付款$125m；含额外里程碑总额最高$2.093bn",
+    "amtUSDm": 125,
+    "status": "announced",
+    "counterparty": "Pathos AI",
+    "targetAsset": "JSKN016（三阴性乳腺癌ADC）",
+    "upfrontUSDm": 125,
+    "milestoneUSDm": 1968,
+    "potentialTotalUSDm": 2093,
+    "royalties": "许可地区年度净销售额高个位数至低双位数分级特许权使用费",
+    "territories": [
+      "中国内地、香港、澳门、台湾以外"
+    ],
+    "inv": [],
+    "investors": "康宁杰瑞授权Pathos AI；另有Pathos认股权证，不计入主金额",
+    "progress": "以8月3日正式许可公告为准，未采用早前行业媒体所写7月3日；里程碑为披露总额减首付款。",
+    "links": [
+      {
+        "label": "Alphamab公告转载 2026-08-04",
+        "url": "https://data.eastmoney.com/notices/detail/09966/AN202608041827605973.html"
+      }
+    ],
+    "hist": [],
+    "id": 882,
+    "eventKey": "ma:alphamaboncology:2026-08-03:exclusiveex-greaterchinalicense:jskn016(三阴性乳腺癌adc):pathosai",
+    "financingCandidates": []
+  },
+  {
+    "co": "Kira Pharmaceuticals",
+    "mkt": "US",
+    "date": "2026-07-16",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive worldwide antibody license",
+    "theme": "生物科技",
+    "amt": "签约付款$12m；开发及销售里程碑未披露",
+    "amtUSDm": 12,
+    "status": "announced",
+    "counterparty": "Mirador Therapeutics",
+    "targetAsset": "KP-301抗体",
+    "upfrontUSDm": 12,
+    "royalties": "未披露",
+    "territories": [
+      "全球；所有适应症"
+    ],
+    "inv": [],
+    "investors": "Kira授权Mirador",
+    "progress": "Mirador获得KP-301全球独家开发、生产及商业化权。",
+    "links": [
+      {
+        "label": "交易法律顾问条款 2026-07-17",
+        "url": "https://www.ropesgray.com/en/news-and-events/news/2026/07/mirador-therapeutics-expands-precision-immunology-portfolio-with-kira-pharmaceuticals"
+      }
+    ],
+    "hist": [],
+    "id": 883,
+    "eventKey": "ma:kira:2026-07-16:exclusiveworldwideantibodylicense:kp301抗体:mirador",
+    "financingCandidates": []
+  },
+  {
+    "co": "Haisco Pharmaceutical Group",
+    "mkt": "CN/US",
+    "date": "2026-08-25",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive ex-Greater China license",
+    "theme": "生物科技",
+    "amt": "首付款约$75.89m（现金$40m + 17.5%股权约$35.89m）；额外里程碑最高$1.46bn",
+    "amtUSDm": 75.89,
+    "status": "announced",
+    "counterparty": "Sentivera Therapeutics",
+    "targetAsset": "一项临床前自免小分子资产",
+    "upfrontUSDm": 75.89,
+    "cashUSDm": 40,
+    "stockUSDm": 35.89,
+    "milestoneUSDm": 1460,
+    "potentialTotalUSDm": 1535.89,
+    "royalties": "特许权使用费及再许可收入分成（比例未披露）",
+    "territories": [
+      "全球，不含中国大陆、香港、澳门、台湾"
+    ],
+    "inv": [],
+    "investors": "海思科授权Sentivera；17.5%股权为明确许可对价而非独立股权投资",
+    "progress": "主金额仅含明确现金及股权首付款，不含14.6亿美元或有里程碑。",
+    "links": [
+      {
+        "label": "海思科公告摘要 2026-08-26",
+        "url": "https://wap.stockstar.com/detail/AN2026082600012492"
+      }
+    ],
+    "hist": [],
+    "id": 884,
+    "eventKey": "ma:haiscopharmaceuticalgroup:2026-08-25:exclusiveex-greaterchinalicense:一项临床前自免小分子资产:sentivera",
+    "financingCandidates": []
+  },
+  {
+    "co": "GC Biopharma and Hanmi Pharm",
+    "mkt": "US",
+    "date": "2026-10-29",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive worldwide ex-Korea license",
+    "theme": "生物科技",
+    "amt": "首付款$70m；开发及商业里程碑最高$405m",
+    "amtUSDm": 70,
+    "status": "announced",
+    "counterparty": "BioMarin Pharmaceutical",
+    "targetAsset": "HM15421/GC1134A / BMN 450（长效Fabry病酶替代疗法）",
+    "upfrontUSDm": 70,
+    "milestoneUSDm": 405,
+    "potentialTotalUSDm": 475,
+    "royalties": "净销售额分级特许权使用费",
+    "territories": [
+      "全球，不含韩国"
+    ],
+    "inv": [],
+    "investors": "GC Biopharma与Hanmi共同授权BioMarin",
+    "progress": "BioMarin取得BMN 450全球（韩国除外）权益。",
+    "links": [
+      {
+        "label": "BioMarin新闻稿 2026-10-29",
+        "url": "https://investors.biomarin.com/news/news-details/2026/BioMarin-Enters-Into-Exclusive-Worldwide-License-Agreement-With-GC-Biopharma-and-Hanmi-Pharm-for-Investigational-Next-Generation-Enzyme-Replacement-Therapy-Adding-a-Second-Potential-Treatment-for-Fabry-Disease/default.aspx"
+      },
+      {
+        "label": "BioMarin SEC条款摘要",
+        "url": "http://archive.fast-edgar.com/20261103/AWZ6L22CZ222S2Z2222Q22ZZEACAZD8I2282/R21.htm"
+      }
+    ],
+    "hist": [],
+    "id": 885,
+    "eventKey": "ma:gcbiopharmaandhanmipharm:2026-10-29:exclusiveworldwideex-korealicense:hm15421gc1134abmn450(长效fabry病酶替代疗法):biomarinpharmaceutical",
+    "financingCandidates": []
+  },
+  {
+    "co": "Biohaven",
+    "mkt": "US",
+    "date": "2026-10-08",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "regional collaboration and exclusive royalty-bearing license",
+    "theme": "生物科技",
+    "amt": "首付款$80m；预计一年内里程碑$20m",
+    "amtUSDm": 80,
+    "status": "announced",
+    "counterparty": "Ono Pharmaceutical",
+    "targetAsset": "BHV-1300、BHV-1310、BHV-1320等MoDE pan-IgG degrader组合",
+    "upfrontUSDm": 80,
+    "milestoneUSDm": 20,
+    "potentialTotalUSDm": 100,
+    "royalties": "许可区域净销售额约20%",
+    "territories": [
+      "日本、韩国、台湾及东盟国家"
+    ],
+    "inv": [],
+    "investors": "Biohaven授权Ono",
+    "progress": "2000万美元为或有近期里程碑，未计入确定主金额；Biohaven保留其他地区权利。",
+    "links": [
+      {
+        "label": "Biohaven新闻稿 2026-10-08",
+        "url": "https://ir.biohaven.com/news-releases/news-release-details/biohaven-enters-strategic-licensing-agreement-ono-pharma"
+      },
+      {
+        "label": "Biohaven 8-K 2026-10-15",
+        "url": "http://archive.fast-edgar.com/20261015/AML2M22CZ222B2Z2222S22ZZCSKJ98Y2B282/"
+      }
+    ],
+    "hist": [],
+    "id": 886,
+    "eventKey": "ma:biohaven:2026-10-08:regionalcollaborationandexclusiveroyalty-bearinglicense:bhv1300、bhv1310、bhv1320等modepaniggdegrader组合:onopharmaceutical",
+    "financingCandidates": []
+  },
+  {
+    "co": "Starna Therapeutics",
+    "mkt": "CN/US",
+    "date": "2026-11-18",
+    "eventType": "ma",
+    "eventSubtype": "option_license",
+    "round": "exclusive license with technology and territory options",
+    "theme": "生物科技",
+    "amt": "首付款$330m；开发及商业里程碑最高$2.3bn",
+    "amtUSDm": 330,
+    "status": "announced",
+    "counterparty": "Pfizer",
+    "targetAsset": "三个pre-IND体内CAR-T项目及靶向LNP/RNA技术",
+    "upfrontUSDm": 330,
+    "milestoneUSDm": 2300,
+    "potentialTotalUSDm": 2630,
+    "royalties": "获批产品净销售额特许权使用费",
+    "territories": [
+      "三个先导项目：大中华区以外",
+      "另有大中华区扩展选择权及后续研发化合物选择权"
+    ],
+    "inv": [],
+    "investors": "Starna授权Pfizer",
+    "progress": "三项明确资产许可加技术使用权和选择权，潜在总额约26.3亿美元。",
+    "links": [
+      {
+        "label": "Pfizer新闻稿 2026-11-18",
+        "url": "https://investors.pfizer.com/Investors/news-events/News/news-details/2026/Pfizer-Enters-into-Exclusive-Licensing-Agreement-with-Starna-Therapeutics-for-Autoimmune-Diseases/default.aspx"
+      }
+    ],
+    "hist": [],
+    "id": 887,
+    "eventKey": "ma:starna:2026-11-18:exclusivelicensewithtechnologyandterritoryoptions:三个preind体内cart项目及靶向lnprna技术:pfizer",
+    "financingCandidates": [
+      {
+        "id": 660,
+        "co": "Starna Therapeutics",
+        "date": "2026-05-11",
+        "round": "Series B+",
+        "amt": "近$40M",
+        "amtUSDm": 40,
+        "investors": "一家未具名大型产业基金与Hillhouse Ventures、LYFE Capital、礼来亚洲基金、Sherpa Healthcare Partners、源码资本、春华资本等共同参与。",
+        "progress": "总部苏州的临床阶段mRNA药物公司，拥有肝外递送技术，管线覆盖预防性传染病疫苗、治疗性肿瘤疫苗、蛋白替代及体内CAR-T。本轮近4,000万美元将加速多个体内CAR-T管线临床、肺/肠/神经肝外递送平台建设和mRNA研发。",
+        "links": [
+          {
+            "label": "Starna Therapeutics新闻稿 2026-05-11",
+            "url": "https://en.starnatx.com/news/53"
+          }
+        ],
+        "hist": [
+          {
+            "date": "2021-12",
+            "round": "天使轮",
+            "amt": "近千万美元",
+            "amtUSDm": 10,
+            "investors": "高瓴创投、夏尔巴投资共同领投",
+            "url": "https://www.drugtimes.cn/2021/12/13/xingruiyiyaowanchengjinqianwanmeiyuantianshilunrongzituijinz/"
+          },
+          {
+            "date": "2022-05",
+            "round": "Series A",
+            "amt": "人民币1.5亿元",
+            "amtUSDm": 20.8,
+            "investors": "LYFE Capital（洲嶺资本）领投，源码资本、弘毅投资、春华创投跟投，高瓴创投、夏尔巴投资持续加码",
+            "url": "https://www.starnatx.com/news/21"
+          },
+          {
+            "date": "2025-10",
+            "round": "Series B",
+            "amt": "逾人民币3亿元",
+            "amtUSDm": 41.7,
+            "investors": "LYFE Capital（洲嶺资本）、高瓴创投、礼来亚洲基金共同领投，老股东源码资本、夏尔巴投资、春华资本持续加码",
+            "url": "https://www.starnatx.com/news/22.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "co": "AC Immune",
+    "mkt": "US",
+    "date": "2026-12-10",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive global license for NLRP3 portfolio",
+    "theme": "生物科技",
+    "amt": "CHF48m（约$56.4m）首付；CHF10.5m（约$12.3m）近期里程碑；后续里程碑CHF638.5m（约$749.6m）",
+    "amtUSDm": 56.4,
+    "status": "announced",
+    "counterparty": "Kiniksa Pharmaceuticals",
+    "targetAsset": "KPL-630 / ACI-19764及其他NLRP3临床前化合物",
+    "upfrontUSDm": 56.4,
+    "milestoneUSDm": 761.9,
+    "potentialTotalUSDm": 818.3,
+    "royalties": "按产品和国家，年度净销售额最高10%",
+    "territories": [
+      "全球；所有适应症"
+    ],
+    "inv": [],
+    "investors": "AC Immune授权Kiniksa",
+    "progress": "近期里程碑仍为或有款，计入milestoneUSDm；美元数值完全采用公司约算。",
+    "links": [
+      {
+        "label": "AC Immune 6-K附件新闻稿 2026-12-10",
+        "url": "http://archive.fast-edgar.com/20261210/AM29D222ZC22B2ZZ2Z2Q22468NBDZK22Z282/dp258407_ex9901.htm"
+      }
+    ],
+    "hist": [],
+    "id": 888,
+    "eventKey": "ma:acimmune:2026-12-10:exclusivegloballicensefornlrp3portfolio:kpl630aci19764及其他nlrp3临床前化合物:kiniksa",
+    "financingCandidates": []
+  },
+  {
+    "co": "Corellia AI / Champions Oncology",
+    "mkt": "US",
+    "date": "2026-12-21",
+    "eventType": "ma",
+    "eventSubtype": "pipeline_license",
+    "round": "exclusive global license",
+    "theme": "AI4S",
+    "dir": "AI制药",
+    "amt": "未披露（首付款未披露；含里程碑潜在总额$880m）",
+    "amtUSDm": 0,
+    "status": "announced",
+    "counterparty": "Ipsen",
+    "targetAsset": "AI及多组学发现的新靶点临床前ADC",
+    "potentialTotalUSDm": 880,
+    "royalties": "净销售额分级个位数特许权使用费",
+    "territories": [
+      "全球"
+    ],
+    "inv": [],
+    "investors": "Champions Oncology子公司Corellia授权Ipsen",
+    "progress": "Corellia利用AI、患者来源数据和lab-in-the-loop发现明确ADC资产。",
+    "links": [
+      {
+        "label": "Ipsen新闻稿 2026-12-21",
+        "url": "https://www.ipsen.com/press-release/ipsen-strengthens-oncology-pipeline-through-exclusive-licensing-agreement-with-corellia-to-advance-differentiated-antibody-drug-conjugate-3424868/"
+      },
+      {
+        "label": "Champions Oncology新闻稿 2026-12-21",
+        "url": "https://press.championsoncology.com/880-million-deal-with-ipsen"
+      }
+    ],
+    "hist": [],
+    "id": 889,
+    "eventKey": "ma:corelliaaichampionsoncology:2026-12-21:exclusivegloballicense:ai及多组学发现的新靶点临床前adc:ipsen",
+    "financingCandidates": []
+  }
+]

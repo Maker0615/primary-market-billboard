@@ -1,0 +1,16 @@
+{
+  "base": "https://astralseek.ai",
+  "passed": [
+    "独立 Transaction Universe 已移除，Summary 分类型汇总且保留光晕",
+    "Summary 融资按钮同步 Deal Flow、筛选与 ANALYTICS",
+    "Summary 选择 IPO 后周卡、列表、筛选、统计、导出与数据源全链路同步",
+    "IPO 详情不显示融资估值推算",
+    "Deal Flow 切换收并购后 Summary、统计与条款详情同步",
+    "1024/1280px 三类四象限尺寸统一且内容不溢出",
+    "移动收并购卡片与筛选抽屉无横向溢出",
+    "四类统一页面 320px 视口均无横向溢出",
+    "旧 view 深链自动迁移到统一 eventType 状态",
+    "IPO 星昼主题可独立显示"
+  ],
+  "checkedAt": "2026-12-25T09:52:34.082Z"
+}
