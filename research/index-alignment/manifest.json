@@ -1,0 +1,88 @@
+{
+  "verifiedAt": "2026-12-26T15:49:25+08:00",
+  "timezone": "Asia/Shanghai",
+  "endpoint": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+  "authentication": "none; no cookie, API key, authorization header or ut parameter",
+  "fields1": "f1,f2,f3,f4,f5,f6",
+  "fields2": "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",
+  "commonParameters": {
+    "klt": "101",
+    "fqt": "0",
+    "lmt": "1000000"
+  },
+  "projectEvidence": {
+    "eventRecordsWithFullDates": 1069,
+    "eventFirstDate": "2025-01-01",
+    "eventLastDate": "2026-12-24",
+    "eventAsOf": "2026-12-26",
+    "recommendedDailyFetchStart": "2024-12-01"
+  },
+  "files": [
+    {
+      "path": "star-000680-daily-20241201-20261226.json",
+      "request": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000680&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61&klt=101&fqt=0&beg=20241201&end=20261226&lmt=1000000",
+      "fetchedAt": "2026-12-26T15:49:09+08:00",
+      "bytes": 46249,
+      "sha256": "479d2d3710e8d8b951866e0da730cb3f65a5f325ef999d98d185c58ca03cb5f2",
+      "rows": 503,
+      "firstDate": "2024-12-02",
+      "lastDate": "2026-12-25",
+      "dktotal": 1693,
+      "projectDateRows": 481
+    },
+    {
+      "path": "nasdaq-ndx-daily-20241201-20261226.json",
+      "request": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=100.NDX&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61&klt=101&fqt=0&beg=20241201&end=20261226&lmt=1000000",
+      "fetchedAt": "2026-12-26T15:49:09+08:00",
+      "bytes": 45582,
+      "sha256": "1cd504bd2bb834fdb3be3bd8edb10e68659aee51c21925660ea2f3f5e116cb11",
+      "rows": 518,
+      "firstDate": "2024-12-02",
+      "lastDate": "2026-12-24",
+      "dktotal": 8904,
+      "projectDateRows": 497
+    },
+    {
+      "path": "star-000680-daily-full.json",
+      "request": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000680&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61&klt=101&fqt=0&beg=0&end=20500101&lmt=1000000",
+      "fetchedAt": "2026-12-26T15:49:23+08:00",
+      "bytes": 152952,
+      "sha256": "5eccbf2e0ba82d0d35de15528ea28d260e4cad94423fa8661f09127d57f8d50c",
+      "rows": 1693,
+      "firstDate": "2020-01-02",
+      "lastDate": "2026-12-25",
+      "dktotal": 1693
+    },
+    {
+      "path": "nasdaq-ndx-daily-full.json",
+      "request": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=100.NDX&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61&klt=101&fqt=0&beg=0&end=20500101&lmt=1000000",
+      "fetchedAt": "2026-12-26T15:49:25+08:00",
+      "bytes": 703802,
+      "sha256": "a6a09983aa9cef39592e7a1466a9c826544c53e42f92c10536a3560523b9b4e0",
+      "rows": 8904,
+      "firstDate": "1991-08-12",
+      "lastDate": "2026-12-24",
+      "dktotal": 8904
+    }
+  ],
+  "validation": {
+    "exactManifestUrlRefetchMatches": 4,
+    "overlapRowsCompared": 1021,
+    "overlapMismatches": 0,
+    "starOverlapRows": 503,
+    "ndxOverlapRows": 518,
+    "allFullHistoryRows": 10597,
+    "allRowsHaveElevenFields": true,
+    "datesStrictlyAscendingAndUnique": true,
+    "ohlcRelationshipErrors": 0,
+    "amplitudeFormulaErrors": 0,
+    "percentChangeFormulaErrors": 0,
+    "changeFormulaErrors": 0,
+    "starHas20261225": true,
+    "ndxHas20261225": false,
+    "ndxAmountZeroRows": 8904,
+    "ndxTurnoverZeroRows": 8904,
+    "ndxEarlyZeroVolumeRows": 3933,
+    "ndxFirstNonzeroVolumeDate": "2007-03-19"
+  }
+}

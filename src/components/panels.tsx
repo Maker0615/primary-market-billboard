@@ -91,6 +91,7 @@ export function StatsPanel({ rows = DEALS, filters = DEFAULT_RESEARCH_FILTERS, s
           view="financing"
           rows={statsRows}
           period={filters.period}
+          globalSector={filters.track}
           onPeriodChange={(period) => setFilters?.({ ...filters, period })}
         />
       </ChartCard>

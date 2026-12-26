@@ -54,11 +54,12 @@ export interface EventAnalyticsProps {
   view: 'ipo' | 'ma';
   rows: Deal[];
   period: ResearchPeriod;
+  globalSector: string;
   onPeriodChange: (period: ResearchPeriod) => void;
   onViewChange: (view: 'financing' | 'ipo' | 'ma') => void;
 }
 
-export default function EventAnalytics({ view, rows, period, onPeriodChange, onViewChange }: EventAnalyticsProps) {
+export default function EventAnalytics({ view, rows, period, globalSector, onPeriodChange, onViewChange }: EventAnalyticsProps) {
   const isMobile = useIsMobile();
   const [openChart, setOpenChart] = useState<string | null>(null);
   const [activeTheme, setActiveTheme] = useState<string | null>(null);
@@ -149,7 +150,7 @@ export default function EventAnalytics({ view, rows, period, onPeriodChange, onV
           onToggle={onToggle('01')}
           note={rhythmNote}
         >
-          <EventRhythmChart view={view} rows={rows} period={period} onPeriodChange={onPeriodChange} />
+          <EventRhythmChart view={view} rows={rows} period={period} globalSector={globalSector} onPeriodChange={onPeriodChange} />
         </ChartCard>
 
         <ChartCard

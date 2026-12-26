@@ -1,5 +1,5 @@
 {
-  "base": "https://astralseek.ai",
+  "base": "http://127.0.0.1:4173",
   "passed": [
     "独立 Transaction Universe 已移除，Summary 分类型汇总且保留光晕",
     "Summary 融资按钮同步 Deal Flow、筛选与 ANALYTICS",
@@ -12,5 +12,81 @@
     "旧 view 深链自动迁移到统一 eventType 状态",
     "IPO 星昼主题可独立显示"
   ],
-  "checkedAt": "2026-12-25T09:52:34.082Z"
+  "runtimeErrors": [],
+  "badResponses": [],
+  "expectedLocalResponses": [
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    },
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:4173/api/visitors"
+    }
+  ],
+  "checkedAt": "2026-12-26T08:05:39.843Z"
 }

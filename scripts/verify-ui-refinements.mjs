@@ -69,7 +69,7 @@ let state = await evaluate(`({
   deals: document.querySelector('#deals')?.textContent ?? '',
   summary: document.querySelector('.week-band')?.textContent ?? '',
   exMaxLabels: [...document.querySelectorAll('.week-label,.amount-overview > span')].filter((el)=>el.textContent.includes('剔除最大单笔')).map((el)=>el.textContent.trim()),
-  rhythmOptions: [...document.querySelectorAll('.q-theme-select option')].map((el)=>el.textContent),
+  rhythmOptions: [...document.querySelectorAll('select[aria-label="交易板块"] option')].map((el)=>el.textContent),
   radii: [...document.querySelectorAll('.fnkey,.more-btn,.info-btn,.q-range-select,.status-version')].map((el)=>getComputedStyle(el).borderTopLeftRadius),
   countMetaInline: (() => { const count=document.querySelector('.deal-desktop-filters .deal-result-count'); const meta=document.querySelector('.deal-list-meta-desktop'); if (!count || !meta) return false; const c=count.getBoundingClientRect(); const m=meta.getBoundingClientRect(); return m.left >= c.right && Math.abs(m.top-c.top) < 2; })(),
 })`);
@@ -134,24 +134,24 @@ pass('手机筛选三类下拉统一浮层、选中高亮和层级');
 await navigate('', 390, 1000, true);
 await evaluate(`(() => { [...document.querySelectorAll('button.chart-toggle')].find((el)=>el.textContent.includes('轮次分布')).click(); })()`);
 await wait();
-await evaluate(`document.querySelector('.responsive-select-range').scrollIntoView({block:'center',behavior:'instant'})`);
+await evaluate(`document.querySelector('button[aria-label^="轮次分布时间范围"]').scrollIntoView({block:'center',behavior:'instant'})`);
 await wait();
-await evaluate(`document.querySelector('.responsive-select-range .responsive-select-trigger').click()`);
+await evaluate(`document.querySelector('button[aria-label^="轮次分布时间范围"]').click()`);
 await wait(100);
-assert.equal(await evaluate(`document.querySelector('.responsive-select-pop .q-range-opt-on')?.textContent`), '近1年');
-await evaluate(`(() => { [...document.querySelectorAll('.responsive-select-pop .q-range-opt')].find((el)=>el.textContent==='近6个月').click(); })()`);
+assert.equal(await evaluate(`document.querySelector('.q-range-pop[aria-label="轮次分布时间范围"] .q-range-opt-on')?.textContent`), '近1年');
+await evaluate(`(() => { [...document.querySelectorAll('.q-range-pop[aria-label="轮次分布时间范围"] .q-range-opt')].find((el)=>el.textContent==='近6个月').click(); })()`);
 await wait();
-assert.match(await evaluate(`document.querySelector('.responsive-select-range .responsive-select-trigger')?.textContent`), /近6个月/);
+assert.match(await evaluate(`document.querySelector('button[aria-label^="轮次分布时间范围"]')?.textContent`), /近6个月/);
 pass('轮次分布手机下拉与交易节奏同款');
 
 await evaluate(`(() => { [...document.querySelectorAll('button.chart-toggle')].find((el)=>el.textContent.includes('交易节奏')).click(); })()`);
 await wait();
-await evaluate(`document.querySelector('.q-track-trigger').scrollIntoView({block:'center',behavior:'instant'})`);
+await evaluate(`document.querySelector('button[aria-label^="交易板块"]').scrollIntoView({block:'center',behavior:'instant'})`);
 await wait();
-assert.match(await evaluate(`document.querySelector('.q-track-trigger')?.textContent`), /全部板块/);
-await evaluate(`document.querySelector('.q-track-trigger').click()`);
+assert.match(await evaluate(`document.querySelector('button[aria-label^="交易板块"]')?.textContent`), /全部板块/);
+await evaluate(`document.querySelector('button[aria-label^="交易板块"]').click()`);
 await wait(100);
-assert.equal(await evaluate(`document.querySelector('#q-track-drawer .q-range-opt-on')?.textContent`), '全部板块');
+assert.equal(await evaluate(`document.querySelector('.q-range-pop[aria-label="交易板块"] .q-range-opt-on')?.textContent`), '全部板块');
 await screenshot('mobile-rhythm-dropdown.png');
 pass('交易节奏显示全部板块并保留原选中模式');
 

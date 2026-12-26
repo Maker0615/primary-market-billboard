@@ -17,7 +17,8 @@ export async function loadAnalyticsContext() {
     const eventDisplay = await server.ssrLoadModule('/src/lib/eventDisplay.ts');
     const workbench = await server.ssrLoadModule('/src/lib/workbench.ts');
     const rhythm = await server.ssrLoadModule('/src/lib/eventRhythm.ts');
-    return { universe, stats, research, eventDisplay, workbench, rhythm, close: () => server.close() };
+    const marketIndices = await server.ssrLoadModule('/src/lib/marketIndices.ts');
+    return { universe, stats, research, eventDisplay, workbench, rhythm, marketIndices, close: () => server.close() };
   } catch (error) {
     await server.close();
     throw error;
@@ -36,6 +37,7 @@ export async function auditAnalytics() {
     } = context.stats;
     const { dealTheme } = context.universe;
     const { makeTimeline } = context.rhythm;
+    const { MARKET_INDEX_HISTORIES, buildNormalizedIndexSeries, rhythmBucketEnd } = context.marketIndices;
     const snapshot = analyticsSnapshot(DEALS);
     const sample = statisticDeals(DEALS);
 
@@ -88,6 +90,31 @@ export async function auditAnalytics() {
       }
     }
 
+    assert.deepEqual(MARKET_INDEX_HISTORIES.map((index) => index.key), ['star', 'ndx'], '指数必须来自指定科创综指与 NDX');
+    for (const history of MARKET_INDEX_HISTORIES) {
+      assert.ok(history.sourceUrl.startsWith('https://quote.eastmoney.com/'), `${history.label} 必须保留东方财富来源`);
+      assert.ok(history.points.length > 400, `${history.label} 历史收盘覆盖不足`);
+      for (let index = 0; index < history.points.length; index++) {
+        const point = history.points[index];
+        assert.ok(point.close > 0, `${history.label} ${point.date} 收盘无效`);
+        if (index > 0) assert.ok(point.date > history.points[index - 1].date, `${history.label} 日期未严格递增`);
+      }
+      for (const granularity of ['week', 'month', 'quarter']) {
+        const timeline = makeTimeline(eventSets.financing, 'financing', 'all', granularity);
+        const [series] = buildNormalizedIndexSeries(timeline.buckets, granularity, [history]);
+        assert.ok(series, `${history.label} ${granularity} 缺少归一化序列`);
+        const closeByDate = new Map(history.points.map((point) => [point.date, point.close]));
+        series.points.forEach((point, bucketIndex) => {
+          if (!point) return;
+          const bucket = timeline.buckets[bucketIndex];
+          assert.ok(point.date >= bucket.key && point.date <= rhythmBucketEnd(bucket.key, granularity), `${history.label} 行情日落在时间桶之外`);
+          assert.equal(point.close, closeByDate.get(point.date), `${history.label} ${point.date} 收盘被改写`);
+          assert.equal(point.value, point.close / series.baselineClose, `${history.label} 归一化公式不一致`);
+        });
+        assert.equal(series.points.find(Boolean)?.value, 1, `${history.label} 首个有效时间桶必须为 1.00`);
+      }
+    }
+
     // 删除一笔真实统计交易后，四张图必须同步变化；随后恢复并确认结果逐字段还原。
     const removed = [...sample].reverse().find((deal) => countedAmount(deal) > 0);
     assert.ok(removed, '至少需要一笔有金额的统计交易用于同步回归');
@@ -136,6 +163,7 @@ export async function auditAnalytics() {
     console.log(`轮次: ${snapshot.rounds.map((bucket) => `${bucket.key} ${bucket.count}`).join(' / ')}`);
     console.log(`机构 TOP3: ${snapshot.investors.slice(0, 3).map((bucket) => `${bucket.key} ${bucket.count}`).join(' / ')}`);
     console.log('三类交易节奏：周/月/季、全部/中国/美国及七个一级板块的真实数据守恒检查通过');
+    console.log(`指数对齐：${MARKET_INDEX_HISTORIES.map((index) => `${index.label} ${index.points[0].date}—${index.points.at(-1).date}`).join(' / ')}`);
     return snapshot;
   } finally {
     await context.close();

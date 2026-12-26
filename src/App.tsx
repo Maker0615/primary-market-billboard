@@ -668,7 +668,7 @@ export default function App() {
           <span className="section-title">ANALYTICS</span>
         </header>
         {(workbenchView === 'overview' || workbenchView === 'financing') && <StatsPanel rows={dealList} filters={researchFilters} setFilters={updateResearchFilters} onViewChange={selectWorkbenchView} />}
-        {(workbenchView === 'ipo' || workbenchView === 'ma') && <EventAnalytics view={workbenchView} rows={dealList} period={researchFilters.period} onPeriodChange={(period: ResearchPeriod) => updateResearchFilters({ ...researchFilters, period })} onViewChange={selectWorkbenchView} />}
+        {(workbenchView === 'ipo' || workbenchView === 'ma') && <EventAnalytics view={workbenchView} rows={dealList} period={researchFilters.period} globalSector={researchFilters.track} onPeriodChange={(period: ResearchPeriod) => updateResearchFilters({ ...researchFilters, period })} onViewChange={selectWorkbenchView} />}
       </section>
 
       {/* ── 03 数据源（默认折叠） ── */}

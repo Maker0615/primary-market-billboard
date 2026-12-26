@@ -15,8 +15,22 @@ await new Promise((resolve, reject) => {
 });
 let nextId = 0;
 const pending = new Map();
+const runtimeErrors = [];
+const badResponses = [];
+const expectedLocalResponses = [];
 ws.addEventListener('message', (event) => {
   const message = JSON.parse(event.data);
+  if (message.method === 'Runtime.exceptionThrown') runtimeErrors.push(message.params.exceptionDetails);
+  if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') runtimeErrors.push(message.params.args);
+  if (message.method === 'Network.responseReceived' && message.params.response.status >= 400) {
+    const response = { status: message.params.response.status, url: message.params.response.url };
+    const baseUrl = new URL(base);
+    const responseUrl = new URL(response.url);
+    const isLocalVisitorFallback = ['127.0.0.1', 'localhost'].includes(baseUrl.hostname)
+      && responseUrl.origin === baseUrl.origin && responseUrl.pathname === '/api/visitors' && response.status === 404;
+    if (isLocalVisitorFallback) expectedLocalResponses.push(response);
+    else badResponses.push(response);
+  }
   if (!message.id || !pending.has(message.id)) return;
   const entry = pending.get(message.id);
   pending.delete(message.id);
@@ -94,11 +108,25 @@ async function assertRhythmSectors(view) {
   const globalTrack = await evaluate(`new URL(location.href).searchParams.get('track')`);
   const count = () => evaluate(`[...document.querySelectorAll('.event-rhythm-sr-only tbody tr')].reduce((sum, row) => sum + Number(row.children[1].textContent), 0)`);
   assert.equal(await evaluate(`document.querySelectorAll('select[aria-label="交易板块"] option').length`), 8, `${view} 应提供全部板块与七个一级板块`);
+  const indexColumn = view === '收并购' ? 4 : 3;
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-visible')`), 'true', `${view} 全部板块应显示指数`);
+  assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-line').length`), 2, `${view} 应有两条指数虚线`);
+  assert.match(await evaluate(`document.querySelector('.event-rhythm-legend').textContent`), /科创综指.*纳斯达克100/);
+  assert.equal(await evaluate(`[...document.querySelectorAll('.event-rhythm-index-line')].every((path) => getComputedStyle(path).strokeDasharray !== 'none')`), true);
+  assert.match(await evaluate(`document.querySelector('.event-rhythm-index-panel').textContent`), /首桶=1\.00/);
+  const firstIndexValues = await evaluate(`(() => { const cells = document.querySelector('.event-rhythm-sr-only tbody tr').children; return [cells[${indexColumn}].textContent, cells[${indexColumn + 1}].textContent]; })()`);
+  assert.ok(firstIndexValues.every((value) => value.startsWith('1.0000 / 20')), `${view} 两条指数首个有效桶均应为 1.00 并保留行情日`);
+  const lastIndexValues = await evaluate(`(() => { const rows = document.querySelectorAll('.event-rhythm-sr-only tbody tr'); const cells = rows[rows.length - 1].children; return [cells[${indexColumn}].textContent, cells[${indexColumn + 1}].textContent]; })()`);
+  assert.match(lastIndexValues[0], /2026-12-25$/, `${view} 科创综指最后桶应取 12 月 25 日`);
+  assert.match(lastIndexValues[1], /2026-12-24$/, `${view} NDX 最后桶应取 12 月 24 日，不得伪造圣诞收盘`);
   const all = await count();
   await evaluate(`document.querySelector('select[aria-label="交易板块"]').value = 'AI4S'`);
   await evaluate(`document.querySelector('select[aria-label="交易板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
   await wait();
   assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-sector')`), 'AI4S');
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-visible')`), 'false', `${view} 具体板块不得显示指数`);
+  assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-line').length`), 0);
+  assert.doesNotMatch(await evaluate(`document.querySelector('.event-rhythm-legend').textContent`), /科创综指|纳斯达克100/);
   const selected = await count();
   assert.ok(selected > 0 && selected < all, `${view} AI4S 必须筛选出真实子集`);
   assert.equal(await evaluate(`new URL(location.href).searchParams.get('track')`), globalTrack, `${view} 图内板块不得改写 DEAL FLOW 全局筛选`);
@@ -106,6 +134,7 @@ async function assertRhythmSectors(view) {
   await evaluate(`document.querySelector('select[aria-label="交易板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
   await wait();
   assert.equal(await count(), all, `${view} 恢复全部板块后笔数必须还原`);
+  assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-line').length`), 2, `${view} 恢复全部板块后指数应还原`);
 }
 async function assertRhythmMarkets(view) {
   const globalMarket = await evaluate(`new URL(location.href).searchParams.get('mkt')`);
@@ -206,6 +235,7 @@ try {
 
   await evaluate(`[...document.querySelectorAll('.week-band .workbench-tab')].find((button) => button.textContent === 'IPO').click()`);
   await wait();
+  assert.equal(await evaluate(`[...document.querySelectorAll('.event-rhythm-granularity:not(.event-rhythm-market) button')].find((button) => button.textContent === '周度').getAttribute('aria-pressed')`), 'true', '融资到 IPO 必须同步粒度');
   assert.match(await evaluate(`document.querySelector('.week-cards').textContent`), /IPO 发行募资.*进程中.*最大单笔/);
   assert.match(await evaluate(`document.querySelector('#deals .thead').textContent`), /上市市场.*发行募资.*交易所/);
   assert.equal(await evaluate(`document.querySelectorAll('.event-metric').length`), 4);
@@ -225,6 +255,14 @@ try {
   assert.equal(await evaluate(`document.querySelector('select[aria-label="时间范围"]').value`), '3m');
   assert.equal(await evaluate(`document.querySelector('.event-rhythm-granularity:not(.event-rhythm-market) button').getAttribute('aria-pressed')`), 'true');
   await assertRhythmGeometry('IPO', '周度');
+  await evaluate(`document.querySelector('select[aria-label="时间范围"]').value = '6m'`);
+  await evaluate(`document.querySelector('select[aria-label="时间范围"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+  await wait();
+  assert.equal(await evaluate(`[...document.querySelectorAll('[aria-label="交易节奏时间粒度"] button')].find((button) => button.textContent === '月度').getAttribute('aria-pressed')`), 'true', 'DEAL FLOW 改日期也必须同步默认粒度');
+  await evaluate(`document.querySelector('select[aria-label="时间范围"]').value = '3m'`);
+  await evaluate(`document.querySelector('select[aria-label="时间范围"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+  await wait();
+  assert.equal(await evaluate(`[...document.querySelectorAll('[aria-label="交易节奏时间粒度"] button')].find((button) => button.textContent === '周度').getAttribute('aria-pressed')`), 'true');
   await evaluate(`document.querySelector('.event-rhythm').scrollIntoView({ block: 'center' })`);
   await screenshot('analytics-ipo-week-desktop-dark.png');
   for (const granularity of ['月度', '季度']) {
@@ -245,10 +283,14 @@ try {
   await wait();
   assert.equal(await evaluate(`document.querySelector('select[aria-label="交易类型"]').value`), 'ipo');
   assert.notEqual(await evaluate(`new URL(location.href).searchParams.get('track')`), null);
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-visible')`), 'false', '全局具体板块同样不得显示指数');
+  assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-line').length`), 0);
   await evaluate(`document.querySelector('.heat-tile.heat-selected').click()`);
   await wait();
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-visible')`), 'true', '取消全局板块后指数恢复');
   await evaluate(`[...document.querySelectorAll('.analytics-type-switch .workbench-tab')].find((button) => button.textContent === '收并购').click()`);
   await wait();
+  assert.equal(await evaluate(`[...document.querySelectorAll('.event-rhythm-granularity:not(.event-rhythm-market) button')].find((button) => button.textContent === '季度').getAttribute('aria-pressed')`), 'true', 'IPO 到收并购必须同步粒度');
   assert.equal(await evaluate(`new URL(location.href).searchParams.get('eventType')`), 'ma');
   assert.equal(await evaluate(`document.querySelectorAll('.event-analytics-ma .chart-card').length`), 4);
   await assertQuadrantGeometry('收并购');
@@ -260,7 +302,21 @@ try {
     await wait();
     await assertRhythmGeometry('收并购', granularity);
   }
+  await evaluate(`document.querySelector('select[aria-label="交易板块"]').value = 'AI4S'`);
+  await evaluate(`document.querySelector('select[aria-label="交易板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+  await evaluate(`[...document.querySelectorAll('[aria-label="交易市场范围"] button')].find((button) => button.textContent === '中国').click()`);
+  await evaluate(`[...document.querySelectorAll('[aria-label="交易节奏时间粒度"] button')].find((button) => button.textContent === '月度').click()`);
+  await wait();
   await evaluate(`[...document.querySelectorAll('.analytics-type-switch .workbench-tab')].find((button) => button.textContent === 'IPO').click()`);
+  await wait();
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-sector')`), 'AI4S', '收并购到 IPO 必须同步板块');
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-market')`), 'CN', '收并购到 IPO 必须同步市场');
+  assert.equal(await evaluate(`[...document.querySelectorAll('[aria-label="交易节奏时间粒度"] button')].find((button) => button.textContent === '月度').getAttribute('aria-pressed')`), 'true', '收并购到 IPO 必须同步粒度');
+  assert.equal(await evaluate(`document.querySelector('select[aria-label="统计日期区间"]').value`), '3m', '三类节奏必须同步日期区间');
+  assert.equal(await evaluate(`document.querySelectorAll('.rhythm-fs').length`), 0, '切换类型不得同步弹出其他全屏浮层');
+  await evaluate(`document.querySelector('select[aria-label="交易板块"]').value = '全部板块'`);
+  await evaluate(`document.querySelector('select[aria-label="交易板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+  await evaluate(`[...document.querySelectorAll('[aria-label="交易市场范围"] button')].find((button) => button.textContent === '全部').click()`);
   await wait();
   await evaluate(`document.querySelector('#stats').scrollIntoView()`);
   await wait();
@@ -308,6 +364,7 @@ try {
   assert.doesNotMatch(ipoDetail, /上市市值|上市市场|全球发售/);
   assert.equal(await evaluate(`document.querySelector('.event-term a[href*="stockanalysis.com"]')?.getAttribute('href') ?? ''`), 'https://stockanalysis.com/stocks/mtsr/');
   assert.equal(await evaluate(`[...document.querySelectorAll('.event-terms .event-term')].every((term, index, terms) => index === 0 || term.getBoundingClientRect().top > terms[index - 1].getBoundingClientRect().top)`), true);
+  assert.equal(await evaluate(`[...document.querySelectorAll('.event-terms .event-term')].every((term) => ['flex-start', 'flow-start'].includes(getComputedStyle(term).justifyContent) && getComputedStyle(term.querySelector('strong, a')).textAlign === 'left')`), true, 'IPO 条款正文必须左对齐');
   assert.doesNotMatch(ipoDetail, /股比稀释10%推算/);
   await evaluate(`document.querySelector('.hist-toggle').click()`);
   await wait();
@@ -356,6 +413,7 @@ try {
   assert.match(maDetail, /被收购方业务发展情况/);
   assert.match(maDetail, /历史融资/);
   assert.equal(await evaluate(`[...document.querySelectorAll('.event-terms .event-term')].every((term, index, terms) => index === 0 || term.getBoundingClientRect().top > terms[index - 1].getBoundingClientRect().top)`), true);
+  assert.equal(await evaluate(`[...document.querySelectorAll('.event-terms .event-term')].every((term) => ['flex-start', 'flow-start'].includes(getComputedStyle(term).justifyContent) && getComputedStyle(term.querySelector('strong, a')).textAlign === 'left')`), true, '收并购条款正文必须左对齐');
   await screenshot('ma-detail-dark.png');
   await evaluate(`document.querySelector('.modal-close').click()`);
   await wait();
@@ -437,7 +495,10 @@ try {
   await screenshot('ipo-mobile-light.png');
   pass('IPO 星昼主题可独立显示');
 
-  fs.writeFileSync(path.join(out, 'verification.json'), `${JSON.stringify({ base, passed, checkedAt: new Date().toISOString() }, null, 2)}\n`);
+  assert.deepEqual(runtimeErrors, [], '浏览器 console / runtime 不得有错误');
+  assert.deepEqual(badResponses, [], '页面及静态资源不得有 HTTP 错误响应');
+
+  fs.writeFileSync(path.join(out, 'verification.json'), `${JSON.stringify({ base, passed, runtimeErrors, badResponses, expectedLocalResponses, checkedAt: new Date().toISOString() }, null, 2)}\n`);
   console.log(`\n${passed.length} 项工作台验收通过。截图：${out}`);
 } finally {
   ws.close();

@@ -1,6 +1,7 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadAnalyticsContext } from './check-analytics.mjs';
+import { parseEastmoneyDaily } from './update-market-indices.mjs';
 
 const context = await loadAnalyticsContext();
 after(async () => context.close());
@@ -38,6 +39,12 @@ const {
 const { eventAmountDisplay } = context.eventDisplay;
 const { secondaryMarketUrl } = context.workbench;
 const { makeTimeline } = context.rhythm;
+const {
+  MARKET_INDEX_HISTORIES,
+  buildNormalizedIndexSeries,
+  normalizedIndexDomain,
+  rhythmBucketEnd,
+} = context.marketIndices;
 
 let nextId = 900000;
 function makeDeal(overrides = {}) {
@@ -353,4 +360,65 @@ test('三类交易节奏均支持一级板块筛选，并与市场条件按 AND 
     assert.equal(count('全部', '脑机接口'), 0, `${view} 空板块保留零值结果`);
     assert.equal(count('全部', '全部板块'), 4, `${view} 全部板块不过滤事件`);
   }
+});
+
+test('东方财富真实指数按各自交易日对齐周/月桶，NDX 不伪造圣诞收盘', () => {
+  const week = buildNormalizedIndexSeries([{ key: '2026-12-21' }], 'week', MARKET_INDEX_HISTORIES, '2026-12-26');
+  assert.equal(week[0].baselineDate, '2026-12-25');
+  assert.equal(week[0].baselineClose, 1418.59);
+  assert.equal(week[1].baselineDate, '2026-12-24');
+  assert.equal(week[1].baselineClose, 25187.15);
+  assert.deepEqual(week.map((series) => series.points[0].value), [1, 1]);
+
+  const month = buildNormalizedIndexSeries([{ key: '2025-01-01' }], 'month', MARKET_INDEX_HISTORIES, '2026-12-26');
+  assert.equal(month[0].baselineDate, '2025-01-27');
+  assert.equal(month[0].baselineClose, 1101.8);
+  assert.equal(month[1].baselineDate, '2025-01-31');
+  assert.equal(month[1].baselineClose, 19627.44);
+});
+
+test('指数起点随可见区间重置，整桶休市留空且不借用更早收盘', () => {
+  const history = {
+    key: 'sample', label: '示例指数', code: 'TEST', secid: '1.TEST', sourceUrl: 'https://quote.eastmoney.com/test',
+    points: [
+      { date: '2025-01-31', close: 100 },
+      { date: '2025-02-28', close: 110 },
+      { date: '2025-04-30', close: 99 },
+    ],
+  };
+  const buckets = [{ key: '2025-01-01' }, { key: '2025-02-01' }, { key: '2025-03-01' }, { key: '2025-04-01' }];
+  const [series] = buildNormalizedIndexSeries(buckets, 'month', [history], '2025-04-30');
+  assert.deepEqual(series.points.map((point) => point?.value ?? null), [1, 1.1, null, 0.99]);
+  const [rebased] = buildNormalizedIndexSeries(buckets.slice(1), 'month', [history], '2025-04-30');
+  assert.deepEqual(rebased.points.map((point) => point?.value ?? null), [1, null, 0.9]);
+  assert.deepEqual(normalizedIndexDomain([series]), { min: 0.95, max: 1.15 });
+});
+
+test('指数时间桶右边界使用自然周/月/季并受数据截止日约束', () => {
+  assert.equal(rhythmBucketEnd('2026-12-21', 'week', '2026-12-26'), '2026-12-26');
+  assert.equal(rhythmBucketEnd('2026-12-21', 'week', '2026-12-23'), '2026-12-23');
+  assert.equal(rhythmBucketEnd('2025-01-01', 'month', '2026-12-26'), '2025-01-31');
+  assert.equal(rhythmBucketEnd('2025-10-01', 'quarter', '2026-12-26'), '2025-12-31');
+});
+
+test('东方财富日 K 解析严格取 f51 日期与 f53 收盘', () => {
+  const definition = { label: '科创综指', code: '000680', market: 1 };
+  const payload = {
+    rc: 0,
+    data: {
+      code: '000680', market: 1,
+      klines: [
+        '2026-12-24,1460.00,1459.62,1470.00,1450.00,1,2,1.00,0.10,1.00,1.00',
+        '2026-12-25,1449.66,1418.59,1464.38,1408.71,1,2,3.81,-2.81,-41.03,1.66',
+      ],
+    },
+  };
+  assert.deepEqual(parseEastmoneyDaily(payload, definition), {
+    '2026-12-24': 1459.62,
+    '2026-12-25': 1418.59,
+  });
+  assert.throws(() => parseEastmoneyDaily({
+    ...payload,
+    data: { ...payload.data, klines: [payload.data.klines[0], payload.data.klines[0]] },
+  }, definition), /日期未严格递增/);
 });

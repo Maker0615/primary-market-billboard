@@ -173,6 +173,20 @@
   border-top: 2px solid currentColor;
 }
 
+.event-rhythm-legend-index {
+  width: 17px;
+  height: 0;
+  border-top: 2px dashed currentColor;
+}
+
+.event-rhythm-index-star {
+  color: var(--cn-red-ink);
+}
+
+.event-rhythm-index-ndx {
+  color: var(--us-blue-ink);
+}
+
 /* 金额线使用紫色系提高与绿色笔数柱的对比度；主/次线复用主题内置紫与蓝紫。 */
 .event-rhythm-line-primary {
   color: var(--donut-7);
@@ -260,6 +274,31 @@
   fill: var(--bg-raise);
   stroke: currentColor;
   stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.event-rhythm-index-divider,
+.event-rhythm-index-baseline {
+  stroke: var(--hairline-soft);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.event-rhythm-index-baseline {
+  stroke-dasharray: 2 5;
+}
+
+.event-rhythm-index-axis-label {
+  font-variant-numeric: tabular-nums;
+}
+
+.event-rhythm-index-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-dasharray: 5 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
 

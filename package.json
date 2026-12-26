@@ -12,6 +12,7 @@
     "check:analytics": "node scripts/check-analytics.mjs",
     "check:weekly": "node scripts/check-weekly.mjs",
     "check:data": "npm run test:data && npm run check:deals && npm run check:analytics && npm run check:weekly",
+    "update:indices": "node scripts/update-market-indices.mjs",
     "verify:analytics": "node scripts/verify-analytics.mjs",
     "preview": "vite preview"
   },
