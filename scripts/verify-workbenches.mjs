@@ -114,6 +114,10 @@ async function assertRhythmSectors(view) {
   assert.match(await evaluate(`document.querySelector('.event-rhythm-legend').textContent`), /科创综指.*纳斯达克100/);
   assert.equal(await evaluate(`[...document.querySelectorAll('.event-rhythm-index-line')].every((path) => getComputedStyle(path).strokeDasharray !== 'none')`), true);
   assert.match(await evaluate(`document.querySelector('.event-rhythm-index-panel').textContent`), /首桶=1\.00/);
+  assert.equal(await evaluate(`(() => {
+    const labels = [...document.querySelectorAll('.event-rhythm-index-axis-label')].map((label) => label.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+    return labels.every((rect, index) => index === 0 || rect.top >= labels[index - 1].bottom - 1);
+  })()`), true, `${view} 指数刻度不得重叠`);
   const firstIndexValues = await evaluate(`(() => { const cells = document.querySelector('.event-rhythm-sr-only tbody tr').children; return [cells[${indexColumn}].textContent, cells[${indexColumn + 1}].textContent]; })()`);
   assert.ok(firstIndexValues.every((value) => value.startsWith('1.0000 / 20')), `${view} 两条指数首个有效桶均应为 1.00 并保留行情日`);
   const lastIndexValues = await evaluate(`(() => { const rows = document.querySelectorAll('.event-rhythm-sr-only tbody tr'); const cells = rows[rows.length - 1].children; return [cells[${indexColumn}].textContent, cells[${indexColumn + 1}].textContent]; })()`);

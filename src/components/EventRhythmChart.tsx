@@ -162,6 +162,11 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
   const yCount = (count: number) => plotBottom - (count / countMax) * plotHeight;
   const yAmount = (amount: number) => plotBottom - (amount / amountMax) * plotHeight;
   const yIndex = (value: number) => indexBottom - ((value - indexDomain.min) / (indexDomain.max - indexDomain.min)) * indexBandHeight;
+  const indexAxisTicks = [
+    indexDomain.max,
+    ...(Math.abs(yIndex(1) - yIndex(indexDomain.max)) >= 14 && Math.abs(yIndex(1) - yIndex(indexDomain.min)) >= 14 ? [1] : []),
+    indexDomain.min,
+  ];
   const barWidth = Math.max(1, Math.min(24, step * 0.42));
   const maxLabels = Math.max(2, Math.floor(plotWidth / (granularity === 'quarter' ? 84 : 64)));
   const labelEvery = Math.max(1, Math.ceil(buckets.length / maxLabels));
@@ -356,7 +361,7 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
             <g className="event-rhythm-index-panel" aria-label="相对指数，首个可见时间桶等于 1.00">
               <line className="event-rhythm-index-divider" x1={left} x2={width - right} y1={indexTop - 12} y2={indexTop - 12} />
               <text className="event-rhythm-axis-title" x={left} y={indexTop - 18}>相对指数 · 首桶=1.00</text>
-              {[indexDomain.max, 1, indexDomain.min].map((value) => (
+              {indexAxisTicks.map((value) => (
                 <text key={value} className="event-rhythm-axis-label event-rhythm-index-axis-label" x={width - right + 9} y={yIndex(value) + 3} textAnchor="start">
                   {value.toFixed(2)}
                 </text>
