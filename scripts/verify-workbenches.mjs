@@ -79,7 +79,7 @@ async function assertQuadrantGeometry(view, compareBaseline = true) {
   assert.ok(Math.abs(geometry[2].width - geometry[3].width) < 1, `${view} 下行卡片必须等宽`);
   assert.ok(Math.abs(geometry[0].height - geometry[1].height) < 1, `${view} 上行卡片必须同高`);
   assert.ok(Math.abs(geometry[2].height - geometry[3].height) < 1, `${view} 下行卡片必须同高`);
-  const expectedRows = await evaluate(`window.innerWidth <= 1280 ? [590, 480] : [500, 425]`);
+  const expectedRows = await evaluate(`window.innerWidth <= 1280 ? [770, 480] : [670, 425]`);
   assert.ok(Math.abs(geometry[0].height - expectedRows[0]) < 1, `${view} 上行必须使用统一行高`);
   assert.ok(Math.abs(geometry[2].height - expectedRows[1]) < 1, `${view} 下行必须使用统一行高`);
   for (const [index, card] of geometry.entries()) {
@@ -93,16 +93,45 @@ async function assertQuadrantGeometry(view, compareBaseline = true) {
 }
 async function assertRhythmGeometry(view, granularity, full = false) {
   const geometry = await evaluate(`(() => {
-    const svg = document.querySelector('${full ? '.rhythm-fs ' : ''}.event-rhythm-svg');
-    const scroll = document.querySelector('${full ? '.rhythm-fs ' : ''}.event-rhythm-scroll');
+    const root = document.querySelector('${full ? '.rhythm-fs ' : ''}.event-rhythm');
+    const svg = root.querySelector('.event-rhythm-svg');
+    const scroll = root.querySelector('.event-rhythm-scroll');
     const rect = svg.getBoundingClientRect();
-    return { width: rect.width, height: rect.height, viewBoxWidth: Number(svg.getAttribute('viewBox').split(' ')[2]), scrollWidth: scroll.scrollWidth, clientWidth: scroll.clientWidth };
+    const mainGridYs = [...root.querySelectorAll('.event-rhythm-grid')].map((line) => Number(line.getAttribute('y1')));
+    const indexTickYs = [...root.querySelectorAll('.event-rhythm-index-axis-label')].map((label) => Number(label.getAttribute('y')) - 3);
+    const mainTop = Math.min(...mainGridYs);
+    const mainBottom = Math.max(...mainGridYs);
+    const indexTop = indexTickYs.length ? Math.min(...indexTickYs) : null;
+    const indexBottom = indexTickYs.length ? Math.max(...indexTickYs) : null;
+    const timeLabel = root.querySelector('.event-rhythm-x-label');
+    return {
+      width: rect.width,
+      height: rect.height,
+      viewBoxWidth: Number(svg.getAttribute('viewBox').split(' ')[2]),
+      scrollWidth: scroll.scrollWidth,
+      clientWidth: scroll.clientWidth,
+      indexVisible: root.getAttribute('data-index-visible') === 'true',
+      mainPlotHeight: mainBottom - mainTop,
+      indexPlotHeight: indexTop === null ? 0 : indexBottom - indexTop,
+      mainBottom,
+      indexTop,
+      timeAxisY: timeLabel ? Number(timeLabel.getAttribute('y')) : null,
+    };
   })()`);
   if (full) assert.ok(geometry.height >= 300, `${view} ${granularity}全屏图高度不得小于 300px`);
-  else assert.ok(Math.abs(geometry.height - 300) < 1, `${view} ${granularity}图高度必须保持 300px，实际 ${geometry.height}`);
+  else {
+    const expectedHeight = geometry.indexVisible ? 470 : 300;
+    assert.ok(Math.abs(geometry.height - expectedHeight) < 1, `${view} ${granularity}图高度必须保持 ${expectedHeight}px，实际 ${geometry.height}`);
+  }
   assert.ok(Math.abs(geometry.width - geometry.viewBoxWidth) < 1, `${view} ${granularity}图不得按卡片宽度整体缩小`);
   assert.ok(Math.abs(geometry.width - geometry.clientWidth) < 1, `${view} ${granularity}图宽必须等于可用容器，实际 ${geometry.width}/${geometry.clientWidth}`);
   assert.ok(geometry.scrollWidth <= geometry.clientWidth + 1, `${view} ${granularity}不得再生成超宽时间轴`);
+  if (geometry.indexVisible) {
+    assert.ok(Math.abs(geometry.mainPlotHeight - geometry.indexPlotHeight) < 1, `${view} ${granularity}主图与指数图必须等高`);
+    assert.ok(geometry.timeAxisY > geometry.mainBottom && geometry.timeAxisY < geometry.indexTop, `${view} ${granularity}时间轴必须位于主图下方、指数图上方`);
+  } else {
+    assert.ok(Math.abs(geometry.timeAxisY - (geometry.height - 17)) < 1, `${view} ${granularity}无指数时必须保留原时间轴位置`);
+  }
 }
 async function assertRhythmSectors(view) {
   const globalTrack = await evaluate(`new URL(location.href).searchParams.get('track')`);
@@ -113,11 +142,29 @@ async function assertRhythmSectors(view) {
   assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-line').length`), 2, `${view} 应有两条指数虚线`);
   assert.match(await evaluate(`document.querySelector('.event-rhythm-legend').textContent`), /科创综指.*纳斯达克100/);
   assert.equal(await evaluate(`[...document.querySelectorAll('.event-rhythm-index-line')].every((path) => getComputedStyle(path).strokeDasharray !== 'none')`), true);
-  assert.match(await evaluate(`document.querySelector('.event-rhythm-index-panel').textContent`), /首桶=1\.00/);
+  assert.doesNotMatch(await evaluate(`document.querySelector('.event-rhythm-index-panel').textContent`), /相对指数 · 首桶=1\.00/);
+  assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-panel .event-rhythm-axis-title').length`), 0, `${view} 不得显示指数图内标题`);
+  const indexTicks = await evaluate(`(() => {
+    const gridLeft = Number(document.querySelector('.event-rhythm-grid').getAttribute('x1'));
+    return [...document.querySelectorAll('.event-rhythm-index-axis-label')].map((label) => ({
+      text: label.textContent,
+      value: Number(label.textContent),
+      x: Number(label.getAttribute('x')),
+      anchor: label.getAttribute('textAnchor') || label.getAttribute('text-anchor'),
+      gridLeft,
+    }));
+  })()`);
+  assert.ok(indexTicks.some((tick) => tick.text === '1.0'), `${view} 指数轴必须明确显示 1.0`);
+  assert.ok(indexTicks.every((tick) => /^-?\d+\.\d$/.test(tick.text)), `${view} 指数刻度必须保留一位小数`);
+  assert.ok(indexTicks.every((tick) => tick.x < tick.gridLeft && tick.anchor === 'end'), `${view} 指数刻度必须左置并右对齐`);
+  for (let index = 1; index < indexTicks.length; index++) {
+    assert.ok(Math.abs(indexTicks[index - 1].value - indexTicks[index].value - 0.1) < 1e-9, `${view} 相邻指数刻度间隔必须为 0.1`);
+  }
   assert.equal(await evaluate(`(() => {
     const labels = [...document.querySelectorAll('.event-rhythm-index-axis-label')].map((label) => label.getBoundingClientRect()).sort((a, b) => a.top - b.top);
     return labels.every((rect, index) => index === 0 || rect.top >= labels[index - 1].bottom - 1);
   })()`), true, `${view} 指数刻度不得重叠`);
+  await assertRhythmGeometry(view, '指数布局');
   const firstIndexValues = await evaluate(`(() => { const cells = document.querySelector('.event-rhythm-sr-only tbody tr').children; return [cells[${indexColumn}].textContent, cells[${indexColumn + 1}].textContent]; })()`);
   assert.ok(firstIndexValues.every((value) => value.startsWith('1.0000 / 20')), `${view} 两条指数首个有效桶均应为 1.00 并保留行情日`);
   const lastIndexValues = await evaluate(`(() => { const rows = document.querySelectorAll('.event-rhythm-sr-only tbody tr'); const cells = rows[rows.length - 1].children; return [cells[${indexColumn}].textContent, cells[${indexColumn + 1}].textContent]; })()`);
@@ -131,6 +178,7 @@ async function assertRhythmSectors(view) {
   assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-visible')`), 'false', `${view} 具体板块不得显示指数`);
   assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-line').length`), 0);
   assert.doesNotMatch(await evaluate(`document.querySelector('.event-rhythm-legend').textContent`), /科创综指|纳斯达克100/);
+  await assertRhythmGeometry(view, '具体板块');
   const selected = await count();
   assert.ok(selected > 0 && selected < all, `${view} AI4S 必须筛选出真实子集`);
   assert.equal(await evaluate(`new URL(location.href).searchParams.get('track')`), globalTrack, `${view} 图内板块不得改写 DEAL FLOW 全局筛选`);
@@ -485,7 +533,20 @@ try {
     await navigate(view === 'all' ? '' : `?eventType=${view}`, 320, 900, true);
     assert.equal(await evaluate(`document.documentElement.scrollWidth`), 320, view);
   }
-  pass('四类统一页面 320px 视口均无横向溢出');
+  for (const width of [320, 360, 390, 430, 768]) {
+    await navigate('?eventType=ma', width, 900, true);
+    await evaluate(`document.querySelectorAll('.event-analytics .chart-toggle')[0].click()`);
+    await wait();
+    await evaluate(`[...document.querySelectorAll('.event-rhythm-granularity:not(.event-rhythm-market) button')].find((button) => button.textContent === '周度').click()`);
+    await wait();
+    await assertRhythmGeometry(`收并购 ${width}px`, '周度');
+    assert.equal(await evaluate(`document.documentElement.scrollWidth`), width, `${width}px 页面不得横向溢出`);
+    assert.equal(await evaluate(`(() => {
+      const labels = [...document.querySelectorAll('.event-rhythm-index-axis-label')].map((label) => label.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+      return labels.every((rect, index) => index === 0 || rect.top >= labels[index - 1].bottom - 1);
+    })()`), true, `${width}px 指数刻度不得重叠`);
+  }
+  pass('四类统一页面与 320–768px 最密指数图均无横向溢出、刻度重叠');
 
   await navigate('?view=ipo');
   assert.equal(await evaluate(`document.querySelector('select[aria-label="交易类型"]').value`), 'ipo');

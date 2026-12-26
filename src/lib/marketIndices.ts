@@ -107,15 +107,16 @@ export function buildNormalizedIndexSeries(
   });
 }
 
+/** 纵轴上下限与 0.1 固定刻度对齐，并为极值留出绘图空间。 */
 export function normalizedIndexDomain(series: readonly NormalizedIndexSeries[]): { min: number; max: number } {
   const values = series.flatMap((item) => item.points.flatMap((point) => point ? [point.value] : []));
   const actualMin = Math.min(1, ...values);
   const actualMax = Math.max(1, ...values);
-  let min = Math.floor((actualMin - 0.02) * 20) / 20;
-  let max = Math.ceil((actualMax + 0.02) * 20) / 20;
+  let min = Math.floor((actualMin - 0.02) * 10) / 10;
+  let max = Math.ceil((actualMax + 0.02) * 10) / 10;
   if (min === max) {
-    min = 0.95;
-    max = 1.05;
+    min = 0.9;
+    max = 1.1;
   }
   return { min, max };
 }

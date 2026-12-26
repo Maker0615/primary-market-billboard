@@ -713,12 +713,12 @@ button.heat-tile:focus-visible::after {
 
 /* 三类 ANALYTICS 共用融资四象限的桌面尺寸；内容差异不得反向撑开网格。 */
 @media (min-width: 901px) {
-  #stats .stats-grid { grid-template-rows: 500px 425px; }
+  #stats .stats-grid { grid-template-rows: 670px 425px; }
   #stats .chart-card { min-height: 0; }
 }
 
 @media (min-width: 901px) and (max-width: 1280px) {
-  #stats .stats-grid { grid-template-rows: 590px 480px; }
+  #stats .stats-grid { grid-template-rows: 770px 480px; }
 }
 .chart-card:nth-child(2n) { border-right: none; }
 .chart-card:nth-child(n+3) { border-bottom: none; }

@@ -139,18 +139,19 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
 
   // 普通卡片与全屏都按实测容器重绘；时间桶数量只改变柱宽和标签密度，不再撑宽卡片。
   const width = Math.max(1, Math.floor(viewportSize?.width ?? 640));
-  const height = full && viewportSize ? Math.max(300, viewportSize.height) : 300;
+  const height = full && viewportSize ? Math.max(300, viewportSize.height) : showIndices ? 470 : 300;
   const left = 52;
   const right = 72;
   const top = 34;
-  const bottom = 48;
+  const bottom = 14;
+  const xAxisHeight = 34;
   const plotWidth = width - left - right;
-  const availablePlotHeight = height - top - bottom;
-  const indexBandHeight = showIndices ? Math.max(48, Math.min(76, Math.round(availablePlotHeight * 0.24))) : 0;
-  const indexGap = showIndices ? (full ? 34 : 24) : 0;
-  const plotHeight = availablePlotHeight - indexBandHeight - indexGap;
+  const plotAreaHeight = height - top - bottom - xAxisHeight;
+  const plotHeight = showIndices ? plotAreaHeight / 2 : plotAreaHeight;
+  const indexBandHeight = showIndices ? plotHeight : 0;
   const plotBottom = top + plotHeight;
-  const indexTop = plotBottom + indexGap;
+  const xAxisLabelY = showIndices ? plotBottom + 18 : height - 17;
+  const indexTop = plotBottom + (showIndices ? xAxisHeight : 0);
   const indexBottom = indexTop + indexBandHeight;
   const step = plotWidth / buckets.length;
   const x = (index: number) => left + step * (index + 0.5);
@@ -162,11 +163,11 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
   const yCount = (count: number) => plotBottom - (count / countMax) * plotHeight;
   const yAmount = (amount: number) => plotBottom - (amount / amountMax) * plotHeight;
   const yIndex = (value: number) => indexBottom - ((value - indexDomain.min) / (indexDomain.max - indexDomain.min)) * indexBandHeight;
-  const indexAxisTicks = [
-    indexDomain.max,
-    ...(Math.abs(yIndex(1) - yIndex(indexDomain.max)) >= 14 && Math.abs(yIndex(1) - yIndex(indexDomain.min)) >= 14 ? [1] : []),
-    indexDomain.min,
-  ];
+  const indexTickIntervals = Math.max(1, Math.round((indexDomain.max - indexDomain.min) / 0.1));
+  const indexAxisTicks = Array.from(
+    { length: indexTickIntervals + 1 },
+    (_, index) => Number((indexDomain.max - index * 0.1).toFixed(1)),
+  );
   const barWidth = Math.max(1, Math.min(24, step * 0.42));
   const maxLabels = Math.max(2, Math.floor(plotWidth / (granularity === 'quarter' ? 84 : 64)));
   const labelEvery = Math.max(1, Math.ceil(buckets.length / maxLabels));
@@ -327,7 +328,7 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
                   </text>
                 )}
                 {showLabel && (
-                  <text className="event-rhythm-x-label" x={x(index)} y={height - 17} textAnchor="middle">
+                  <text className="event-rhythm-x-label" x={x(index)} y={xAxisLabelY} textAnchor="middle">
                     {bucket.label}
                   </text>
                 )}
@@ -359,11 +360,16 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
 
           {showIndices && (
             <g className="event-rhythm-index-panel" aria-label="相对指数，首个可见时间桶等于 1.00">
-              <line className="event-rhythm-index-divider" x1={left} x2={width - right} y1={indexTop - 12} y2={indexTop - 12} />
-              <text className="event-rhythm-axis-title" x={left} y={indexTop - 18}>相对指数 · 首桶=1.00</text>
+              <line className="event-rhythm-index-divider" x1={left} x2={width - right} y1={indexTop - 4} y2={indexTop - 4} />
               {indexAxisTicks.map((value) => (
-                <text key={value} className="event-rhythm-axis-label event-rhythm-index-axis-label" x={width - right + 9} y={yIndex(value) + 3} textAnchor="start">
-                  {value.toFixed(2)}
+                <text
+                  key={value}
+                  className={`event-rhythm-axis-label event-rhythm-index-axis-label${Math.abs(value - 1) < 0.001 ? ' event-rhythm-index-axis-baseline-label' : ''}`}
+                  x={left - 9}
+                  y={yIndex(value) + 3}
+                  textAnchor="end"
+                >
+                  {value.toFixed(1)}
                 </text>
               ))}
               <line className="event-rhythm-index-baseline" x1={left} x2={width - right} y1={yIndex(1)} y2={yIndex(1)} />

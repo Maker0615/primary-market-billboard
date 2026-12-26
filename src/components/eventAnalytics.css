@@ -292,6 +292,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+.event-rhythm-index-axis-baseline-label {
+  fill: var(--gold-text);
+  font-weight: 650;
+}
+
 .event-rhythm-index-line {
   fill: none;
   stroke: currentColor;

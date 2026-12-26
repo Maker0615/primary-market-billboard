@@ -391,7 +391,7 @@ test('指数起点随可见区间重置，整桶休市留空且不借用更早�
   assert.deepEqual(series.points.map((point) => point?.value ?? null), [1, 1.1, null, 0.99]);
   const [rebased] = buildNormalizedIndexSeries(buckets.slice(1), 'month', [history], '2025-04-30');
   assert.deepEqual(rebased.points.map((point) => point?.value ?? null), [1, null, 0.9]);
-  assert.deepEqual(normalizedIndexDomain([series]), { min: 0.95, max: 1.15 });
+  assert.deepEqual(normalizedIndexDomain([series]), { min: 0.9, max: 1.2 });
 });
 
 test('指数时间桶右边界使用自然周/月/季并受数据截止日约束', () => {
