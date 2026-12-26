@@ -363,14 +363,15 @@ test('三类交易节奏均支持一级板块筛选，并与市场条件按 AND 
 });
 
 test('东方财富真实指数按各自交易日对齐周/月桶，NDX 不伪造圣诞收盘', () => {
-  const week = buildNormalizedIndexSeries([{ key: '2026-12-21' }], 'week', MARKET_INDEX_HISTORIES, '2026-12-26');
+  const defaultIndices = MARKET_INDEX_HISTORIES.filter((history) => ['star', 'ndx'].includes(history.key));
+  const week = buildNormalizedIndexSeries([{ key: '2026-12-21' }], 'week', defaultIndices, '2026-12-26');
   assert.equal(week[0].baselineDate, '2026-12-25');
   assert.equal(week[0].baselineClose, 1418.59);
   assert.equal(week[1].baselineDate, '2026-12-24');
   assert.equal(week[1].baselineClose, 25187.15);
   assert.deepEqual(week.map((series) => series.points[0].value), [1, 1]);
 
-  const month = buildNormalizedIndexSeries([{ key: '2025-01-01' }], 'month', MARKET_INDEX_HISTORIES, '2026-12-26');
+  const month = buildNormalizedIndexSeries([{ key: '2025-01-01' }], 'month', defaultIndices, '2026-12-26');
   assert.equal(month[0].baselineDate, '2025-01-27');
   assert.equal(month[0].baselineClose, 1101.8);
   assert.equal(month[1].baselineDate, '2025-01-31');
@@ -379,7 +380,7 @@ test('东方财富真实指数按各自交易日对齐周/月桶，NDX 不伪造
 
 test('指数起点随可见区间重置，整桶休市留空且不借用更早收盘', () => {
   const history = {
-    key: 'sample', label: '示例指数', code: 'TEST', secid: '1.TEST', sourceUrl: 'https://quote.eastmoney.com/test',
+    key: 'sample', label: '示例指数', code: 'TEST', market: 'CN', provider: '东方财富', secid: '1.TEST', sourceUrl: 'https://quote.eastmoney.com/test',
     points: [
       { date: '2025-01-31', close: 100 },
       { date: '2025-02-28', close: 110 },
@@ -402,7 +403,7 @@ test('指数时间桶右边界使用自然周/月/季并受数据截止日约束
 });
 
 test('东方财富日 K 解析严格取 f51 日期与 f53 收盘', () => {
-  const definition = { label: '科创综指', code: '000680', market: 1 };
+  const definition = { label: '科创综指', code: '000680', eastmoneyMarket: 1 };
   const payload = {
     rc: 0,
     data: {

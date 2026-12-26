@@ -7,9 +7,16 @@ export interface IndexHistoryPoint {
   close: number;
 }
 
+export type MarketIndexMarket = 'CN' | 'US';
+export type MarketIndexProvider = '东方财富' | 'Nasdaq';
+export type MarketIndexMarketFilter = MarketIndexMarket | '全部';
+
 export interface MarketIndexHistory {
   key: string;
+  market: MarketIndexMarket;
+  provider: MarketIndexProvider;
   label: string;
+  legendLabel?: string;
   code: string;
   secid: string;
   sourceUrl: string;
@@ -26,7 +33,10 @@ export interface NormalizedIndexPoint extends IndexHistoryPoint {
 
 export interface NormalizedIndexSeries {
   key: string;
+  market: MarketIndexMarket;
+  provider: MarketIndexProvider;
   label: string;
+  legendLabel?: string;
   sourceUrl: string;
   baselineDate: string;
   baselineClose: number;
@@ -46,12 +56,41 @@ export const MARKET_INDEX_SOURCE = parsedSnapshot.source;
 export const MARKET_INDEX_GENERATED_AT = parsedSnapshot.generatedAt;
 export const MARKET_INDEX_HISTORIES: readonly MarketIndexHistory[] = parsedSnapshot.indices.map((index) => ({
   key: index.key,
+  market: index.market,
+  provider: index.provider,
   label: index.label,
+  legendLabel: index.legendLabel,
   code: index.code,
   secid: index.secid,
   sourceUrl: index.sourceUrl,
   points: Object.entries(index.closes).map(([date, close]) => ({ date, close })),
 }));
+
+/** 一级板块到指数的显式映射；未知组合保持为空，不回退到全市场指数。 */
+export const SECTOR_MARKET_INDEX_KEYS = {
+  全部: ['star', 'ndx'],
+  全部板块: ['star', 'ndx'],
+  具身智能: ['embodied-cn', 'embodied-us'],
+  大健康: ['bio-cn', 'bio-us'],
+  生物科技: ['bio-cn', 'bio-us'],
+  脑机接口: ['bci-cn', 'ndx'],
+  AI4S: ['ai-cn', 'ai-us'],
+  AI4AI: ['ai-cn', 'ai-us'],
+  'Physical AI': ['ai-cn', 'ai-us'],
+} as const satisfies Readonly<Record<string, readonly string[]>>;
+
+export function selectMarketIndexHistories(
+  sector: string,
+  market: MarketIndexMarketFilter,
+  histories: readonly MarketIndexHistory[] = MARKET_INDEX_HISTORIES,
+): MarketIndexHistory[] {
+  const keys: readonly string[] = SECTOR_MARKET_INDEX_KEYS[sector as keyof typeof SECTOR_MARKET_INDEX_KEYS] ?? [];
+  const markets: readonly MarketIndexMarket[] = market === '全部' ? ['CN', 'US'] : market === 'CN' || market === 'US' ? [market] : [];
+  return markets.flatMap((currentMarket) => keys.flatMap((key) => {
+    const history = histories.find((item) => item.key === key && item.market === currentMarket);
+    return history ? [history] : [];
+  }));
+}
 
 function isoDate(value: Date): string {
   return value.toISOString().slice(0, 10);
@@ -98,7 +137,10 @@ export function buildNormalizedIndexSeries(
     const points = rawPoints.map((point) => point ? { ...point, value: point.close / baseline.close } : null);
     return [{
       key: history.key,
+      market: history.market,
+      provider: history.provider,
       label: history.label,
+      legendLabel: history.legendLabel,
       sourceUrl: history.sourceUrl,
       baselineDate: baseline.date,
       baselineClose: baseline.close,

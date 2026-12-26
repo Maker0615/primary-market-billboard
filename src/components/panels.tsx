@@ -989,7 +989,7 @@ export function DataSourcePanel({ view = 'overview', rows = DEALS }: { view?: Wo
       <div className="dsec">
         <div className="dsec-label">更新机制</div>
         <div className="dsec-body">
-          数据截止 <b style={{ color: GOLD }}>{DATA_ASOF}</b> · 融资、IPO、收并购 / 资产与管线 BD 三条独立检索轨道同步 SUMMARY 周度指标、DEAL FLOW 和 ANALYTICS；行业动态仍仅周日撰稿。仅收录有可验证公开来源的事件。
+          数据截止 <b style={{ color: GOLD }}>{DATA_ASOF}</b> · 融资、IPO、收并购 / 资产与管线 BD 三条独立检索轨道同步 SUMMARY 周度指标、DEAL FLOW 和 ANALYTICS；行业动态仅周日撰稿，九条市场指数也在北京时间周日统一更新。仅收录有可验证公开来源的事件。
         </div>
       </div>
       <div className="dsec">

@@ -6,7 +6,7 @@ import { ipoDeals, maDeals, RHYTHM_TRACKS, statisticDeals } from '../lib/stats';
 import type { ResearchPeriod } from '../lib/research';
 import { makeTimeline, type EventRhythmView, type RhythmGranularity, type RhythmMarket } from '../lib/eventRhythm';
 import { defaultRhythmGranularity, updateRhythmSettings, useRhythmSettings } from '../lib/rhythmSettings';
-import { buildNormalizedIndexSeries, MARKET_INDEX_SOURCE, normalizedIndexDomain } from '../lib/marketIndices';
+import { buildNormalizedIndexSeries, MARKET_INDEX_SOURCE, normalizedIndexDomain, selectMarketIndexHistories } from '../lib/marketIndices';
 import { formatUSDmCompact } from '../lib/eventDisplay';
 import { useIsMobile } from '../lib/useIsMobile';
 import ResponsiveSelect from './ResponsiveSelect';
@@ -75,13 +75,19 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
     () => makeTimeline(eventRows, view, period, granularity, market, sector),
     [eventRows, granularity, market, period, sector, view],
   );
-  const allSectors = sector === '全部板块' && ['全部', '全部板块'].includes(globalSector);
+  // 图内“全部板块”服从 DEAL FLOW 的全局板块；图内具体板块则继续作为局部筛选。
+  const indexSector = sector === '全部板块' && !['全部', '全部板块'].includes(globalSector) ? globalSector : sector;
+  const indexHistories = useMemo(
+    () => selectMarketIndexHistories(indexSector, market),
+    [indexSector, market],
+  );
   const indexSeries = useMemo(
-    () => allSectors ? buildNormalizedIndexSeries(buckets, granularity) : [],
-    [allSectors, buckets, granularity],
+    () => buildNormalizedIndexSeries(buckets, granularity, indexHistories),
+    [buckets, granularity, indexHistories],
   );
   const showIndices = indexSeries.length > 0;
   const indexDomain = normalizedIndexDomain(indexSeries);
+  const indexSource = [...new Set(indexSeries.map((series) => series.provider))].filter(Boolean).join(' / ') || MARKET_INDEX_SOURCE;
 
   useEffect(() => {
     if (previousPeriodRef.current === period) return;
@@ -168,6 +174,10 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
     { length: indexTickIntervals + 1 },
     (_, index) => Number((indexDomain.max - index * 0.1).toFixed(1)),
   );
+  // 0.1 小刻度与刻度域始终保留；空间不足时只抽稀文字，1.0 基线始终标注。
+  const maxIndexAxisLabels = Math.max(2, Math.floor(indexBandHeight / 12) + 1);
+  const indexAxisLabelStep = Math.max(1, Math.ceil((indexAxisTicks.length - 1) / (maxIndexAxisLabels - 1)));
+  const visibleIndexAxisTicks = indexAxisTicks.filter((value) => Math.round((value - 1) * 10) % indexAxisLabelStep === 0);
   const barWidth = Math.max(1, Math.min(24, step * 0.42));
   const maxLabels = Math.max(2, Math.floor(plotWidth / (granularity === 'quarter' ? 84 : 64)));
   const labelEvery = Math.max(1, Math.ceil(buckets.length / maxLabels));
@@ -191,11 +201,12 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
       ? '笔数含全部 IPO 进程；金额仅计已定价 / 已上市发行募资。'
       : '笔数含全部收并购事件；两类确定金额分列，已终止不计金额。';
   const indexDescription = showIndices
-    ? `下方相对指数来自${MARKET_INDEX_SOURCE}，每条指数独立取桶内最后交易日收盘，整桶无行情留空，首个有数据时间桶归一化为 1.00；两条指数共用相对数值轴。`
+    ? `下方相对指数来自${indexSource}，每条指数独立取桶内最后交易日收盘，整桶无行情留空，首个有数据时间桶归一化为 1.00${indexSeries.length > 1 ? '；各指数共用相对数值轴' : ''}。`
     : '';
+  const stackIndexLegend = indexSeries.length > 1 && width < 520;
 
   const chart = (
-    <section className="event-rhythm" aria-labelledby={titleId} data-event-view={view} data-market={market} data-sector={sector} data-index-visible={showIndices}>
+    <section className="event-rhythm" aria-labelledby={titleId} data-event-view={view} data-market={market} data-sector={sector} data-index-sector={indexSector} data-index-keys={indexSeries.map((series) => series.key).join(',')} data-index-visible={showIndices}>
       <h3 id={titleId} className="event-rhythm-sr-only">{viewLabel}交易节奏</h3>
       <p id={descriptionId} className="event-rhythm-sr-only">{description}{indexDescription}</p>
       <div className="event-rhythm-head">
@@ -271,12 +282,6 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
             <span key={series.key}>
               <i className={`event-rhythm-legend-line ${series.className}`} aria-hidden="true" />
               {series.label}（USD）
-            </span>
-          ))}
-          {indexSeries.map((series) => (
-            <span key={series.key} className={`event-rhythm-index-legend event-rhythm-index-${series.key}`}>
-              <i className="event-rhythm-legend-index" aria-hidden="true" />
-              {series.label}
             </span>
           ))}
         </div>
@@ -362,6 +367,16 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
             <g className="event-rhythm-index-panel" aria-label="相对指数，首个可见时间桶等于 1.00">
               <line className="event-rhythm-index-divider" x1={left} x2={width - right} y1={indexTop - 4} y2={indexTop - 4} />
               {indexAxisTicks.map((value) => (
+                <line
+                  key={`tick-${value}`}
+                  className="event-rhythm-index-axis-tick"
+                  x1={left - 4}
+                  x2={left}
+                  y1={yIndex(value)}
+                  y2={yIndex(value)}
+                />
+              ))}
+              {visibleIndexAxisTicks.map((value) => (
                 <text
                   key={value}
                   className={`event-rhythm-axis-label event-rhythm-index-axis-label${Math.abs(value - 1) < 0.001 ? ' event-rhythm-index-axis-baseline-label' : ''}`}
@@ -387,20 +402,50 @@ function EventRhythmChartView({ view, rows, period, globalSector = '全部', onP
                 return (
                   <path
                     key={series.key}
-                    className={`event-rhythm-index-line event-rhythm-index-${series.key}`}
+                    className={`event-rhythm-index-line event-rhythm-index-${series.key} event-rhythm-index-${series.market.toLowerCase()}`}
                     data-index-key={series.key}
+                    data-market={series.market}
                     data-index-points={series.points.filter(Boolean).length}
                     d={path}
                   />
                 );
               })}
+              {/* 图例最后绘制，文字底色光晕可隔开穿过附近的指数曲线。 */}
+              <g className="event-rhythm-index-legend" aria-label="指数图例">
+                {indexSeries.map((series) => {
+                  const isUS = series.market === 'US';
+                  const alignRight = isUS && !stackIndexLegend;
+                  const label = series.legendLabel ?? series.label;
+                  const legendY = indexTop + 13 + (stackIndexLegend && isUS ? 14 : 0);
+                  return (
+                    <g
+                      key={series.key}
+                      className={`event-rhythm-index-legend-item event-rhythm-index-${series.market.toLowerCase()}`}
+                      data-index-key={series.key}
+                      data-market={series.market}
+                    >
+                      {alignRight ? (
+                        <>
+                          <text className="event-rhythm-index-legend-text" x={width - right - 23} y={legendY} textAnchor="end">{label}</text>
+                          <line className="event-rhythm-index-legend-swatch" x1={width - right - 17} x2={width - right} y1={legendY - 3} y2={legendY - 3} />
+                        </>
+                      ) : (
+                        <>
+                          <line className="event-rhythm-index-legend-swatch" x1={left} x2={left + 17} y1={legendY - 3} y2={legendY - 3} />
+                          <text className="event-rhythm-index-legend-text" x={left + 23} y={legendY} textAnchor="start">{label}</text>
+                        </>
+                      )}
+                    </g>
+                  );
+                })}
+              </g>
             </g>
           )}
         </svg>
       </div>
       <div className="event-rhythm-foot">
         <span>{rangeStart} — {DATA_ASOF} · 时间桶以 DATA_ASOF 为终点，空白周期计为 0</span>
-        {showIndices && <span>指数：{MARKET_INDEX_SOURCE} · 桶内最后交易日 · 首桶=1.00</span>}
+        {showIndices && <span>指数：{indexSource} · 桶内最后交易日 · 首桶=1.00</span>}
       </div>
 
       <table className="event-rhythm-sr-only">

@@ -90,9 +90,23 @@ export async function auditAnalytics() {
       }
     }
 
-    assert.deepEqual(MARKET_INDEX_HISTORIES.map((index) => index.key), ['star', 'ndx'], '指数必须来自指定科创综指与 NDX');
+    const expectedIndices = {
+      star: ['CN', '1.000680', 'quote.eastmoney.com'],
+      ndx: ['US', '100.NDX', 'quote.eastmoney.com'],
+      'embodied-cn': ['CN', '2.H30590', 'quote.eastmoney.com'],
+      'embodied-us': ['US', '107.ROBO', 'stock.finance.sina.com.cn'],
+      'bio-cn': ['CN', '0.399441', 'quote.eastmoney.com'],
+      'bio-us': ['US', 'NASDAQ:NBI', 'quote.eastmoney.com'],
+      'bci-cn': ['CN', '90.BK0706', 'quote.eastmoney.com'],
+      'ai-cn': ['CN', '2.931071', 'quote.eastmoney.com'],
+      'ai-us': ['US', 'NASDAQ:NQINTEL', 'www.msn.com'],
+    };
+    assert.deepEqual(MARKET_INDEX_HISTORIES.map((index) => index.key), Object.keys(expectedIndices), '九条市场/板块指数必须完整且顺序稳定');
     for (const history of MARKET_INDEX_HISTORIES) {
-      assert.ok(history.sourceUrl.startsWith('https://quote.eastmoney.com/'), `${history.label} 必须保留东方财富来源`);
+      const [market, secid, sourceHost] = expectedIndices[history.key];
+      assert.equal(history.market, market, `${history.label} 国家市场不匹配`);
+      assert.equal(history.secid, secid, `${history.label} 行情标识不匹配`);
+      assert.equal(new URL(history.sourceUrl).hostname, sourceHost, `${history.label} 必须保留用户指定参考页`);
       assert.ok(history.points.length > 400, `${history.label} 历史收盘覆盖不足`);
       for (let index = 0; index < history.points.length; index++) {
         const point = history.points[index];

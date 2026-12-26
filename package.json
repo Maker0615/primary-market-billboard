@@ -1,13 +1,13 @@
 {
   "name": "primary-market-billboard",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "test:data": "node --test scripts/daily-update.test.mjs scripts/weekly-report.test.mjs scripts/event-model.test.mjs scripts/sector-heat.test.mjs",
+    "test:data": "node --test scripts/daily-update.test.mjs scripts/weekly-report.test.mjs scripts/event-model.test.mjs scripts/sector-heat.test.mjs scripts/market-indices.test.mjs",
     "check:deals": "node scripts/check-deal-duplicates.mjs",
     "check:analytics": "node scripts/check-analytics.mjs",
     "check:weekly": "node scripts/check-weekly.mjs",

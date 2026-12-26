@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-26T09:08:00.155Z",
+  "range": {
+    "begin": "20241201",
+    "end": "20261226"
+  },
+  "mode": "network",
+  "snapshot": "src/lib/deals/market-indices.json",
+  "files": [
+    {
+      "key": "star",
+      "provider": "eastmoney",
+      "request": {
+        "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000680&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61&klt=101&fqt=0&beg=20241201&end=20261226&lmt=1000000",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0",
+          "Accept": "*/*"
+        },
+        "body": null
+      },
+      "referenceUrl": "https://quote.eastmoney.com/zs000680.html",
+      "inputMode": "network",
+      "inputPath": null,
+      "path": "research/index-alignment/sector/star-000680-daily-20241201-20261226.json",
+      "bytes": 46249,
+      "sha256": "479d2d3710e8d8b951866e0da730cb3f65a5f325ef999d98d185c58ca03cb5f2",
+      "sourceRows": 503,
+      "rows": 503,
+      "firstDate": "2024-12-02",
+      "lastDate": "2026-12-25",
+      "lastClose": 1418.59,
+      "validation": {
+        "targetIdentityMatched": true,
+        "requestedDateRangeMatched": true,
+        "datesStrictlyAscendingAndUnique": true,
+        "positiveCloses": true,
+        "expectedCoverageMatched": true
+      }
+    },
+    {
+      "key": "ndx",
+      "provider": "eastmoney",
+      "request": {
+        "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=100.NDX&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61&klt=101&fqt=0&beg=20241201&end=20261226&lmt=1000000",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0",
+          "Accept": "*/*"
+        },
+        "body": null
+      },
+      "referenceUrl": "https://quote.eastmoney.com/gb/zsNDX.html",
+      "inputMode": "network",
+      "inputPath": null,
+      "path": "research/index-alignment/sector/nasdaq-ndx-daily-20241201-20261226.json",
+      "bytes": 45582,
+      "sha256": "2debb12f7aecefbf82988d41df8aba682f07bc35adc37b9ede69efddcc6d00c8",
+      "sourceRows": 518,
+      "rows": 518,
+      "firstDate": "2024-12-02",
+      "lastDate": "2026-12-24",
+      "lastClose": 25187.15,
+      "validation": {
+        "targetIdentityMatched": true,
+        "requestedDateRangeMatched": true,
+        "datesStrictlyAscendingAndUnique": true,
+        "positiveCloses": true,
+        "expectedCoverageMatched": true
+      }
+    },
+    {
+      "key": "embodied-cn",
+      "provider": "eastmoney",
+      "request": {
+        "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=2.H30590&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61&klt=101&fqt=0&beg=20241201&end=20261226&lmt=1000000",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0",
+          "Accept": "*/*"
+        },
+        "body": null
+      },
+      "referenceUrl": "https://quote.eastmoney.com/zz/2.H30590.html",
+      "inputMode": "network",
+      "inputPath": null,
+      "path": "research/index-alignment/sector/embodied-cn-H30590-daily-20241201-20261226.json",
+      "bytes": 45671,
+      "sha256": "d1235438aea453407d69a6cb9a321e5bc48186085e21faebd539909508245b3f",
+      "sourceRows": 503,
+      "rows": 503,
+      "firstDate": "2024-12-02",
+      "lastDate": "2026-12-25",
+      "lastClose": 1678.95,
+      "validation": {
+        "targetIdentityMatched": true,
+        "requestedDateRangeMatched": true,
+        "datesStrictlyAscendingAndUnique": true,
+        "positiveCloses": true,
+        "expectedCoverageMatched": true
+      }
+    },
+    {
+      "key": "embodied-us",
+      "provider": "eastmoney",
+      "request": {
+        "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=107.ROBO&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61&klt=101&fqt=0&beg=20241201&end=20261226&lmt=1000000",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0",
+          "Accept": "*/*"
+        },
+        "body": null
+      },
+      "referenceUrl": "https://stock.finance.sina.com.cn/usstock/quotes/ROBO.html",
+      "inputMode": "network",
+      "inputPath": null,
+      "path": "research/index-alignment/sector/embodied-us-ROBO-daily-20241201-20261226.json",
+      "bytes": 42559,
+      "sha256": "b00a27dbdeca9e155e144cc852b107e91fa60b468e88bb0f7bcb969ec1b46598",
+      "sourceRows": 518,
+      "rows": 518,
+      "firstDate": "2024-12-02",
+      "lastDate": "2026-12-24",
+      "lastClose": 72.95,
+      "validation": {
+        "targetIdentityMatched": true,
+        "requestedDateRangeMatched": true,
+        "datesStrictlyAscendingAndUnique": true,
+        "positiveCloses": true,
+        "expectedCoverageMatched": true
+      }
+    },
+    {
+      "key": "bio-cn",
+      "provider": "eastmoney",
+      "request": {
+        "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.399441&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61&klt=101&fqt=0&beg=20241201&end=20261226&lmt=1000000",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0",
+          "Accept": "*/*"
+        },
+        "body": null
+      },
+      "referenceUrl": "https://quote.eastmoney.com/zs399441.html",
+      "inputMode": "network",
+      "inputPath": null,
+      "path": "research/index-alignment/sector/bio-cn-399441-daily-20241201-20261226.json",
+      "bytes": 45283,
+      "sha256": "b5552c6af7f0793a0de0b2ebdadbbf30ff1f9bd5c640f2541a005749ed09e3e9",
+      "sourceRows": 503,
+      "rows": 503,
+      "firstDate": "2024-12-02",
+      "lastDate": "2026-12-25",
+      "lastClose": 1914.95,
+      "validation": {
+        "targetIdentityMatched": true,
+        "requestedDateRangeMatched": true,
+        "datesStrictlyAscendingAndUnique": true,
+        "positiveCloses": true,
+        "expectedCoverageMatched": true
+      }
+    },
+    {
+      "key": "bio-us",
+      "provider": "nasdaq",
+      "request": {
+        "url": "https://api.nasdaq.com/api/quote/NBI/historical?assetclass=index&fromdate=2024-12-01&todate=2026-12-26&limit=1000",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0",
+          "Accept": "application/json, text/plain, */*",
+          "Origin": "https://www.nasdaq.com",
+          "Referer": "https://www.nasdaq.com/"
+        },
+        "body": null
+      },
+      "referenceUrl": "https://quote.eastmoney.com/gb/zsNBI.html",
+      "inputMode": "network",
+      "inputPath": null,
+      "path": "research/index-alignment/sector/bio-us-NBI-daily-20241201-20261226.json",
+      "bytes": 56212,
+      "sha256": "bf8d86639270929b2fc66cdd8bda1e5362359a07cf915a4d27a9ea1477187f32",
+      "sourceRows": 518,
+      "rows": 518,
+      "firstDate": "2024-12-02",
+      "lastDate": "2026-12-24",
+      "lastClose": 7552.73,
+      "validation": {
+        "targetIdentityMatched": true,
+        "requestedDateRangeMatched": true,
+        "datesStrictlyAscendingAndUnique": true,
+        "positiveCloses": true,
+        "expectedCoverageMatched": true
+      }
+    },
+    {
+      "key": "bci-cn",
+      "provider": "eastmoney",
+      "request": {
+        "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=90.BK0706&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61&klt=101&fqt=0&beg=20241201&end=20261226&lmt=1000000",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0",
+          "Accept": "*/*"
+        },
+        "body": null
+      },
+      "referenceUrl": "https://quote.eastmoney.com/bk/90.BK0706.html",
+      "inputMode": "network",
+      "inputPath": null,
+      "path": "research/index-alignment/sector/bci-cn-BK0706-daily-20241201-20261226.json",
+      "bytes": 45890,
+      "sha256": "eb61b1d454c2c46cd5ac37ab1429b71a57cb5a8f72fd7670c73cdf7dee8f7340",
+      "sourceRows": 503,
+      "rows": 503,
+      "firstDate": "2024-12-02",
+      "lastDate": "2026-12-25",
+      "lastClose": 4462.91,
+      "validation": {
+        "targetIdentityMatched": true,
+        "requestedDateRangeMatched": true,
+        "datesStrictlyAscendingAndUnique": true,
+        "positiveCloses": true,
+        "expectedCoverageMatched": true
+      }
+    },
+    {
+      "key": "ai-cn",
+      "provider": "eastmoney",
+      "request": {
+        "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=2.931071&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61&klt=101&fqt=0&beg=20241201&end=20261226&lmt=1000000",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0",
+          "Accept": "*/*"
+        },
+        "body": null
+      },
+      "referenceUrl": "https://quote.eastmoney.com/zz/2.931071.html",
+      "inputMode": "network",
+      "inputPath": null,
+      "path": "research/index-alignment/sector/ai-cn-931071-daily-20241201-20261226.json",
+      "bytes": 46123,
+      "sha256": "2c2937c913705e14cf929ab35174b232f7478dc7135e014c2231895eaef9e708",
+      "sourceRows": 503,
+      "rows": 503,
+      "firstDate": "2024-12-02",
+      "lastDate": "2026-12-25",
+      "lastClose": 1920.34,
+      "validation": {
+        "targetIdentityMatched": true,
+        "requestedDateRangeMatched": true,
+        "datesStrictlyAscendingAndUnique": true,
+        "positiveCloses": true,
+        "expectedCoverageMatched": true
+      }
+    },
+    {
+      "key": "ai-us",
+      "provider": "nasdaq-giw",
+      "request": {
+        "url": "https://indexes.nasdaqomx.com/Index/HistoryData",
+        "method": "POST",
+        "headers": {
+          "User-Agent": "Mozilla/5.0",
+          "Accept": "*/*",
+          "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+          "Referer": "https://indexes.nasdaqomx.com/Index/History/NQINTEL"
+        },
+        "body": "id=NQINTEL&startDate=2024-12-01&endDate=2026-12-26&timeOfDay=EOD"
+      },
+      "referenceUrl": "https://www.msn.com/en-us/money/watchlist?tab=Related&id=bnd8k2&ocid=ansMSNMoney11&duration=1D&src=b_secdans&relatedQuoteId=bnd8k2&relatedSource=MlAl",
+      "inputMode": "network",
+      "inputPath": null,
+      "path": "research/index-alignment/sector/ai-us-NQINTEL-giw-daily-20241201-20261226.json",
+      "bytes": 565427,
+      "sha256": "42b622736a655c9813ec1a396dc10b7599e942748e0707c72a700158c19feb9f",
+      "sourceRows": 518,
+      "rows": 518,
+      "firstDate": "2024-12-02",
+      "lastDate": "2026-12-24",
+      "lastClose": 4190.21786889134,
+      "validation": {
+        "targetIdentityMatched": true,
+        "requestedDateRangeMatched": true,
+        "datesStrictlyAscendingAndUnique": true,
+        "positiveCloses": true,
+        "expectedCoverageMatched": true
+      }
+    }
+  ]
+}

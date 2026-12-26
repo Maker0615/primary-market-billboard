@@ -6,6 +6,9 @@ const endpoint = process.env.CDP_ENDPOINT ?? 'http://127.0.0.1:9223';
 const base = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4173';
 const out = path.resolve('research', 'historical-2026-12-25', 'ui');
 fs.mkdirSync(out, { recursive: true });
+const dataAsOf = JSON.parse(fs.readFileSync(path.resolve('src/lib/deals/meta.json'), 'utf8')).asOf;
+const indexSnapshot = JSON.parse(fs.readFileSync(path.resolve('src/lib/deals/market-indices.json'), 'utf8'));
+const indexCloses = new Map(indexSnapshot.indices.map((index) => [index.key, index.closes]));
 const target = await (await fetch(`${endpoint}/json/new?${encodeURIComponent(base)}`, { method: 'PUT' })).json();
 if (!target.webSocketDebuggerUrl) throw new Error(`无法创建 CDP 页面：${JSON.stringify(target)}`);
 const ws = new WebSocket(target.webSocketDebuggerUrl);
@@ -98,7 +101,7 @@ async function assertRhythmGeometry(view, granularity, full = false) {
     const scroll = root.querySelector('.event-rhythm-scroll');
     const rect = svg.getBoundingClientRect();
     const mainGridYs = [...root.querySelectorAll('.event-rhythm-grid')].map((line) => Number(line.getAttribute('y1')));
-    const indexTickYs = [...root.querySelectorAll('.event-rhythm-index-axis-label')].map((label) => Number(label.getAttribute('y')) - 3);
+    const indexTickYs = [...root.querySelectorAll('.event-rhythm-index-axis-tick')].map((line) => Number(line.getAttribute('y1')));
     const mainTop = Math.min(...mainGridYs);
     const mainBottom = Math.max(...mainGridYs);
     const indexTop = indexTickYs.length ? Math.min(...indexTickYs) : null;
@@ -129,8 +132,49 @@ async function assertRhythmGeometry(view, granularity, full = false) {
   if (geometry.indexVisible) {
     assert.ok(Math.abs(geometry.mainPlotHeight - geometry.indexPlotHeight) < 1, `${view} ${granularity}主图与指数图必须等高`);
     assert.ok(geometry.timeAxisY > geometry.mainBottom && geometry.timeAxisY < geometry.indexTop, `${view} ${granularity}时间轴必须位于主图下方、指数图上方`);
+    await assertIndexAxisLabels(`${view} ${granularity}`);
   } else {
     assert.ok(Math.abs(geometry.timeAxisY - (geometry.height - 17)) < 1, `${view} ${granularity}无指数时必须保留原时间轴位置`);
+  }
+}
+async function assertIndexAxisLabels(view) {
+  const labels = await evaluate(`[...document.querySelectorAll('.event-rhythm-index-axis-label')].map((label) => {
+    const rect = label.getBoundingClientRect();
+    return { text: label.textContent, value: Number(label.textContent), top: rect.top, bottom: rect.bottom };
+  })`);
+  if (labels.length === 0) return;
+  assert.ok(labels.some((label) => label.text === '1.0'), `${view} 抽稀后仍必须显示 1.0`);
+  let interval = null;
+  for (let index = 0; index < labels.length; index++) {
+    if (index > 0) {
+      assert.ok(labels[index].top >= labels[index - 1].bottom - 1, `${view} 指数文字刻度不得重叠`);
+      const difference = Number((labels[index - 1].value - labels[index].value).toFixed(1));
+      assert.ok(difference >= 0.1 && Math.abs(difference / 0.1 - Math.round(difference / 0.1)) < 1e-9, `${view} 文字刻度必须保持 0.1 的整数倍`);
+      if (interval === null) interval = difference;
+      else assert.equal(difference, interval, `${view} 抽稀后的相邻文字刻度间隔必须一致`);
+    }
+  }
+}
+async function assertIndexLegendLayout(view) {
+  const geometry = await evaluate(`(() => {
+    const svg = document.querySelector('.event-rhythm-svg').getBoundingClientRect();
+    return {
+      svg: { left: svg.left, right: svg.right, top: svg.top, bottom: svg.bottom },
+      labels: [...document.querySelectorAll('.event-rhythm-index-panel .event-rhythm-index-legend-text')].map((label) => {
+        const rect = label.getBoundingClientRect();
+        return { text: label.textContent, left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+      }),
+    };
+  })()`);
+  for (const label of geometry.labels) {
+    assert.ok(label.left >= geometry.svg.left - 1 && label.right <= geometry.svg.right + 1, `${view} 指数图例 ${label.text} 不得超出 SVG`);
+    assert.ok(label.top >= geometry.svg.top - 1 && label.bottom <= geometry.svg.bottom + 1, `${view} 指数图例 ${label.text} 不得纵向溢出`);
+  }
+  for (let index = 1; index < geometry.labels.length; index++) {
+    const previous = geometry.labels[index - 1];
+    const current = geometry.labels[index];
+    const overlaps = previous.left < current.right && previous.right > current.left && previous.top < current.bottom && previous.bottom > current.top;
+    assert.equal(overlaps, false, `${view} 指数图例不得重叠：${previous.text} / ${current.text}`);
   }
 }
 async function assertRhythmSectors(view) {
@@ -140,7 +184,10 @@ async function assertRhythmSectors(view) {
   const indexColumn = view === '收并购' ? 4 : 3;
   assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-visible')`), 'true', `${view} 全部板块应显示指数`);
   assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-line').length`), 2, `${view} 应有两条指数虚线`);
-  assert.match(await evaluate(`document.querySelector('.event-rhythm-legend').textContent`), /科创综指.*纳斯达克100/);
+  assert.match(await evaluate(`document.querySelector('.event-rhythm-index-legend').textContent`), /科创综指.*纳斯达克100/);
+  assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-meta .event-rhythm-index-legend-item').length`), 0, `${view} 指数图例不得留在主图图例行`);
+  assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-panel .event-rhythm-index-legend-item').length`), 2, `${view} 指数图例必须移入下图`);
+  await assertIndexLegendLayout(`${view} 默认指数`);
   assert.equal(await evaluate(`[...document.querySelectorAll('.event-rhythm-index-line')].every((path) => getComputedStyle(path).strokeDasharray !== 'none')`), true);
   assert.doesNotMatch(await evaluate(`document.querySelector('.event-rhythm-index-panel').textContent`), /相对指数 · 首桶=1\.00/);
   assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-panel .event-rhythm-axis-title').length`), 0, `${view} 不得显示指数图内标题`);
@@ -157,9 +204,6 @@ async function assertRhythmSectors(view) {
   assert.ok(indexTicks.some((tick) => tick.text === '1.0'), `${view} 指数轴必须明确显示 1.0`);
   assert.ok(indexTicks.every((tick) => /^-?\d+\.\d$/.test(tick.text)), `${view} 指数刻度必须保留一位小数`);
   assert.ok(indexTicks.every((tick) => tick.x < tick.gridLeft && tick.anchor === 'end'), `${view} 指数刻度必须左置并右对齐`);
-  for (let index = 1; index < indexTicks.length; index++) {
-    assert.ok(Math.abs(indexTicks[index - 1].value - indexTicks[index].value - 0.1) < 1e-9, `${view} 相邻指数刻度间隔必须为 0.1`);
-  }
   assert.equal(await evaluate(`(() => {
     const labels = [...document.querySelectorAll('.event-rhythm-index-axis-label')].map((label) => label.getBoundingClientRect()).sort((a, b) => a.top - b.top);
     return labels.every((rect, index) => index === 0 || rect.top >= labels[index - 1].bottom - 1);
@@ -168,22 +212,76 @@ async function assertRhythmSectors(view) {
   const firstIndexValues = await evaluate(`(() => { const cells = document.querySelector('.event-rhythm-sr-only tbody tr').children; return [cells[${indexColumn}].textContent, cells[${indexColumn + 1}].textContent]; })()`);
   assert.ok(firstIndexValues.every((value) => value.startsWith('1.0000 / 20')), `${view} 两条指数首个有效桶均应为 1.00 并保留行情日`);
   const lastIndexValues = await evaluate(`(() => { const rows = document.querySelectorAll('.event-rhythm-sr-only tbody tr'); const cells = rows[rows.length - 1].children; return [cells[${indexColumn}].textContent, cells[${indexColumn + 1}].textContent]; })()`);
-  assert.match(lastIndexValues[0], /2026-12-25$/, `${view} 科创综指最后桶应取 12 月 25 日`);
-  assert.match(lastIndexValues[1], /2026-12-24$/, `${view} NDX 最后桶应取 12 月 24 日，不得伪造圣诞收盘`);
+  const granularityLabel = await evaluate(`document.querySelector('.event-rhythm-granularity:not(.event-rhythm-market) button[aria-pressed="true"]').textContent`);
+  const lastBucketStart = new Date(`${dataAsOf}T00:00:00Z`);
+  if (granularityLabel === '周度') {
+    lastBucketStart.setUTCDate(lastBucketStart.getUTCDate() - (lastBucketStart.getUTCDay() || 7) + 1);
+  } else {
+    lastBucketStart.setUTCDate(1);
+    if (granularityLabel === '季度') lastBucketStart.setUTCMonth(Math.floor(lastBucketStart.getUTCMonth() / 3) * 3);
+  }
+  const lastBucketKey = lastBucketStart.toISOString().slice(0, 10);
+  ['star', 'ndx'].forEach((key, index) => {
+    const expectedDate = Object.keys(indexCloses.get(key)).filter((date) => date >= lastBucketKey && date <= dataAsOf).at(-1);
+    if (!expectedDate) {
+      assert.equal(lastIndexValues[index], '暂无', `${view} ${key} 最后桶无行情时必须留空，不得借用上一桶`);
+    } else {
+      assert.match(lastIndexValues[index], new RegExp(`${expectedDate}$`), `${view} ${key} 最后桶必须取桶内最后交易日`);
+    }
+  });
   const all = await count();
-  await evaluate(`document.querySelector('select[aria-label="交易板块"]').value = 'AI4S'`);
-  await evaluate(`document.querySelector('select[aria-label="交易板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
-  await wait();
-  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-sector')`), 'AI4S');
-  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-visible')`), 'false', `${view} 具体板块不得显示指数`);
-  assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-line').length`), 0);
-  assert.doesNotMatch(await evaluate(`document.querySelector('.event-rhythm-legend').textContent`), /科创综指|纳斯达克100/);
-  await assertRhythmGeometry(view, '具体板块');
-  const selected = await count();
-  assert.ok(selected > 0 && selected < all, `${view} AI4S 必须筛选出真实子集`);
+  const legendLabels = {
+    star: '科创综指', ndx: '纳斯达克100',
+    'embodied-cn': '中证机器人', 'embodied-us': 'ROBO ETF',
+    'bio-cn': '生物医药', 'bio-us': '纳斯达克生物科技',
+    'bci-cn': '脑机接口', 'ai-cn': '中证人工智能', 'ai-us': '纳斯达克CTA AI',
+  };
+  const expectations = [
+    ['全部板块', { 全部: ['star', 'ndx'], CN: ['star'], US: ['ndx'] }],
+    ['AI4S', { 全部: ['ai-cn', 'ai-us'], CN: ['ai-cn'], US: ['ai-us'] }],
+    ['Physical AI', { 全部: ['ai-cn', 'ai-us'], CN: ['ai-cn'], US: ['ai-us'] }],
+    ['AI4AI', { 全部: ['ai-cn', 'ai-us'], CN: ['ai-cn'], US: ['ai-us'] }],
+    ['具身智能', { 全部: ['embodied-cn', 'embodied-us'], CN: ['embodied-cn'], US: ['embodied-us'] }],
+    ['大健康', { 全部: ['bio-cn', 'bio-us'], CN: ['bio-cn'], US: ['bio-us'] }],
+    ['生物科技', { 全部: ['bio-cn', 'bio-us'], CN: ['bio-cn'], US: ['bio-us'] }],
+    ['脑机接口', { 全部: ['bci-cn', 'ndx'], CN: ['bci-cn'], US: ['ndx'] }],
+  ];
+  for (const [sector, markets] of expectations) {
+    await evaluate(`document.querySelector('select[aria-label="交易板块"]').value = '${sector}'`);
+    await evaluate(`document.querySelector('select[aria-label="交易板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+    await wait();
+    assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-sector')`), sector);
+    for (const [market, keys] of Object.entries(markets)) {
+      const label = market === 'CN' ? '中国' : market === 'US' ? '美国' : '全部';
+      await evaluate(`[...document.querySelectorAll('[aria-label="交易市场范围"] button')].find((button) => button.textContent === '${label}').click()`);
+      await wait();
+      assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-market')`), market);
+      assert.deepEqual(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-keys').split(',').filter(Boolean)`), keys, `${view} ${sector}/${market} 指数选择错误`);
+      assert.deepEqual(await evaluate(`[...document.querySelectorAll('.event-rhythm-index-line')].map((path) => path.getAttribute('data-index-key'))`), keys, `${view} ${sector}/${market} 曲线与映射不一致`);
+      assert.deepEqual(await evaluate(`[...document.querySelectorAll('.event-rhythm-index-panel .event-rhythm-index-legend-item')].map((item) => item.getAttribute('data-index-key'))`), keys, `${view} ${sector}/${market} 下图例与曲线不一致`);
+      assert.deepEqual(await evaluate(`[...document.querySelectorAll('.event-rhythm-index-panel .event-rhythm-index-legend-text')].map((item) => item.textContent)`), keys.map((key) => legendLabels[key]), `${view} ${sector}/${market} 图例名称不准确`);
+      if (keys.length > 0) {
+        const providers = [...new Set(keys.map((key) => ['bio-us', 'ai-us'].includes(key) ? 'Nasdaq' : '东方财富'))];
+        assert.match(await evaluate(`document.querySelector('.event-rhythm-foot').textContent`), new RegExp(`指数：${providers.join(' / ')}`), `${view} ${sector}/${market} 页脚来源必须匹配当前曲线`);
+      }
+      assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-visible')`), String(keys.length > 0), `${view} ${sector}/${market} 指数显隐错误`);
+      assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-meta .event-rhythm-index-legend-item').length`), 0);
+      await assertRhythmGeometry(view, `${sector}/${market}`);
+      await assertIndexLegendLayout(`${view} ${sector}/${market}`);
+      if (sector === 'AI4S' && market === '全部') {
+        const selected = await count();
+        assert.ok(selected > 0 && selected < all, `${view} AI4S 必须筛选出真实子集`);
+      }
+      if (sector === '脑机接口' && market === 'US') {
+        assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-panel').length`), 1, `${view} 美国脑机接口必须显示指数图`);
+        assert.match(await evaluate(`document.querySelector('.event-rhythm-index-legend').textContent`), /纳斯达克100/, `${view} 美国脑机接口必须显示 NDX 图例`);
+      }
+    }
+  }
   assert.equal(await evaluate(`new URL(location.href).searchParams.get('track')`), globalTrack, `${view} 图内板块不得改写 DEAL FLOW 全局筛选`);
   await evaluate(`document.querySelector('select[aria-label="交易板块"]').value = '全部板块'`);
   await evaluate(`document.querySelector('select[aria-label="交易板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+  await evaluate(`[...document.querySelectorAll('[aria-label="交易市场范围"] button')].find((button) => button.textContent === '全部').click()`);
   await wait();
   assert.equal(await count(), all, `${view} 恢复全部板块后笔数必须还原`);
   assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-line').length`), 2, `${view} 恢复全部板块后指数应还原`);
@@ -205,7 +303,9 @@ async function assertRhythmMarkets(view) {
   await countFor('全部', '全部');
   assert.equal(await evaluate(`new URL(location.href).searchParams.get('mkt')`), globalMarket, `${view} 图内市场选择不得改写 DEAL FLOW 全局筛选`);
 }
-async function assertRhythmFullscreen(view, filename, exitWithEscape = false) {
+async function assertRhythmFullscreen(view, filename, exitWithEscape = false, denseAI = false) {
+  const previousWidth = denseAI ? await evaluate('window.innerWidth') : null;
+  if (denseAI) await call('Emulation.setDeviceMetricsOverride', { width: previousWidth, height: 500, deviceScaleFactor: 1, mobile: false });
   await evaluate(`document.querySelector('.event-rhythm-fullscreen').click()`);
   await wait(500);
   assert.equal(await evaluate(`Boolean(document.querySelector('.rhythm-fs[role="dialog"] .event-rhythm'))`), true);
@@ -231,11 +331,24 @@ async function assertRhythmFullscreen(view, filename, exitWithEscape = false) {
   await wait();
   await assertRhythmGeometry(view, '全屏周度', true);
   await screenshot(filename);
+  if (denseAI) {
+    await evaluate(`document.querySelector('.rhythm-fs select[aria-label="交易板块"]').value = 'AI4S'`);
+    await evaluate(`document.querySelector('.rhythm-fs select[aria-label="交易板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+    await wait();
+    assert.equal(await evaluate(`document.querySelector('.rhythm-fs .event-rhythm').getAttribute('data-index-keys')`), 'ai-cn,ai-us');
+    await assertRhythmGeometry(view, '1440×500 全屏 AI 周度', true);
+    await assertIndexLegendLayout(`${view} 矮全屏 AI 双指数`);
+    await screenshot(filename.replace('.png', '-ai.png'));
+    await evaluate(`document.querySelector('.rhythm-fs select[aria-label="交易板块"]').value = '全部板块'`);
+    await evaluate(`document.querySelector('.rhythm-fs select[aria-label="交易板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+    await wait();
+  }
   if (exitWithEscape) await evaluate(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`);
   else await evaluate(`document.querySelector('.rhythm-fs-close').click()`);
   await wait();
   assert.equal(await evaluate(`Boolean(document.querySelector('.rhythm-fs'))`), false);
   assert.notEqual(await evaluate(`document.body.style.overflow`), 'hidden');
+  if (denseAI) await call('Emulation.setDeviceMetricsOverride', { width: previousWidth, height: 1000, deviceScaleFactor: 1, mobile: false });
 }
 
 try {
@@ -283,7 +396,7 @@ try {
     }
   }
   await assertRhythmMarkets('股权融资');
-  await assertRhythmFullscreen('股权融资', 'rhythm-financing-fullscreen-dark.png');
+  await assertRhythmFullscreen('股权融资', 'rhythm-financing-fullscreen-dark.png', false, true);
 
   await evaluate(`[...document.querySelectorAll('.week-band .workbench-tab')].find((button) => button.textContent === 'IPO').click()`);
   await wait();
@@ -335,11 +448,33 @@ try {
   await wait();
   assert.equal(await evaluate(`document.querySelector('select[aria-label="交易类型"]').value`), 'ipo');
   assert.notEqual(await evaluate(`new URL(location.href).searchParams.get('track')`), null);
-  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-visible')`), 'false', '全局具体板块同样不得显示指数');
-  assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-line').length`), 0);
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-visible')`), 'true', '全局具体板块应显示其对应指数');
+  const selectedGlobalTrack = await evaluate(`new URL(location.href).searchParams.get('track')`);
+  const globalIndexKeys = {
+    AI4S: 'ai-cn,ai-us', 'Physical AI': 'ai-cn,ai-us', AI4AI: 'ai-cn,ai-us',
+    具身智能: 'embodied-cn,embodied-us', 大健康: 'bio-cn,bio-us', 生物科技: 'bio-cn,bio-us', 脑机接口: 'bci-cn,ndx',
+  };
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-sector')`), selectedGlobalTrack, '全局板块必须驱动对应指数');
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-keys')`), globalIndexKeys[selectedGlobalTrack], '全局板块不得回退为默认指数');
   await evaluate(`document.querySelector('.heat-tile.heat-selected').click()`);
   await wait();
-  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-visible')`), 'true', '取消全局板块后指数恢复');
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-visible')`), 'true', '取消全局板块后默认指数恢复');
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-keys')`), 'star,ndx');
+  await evaluate(`document.querySelector('select[aria-label="题材板块"]').value = '脑机接口'`);
+  await evaluate(`document.querySelector('select[aria-label="题材板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+  await wait();
+  await evaluate(`[...document.querySelectorAll('[aria-label="交易市场范围"] button')].find((button) => button.textContent === '美国').click()`);
+  await wait();
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-sector')`), '脑机接口');
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-keys')`), 'ndx');
+  assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-visible')`), 'true', '全局脑机接口＋美国必须显示 NDX');
+  assert.equal(await evaluate(`document.querySelectorAll('.event-rhythm-index-panel').length`), 1);
+  assert.match(await evaluate(`document.querySelector('.event-rhythm-index-legend').textContent`), /纳斯达克100/);
+  await assertRhythmGeometry('IPO', '全局脑机接口/美国');
+  await evaluate(`document.querySelector('select[aria-label="题材板块"]').value = '全部'`);
+  await evaluate(`document.querySelector('select[aria-label="题材板块"]').dispatchEvent(new Event('change', { bubbles: true }))`);
+  await evaluate(`[...document.querySelectorAll('[aria-label="交易市场范围"] button')].find((button) => button.textContent === '全部').click()`);
+  await wait();
   await evaluate(`[...document.querySelectorAll('.analytics-type-switch .workbench-tab')].find((button) => button.textContent === '收并购').click()`);
   await wait();
   assert.equal(await evaluate(`[...document.querySelectorAll('.event-rhythm-granularity:not(.event-rhythm-market) button')].find((button) => button.textContent === '季度').getAttribute('aria-pressed')`), 'true', 'IPO 到收并购必须同步粒度');
@@ -545,6 +680,14 @@ try {
       const labels = [...document.querySelectorAll('.event-rhythm-index-axis-label')].map((label) => label.getBoundingClientRect()).sort((a, b) => a.top - b.top);
       return labels.every((rect, index) => index === 0 || rect.top >= labels[index - 1].bottom - 1);
     })()`), true, `${width}px 指数刻度不得重叠`);
+    await assertIndexLegendLayout(`收并购 ${width}px 默认指数`);
+    await evaluate(`document.querySelector('button[aria-label^="交易板块"]').click()`);
+    await wait();
+    await evaluate(`[...document.querySelectorAll('.q-range-pop[aria-label="交易板块"] button')].find((button) => button.textContent === 'AI4S').click()`);
+    await wait();
+    assert.equal(await evaluate(`document.querySelector('.event-rhythm').getAttribute('data-index-keys')`), 'ai-cn,ai-us');
+    await assertRhythmGeometry(`收并购 ${width}px`, 'AI 双指数周度');
+    await assertIndexLegendLayout(`收并购 ${width}px AI 双指数`);
   }
   pass('四类统一页面与 320–768px 最密指数图均无横向溢出、刻度重叠');
 
